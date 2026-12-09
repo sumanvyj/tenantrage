@@ -1,4 +1,4 @@
-import type { Answer, Question } from '@ratl/shared';
+import { toDayNumber, type Answer, type Question } from '@ratl/shared';
 import { todayLocal } from '../../lib/routing.ts';
 
 export interface Found {
@@ -23,12 +23,60 @@ const STOP = new Set(
   ),
 );
 
-/** Words landlords use for the same thing. */
-const SYNONYMS: Record<string, string[]> = {
-  moved: ['move-out', 'moved out', 'vacated', 'vacate', 'surrendered'],
-  deposit: ['deposit'],
-  returned: ['refund', 'returning', 'enclosed'],
-  refund: ['returned', 'returning', 'enclosed'],
+/** Words that mean money is coming back to the tenant. */
+const RETURNED =
+  /\b(return(ed|ing)?|refund(ed|ing|s)?|enclos(ed|ing)|sen[dt] back|reimburs\w*)\b/i;
+
+/** Wording that makes a date an instruction or a plan, not something that happened. */
+const NOT_YET =
+  /\b(vacate|move out|leave|surrender)\s+(on|by|before)\b|\b(must|will|shall|should|would|need to|needs to|have to|has to|going to|plan to|intend to|please)\b|\bnotice to\b|\bno later than\b/i;
+
+interface Rule {
+  /** Used instead of the words in the question's label. */
+  words: string[];
+  /** Skip a figure or date whose sentence matches. */
+  unless?: RegExp;
+  /** The answer can't be later than today. */
+  pastOnly?: boolean;
+}
+
+/**
+ * Questions where the label's own words would pick up the wrong figure or
+ * date: "returned keys" is not a refund, and "deposit" alone is not the
+ * amount that came back.
+ */
+const RULES: Record<string, Rule> = {
+  moveOutDate: {
+    words: [
+      'moved out',
+      'moved-out',
+      'move-out date',
+      'move out date',
+      'vacated',
+      'surrendered possession',
+      'returned the keys',
+      'returned your keys',
+      'returned my keys',
+      'returned keys',
+      'turned in the keys',
+      'turned in my keys',
+      'keys were returned',
+    ],
+    unless: NOT_YET,
+    pastOnly: true,
+  },
+  depositAmount: { words: ['deposit'], unless: RETURNED },
+  amountReturned: {
+    words: [
+      'returned',
+      'returning',
+      'refund',
+      'refunded',
+      'enclosed',
+      'sent back',
+      'reimbursed',
+    ],
+  },
 };
 
 interface Match {
@@ -45,7 +93,6 @@ function findDates(text: string, today: string): Match[] {
       ? MONTH_NAMES.indexOf(m[1].slice(0, 3).toLowerCase()) + 1
       : Number(m[4] ?? m[8]);
     const day = Number(m[2] ?? m[5] ?? m[9]);
-    if (month < 1 || month > 12 || day < 1 || day > 31) return [];
     const monthDay = `${pad(month)}-${pad(day)}`;
     // No year written: the most recent one that isn't in the future.
     const thisYear = Number(today.slice(0, 4));
@@ -55,6 +102,8 @@ function findDates(text: string, today: string): Match[] {
       m[7] ??
       (monthDay > today.slice(5) ? thisYear - 1 : thisYear);
     const value = `${year}-${monthDay}`;
+    // Only real calendar dates: no February 31 or Feb 29 in a common year.
+    if (toDayNumber(value) === undefined) return [];
     return [{ value, start: m.index, end: m.index + m[0].length }];
   });
 }
@@ -68,15 +117,23 @@ function findMoney(text: string): Match[] {
 }
 
 function keywords(question: Question): string[] {
+  const rule = RULES[question.id];
+  if (rule) return rule.words;
   const words = question.label
     .toLowerCase()
     .split(/[^a-z-]+/)
     .filter((w) => w.length > 2 && !STOP.has(w));
-  return [...new Set(words.flatMap((w) => [w, ...(SYNONYMS[w] ?? [])]))];
+  return [...new Set(words)];
 }
 
 /** Closer keywords score higher. 0 means the number has nothing to do with the question. */
-function score(text: string, matches: Match[], i: number, words: string[]) {
+function score(
+  text: string,
+  matches: Match[],
+  i: number,
+  words: string[],
+  unless?: RegExp,
+) {
   const match = matches[i]!;
   const from = Math.max(matches[i - 1]?.end ?? 0, match.start - 90);
   const before = text.slice(from, match.start).toLowerCase();
@@ -85,6 +142,7 @@ function score(text: string, matches: Match[], i: number, words: string[]) {
   const after = (
     text.slice(match.end, match.end + 30).split(/[.;!?\n$]/)[0] ?? ''
   ).toLowerCase();
+  if (unless?.test(`${sentence} ${after}`)) return 0;
   let best = 0;
   for (const word of words) {
     const at = sentence.lastIndexOf(word);
@@ -128,22 +186,41 @@ export function findAnswers(
 ): Found[] {
   const dates = findDates(text, today);
   const money = findMoney(text);
-  return questions.flatMap((question): Found[] => {
+  const found: Found[] = [];
+  const candidates: {
+    questionId: string;
+    match: Match;
+    score: number;
+  }[] = [];
+  for (const question of questions) {
     const { id: questionId } = question;
     if (question.type === 'text') {
       const value = findText(text, question);
-      return value ? [{ questionId, value }] : [];
+      if (value) found.push({ questionId, value });
+      continue;
     }
-    if (question.type !== 'date' && question.type !== 'number') return [];
-    if (question.type === 'number' && !/amount/i.test(questionId)) return [];
+    if (question.type !== 'date' && question.type !== 'number') continue;
+    if (question.type === 'number' && !/amount/i.test(questionId)) continue;
+    const rule = RULES[questionId];
     const matches = question.type === 'date' ? dates : money;
     const words = keywords(question);
-    let best: Match | undefined;
-    let bestScore = 0.25;
     matches.forEach((match, i) => {
-      const s = score(text, matches, i, words);
-      if (s > bestScore) [best, bestScore] = [match, s];
+      if (rule?.pastOnly && String(match.value) > today) return;
+      const s = score(text, matches, i, words, rule?.unless);
+      if (s > 0.25) candidates.push({ questionId, match, score: s });
     });
-    return best ? [{ questionId, value: best.value }] : [];
-  });
+  }
+  // Each figure or date answers at most one question: the one it fits best.
+  const usedQuestions = new Set<string>();
+  const usedMatches = new Set<Match>();
+  for (const c of candidates.sort((a, b) => b.score - a.score)) {
+    if (usedQuestions.has(c.questionId) || usedMatches.has(c.match)) continue;
+    usedQuestions.add(c.questionId);
+    usedMatches.add(c.match);
+    found.push({ questionId: c.questionId, value: c.match.value });
+  }
+  const order = questions.map((q) => q.id);
+  return found.sort(
+    (a, b) => order.indexOf(a.questionId) - order.indexOf(b.questionId),
+  );
 }
