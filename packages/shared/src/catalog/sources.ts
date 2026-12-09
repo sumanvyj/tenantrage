@@ -27,6 +27,19 @@ export const pageSource = (
   quote,
 });
 
+/**
+ * Marks a helper-built source as re-checked on a later date (the page was
+ * fetched again and the quote still matches). Still 'ai-only' until a person
+ * verifies it.
+ */
+export const rechecked = (
+  source: LegalSource,
+  checkedOn: string,
+): LegalSource => ({
+  ...source,
+  checkedOn,
+});
+
 /** A quote from the California Attorney General's tenant rights page. */
 export const agSource = (id: string, citation: string, quote: string) =>
   pageSource(
