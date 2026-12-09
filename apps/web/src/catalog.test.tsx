@@ -30,7 +30,7 @@ describe('checked notice', () => {
     const issue = fixtureIssues[0]!;
     await go(`#/issues/${issue.id}`);
     const oldest = issue.sources.map((s) => s.checkedOn).sort()[0]!;
-    expect(screen.getByText(new RegExp(`checked on ${oldest}`))).toHaveClass(
+    expect(screen.getByText(new RegExp(`checked.*on ${oldest}`))).toHaveClass(
       'notice',
     );
   });
@@ -50,7 +50,7 @@ describe('stale sources', () => {
     const { rerender } = render(
       <CheckedNotice issue={issue} today={checkedOn} />,
     );
-    expect(screen.getByText(/AI-checked guide/)).toBeInTheDocument();
+    expect(screen.getByText(/AI-checked on/)).toBeInTheDocument();
     const later = new Date(`${checkedOn}T12:00:00Z`);
     later.setUTCDate(later.getUTCDate() + 91);
     rerender(

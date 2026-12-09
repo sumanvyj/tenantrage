@@ -12,19 +12,18 @@ export const fil: Messages = {
     brandTag: 'San Francisco',
     methodologyLink: 'Paano namin sinasaliksik ang batas',
     disclaimer:
-      'Ang Rage Against the Landlord ay nagbibigay ng legal na impormasyon sa tulong ng AI. Hindi ito legal na payo o legal na representasyon. Nagbabago ang mga batas; tiyakin ito sa mga naka-link na sanggunian o sa isang tenant counselor.',
+      'Nagbibigay ang Rage Against the Landlord ng legal na impormasyong sinuri ng AI, hindi legal na payo. Hindi kami ang inyong abogado. Nagbabago ang mga batas, kaya tingnan ang mga opisyal na sanggunian o makipag-usap sa isang tenant counselor.',
     disclaimerChecked: (date: string) =>
       `Sinuri ang mga sanggunian noong ${date}.`,
   },
   content: {
     aiChecked: (date: string) =>
-      `Gabay na sinuri ng AI. Noong ${date}, itinugma namin ang bawat sipi sa pahinang ito sa opisyal na sanggunian. Walang abogadong sumuri nito, at nagbabago ang mga batas, kaya basahin ang mga naka-link na sanggunian o kausapin ang isang tenant counselor bago kumilos.`,
+      `Sinuri ng AI noong ${date}. Itinugma ang bawat sipi ng batas sa gabay na ito sa opisyal na sanggunian. Walang abogadong sumuri nito. Nagbabago ang mga batas, kaya basahin ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
     stale: (date: string) =>
-      `Huling sinuri ang mga sanggunian ng gabay na ito noong ${date}, mahigit tatlong buwan na ang nakalipas. Maaaring nagbago na ang batas. Tingnan ang mga naka-link na sanggunian o kausapin ang isang tenant counselor bago kumilos.`,
-    englishOnly:
-      'Sa ngayon, available lamang sa Ingles ang legal na impormasyong ito.',
+      `Maaaring luma na ang gabay na ito. Huling sinuri ng AI ang mga sanggunian nito noong ${date}, mahigit tatlong buwan na ang nakalipas, at walang abogadong sumuri nito. Nagbabago ang mga batas, kaya tingnan ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
+    englishOnly: 'Sa ngayon, nasa Ingles lang ang gabay na ito.',
     unreviewed:
-      'Awtomatikong pagsasalin. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
+      'AI ang nagsalin ng gabay na ito at wala pang taong sumuri nito. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
   },
   jurisdiction: {
     SF: 'Batas ng San Francisco',
@@ -47,7 +46,7 @@ export const fil: Messages = {
     tagline: 'May mga abogado ang landlord ninyo. Kami ang kakampi ninyo.',
     searchLabel: 'Ano ang ginagawa ng landlord ninyo?',
     searchPlaceholder:
-      'hal. hindi ibinalik ang deposito ko, inalis ang parking',
+      'Subukan: hindi ibinalik ang deposito ko, inalis ang parking',
     categoriesLabel: 'Mga kategorya',
     issueCount: (n: number) => `${n} isyu`,
     featuredTitle: 'Mga karapatang maaaring hindi ninyo alam na mayroon kayo',
@@ -61,12 +60,12 @@ export const fil: Messages = {
     back: '← Lahat ng isyu',
     urgentTitle: 'Humingi ng tulong ngayon',
     urgentText:
-      'Maaaring mabilis ang takbo nito. Makipag-ugnayan ngayong araw sa kwalipikadong legal na tulong bago gumawa ng anupamang bagay.',
+      'Maaaring mabilis ang takbo nito. Makipag-ugnayan ngayon sa isang abogado o sa isa sa mga lokal na grupong makakatulong sa ibaba bago kayo gumawa ng kahit ano.',
     buildTitle: 'Buuin ang inyong kaso.',
     buildText:
       'Sagutin ang ilang tanong at ihahanda namin ang inyong mga susunod na hakbang at isang sulat para sa inyong landlord.',
     buildButton: 'Buuin ang inyong kaso',
-    eligibilityTitle: 'Kailan ito maaaring naaangkop',
+    eligibilityTitle: 'Kailan ito maaaring angkop',
     exceptionsTitle: 'Mga eksepsiyon',
     stepsTitle: 'Ang maaari ninyong gawin',
     evidenceTitle: 'Ebidensiyang dapat itago',
@@ -79,9 +78,9 @@ export const fil: Messages = {
     back: '← Bumalik sa isyu',
     title: 'Buuin ang inyong kaso.',
     privacy:
-      'Mananatili lamang ang inyong mga sagot sa tab na ito ng browser. Hindi kailanman sine-save o ipinapadala kahit saan ang mga ito, at mabubura ang mga ito kapag ni-refresh ninyo ang page.',
+      'Mananatili lang ang inyong mga sagot sa tab na ito ng browser. Hindi kailanman sine-save o ipinapadala kahit saan ang mga ito, at mabubura kapag ni-refresh ninyo ang page.',
     required: '(kailangan)',
-    fieldRequired: 'Kailangan ito.',
+    fieldRequired: 'Pakisagot ang tanong na ito.',
     yes: 'Oo',
     no: 'Hindi',
     unsure: 'Hindi sigurado',
@@ -93,9 +92,8 @@ export const fil: Messages = {
     back: '← I-edit ang mga sagot',
     title: 'Ang inyong plano ng aksyon',
     applicability: {
-      'potentially-applicable':
-        'Maaaring naaangkop sa inyo ang proteksyong ito',
-      'exception-identified': 'Maaaring may naaangkop na eksepsiyon',
+      'potentially-applicable': 'Maaaring sakop kayo ng proteksyong ito',
+      'exception-identified': 'Maaaring may eksepsiyong naaangkop',
       'needs-more-information': 'Kailangan namin ng karagdagang impormasyon',
       'seek-legal-help': 'Humingi agad ng legal na tulong',
     },
@@ -103,17 +101,17 @@ export const fil: Messages = {
     evidenceTitle: 'Ebidensiyang dapat kolektahin',
     letterTitle: 'Ang inyong sulat',
     letterHelp:
-      'Bago ipadala, i-edit ang lahat ng nasa [bracket]. Hindi sine-save ang inyong mga pagbabago.',
+      'Punan ang lahat ng nasa [bracket] bago ipadala. Hindi sine-save ang mga pagbabago ninyo, kaya kopyahin ang sulat bago umalis.',
     letterLabel: 'Sulat para sa inyong landlord',
     letterEnglishNote:
       'Nasa Ingles ang sulat dahil Ingles ang ginagamit ng mga landlord, ng mga korte at ng Rent Board.',
     translationTitle: 'Ang sinasabi ng sulat na ito',
     translationNote:
-      'Isang pagsasalin para matulungan kayong maunawaan ang sulat. Ang bersyong Ingles ang ipadala. Hindi makikita rito ang mga pagbabagong ginawa ninyo sa itaas.',
+      'Tutulong ang pagsasaling ito para maintindihan ninyo ang sulat. Ang bersyong Ingles sa itaas ang ipadala. Hindi makikita rito ang anumang pagbabagong gagawin ninyo sa itaas.',
     copyLetter: 'Kopyahin ang sulat',
     copied: 'Nakopya na.',
     copyLetterFailed:
-      'Hindi ito awtomatikong makopya. Naka-select na ang sulat: pindutin ang Ctrl+C (Cmd+C sa Mac).',
+      'Hindi namin ito nakopya nang awtomatiko. Naka-select na ang sulat: pindutin ang Ctrl+C (Cmd+C sa Mac).',
     helpTitle: 'Saan hihingi ng tulong',
     lawTitle: 'Ang batas',
     copyPlan: 'Kopyahin ang plano ng aksyon',
@@ -121,7 +119,7 @@ export const fil: Messages = {
     startOver: 'Magsimulang muli',
     planCopied: 'Nakopya na ang plano ng aksyon.',
     copyPlanFailed:
-      'Hindi ito awtomatikong makopya. Piliin ang teksto sa page na ito at kopyahin ito.',
+      'Hindi namin ito nakopya nang awtomatiko. Piliin ang teksto sa page na ito para kopyahin.',
     textHeading: (title: string) => `PLANO NG AKSYON: ${title}`,
     textSteps: 'MGA SUSUNOD NA HAKBANG',
     textEvidence: 'EBIDENSIYANG DAPAT KOLEKTAHIN',
@@ -131,53 +129,52 @@ export const fil: Messages = {
   },
   engine: {
     urgent:
-      'Maaaring kailanganin ng sitwasyong ito ang kwalipikadong legal na tulong kaagad. Makipag-ugnayan sa isa sa mga mapagkukunan ng tulong sa ibaba sa lalong madaling panahon.',
+      'Maaaring kailanganin agad ng sitwasyong ito ang legal na tulong. Makipag-ugnayan sa isa sa mga grupong makakatulong sa ibaba sa lalong madaling panahon.',
     noMatch:
-      'Batay sa inyong mga sagot, hindi namin makumpirma na naaangkop ang proteksyong ito. Matutulungan kayo ng isang tenant counselor na suriin ang inyong sitwasyon.',
+      'Batay sa inyong mga sagot, hindi namin matiyak kung sakop kayo ng proteksyong ito. Matutulungan kayo ng isang tenant counselor na suriin ang inyong sitwasyon.',
     missingInfo: (labels: string[]) =>
       `Kailangan namin ng karagdagang impormasyon para malaman kung naaangkop ang proteksyong ito. Pakisagot: ${labels.join('; ')}.`,
   },
   reader: {
     complaintPlaceholder:
-      'Ikuwento ninyo sa amin ang lahat sa Ingles. Halimbawa: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
+      'Ikuwento sa amin ang nangyari sa Ingles. Halimbawa: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
     englishOnly:
-      'Sa ngayon, mga paglalarawan at sulat na nakasulat sa Ingles lamang ang kaya naming basahin.',
+      'Sa ngayon, teksto at mga sulat na nasa Ingles lang ang kaya naming basahin.',
     addLetterPhoto: 'Magdagdag ng litrato ng sulat',
     unreadablePhoto:
-      'Hindi namin mabasa ang litratong iyon. Subukan ulit nang mas malapit at sa mas maliwanag na lugar.',
+      'Hindi namin mabasa ang litratong iyon. Subukang kunan ito nang mas malapit at sa mas maliwanag na lugar.',
     readFailed:
-      'Hindi namin mabasa ang litratong iyon. Subukan ulit sa mas maliwanag na lugar.',
+      'Hindi namin mabasa ang litratong iyon. Subukan ulit gamit ang mas malinaw na litrato sa maliwanag na lugar.',
     reading: (percent: number) => `Binabasa… ${percent}%`,
     privacy:
-      'Walang anumang itina-type o idinaragdag ninyo ang lumalabas sa device na ito.',
+      'Walang anumang itina-type o idinaragdag ninyo ang lumalabas sa device na ito. Mabubura ito kapag ni-refresh ang page.',
     unsorted:
-      'Hindi pa namin matukoy kung tungkol saan ito. Magdagdag pa, o pumili sa ibaba.',
-    noGuide: 'Wala pang gabay para dito.',
+      'Hindi pa namin ito maitugma sa isang gabay. Magdagdag pa ng detalye, o pumili ng paksa sa ibaba.',
+    noGuide: 'Wala pa kaming gabay para dito.',
     counselorLink: 'Makipag-usap sa isang counselor ng Rent Board',
     orSearch: 'O hanapin sa lahat ng isyu',
     photoTitle: 'May natanggap ba kayong sulat mula sa landlord ninyo?',
     photoText:
-      'Kumuha ng litrato at pupunan namin ang nakasulat dito. Binabasa ito sa device na ito at hindi kailanman ina-upload.',
+      'Magdagdag ng litrato at pupunan namin ang mga sagot mula rito. Mananatili ang litrato sa inyong device at hindi kailanman ina-upload.',
     addPhoto: 'Magdagdag ng litrato',
     noAnswersFound:
-      'Wala kaming nakitang sagot sa litratong iyon. Punan ang mga ito sa ibaba.',
-    fromLetterTitle: 'Mula sa sulat ninyo. Tama ba ito?',
+      'Wala kaming nakitang sagot sa litratong iyon. Puwede ninyong punan ang mga ito sa ibaba.',
+    fromLetterTitle: 'Nakita namin ito sa sulat ninyo. Tama ba ito?',
     missing: 'kulang',
     changeAnswer: 'Baguhin ang isang sagot',
     questionsLeft: (n: number) => `${n} tanong na lang ang natitira`,
   },
   timeline: {
     late: (n: number) =>
-      `${n} araw na mula nang lumipas ang deadline ng landlord ninyo.`,
-    passed: (n: number) =>
-      `Lumipas na ang deadline ${n} araw na ang nakalipas.`,
+      `Lumipas na nang ${n} araw ang deadline ng landlord ninyo.`,
+    passed: (n: number) => `Lumipas na nang ${n} araw ang deadline.`,
     dueToday: 'Ngayon ang deadline ng landlord ninyo.',
     left: (n: number) => `May ${n} araw pa ang landlord ninyo.`,
     today: 'Ngayon',
   },
   notFound: {
-    title: 'Hindi nakita.',
-    text: 'Hindi namin mahanap ang page o isyung iyon.',
+    title: 'Hindi nakita ang page',
+    text: 'Hindi namin mahanap ang page o gabay na iyon.',
     link: 'Tingnan ang lahat ng isyu',
   },
 };
