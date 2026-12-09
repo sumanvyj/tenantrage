@@ -1,11 +1,18 @@
 import type { ReactNode } from 'react';
-import { LOCALES, type Locale, type TenantIssue } from '@ratl/shared';
+import {
+  daysBetween,
+  LOCALES,
+  type Locale,
+  type TenantIssue,
+} from '@ratl/shared';
 import { LOCALE_NAMES, useI18n } from '../../i18n/I18nProvider.tsx';
 import {
   disclaimerText,
   METHODOLOGY_URL,
   oldestCheckedOn,
+  STALE_AFTER_DAYS,
 } from '../../lib/disclaimer.ts';
+import { todayLocal } from '../../lib/routing.ts';
 import './discovery.css';
 
 export interface LayoutProps {
@@ -70,9 +77,20 @@ export function ContentNotice({
 }
 
 /** Says how and when an issue's sources were checked. */
-export function CheckedNotice({ issue }: { issue: TenantIssue }) {
+export function CheckedNotice({
+  issue,
+  today = todayLocal(),
+}: {
+  issue: TenantIssue;
+  today?: string;
+}) {
   const { t } = useI18n();
   const checkedOn = oldestCheckedOn(issue.sources);
   if (!checkedOn) return null;
+  const age = daysBetween(checkedOn, today) ?? 0;
+  if (age > STALE_AFTER_DAYS)
+    return (
+      <p className="notice notice-warning">{t.content.stale(checkedOn)}</p>
+    );
   return <p className="notice">{t.content.aiChecked(checkedOn)}</p>;
 }

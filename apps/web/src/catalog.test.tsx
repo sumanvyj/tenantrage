@@ -2,6 +2,7 @@ import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fixtureIssues, tenantIssues, type TenantIssue } from '@ratl/shared';
 import { App } from './App.tsx';
+import { CheckedNotice } from './features/discovery/Layout.tsx';
 
 const go = (hash: string) =>
   act(() => {
@@ -23,14 +24,39 @@ describe('App with no visible issues', () => {
 });
 
 describe('checked notice', () => {
-  it('says when the AI check happened and that no lawyer reviewed it', async () => {
+  it('replaces the Draft label with the date of the AI check', async () => {
     render(<App issues={fixtureIssues} />);
     expect(screen.queryByText('Draft')).not.toBeInTheDocument();
-    await go(`#/issues/${fixtureIssues[0]!.id}`);
-    expect(screen.getByText(/AI-checked guide/)).toHaveTextContent(
-      fixtureIssues[0]!.sources[0]!.checkedOn,
+    const issue = fixtureIssues[0]!;
+    await go(`#/issues/${issue.id}`);
+    const oldest = issue.sources.map((s) => s.checkedOn).sort()[0]!;
+    expect(screen.getByText(new RegExp(`checked on ${oldest}`))).toHaveClass(
+      'notice',
     );
+  });
+
+  it('says no lawyer has reviewed a freshly checked guide', () => {
+    const issue = fixtureIssues[0]!;
+    const checkedOn = issue.sources.map((s) => s.checkedOn).sort()[0]!;
+    render(<CheckedNotice issue={issue} today={checkedOn} />);
     expect(screen.getByText(/No lawyer has reviewed it/)).toBeInTheDocument();
+  });
+});
+
+describe('stale sources', () => {
+  it('warn once the oldest check is over 90 days old', () => {
+    const issue = fixtureIssues[0]!;
+    const checkedOn = issue.sources.map((s) => s.checkedOn).sort()[0]!;
+    const { rerender } = render(
+      <CheckedNotice issue={issue} today={checkedOn} />,
+    );
+    expect(screen.getByText(/AI-checked guide/)).toBeInTheDocument();
+    const later = new Date(`${checkedOn}T12:00:00Z`);
+    later.setUTCDate(later.getUTCDate() + 91);
+    rerender(
+      <CheckedNotice issue={issue} today={later.toISOString().slice(0, 10)} />,
+    );
+    expect(screen.getByText(/more than three months ago/)).toBeInTheDocument();
   });
 });
 

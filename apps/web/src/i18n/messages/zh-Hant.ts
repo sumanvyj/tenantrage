@@ -18,6 +18,8 @@ export const zhHant: Messages = {
   content: {
     aiChecked: (date: string) =>
       `由 AI 核對的指南。我們已於 ${date} 將本頁每段引文與官方資料來源逐字比對。本指南未經律師審閱，而且法律會改變，採取行動前請閱讀所附的資料來源或諮詢租客輔導員。`,
+    stale: (date: string) =>
+      `本指南的資料來源最後一次核對是在 ${date}，已超過三個月。法律可能已經改變。採取行動前，請查看所附的資料來源或諮詢租客輔導員。`,
     englishOnly: '此法律資訊目前只有英文版本。',
     unreviewed: '機器翻譯。如有不清楚之處，請查看英文原文。',
   },

@@ -19,6 +19,8 @@ export const vi: Messages = {
   content: {
     aiChecked: (date: string) =>
       `Hướng dẫn được AI kiểm tra. Ngày ${date}, chúng tôi đã đối chiếu từng trích dẫn trên trang này với nguồn chính thức. Chưa có luật sư nào xem xét, và luật pháp có thể thay đổi, vì vậy hãy đọc các nguồn được liên kết hoặc hỏi một chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
+    stale: (date: string) =>
+      `Nguồn của hướng dẫn này được kiểm tra lần cuối vào ngày ${date}, đã hơn ba tháng trước. Luật có thể đã thay đổi. Hãy xem các nguồn được liên kết hoặc hỏi một chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
     englishOnly: 'Hiện tại, thông tin pháp lý này chỉ có bằng tiếng Anh.',
     unreviewed: 'Bản dịch máy. Nếu có điều gì chưa rõ, hãy xem bản tiếng Anh.',
   },

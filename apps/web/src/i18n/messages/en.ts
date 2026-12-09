@@ -18,6 +18,8 @@ export const en = {
   content: {
     aiChecked: (date: string) =>
       `AI-checked guide. We matched every quote on this page against the official source on ${date}. No lawyer has reviewed it, and laws change, so read the linked sources or talk to a tenant counselor before you act.`,
+    stale: (date: string) =>
+      `This guide's sources were last checked on ${date}, more than three months ago. The law may have changed since. Check the linked sources or talk to a tenant counselor before you act.`,
     englishOnly: 'This legal information is only available in English for now.',
     unreviewed:
       'Machine translation. If anything is unclear, check the English version.',

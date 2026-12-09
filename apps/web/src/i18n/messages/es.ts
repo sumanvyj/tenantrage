@@ -18,6 +18,8 @@ export const es: Messages = {
   content: {
     aiChecked: (date: string) =>
       `Guía revisada con IA. El ${date} comparamos cada cita de esta página con la fuente oficial. Ningún abogado la ha revisado y las leyes cambian, así que lea las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
+    stale: (date: string) =>
+      `Las fuentes de esta guía se revisaron por última vez el ${date}, hace más de tres meses. La ley puede haber cambiado desde entonces. Consulte las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
     englishOnly:
       'Por ahora, esta información legal solo está disponible en inglés.',
     unreviewed:

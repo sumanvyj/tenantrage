@@ -19,6 +19,8 @@ export const fil: Messages = {
   content: {
     aiChecked: (date: string) =>
       `Gabay na sinuri ng AI. Noong ${date}, itinugma namin ang bawat sipi sa pahinang ito sa opisyal na sanggunian. Walang abogadong sumuri nito, at nagbabago ang mga batas, kaya basahin ang mga naka-link na sanggunian o kausapin ang isang tenant counselor bago kumilos.`,
+    stale: (date: string) =>
+      `Huling sinuri ang mga sanggunian ng gabay na ito noong ${date}, mahigit tatlong buwan na ang nakalipas. Maaaring nagbago na ang batas. Tingnan ang mga naka-link na sanggunian o kausapin ang isang tenant counselor bago kumilos.`,
     englishOnly:
       'Sa ngayon, available lamang sa Ingles ang legal na impormasyong ito.',
     unreviewed:

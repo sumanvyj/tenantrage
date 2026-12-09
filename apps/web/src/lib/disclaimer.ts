@@ -12,6 +12,9 @@ export function latestCheckedOn(sources: LegalSource[]): string | undefined {
     .at(-1);
 }
 
+/** Sources older than this many days get an "may be out of date" warning. */
+export const STALE_AFTER_DAYS = 90;
+
 /** Oldest checkedOn date across the given sources: every source is at least this fresh. */
 export function oldestCheckedOn(sources: LegalSource[]): string | undefined {
   return sources.map((s) => s.checkedOn).sort()[0];
