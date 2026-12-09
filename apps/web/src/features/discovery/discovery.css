@@ -225,9 +225,9 @@
 /* Lesser-known rights: one line each, so "All issues" stays close. */
 .featured-list {
   display: grid;
+  margin: 0;
   padding: 0;
   list-style: none;
-  border-top: var(--border);
 }
 
 .featured-list li {
