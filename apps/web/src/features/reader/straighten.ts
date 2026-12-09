@@ -2,6 +2,9 @@
 
 const LIMIT = 45;
 
+/** The longest side, in pixels, of the page handed to the text reader. */
+export const PAGE_SIZE = 2400;
+
 /** Brightness compared with the surrounding paper, so shadows disappear. */
 function flatten({ data, width, height }: ImageData): Uint8ClampedArray {
   const row = width + 1;
@@ -101,7 +104,7 @@ export function straighten(image: ImageBitmap): HTMLCanvasElement {
   const small = draw(image, ...size(800)).pixels;
   const tilt = findTilt(flatten(small), small.width, small.height);
 
-  const { canvas, context, pixels } = draw(image, ...size(2400), tilt);
+  const { canvas, context, pixels } = draw(image, ...size(PAGE_SIZE), tilt);
   flatten(pixels).forEach((v, i) => {
     pixels.data.fill(v, i * 4, i * 4 + 3);
   });
