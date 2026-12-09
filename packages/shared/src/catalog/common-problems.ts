@@ -29,7 +29,11 @@ const escalationResources = [
 
 const evictionNotice: TenantIssue = {
   id: 'eviction-notice',
-  relatedIssueIds: ['retaliation', 'sf-buyout-offer'],
+  relatedIssueIds: [
+    'retaliation',
+    'sf-buyout-offer',
+    'sf-rental-fee-disclosures',
+  ],
   category: 'harassment',
   jurisdiction: 'SF',
   title: 'I got an eviction notice or court papers',
@@ -61,6 +65,83 @@ const evictionNotice: TenantIssue = {
     'Coverage and exceptions matter. San Francisco has a shared-unit exception when the landlord lives with the tenant. State just-cause protection has occupancy requirements and exemptions, and does not apply alongside a local just-cause ordinance covering the property. Ask a lawyer which law applies.',
   ],
   sources: [
+    rechecked(
+      pageSource(
+        'sf-nonpayment-amendments',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+        'San Francisco eviction amendments: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9 amendment history',
+        'Ord. 219-26, File No. 260680, App. 10/29/2026, Eff. 11/29/2026; Ord. 220-26, File No. 260962, App. 10/29/2026, Eff. 11/29/2026)',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-disclosure-start',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'Lease agreements dated January 1, 2027 or later shall disclose the Total Estimated Monthly Cost for the unit on the first page of the lease',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-nonpayment-threshold',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9(a)(1)(D)',
+        'subsection (a)(1) is limited to defaults in payment where the amount due exceeds one month of fair market rent for the San Francisco metropolitan area',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-nonpayment-unit-size',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9(a)(1)(D)',
+        'set annually by the U.S. Department of Housing and Urban Development for an equivalent sized rental unit as that occupied by the tenant.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-nonpayment-bedrooms',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9(a)(1)(D)',
+        'The written notice to the tenant required under Section 37.9(c) shall state the number of bedrooms in the tenant’s rental unit.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-nonpayment-rent-owed',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9(a)(1)(D)',
+        'Nothing in this subsection (a)(1)(D) shall relieve a tenant of the obligation to pay rent, nor restrict a landlord’s ability to recover rent due.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-nonpayment-fees',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9(a)(1)(A)',
+        'or to the nonpayment of fees or charges imposed in violation of Section 37.9G(d) or any other law.',
+      ),
+      '2026-12-08',
+    ),
     rechecked(
       pageSource(
         'ccp-answer-days',
@@ -193,6 +274,20 @@ const evictionNotice: TenantIssue = {
         'sf-shared-home',
         'state-just-cause',
         'state-local-relationship',
+      ],
+    },
+    {
+      title: 'Have a lawyer check nonpayment amounts and fees',
+      description:
+        'Effective November 29, 2026, SF §37.9(a)(1)(D) limits nonpayment evictions to amounts exceeding one month of HUD fair market rent for the San Francisco metropolitan area for an equivalent sized unit. The notice required by §37.9(c) must state the number of bedrooms. Ask a lawyer how the rule applies and what to do if that information is missing. This does not cancel rent owed or prevent recovery of rent due. Section 37.9(a)(1)(A) also excludes nonpayment of fees imposed in violation of §37.9G(d) or other law; the new §37.9G(d) disclosures apply to leases dated January 1, 2027 or later. Keep all response deadlines.',
+      sourceIds: [
+        'sf-nonpayment-amendments',
+        'sf-fee-disclosure-start',
+        'sf-nonpayment-threshold',
+        'sf-nonpayment-unit-size',
+        'sf-nonpayment-bedrooms',
+        'sf-nonpayment-rent-owed',
+        'sf-nonpayment-fees',
       ],
     },
   ],
@@ -427,7 +522,7 @@ const pests: TenantIssue = {
   ],
   workflow: 'urgent',
   eligibility: [
-    'You rent a home in San Francisco.',
+    'You rent a home in California.',
     'Your home has rats, mice, roaches or other vermin.',
   ],
   exceptions: ['Tenants must keep their own unit clean and sanitary.'],
@@ -516,34 +611,36 @@ const pests: TenantIssue = {
   escalationResources: escalationResources.slice(1),
 };
 
-const depositTooHigh: TenantIssue = {
+const moveInFees: TenantIssue = {
   id: 'move-in-fees',
-  relatedIssueIds: ['deposit-too-high', 'deposit-nonrefundable'],
+  relatedIssueIds: [
+    'deposit-too-high',
+    'deposit-nonrefundable',
+    'sf-rental-fee-disclosures',
+  ],
   category: 'deposits',
   jurisdiction: 'CA',
-  title: 'My move-in fee or deposit seems too high',
+  title: 'I was charged move-in or application screening fees',
   shortDescription:
-    'Your landlord wants more than one month of rent as a deposit, or adds move-in, pet or cleaning fees.',
+    'Your landlord adds move-in, pet, cleaning or application screening charges.',
   summary:
-    'For most California rentals, a security deposit can be no more than one month of rent. A fee with another name, such as a move-in fee, can count as security. Security cannot be labeled nonrefundable. Application screening fees are governed separately by Civil Code §1950.6.',
+    'Ask what each non-deposit move-in charge pays for. A fee called a move-in, pet or cleaning fee can count as security depending on its purpose; see the related guide on excessive security deposits for deposit limits. Security cannot be labeled nonrefundable. Application screening fees are governed separately by Civil Code §1950.6.',
   keywords: [
     'move-in fee',
     'move in fee',
     'cleaning fee',
     'pet deposit',
     'pet fee',
-    'two months',
-    'deposit too high',
     'extra fees',
     'application screening fee',
   ],
   workflow: 'information',
   eligibility: [
     'You rent, or are about to rent, a home in California.',
-    'You were asked to pay a deposit, move-in, pet or cleaning charge, or an application screening fee.',
+    'You were asked to pay a move-in, pet or cleaning charge, or an application screening fee.',
   ],
   exceptions: [
-    'The one-month limit generally applies to security demanded or collected on or after July 1, 2024. A qualifying small landlord may charge more, with a service-member exception. Advance rent and tenant-requested alterations have separate provisions. Ask a counselor to check the charge and any exception.',
+    'Whether a charge counts as security depends on its purpose, not just its name. Use the related guide on excessive security deposits for the cap and its exceptions; ask a counselor to classify the charge and check the screening process.',
   ],
   sources: [
     rechecked(
@@ -554,17 +651,6 @@ const depositTooHigh: TenantIssue = {
         'California Civil Code § 1950.5',
         'Cal. Civ. Code § 1950.5(b)',
         '“security” means any payment, fee, deposit, or charge, including, but not limited to, any payment, fee, deposit, or charge, except as provided in Section 1950.6,',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'deposit-cap',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
-        'California Civil Code § 1950.5',
-        'Cal. Civ. Code § 1950.5(c)(1)',
-        'Except as provided in paragraph (2), (3), or (5), a landlord shall not demand or receive security, however denominated, in an amount or value in excess of an amount equal to one month’s rent,',
       ),
       '2026-12-08',
     ),
@@ -592,39 +678,6 @@ const depositTooHigh: TenantIssue = {
     ),
     rechecked(
       pageSource(
-        'deposit-older-security',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
-        'California Civil Code § 1950.5',
-        'Cal. Civ. Code § 1950.5(c)(6)',
-        'This subdivision shall not apply to a security collected or demanded by the landlord before July 1, 2024.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'deposit-small-landlord',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
-        'California Civil Code § 1950.5',
-        'Cal. Civ. Code § 1950.5(c)(5)(A)',
-        'in an amount or value in excess of an amount equal to two months’ rent, in addition to any rent for the first month paid on or before initial occupancy if the landlord meets both',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'deposit-service-member',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
-        'California Civil Code § 1950.5',
-        'Cal. Civ. Code § 1950.5(c)(5)(B)',
-        'Subparagraph (A) shall not apply if the prospective tenant is a service member.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
         'deposit-nonrefundable',
         'CA',
         'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.',
@@ -634,13 +687,6 @@ const depositTooHigh: TenantIssue = {
       ),
       '2026-12-08',
     ),
-    {
-      id: 'oag-deposit-limit',
-      citation: 'Cal. Civ. Code § 1950.5',
-      ...oag,
-      quote:
-        'For most residential rental properties, landlords may only charge a security deposit of up to one month’s rent.',
-    },
   ],
   questions: [],
   eligibilityRules: [],
@@ -648,13 +694,8 @@ const depositTooHigh: TenantIssue = {
     {
       title: 'Add up what you were charged',
       description:
-        'List the deposit and every move-in, pet or cleaning charge, with the purpose and date. Ask a counselor which charges count as security and whether the one-month limit or an exception applies. List application screening fees separately; they are governed by §1950.6.',
-      sourceIds: [
-        'deposit-security-definition',
-        'deposit-cap',
-        'screening-fee-separate',
-        'oag-deposit-limit',
-      ],
+        'List each move-in, pet or cleaning charge, with its purpose and date. Ask a counselor which charges count as security, then check the related guide on excessive security deposits for the cap. List application screening fees separately; they are governed by §1950.6.',
+      sourceIds: ['deposit-security-definition', 'screening-fee-separate'],
     },
     {
       title: 'Ask your landlord to explain in writing',
@@ -671,10 +712,301 @@ const depositTooHigh: TenantIssue = {
   escalationResources: escalationResources.slice(1),
 };
 
+const sfRentalFeeDisclosures: TenantIssue = {
+  id: 'sf-rental-fee-disclosures',
+  relatedIssueIds: ['move-in-fees', 'eviction-notice', 'deposit-too-high'],
+  category: 'rent',
+  jurisdiction: 'SF',
+  title: 'Starting January 1, 2027: SF rental fee disclosures',
+  shortDescription:
+    'Starting January 1, 2027, SF online listings must disclose rental fees; leases dated on or after that day must show the total cost.',
+  summary:
+    'Starting January 1, 2027, San Francisco online rental listings must clearly disclose application, screening and similar charges. If rent is shown, the Total Estimated Monthly Cost must appear beside it in the same size font. Leases dated January 1, 2027 or later must show that total on page one and beside rent wherever rent appears, and itemize fees. Missing substantial compliance can give a tenant an early termination option; lease disclosure failures also limit eviction and late penalties over the undisclosed fee. Ask a counselor or lawyer before acting.',
+  keywords: [
+    'hidden fees',
+    'rental fees',
+    'total estimated monthly cost',
+    'online listing',
+    'application fee',
+    'screening fee',
+    'lease disclosures',
+    'January 2027',
+  ],
+  workflow: 'information',
+  eligibility: [
+    'You are considering or renting a San Francisco rental unit; ask a counselor whether Chapter 37 covers it.',
+    'For online listing requirements, the start date is January 1, 2027; lease requirements cover agreements dated January 1, 2027 or later.',
+  ],
+  exceptions: [
+    'These disclosure requirements have a future start date as of the AI check on December 8, 2026.',
+    'Disclosure does not authorize a fee or rent increase otherwise prohibited for a rent-controlled tenant.',
+    'Section 37.9G(d) limits specified remedies and penalties; it does not cancel a fee otherwise lawfully agreed to in the lease or prevent the landlord from recovering amounts due.',
+    'Whether a disclosure substantially complies requires individual review. Get legal help immediately for any eviction notice or court papers, and keep all response deadlines.',
+  ],
+  sources: [
+    rechecked(
+      pageSource(
+        'sf-fee-total',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(b)',
+        '“Total Estimated Monthly Cost” shall mean the base rent, plus any other lawful fees or charges that landlord may require the tenant to pay to or on behalf of the landlord',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-ongoing',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(b)',
+        'on an ongoing basis as a condition of the tenancy.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-listing-application',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(c)',
+        'Commencing January 1, 2027, online listings for rental units shall include a clear and conspicuous disclosure of any application fees, screening fees, or similar charges that will be required of prospective tenants;',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-listing-rent',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(c)',
+        'if a listing states the rent then it shall also include the Total Estimated Monthly Cost for the unit, in the same sized font as the rent and adjacent to the rent,',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-listing-itemization',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(c)',
+        'The listing shall also itemize any fees or charges that are included in the Total Estimated Monthly Cost, with a statement of the purpose and amount of each fee or charge.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-listing-noncompliance',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(c)',
+        'If the listing does not disclose the Total Estimated Monthly Cost in substantial compliance with these requirements,',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-termination-notice',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(c)',
+        'the subsequent tenant shall have the option during the term of the lease agreement to terminate the tenancy at any time by providing written notice to the landlord.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-termination-penalties',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(c)',
+        'The landlord may not impose any penalties on the tenant or deduct from the tenant’s security deposit solely due to such early termination, notwithstanding any lease provision to the contrary.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-lease-date',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'Lease agreements dated January 1, 2027 or later shall disclose the Total Estimated Monthly Cost for the unit on the first page of the lease',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-lease-placement',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'in the same size font as the rent and adjacent to the rent wherever the rent appears, so that both figures are presented together.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-lease-itemization',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'The agreement shall also itemize any fees and charges that are included in the Total Estimated Monthly Cost, with a statement of the purpose and amount of each fee or charge;',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-variable-costs',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'the itemization shall specify the manner in which the amounts are calculated and shall state the average monthly costs for the unit over the prior 12 months.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-lease-noncompliance',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'If the agreement requires the tenant to pay a fee or charge but does not disclose the fee or charge substantially in compliance with these requirements,',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-lease-termination',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'the tenant shall have the option to terminate the tenancy without penalty as provided in Section 37.9G(c), in addition to any other remedies provided by law;',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-no-eviction',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'the landlord may not recover possession of the unit for nonpayment of the fee or charge',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-no-late-penalties',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'the landlord may not impose late fees, penalties, interest, liquidated damages, or similar charges on the tenant due to the unpaid fee or charge.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-still-owed',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(d)',
+        'does not relieve a tenant of the obligation to pay a fee or charge that was otherwise lawfully agreed to in the lease agreement or restrict a landlord’s ability to recover any such amounts due.',
+      ),
+      '2026-12-08',
+    ),
+    rechecked(
+      pageSource(
+        'sf-fee-not-authorized',
+        'SF',
+        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
+        'San Francisco fee disclosures: 2026 S-97 (current)',
+        'S.F. Admin. Code § 37.9G(b)',
+        'This Section 37.9G does not authorize a landlord to impose a fee or charge or rent increase on a rent-controlled tenant that is otherwise prohibited under this Chapter 37.',
+      ),
+      '2026-12-08',
+    ),
+  ],
+  questions: [],
+  eligibilityRules: [],
+  actionSteps: [
+    {
+      title: 'Starting January 1, 2027: save and check the listing',
+      description:
+        'Save a dated copy. Check for clear application, screening and similar charges. When rent is stated, check for the Total Estimated Monthly Cost beside it in the same size font, and an itemization giving each included fee’s purpose and amount. The total includes base rent and other lawful ongoing fees required as a condition of tenancy, paid to or on behalf of the landlord.',
+      sourceIds: [
+        'sf-fee-listing-application',
+        'sf-fee-listing-rent',
+        'sf-fee-listing-itemization',
+        'sf-fee-total',
+        'sf-fee-ongoing',
+      ],
+    },
+    {
+      title: 'Check leases dated January 1, 2027 or later',
+      description:
+        'Check page one for the total and check that it appears beside rent in the same size font wherever rent appears. Each included fee must have its purpose and amount itemized. For a fee that varies monthly, the itemization must explain how it is calculated and state the unit’s average monthly costs over the prior 12 months.',
+      sourceIds: [
+        'sf-fee-lease-date',
+        'sf-fee-lease-placement',
+        'sf-fee-lease-itemization',
+        'sf-fee-variable-costs',
+      ],
+    },
+    {
+      title: 'Ask a lawyer about missing disclosures before terminating',
+      description:
+        'If the listing’s total-cost disclosure does not substantially comply, the subsequent tenant may terminate during the lease term at any time by giving the landlord written notice. The landlord cannot impose penalties or deduct from security solely because of that early termination. A lease requiring a fee without substantially compliant disclosure also gives the termination option under §37.9G(c). Ask a lawyer to review the documents and notice before acting.',
+      sourceIds: [
+        'sf-fee-listing-noncompliance',
+        'sf-fee-termination-notice',
+        'sf-fee-termination-penalties',
+        'sf-fee-lease-noncompliance',
+        'sf-fee-lease-termination',
+      ],
+    },
+    {
+      title: 'Get advice about an undisclosed lease fee',
+      description:
+        'For a fee required by a covered lease without substantially compliant disclosure, §37.9G(d) bars recovery of possession for nonpayment of that fee and bars late fees, penalties, interest, liquidated damages or similar charges due to the unpaid fee. It does not cancel an otherwise lawfully agreed fee or prevent recovery of amounts due. Ask a lawyer how this applies; do not ignore any notice or court papers.',
+      sourceIds: [
+        'sf-fee-lease-noncompliance',
+        'sf-fee-no-eviction',
+        'sf-fee-no-late-penalties',
+        'sf-fee-still-owed',
+      ],
+    },
+  ],
+  evidenceChecklist: [
+    'Dated screenshots of the entire online listing, including rent and fees',
+    'Every page of the dated lease and all fee schedules or addenda',
+    'Fee demands, payment records and messages about disclosures',
+    'Any termination notice or eviction papers, with the date and method of service',
+  ],
+  escalationResources,
+};
+
 export const commonProblemIssues: TenantIssue[] = [
   evictionNotice,
   retaliation,
   discrimination,
   pests,
-  depositTooHigh,
+  moveInFees,
+  sfRentalFeeDisclosures,
 ];

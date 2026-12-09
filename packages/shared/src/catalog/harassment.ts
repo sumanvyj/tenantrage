@@ -277,6 +277,7 @@ const harassment: TenantIssue = {
   ],
 };
 
+// AmLegal lists Ord. 3-26 effective 2026-02-08; the Rent Board says 02-09, so the catalog deliberately states no date.
 const buyout: TenantIssue = {
   id: 'sf-buyout-offer',
   relatedIssueIds: ['eviction-notice', 'sf-landlord-harassment'],
