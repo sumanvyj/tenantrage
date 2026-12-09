@@ -263,3 +263,66 @@ Validation:
 - pnpm test: passed. pnpm test --force also passed with 37 shared + 52 web tests, including rendering sf-rental-fee-disclosures; existing non-failing React act warnings remain. The forced run bypassed the initially cached web result.
 - pnpm exec prettier --check .: passed.
 - git diff --check: passed.
+
+## Plain-English rewrite review 2026-12-08
+
+Compared all tenant-facing English changes against commit `021c900`, including summaries, eligibility and exceptions, question text, rule explanations, action steps, evidence lists, letters and resource text. Source quotes, IDs, rules and conditions were not changed. All four language versions of each corrected field were reviewed and aligned, retaining already-correct wording.
+
+Checked 52 changed English string fields in this slice: 5 needed corrections and 47 preserved their meaning and were left alone. Counts treat each distinct changed string as a field; multiple errors within a field are counted separately below.
+
+| Issue                     | Meaning changes fixed | Corrected fields |
+| ------------------------- | --------------------: | ---------------: |
+| eviction-notice           |                     1 |                1 |
+| retaliation               |                     0 |                0 |
+| discrimination            |                     0 |                0 |
+| pests                     |                     1 |                1 |
+| move-in-fees              |                     0 |                0 |
+| sf-rental-fee-disclosures |                     4 |                3 |
+
+Also checked all six changed shared Resource title/description strings in `sources.ts`; all six preserved meaning and were retained. The lockout/entry/housing-services/repairs fields mentioned in the dispatch belong to other slices and were not edited here.
+
+Primary sources read: [S.F. Admin. Code §37.9](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273), including §37.9(b) in the Orca browser; [Health & Safety Code §17920.3](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17920.3.) in the Orca browser; and [S.F. Admin. Code §37.9G](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901).
+
+### `eviction-notice.exceptions.0`
+
+Scoped the shared-unit exception expressly to §37.9(a)’s just-cause requirement under §37.9(b), rather than implying a blanket exemption from all just-cause protection. The exception itself is expressly in the current statute; no additional factual restrictions were invented.
+
+- **Before rewrite (021c900):** Coverage and exceptions matter. San Francisco has a shared-unit exception when the landlord lives with the tenant. State just-cause protection has occupancy requirements and exemptions, and does not apply alongside a local just-cause ordinance covering the property. Ask a lawyer which law applies.
+- **After rewrite (review starting HEAD):** Not every home has the same eviction protections. In San Francisco, a landlord who lives in the same unit with you does not need "just cause" (a legally allowed reason) to evict you. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you.
+- **Now:** Not every home has the same eviction protections. In San Francisco, S.F. Admin. Code § 37.9(b) has an exception to § 37.9(a)’s just-cause requirement when the landlord lives in the same rental unit with the tenant. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you.
+
+### `pests.summary`
+
+Restored a qualifying infestation instead of limiting the determination to a health officer; §17920.3(a)(12) also allows a trained code enforcement officer when the specified health-agency agreement does not exist.
+
+- **Before rewrite (021c900):** Rodents and vermin can make housing uninhabitable. State law sets sanitation standards for the start of a tenancy and areas under landlord control; a qualifying infestation can make a building substandard. Get qualified local help promptly if conditions threaten your health or safety.
+- **After rewrite (review starting HEAD):** Get qualified local help right away if pests threaten your health or safety. Rats, roaches and other pests can make a home unlivable (uninhabitable). California law requires clean, pest-free conditions at the start of a tenancy and in areas your landlord controls. An infestation confirmed by a health officer can also make a building substandard.
+- **Now:** Get qualified local help right away if pests threaten your health or safety. Rats, roaches and other pests can make a home unlivable (uninhabitable). California law requires clean, pest-free conditions at the start of a tenancy and in areas your landlord controls. An infestation that meets the legal requirements can also make a building substandard.
+
+### `sf-rental-fee-disclosures.summary`
+
+Tied early termination to substantial noncompliance of the listing’s total-cost disclosure or a required lease fee’s disclosure, and tied the nonpayment remedy to a covered lease with substantially noncompliant fee disclosure.
+
+- **Before rewrite (021c900):** Starting January 1, 2027, San Francisco online rental listings must clearly disclose application, screening and similar charges. If rent is shown, the Total Estimated Monthly Cost must appear beside it in the same size font. Leases dated January 1, 2027 or later must show that total on page one and beside rent wherever rent appears, and itemize fees. Missing substantial compliance can give a tenant an early termination option; lease disclosure failures also limit eviction and late penalties over the undisclosed fee. Ask a counselor or lawyer before acting.
+- **After rewrite (review starting HEAD):** Starting January 1, 2027, San Francisco online rental listings must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing or lease does not substantially follow these rules, you may have the right to end your lease early. If a lease fails to properly disclose a fee, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.
+- **Now:** Starting January 1, 2027, San Francisco online rental listings must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing’s total-cost disclosure does not substantially follow these rules, or a lease requires a fee without substantially following the disclosure rules, you may have the right to end your lease early. If a covered lease requires a fee without substantially following the disclosure rules, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.
+
+### `sf-rental-fee-disclosures.exceptions.2`
+
+Restored the covered-lease, required-fee, substantial-noncompliance and nonpayment limits instead of stating an unqualified bar on eviction over an undisclosed fee.
+
+- **Before rewrite (021c900):** Section 37.9G(d) limits specified remedies and penalties; it does not cancel a fee otherwise lawfully agreed to in the lease or prevent the landlord from recovering amounts due.
+- **After rewrite (review starting HEAD):** Section 37.9G(d) bars eviction and late charges over an undisclosed fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.
+- **Now:** For a fee required by a covered lease without substantially compliant disclosure, Section 37.9G(d) bars eviction for nonpayment of that fee and late charges due to that unpaid fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.
+
+### `sf-rental-fee-disclosures.actionSteps.3.description`
+
+Removed the inaccurate gloss equating liquidated damages with preset contract penalties.
+
+- **Before rewrite (021c900):** For a fee required by a covered lease without substantially compliant disclosure, §37.9G(d) bars recovery of possession for nonpayment of that fee and bars late fees, penalties, interest, liquidated damages or similar charges due to the unpaid fee. It does not cancel an otherwise lawfully agreed fee or prevent recovery of amounts due. Ask a lawyer how this applies; do not ignore any notice or court papers.
+- **After rewrite (review starting HEAD):** If a covered lease requires a fee without substantially following the disclosure rules, S.F. Admin. Code § 37.9G(d) stops your landlord from evicting you for not paying that fee. It also bars late fees, penalties, interest, liquidated damages (preset contract penalties) or similar charges for that unpaid fee. However, it does not cancel a fee you otherwise lawfully agreed to, or stop your landlord from collecting amounts owed. Ask a lawyer how this applies to you, and do not ignore any notice or court papers.
+- **Now:** If a covered lease requires a fee without substantially following the disclosure rules, S.F. Admin. Code § 37.9G(d) stops your landlord from evicting you for not paying that fee. It also bars late fees, penalties, interest, liquidated damages or similar charges for that unpaid fee. However, it does not cancel a fee you otherwise lawfully agreed to, or stop your landlord from collecting amounts owed. Ask a lawyer how this applies to you, and do not ignore any notice or court papers.
+
+Validation: `pnpm typecheck` and `pnpm test` passed, including translation completeness (7 script tests, 43 shared tests; 54 web tests replayed from cache). Existing non-failing React `act` warnings remain. `pnpm exec prettier --check .` and `git diff --check` passed. `pnpm check:sources` passed: 303/303 quotes matched across 47 URLs and 23 issues, with no missing quotes, failed fetches or version alerts.
+
+Open uncertainty: no unresolved rewrite-specific legal question; existing report caveats about individual coverage and legal interpretation remain.

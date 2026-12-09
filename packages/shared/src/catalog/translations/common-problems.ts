@@ -35,7 +35,7 @@ export const translations: IssueTranslations = {
         'Recibió un aviso por escrito para pagar, corregir algo o desocupar, o recibió documentos judiciales de desalojo.',
       ],
       exceptions: [
-        'No todas las viviendas tienen las mismas protecciones contra el desalojo. En San Francisco, un propietario que vive en la misma unidad con usted no necesita "causa justa" (una razón permitida por la ley) para desalojarlo. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades, y no se aplica si una ley local de causa justa ya cubre su vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
+        'No todas las viviendas tienen las mismas protecciones contra el desalojo. En San Francisco, S.F. Admin. Code § 37.9(b) establece una excepción al requisito de causa justa de § 37.9(a) cuando el propietario vive en la misma unidad de alquiler con el inquilino. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades, y no se aplica si una ley local de causa justa ya cubre su vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
       ],
       actionSteps: [
         {
@@ -98,7 +98,7 @@ export const translations: IssueTranslations = {
         '您收到一份書面通知，要求您付款、改正問題或搬走，或者您收到了驅逐法院文件。',
       ],
       exceptions: [
-        '並非所有住所都享有相同的驅逐保障。在三藩市，與您同住一個單位的房東無需「正當理由」（法律允許的理由）即可驅逐您。加州全州的正當理由驅逐法設有居住條件規定，並豁免部分物業，而且如果當地正當理由法例已涵蓋您的住所，州法便不適用。請諮詢律師哪項法律適用於您。',
+        '並非所有住所都享有相同的驅逐保障。在三藩市，S.F. Admin. Code § 37.9(b) 對 § 37.9(a) 的正當理由要求設有例外，適用於房東與租客同住一個出租單位的情況。加州全州的正當理由驅逐法設有居住條件規定，並豁免部分物業，而且如果當地正當理由法例已涵蓋您的住所，州法便不適用。請諮詢律師哪項法律適用於您。',
       ],
       actionSteps: [
         {
@@ -157,7 +157,7 @@ export const translations: IssueTranslations = {
         'Nakatanggap kayo ng nakasulat na abiso na magbayad, ayusin ang isang bagay o umalis, o nakatanggap kayo ng mga papeles ng korte para sa pagpapaalis.',
       ],
       exceptions: [
-        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa pagpapaalis. Sa San Francisco, ang landlord na nakatira sa parehong unit kasama ninyo ay hindi kailangan ng "just cause" (dahilang pinapayagan ng batas) para paalisin kayo. Ang batas ng estado ng California tungkol sa just cause ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito, at hindi ito naaangkop kung may lokal na batas sa just cause na nakakasakop na sa inyong tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
+        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa pagpapaalis. Sa San Francisco, may eksepsiyon ang S.F. Admin. Code § 37.9(b) sa just-cause requirement ng § 37.9(a) kapag nakatira ang landlord sa parehong inuupahang unit kasama ng tenant. Ang batas ng estado ng California tungkol sa just cause ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito, at hindi ito naaangkop kung may lokal na batas sa just cause na nakakasakop na sa inyong tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
       ],
       actionSteps: [
         {
@@ -219,7 +219,7 @@ export const translations: IssueTranslations = {
         'Quý vị đã nhận được thông báo bằng văn bản yêu cầu trả tiền, khắc phục một vấn đề hoặc dọn ra ngoài, hoặc quý vị đã nhận được giấy tờ tòa án về việc trục xuất.',
       ],
       exceptions: [
-        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Tại San Francisco, chủ nhà sống chung trong cùng căn hộ với quý vị không cần có "lý do chính đáng" (just cause — lý do được luật cho phép) để trục xuất quý vị. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản, đồng thời không áp dụng nếu luật lý do chính đáng của địa phương đã áp dụng cho căn nhà của quý vị. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
+        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Tại San Francisco, S.F. Admin. Code § 37.9(b) quy định ngoại lệ đối với yêu cầu về lý do chính đáng của § 37.9(a) khi chủ nhà sống chung trong cùng căn hộ cho thuê với người thuê. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản, đồng thời không áp dụng nếu luật lý do chính đáng của địa phương đã áp dụng cho căn nhà của quý vị. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
       ],
       actionSteps: [
         {
@@ -634,7 +634,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Hay plagas en su vivienda y su propietario no ha resuelto el problema.',
       summary:
-        'Busque ayuda local calificada de inmediato si las plagas ponen en riesgo su salud o seguridad. Las ratas, las cucarachas y otras plagas pueden hacer que una vivienda sea inhabitable. La ley de California exige condiciones limpias y libres de plagas al inicio del arrendamiento y en las áreas que controla su propietario. Una infestación confirmada por un funcionario de salud también puede hacer que un edificio sea considerado deficiente (substandard).',
+        'Busque ayuda local calificada de inmediato si las plagas ponen en riesgo su salud o seguridad. Las ratas, las cucarachas y otras plagas pueden hacer que una vivienda sea inhabitable. La ley de California exige condiciones limpias y libres de plagas al inicio del arrendamiento y en las áreas que controla su propietario. Una infestación que cumpla los requisitos legales también puede hacer que un edificio sea considerado deficiente (substandard).',
       keywords: [
         'plagas',
         'ratas',
@@ -682,7 +682,7 @@ export const translations: IssueTranslations = {
       title: '我的住所有老鼠、蟑螂或其他害蟲',
       shortDescription: '您的住所有害蟲，而房東沒有處理這個問題。',
       summary:
-        '如果害蟲威脅到您的健康或安全，請立即尋求當地合資格的協助。老鼠、蟑螂及其他害蟲可能會令住所不宜居住。加州法律要求租約開始時以及房東控制的區域必須保持清潔及沒有害蟲。經衛生官員確認的蟲鼠滋生問題，亦可令大廈被界定為不合標準。',
+        '如果害蟲威脅到您的健康或安全，請立即尋求當地合資格的協助。老鼠、蟑螂及其他害蟲可能會令住所不宜居住。加州法律要求租約開始時以及房東控制的區域必須保持清潔及沒有害蟲。符合法律規定的蟲鼠滋生問題，亦可令大廈被界定為不合標準。',
       keywords: [
         '害蟲',
         '老鼠',
@@ -729,7 +729,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'May mga peste sa inyong tirahan at hindi pa inaayos ng inyong landlord ang problema.',
       summary:
-        'Humingi agad ng kwalipikadong lokal na tulong kung nagbabanta sa inyong kalusugan o kaligtasan ang mga peste. Ang mga daga, ipis at iba pang peste ay maaaring maging dahilan upang hindi maging matitirahan (uninhabitable) ang isang tahanan. Hinihingi ng batas ng California ang malinis at walang pesteng kondisyon sa simula ng pangungupahan at sa mga lugar na kontrolado ng inyong landlord. Ang infestation na kinumpirma ng isang health officer ay maaari ring magturing sa isang gusali na substandard.',
+        'Humingi agad ng kwalipikadong lokal na tulong kung nagbabanta sa inyong kalusugan o kaligtasan ang mga peste. Ang mga daga, ipis at iba pang peste ay maaaring maging dahilan upang hindi maging matitirahan (uninhabitable) ang isang tahanan. Hinihingi ng batas ng California ang malinis at walang pesteng kondisyon sa simula ng pangungupahan at sa mga lugar na kontrolado ng inyong landlord. Ang infestation na nakakatugon sa mga legal na kinakailangan ay maaari ring magturing sa isang gusali na substandard.',
       keywords: [
         'peste',
         'pests',
@@ -777,7 +777,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Nhà của quý vị có sâu bọ, chuột bọ gây hại và chủ nhà chưa xử lý vấn đề này.',
       summary:
-        'Hãy tìm trợ giúp có chuyên môn tại địa phương ngay lập tức nếu sâu bọ, chuột bọ đe dọa sức khỏe hoặc sự an toàn của quý vị. Chuột, gián và các loài gây hại khác có thể khiến căn nhà không thể ở được (uninhabitable). Luật California yêu cầu tình trạng sạch sẽ, không có loài gây hại khi bắt đầu thuê nhà và tại các khu vực do chủ nhà quản lý. Tình trạng sâu bọ hoặc chuột bọ sinh sôi do nhân viên y tế xác nhận cũng có thể khiến tòa nhà bị xếp vào diện không đạt tiêu chuẩn (substandard).',
+        'Hãy tìm trợ giúp có chuyên môn tại địa phương ngay lập tức nếu sâu bọ, chuột bọ đe dọa sức khỏe hoặc sự an toàn của quý vị. Chuột, gián và các loài gây hại khác có thể khiến căn nhà không thể ở được (uninhabitable). Luật California yêu cầu tình trạng sạch sẽ, không có loài gây hại khi bắt đầu thuê nhà và tại các khu vực do chủ nhà quản lý. Tình trạng sâu bọ hoặc chuột bọ sinh sôi đáp ứng các yêu cầu của luật cũng có thể khiến tòa nhà bị xếp vào diện không đạt tiêu chuẩn (substandard).',
       keywords: [
         'chuột',
         'gián',
@@ -1010,7 +1010,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'A partir del 1 de enero de 2027, los anuncios de renta en línea en San Francisco deben mostrar los cargos desde el principio, y los contratos fechados ese día o después deben mostrar el costo mensual total.',
       summary:
-        'A partir del 1 de enero de 2027, los anuncios de renta en línea en San Francisco deben mostrar claramente cualquier cargo de solicitud, verificación o cargos similares. Si un anuncio muestra la renta, también debe mostrar el Costo Mensual Total Estimado (Total Estimated Monthly Cost) justo al lado de la renta y en el mismo tamaño de letra. Los contratos de arrendamiento fechados el 1 de enero de 2027 o después deben mostrar ese total en la primera página y junto a la renta en cada lugar donde aparezca, y detallar cada cargo por separado. Si un anuncio o contrato no cumple sustancialmente con estas reglas, usted puede tener derecho a terminar su contrato antes de tiempo. Si un contrato no divulga adecuadamente un cargo, su propietario tampoco puede desalojarlo ni cobrarle recargos por mora por ese cargo impago. Hable con un consejero de inquilinos o un abogado antes de actuar.',
+        'A partir del 1 de enero de 2027, los anuncios de renta en línea en San Francisco deben mostrar claramente cualquier cargo de solicitud, verificación o cargos similares. Si un anuncio muestra la renta, también debe mostrar el Costo Mensual Total Estimado (Total Estimated Monthly Cost) justo al lado de la renta y en el mismo tamaño de letra. Los contratos de arrendamiento fechados el 1 de enero de 2027 o después deben mostrar ese total en la primera página y junto a la renta en cada lugar donde aparezca, y detallar cada cargo por separado. Si la divulgación del costo total de un anuncio no cumple sustancialmente con estas reglas, o un contrato exige un cargo sin cumplir sustancialmente con las reglas de divulgación, usted puede tener derecho a terminar su contrato antes de tiempo. Si un contrato cubierto exige un cargo sin cumplir sustancialmente con las reglas de divulgación, su propietario tampoco puede desalojarlo ni cobrarle recargos por mora por ese cargo impago. Hable con un consejero de inquilinos o un abogado antes de actuar.',
       keywords: [
         'cargos ocultos',
         'tarifas ocultas',
@@ -1031,7 +1031,7 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Hasta nuestra verificación con IA del 8 de diciembre de 2026, estas reglas de divulgación de cargos aún no han entrado en vigor.',
         'Incluir un cargo en la lista no autoriza a un propietario a cobrar un cargo ni a subir la renta si la Ordenanza de Rentas de San Francisco (Capítulo 37) no lo permite para un inquilino con renta controlada.',
-        'La sección 37.9G(d) prohíbe el desalojo y los recargos por mora debido a un cargo no divulgado, pero no cancela un cargo que usted haya aceptado legalmente en su contrato ni impide que su propietario cobre los montos adeudados.',
+        'Para un cargo exigido por un contrato cubierto sin divulgación sustancialmente conforme, la sección 37.9G(d) prohíbe el desalojo por no pagar ese cargo y los recargos por mora debidos a ese cargo impago, pero no cancela un cargo que usted haya aceptado legalmente en su contrato ni impide que su propietario cobre los montos adeudados.',
         'Determinar si la divulgación de un propietario cumple sustancialmente con la ley depende de los detalles de su caso. Si recibe un aviso de desalojo o documentos judiciales, busque ayuda legal de inmediato y no pierda ningún plazo de respuesta.',
       ],
       actionSteps: [
@@ -1057,7 +1057,7 @@ export const translations: IssueTranslations = {
           title:
             'Obtenga asesoría legal sobre un cargo no divulgado en el contrato',
           description:
-            'Si un contrato cubierto exige un cargo sin cumplir sustancialmente con las reglas de divulgación, S.F. Admin. Code § 37.9G(d) impide que su propietario lo desaloje por no pagar ese cargo. También prohíbe cargos por mora, penalizaciones, intereses, indemnizaciones pactadas (penalizaciones contractuales preestablecidas) o cargos similares por ese cargo impago. Sin embargo, no cancela un cargo que usted haya aceptado legalmente ni impide que su propietario cobre los montos adeudados. Pregúntele a un abogado cómo se aplica esto a su caso y no ignore ningún aviso ni documento judicial.',
+            'Si un contrato cubierto exige un cargo sin cumplir sustancialmente con las reglas de divulgación, S.F. Admin. Code § 37.9G(d) impide que su propietario lo desaloje por no pagar ese cargo. También prohíbe cargos por mora, penalizaciones, intereses, indemnizaciones pactadas o cargos similares por ese cargo impago. Sin embargo, no cancela un cargo que usted haya aceptado legalmente ni impide que su propietario cobre los montos adeudados. Pregúntele a un abogado cómo se aplica esto a su caso y no ignore ningún aviso ni documento judicial.',
         },
       ],
       evidenceChecklist: [
@@ -1073,7 +1073,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須預先列出費用；日期為該日或之後的租約必須顯示每月總費用。',
       summary:
-        '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須清楚列出任何申請費、審核費或類似費用。如果廣告顯示租金，亦必須在租金旁邊以相同字體大小顯示預計每月總費用 (Total Estimated Monthly Cost)。日期為 2027 年 1 月 1 日或之後的租約，必須在第一頁及租約中每次出現租金的旁邊顯示該總額，並分項列出各項費用。如果廣告或租約未實質遵守這些規定，您可能有權提前終止租約。如果租約未妥善披露某項費用，您的房東亦不能因未繳付該費用而驅逐您或收取逾期罰款。採取行動前，請先諮詢租客輔導員或律師。',
+        '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須清楚列出任何申請費、審核費或類似費用。如果廣告顯示租金，亦必須在租金旁邊以相同字體大小顯示預計每月總費用 (Total Estimated Monthly Cost)。日期為 2027 年 1 月 1 日或之後的租約，必須在第一頁及租約中每次出現租金的旁邊顯示該總額，並分項列出各項費用。如果廣告的總費用披露未實質遵守這些規定，或租約要求支付某項費用而未實質遵守披露規定，您可能有權提前終止租約。如果受涵蓋的租約要求支付某項費用而未實質遵守披露規定，您的房東亦不能因未繳付該費用而驅逐您或收取逾期罰款。採取行動前，請先諮詢租客輔導員或律師。',
       keywords: [
         '隱藏費用',
         '雜費',
@@ -1093,7 +1093,7 @@ export const translations: IssueTranslations = {
       exceptions: [
         '截至我們於 2026 年 12 月 8 日進行的 AI 核對，這些費用披露規定尚未生效。',
         '列出某項費用並不代表房東可以向受租金管制保障的租客收取三藩市租務條例（第 37 章）所禁止的費用或加租。',
-        'S.F. Admin. Code § 37.9G(d) 禁止因未披露的費用而驅逐租客及收取逾期罰款，但不會取消您在租約中以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。',
+        '對於受涵蓋租約要求支付而未有實質合規披露的費用，S.F. Admin. Code § 37.9G(d) 禁止因未繳付該費用而驅逐租客及收取逾期罰款，但不會取消您在租約中以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。',
         '房東的披露是否實質符合法律規定，取決於您個案的具體細節。如果您收到任何驅逐通知或法院文件，請立即尋求法律協助，切勿錯過任何回應期限。',
       ],
       actionSteps: [
@@ -1115,7 +1115,7 @@ export const translations: IssueTranslations = {
         {
           title: '就租約中未披露的費用尋求法律意見',
           description:
-            '如果受涵蓋的租約要求收取某項費用而未實質遵守披露規定，S.F. Admin. Code § 37.9G(d) 禁止房東因您未繳付該費用而驅逐您。該條文亦禁止就該未繳費用收取滯納金、罰款、利息、預定違約金（合約預先設定的罰款）或類似費用。但是，該條文不會取消您以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。請諮詢律師此規定如何適用於您，切勿忽略任何通知或法院文件。',
+            '如果受涵蓋的租約要求收取某項費用而未實質遵守披露規定，S.F. Admin. Code § 37.9G(d) 禁止房東因您未繳付該費用而驅逐您。該條文亦禁止就該未繳費用收取滯納金、罰款、利息、預定違約金或類似費用。但是，該條文不會取消您以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。請諮詢律師此規定如何適用於您，切勿忽略任何通知或法院文件。',
         },
       ],
       evidenceChecklist: [
@@ -1132,7 +1132,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Simula Enero 1, 2027, dapat ilista agad ng mga online rental listing sa San Francisco ang mga bayarin, at ang mga kontrata ng upa na may petsang sa araw na iyon o mas bago ay dapat magpakita ng kabuuang buwanang gastos.',
       summary:
-        'Simula Enero 1, 2027, dapat malinaw na ipakita ng mga online rental listing sa San Francisco ang anumang bayarin sa aplikasyon, screening o katulad na singil. Kung ipinapakita ng listing ang upa, dapat din nitong ipakita ang Total Estimated Monthly Cost (Kabuuang Tinatayang Buwanang Gastos) katabi mismo ng upa sa parehong laki ng font. Ang mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago ay dapat magpakita ng kabuuang iyon sa unang pahina at katabi ng upa saanman nakalista ang upa, at dapat ilista nang hiwalay ang bawat bayarin. Kung hindi halos sumusunod (substantially follow) sa mga patakarang ito ang isang listing o kontrata, maaaring may karapatan kayong tapusin nang maaga ang inyong kontrata ng upa. Kung hindi maayos na ibinunyag ng kontrata ang isang bayarin, hindi rin kayo maaaring paalisin ng inyong landlord o singilin ng multa sa pagkahuli dahil sa hindi nabayarang singil na iyon. Makipag-usap muna sa isang tenant counselor o abogado bago kumilos.',
+        'Simula Enero 1, 2027, dapat malinaw na ipakita ng mga online rental listing sa San Francisco ang anumang bayarin sa aplikasyon, screening o katulad na singil. Kung ipinapakita ng listing ang upa, dapat din nitong ipakita ang Total Estimated Monthly Cost (Kabuuang Tinatayang Buwanang Gastos) katabi mismo ng upa sa parehong laki ng font. Ang mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago ay dapat magpakita ng kabuuang iyon sa unang pahina at katabi ng upa saanman nakalista ang upa, at dapat ilista nang hiwalay ang bawat bayarin. Kung hindi substantially compliant ang pagbubunyag ng kabuuang gastos sa listing, o humihingi ang kontrata ng bayarin nang walang substantially compliant na pagbubunyag, maaaring may karapatan kayong tapusin nang maaga ang inyong kontrata ng upa. Kung humihingi ang isang sakop na kontrata ng bayarin nang walang substantially compliant na pagbubunyag, hindi rin kayo maaaring paalisin ng inyong landlord o singilin ng multa sa pagkahuli dahil sa hindi nabayarang singil na iyon. Makipag-usap muna sa isang tenant counselor o abogado bago kumilos.',
       keywords: [
         'hidden fees',
         'nakatagong bayarin',
@@ -1153,7 +1153,7 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Sa petsa ng aming pagsusuri ng AI noong Disyembre 8, 2026, hindi pa nagsisimula ang mga patakarang ito sa pagbubunyag ng bayarin.',
         'Ang paglilista ng bayarin ay hindi nagbibigay ng pahintulot sa landlord na maningil ng bayarin o magtaas ng upa kung hindi ito pinapayagan ng San Francisco Rent Ordinance (Chapter 37) para sa nangungupahang sakop ng rent control.',
-        'Ipinagbabawal ng Section 37.9G(d) ang pagpapaalis at mga singil sa pagkahuli dahil sa hindi ibinunyag na bayarin, ngunit hindi nito binubura ang bayarin na legal ninyong sinang-ayunan sa inyong kontrata o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran.',
+        'Para sa bayaring hinihingi ng isang sakop na kontrata nang walang substantially compliant na pagbubunyag, ipinagbabawal ng Section 37.9G(d) ang pagpapaalis dahil sa hindi pagbabayad nito at mga singil sa pagkahuli dahil sa hindi nabayarang bayaring iyon, ngunit hindi nito binubura ang bayarin na legal ninyong sinang-ayunan sa inyong kontrata o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran.',
         'Nakadepende sa mga detalye ng inyong kaso kung halos sumusunod sa batas ang pagbubunyag ng landlord. Kung makatanggap kayo ng abiso ng pagpapaalis o mga papeles ng korte, humingi agad ng legal na tulong at huwag palampasin ang anumang deadline ng pagsagot.',
       ],
       actionSteps: [
@@ -1178,7 +1178,7 @@ export const translations: IssueTranslations = {
           title:
             'Humingi ng legal na payo tungkol sa bayarin sa kontrata na hindi ibinunyag',
           description:
-            'Kung humihingi ang isang sakop na kontrata ng bayarin nang hindi halos sumusunod sa mga patakaran sa pagbubunyag, pinipigilan ng S.F. Admin. Code § 37.9G(d) ang inyong landlord na paalisin kayo dahil sa hindi pagbabayad ng bayaring iyon. Ipinagbabawal din nito ang mga late fee, multa, interes, liquidated damages (nakatakdang multa sa kontrata) o katulad na singil para sa hindi nabayarang bayaring iyon. Gayunpaman, hindi nito binubura ang bayaring legal ninyong sinang-ayunan, o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran. Magtanong sa abogado kung paano ito naaangkop sa inyo, at huwag balewalain ang anumang abiso o papeles ng korte.',
+            'Kung humihingi ang isang sakop na kontrata ng bayarin nang hindi halos sumusunod sa mga patakaran sa pagbubunyag, pinipigilan ng S.F. Admin. Code § 37.9G(d) ang inyong landlord na paalisin kayo dahil sa hindi pagbabayad ng bayaring iyon. Ipinagbabawal din nito ang mga late fee, multa, interes, liquidated damages o katulad na singil para sa hindi nabayarang bayaring iyon. Gayunpaman, hindi nito binubura ang bayaring legal ninyong sinang-ayunan, o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran. Magtanong sa abogado kung paano ito naaangkop sa inyo, at huwag balewalain ang anumang abiso o papeles ng korte.',
         },
       ],
       evidenceChecklist: [
@@ -1195,7 +1195,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê trực tuyến tại San Francisco phải liệt kê rõ các khoản phí ngay từ đầu, và hợp đồng thuê nhà ghi từ ngày đó trở đi phải hiển thị tổng chi phí hằng tháng.',
       summary:
-        'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê nhà trực tuyến tại San Francisco phải công khai rõ ràng mọi khoản phí nộp đơn, phí xét duyệt hoặc các khoản phí tương tự. Nếu tin đăng nêu giá thuê, tin đăng cũng phải hiển thị Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) ngay bên cạnh giá thuê với cùng cỡ chữ. Hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau phải hiển thị tổng số tiền đó ở trang đầu tiên và ngay cạnh giá thuê ở mọi nơi giá thuê xuất hiện, đồng thời liệt kê riêng từng khoản phí. Nếu tin đăng hoặc hợp đồng không tuân thủ cơ bản các quy định này, quý vị có thể có quyền chấm dứt hợp đồng thuê trước hạn. Nếu hợp đồng không công khai đúng quy định một khoản phí, chủ nhà cũng không được trục xuất quý vị hay thu phí phạt chậm trả đối với khoản phí chưa đóng đó. Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư trước khi hành động.',
+        'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê nhà trực tuyến tại San Francisco phải công khai rõ ràng mọi khoản phí nộp đơn, phí xét duyệt hoặc các khoản phí tương tự. Nếu tin đăng nêu giá thuê, tin đăng cũng phải hiển thị Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) ngay bên cạnh giá thuê với cùng cỡ chữ. Hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau phải hiển thị tổng số tiền đó ở trang đầu tiên và ngay cạnh giá thuê ở mọi nơi giá thuê xuất hiện, đồng thời liệt kê riêng từng khoản phí. Nếu việc công khai tổng chi phí trong tin đăng không tuân thủ cơ bản các quy định này, hoặc hợp đồng yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, quý vị có thể có quyền chấm dứt hợp đồng thuê trước hạn. Nếu hợp đồng thuộc diện điều chỉnh yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, chủ nhà cũng không được trục xuất quý vị hay thu phí phạt chậm trả đối với khoản phí chưa đóng đó. Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư trước khi hành động.',
       keywords: [
         'phí ẩn',
         'phí thuê nhà',
@@ -1215,7 +1215,7 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Tính đến lần kiểm tra bằng AI của chúng tôi vào ngày 8 tháng 12 năm 2026, các quy định công khai phí này vẫn chưa bắt đầu có hiệu lực.',
         'Việc liệt kê một khoản phí không cho phép chủ nhà thu phí hoặc tăng tiền thuê nhà nếu Sắc lệnh Thuê nhà San Francisco (Chương 37) không cho phép điều đó đối với người thuê nhà thuộc diện kiểm soát tiền thuê.',
-        'Mục 37.9G(d) cấm việc trục xuất và phạt chậm trả đối với khoản phí không được công khai, nhưng không xóa bỏ khoản phí mà quý vị đã thỏa thuận hợp pháp trong hợp đồng hay ngăn chủ nhà thu hồi số tiền còn nợ.',
+        'Đối với khoản phí được yêu cầu trong hợp đồng thuộc diện điều chỉnh mà không được công khai tuân thủ cơ bản quy định, Mục 37.9G(d) cấm trục xuất vì không trả khoản phí đó và phạt chậm trả do khoản phí chưa đóng đó, nhưng không xóa bỏ khoản phí mà quý vị đã thỏa thuận hợp pháp trong hợp đồng hay ngăn chủ nhà thu hồi số tiền còn nợ.',
         'Việc công khai của chủ nhà có tuân thủ cơ bản theo luật hay không tùy thuộc vào chi tiết cụ thể trong trường hợp của quý vị. Nếu quý vị nhận được thông báo trục xuất hoặc giấy tờ tòa án, hãy tìm trợ giúp pháp lý ngay lập tức và đừng bỏ lỡ bất kỳ hạn chót phản hồi nào.',
       ],
       actionSteps: [
@@ -1241,7 +1241,7 @@ export const translations: IssueTranslations = {
           title:
             'Xin tư vấn pháp lý về khoản phí hợp đồng không được công khai',
           description:
-            'Nếu một hợp đồng thuộc diện điều chỉnh yêu cầu đóng một khoản phí mà không tuân thủ cơ bản các quy định công khai, S.F. Admin. Code § 37.9G(d) ngăn chủ nhà trục xuất quý vị vì không đóng khoản phí đó. Điều khoản này cũng cấm thu phí trễ hạn, tiền phạt, tiền lãi, tiền bồi thường ấn định trước (khoản phạt được ấn định sẵn trong hợp đồng) hoặc các khoản tương tự đối với khoản phí chưa trả đó. Tuy nhiên, quy định này không xóa bỏ khoản phí mà quý vị đã thỏa thuận hợp pháp, hay ngăn chủ nhà thu hồi số tiền còn nợ. Hãy hỏi luật sư quy định này áp dụng với quý vị thế nào, và đừng bỏ qua bất kỳ thông báo hay giấy tờ tòa án nào.',
+            'Nếu một hợp đồng thuộc diện điều chỉnh yêu cầu đóng một khoản phí mà không tuân thủ cơ bản các quy định công khai, S.F. Admin. Code § 37.9G(d) ngăn chủ nhà trục xuất quý vị vì không đóng khoản phí đó. Điều khoản này cũng cấm thu phí trễ hạn, tiền phạt, tiền lãi, tiền bồi thường ấn định trước hoặc các khoản tương tự đối với khoản phí chưa trả đó. Tuy nhiên, quy định này không xóa bỏ khoản phí mà quý vị đã thỏa thuận hợp pháp, hay ngăn chủ nhà thu hồi số tiền còn nợ. Hãy hỏi luật sư quy định này áp dụng với quý vị thế nào, và đừng bỏ qua bất kỳ thông báo hay giấy tờ tòa án nào.',
         },
       ],
       evidenceChecklist: [
