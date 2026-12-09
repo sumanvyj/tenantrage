@@ -7,6 +7,7 @@ import {
   collectPages,
   normalizeText,
   renderMarkdown,
+  retryFailures,
 } from './source-check.ts';
 import type { FetchedPage } from './source-check.ts';
 
@@ -158,4 +159,47 @@ test('a hostile redirect URL cannot break out of its link in the issue Markdown'
   const target = line.slice(line.indexOf('<') + 1, -1);
   assert.equal(line.indexOf('>'), line.length - 1);
   assert.doesNotMatch(target, /[\s<>@`]/);
+});
+
+test('retryFailures refetches only failed pages, after a growing cool-down', async () => {
+  const ok = (url: string): FetchedPage => ({
+    text: `text of ${url}`,
+    finalUrl: url,
+    attempts: 1,
+  });
+  const blocked = (url: string): FetchedPage => ({
+    text: '',
+    finalUrl: url,
+    attempts: 3,
+    error: 'HTTP 403',
+  });
+  const pages = new Map([
+    ['https://a.gov', ok('https://a.gov')],
+    ['https://b.gov', blocked('https://b.gov')],
+    ['https://c.gov', blocked('https://c.gov')],
+  ]);
+  const fetched: string[] = [];
+  const waits: number[] = [];
+  let bTries = 0;
+  await retryFailures(
+    pages,
+    async (url) => {
+      fetched.push(url);
+      if (url === 'https://b.gov' && ++bTries === 1) return blocked(url);
+      if (url === 'https://c.gov') throw new Error('crashed');
+      return ok(url);
+    },
+    { rounds: 2, cooldownMs: 10, wait: async (ms) => void waits.push(ms) },
+  );
+  assert.deepEqual(waits, [10, 20]);
+  assert.deepEqual(fetched, [
+    'https://b.gov',
+    'https://c.gov',
+    'https://b.gov',
+    'https://c.gov',
+  ]);
+  assert.equal(pages.get('https://b.gov')?.error, undefined);
+  assert.equal(pages.get('https://b.gov')?.attempts, 3 + 3 + 1);
+  assert.equal(pages.get('https://c.gov')?.error, 'crashed');
+  assert.equal(pages.get('https://a.gov')?.attempts, 1);
 });

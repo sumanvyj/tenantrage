@@ -11,7 +11,7 @@ import { agTenantsResource, pageSource, rechecked } from './sources.ts';
 const CHECKED_ON = '2026-12-08';
 
 const CIV_1950_5_URL =
-  'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5';
+  'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5.';
 
 const civ1950_5 = (
   id: string,

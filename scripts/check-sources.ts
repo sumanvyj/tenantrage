@@ -3,7 +3,12 @@ import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import type { BrowserContext } from 'playwright';
 import { tenantIssues } from '../packages/shared/src/catalog/index.ts';
-import { buildReport, collectPages, renderMarkdown } from './source-check.ts';
+import {
+  buildReport,
+  collectPages,
+  renderMarkdown,
+  retryFailures,
+} from './source-check.ts';
 import type { FetchedPage } from './source-check.ts';
 
 const outputDirectory = new URL('../reports/source-check/', import.meta.url);
@@ -18,8 +23,8 @@ async function fetchPage(
   let error = '';
   let finalUrl = url;
   for (let attempt = 1; attempt <= 3; attempt++) {
-    // Two workers, one second between pages, exponential retry backoff.
-    await delay(attempt === 1 ? 1000 : 2000 * 2 ** (attempt - 2));
+    // Two workers, one second between pages; 10s then 30s before retries.
+    await delay([1000, 10_000, 30_000][attempt - 1]!);
     const page = await context.newPage();
     try {
       let text: string;
@@ -120,6 +125,7 @@ async function main() {
     try {
       const context = await browser.newContext({ userAgent, locale: 'en-US' });
       pages = await collectPages(urls, (url) => fetchPage(context, url));
+      await retryFailures(pages, (url) => fetchPage(context, url));
     } finally {
       await browser.close();
     }

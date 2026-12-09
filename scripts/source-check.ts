@@ -69,6 +69,50 @@ export async function collectPages(
   return pages;
 }
 
+/**
+ * Fetches failed pages again, one at a time, after a cool-down. Government
+ * sites sometimes answer automated requests from shared cloud servers with a
+ * 403 for a minute or two; retrying straight away hits the same block.
+ */
+export async function retryFailures(
+  pages: Map<string, FetchedPage>,
+  fetchPage: (url: string) => Promise<FetchedPage>,
+  {
+    rounds = 2,
+    cooldownMs = 60_000,
+    wait = (ms: number) => new Promise<void>((r) => setTimeout(r, ms)),
+  }: {
+    rounds?: number;
+    cooldownMs?: number;
+    wait?: (ms: number) => Promise<void>;
+  } = {},
+): Promise<Map<string, FetchedPage>> {
+  for (let round = 1; round <= rounds; round++) {
+    const failed = [...pages].filter(([, p]) => p.error).map(([url]) => url);
+    if (failed.length === 0) break;
+    console.log(
+      `Retry round ${round}/${rounds}: ${failed.length} page(s) after ${cooldownMs / 1000}s`,
+    );
+    await wait(cooldownMs * round);
+    for (const url of failed) {
+      const before = pages.get(url)!;
+      let page: FetchedPage;
+      try {
+        page = await fetchPage(url);
+      } catch (error) {
+        page = {
+          text: '',
+          finalUrl: url,
+          attempts: 0,
+          error: error instanceof Error ? error.message : String(error),
+        };
+      }
+      pages.set(url, { ...page, attempts: before.attempts + page.attempts });
+    }
+  }
+  return pages;
+}
+
 export function buildReport(
   issues: TenantIssue[],
   pages: Map<string, FetchedPage>,
