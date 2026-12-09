@@ -11,11 +11,11 @@ export interface Sorted {
 const WORDS: [Category, RegExp][] = [
   [
     'harassment',
-    /\b(lock(ed|ing)? (me|us) out|lock-?out|chang(ed|ing) (the|my|our) locks?|locks changed|threat|harass|evict|retaliat|shut off|yell|discriminat|racist|section 8|voucher|immigration status|punish|revenge|getting back at|(after|because) i (complained|asked|reported)|notice to quit|pay or quit|(3|three|30|60).day notice|court papers|unlawful detainer)/i,
+    /\b(lock(ed|ing)? (me|us) out|lock-?out|chang(ed|ing) (the|my|our) locks?|locks changed|threat|harass|evict|retaliat|shut off|yell|discriminat|racist|section 8|voucher|immigration status|punish|revenge|getting back at|(after|because) i (complained|asked|reported)|notice to (quit|vacate|pay|perform)|pay (the |my |your )?(rent )?or quit|perform or quit|(3|three|30|60|90).day notice|(court|legal) papers|summons|unlawful detainer|being sued|sued me|suing me|served (me|us) (with )?papers)/i,
   ],
   [
     'repairs',
-    /\b(mold|leak|broken?\b|heat(er|ing)?\b|hot water|(cock)?roach|pests?\b|rodents?\b|vermin|infest|rats?\b|mice\b|mouse\b|bed ?bugs?|repair|plumbing|toilet|ceiling|fix\b|fixed\b|not working|doesn'?t work)/i,
+    /\b(mold|leak|broken?\b|heat(er|ing)?\b|hot water|(cock)?roach|pests?\b|rodents?\b|vermin|infest|rats?\b|mice\b|mouse\b|bed ?bugs?|bugs\b|fleas|repair|plumbing|toilet|ceiling|fix\b|fixed\b|not working|doesn'?t work)/i,
   ],
   [
     'privacy',
@@ -32,8 +32,55 @@ const WORDS: [Category, RegExp][] = [
   ],
 ];
 
+/**
+ * Everyday phrasings the catalog keywords don't cover yet, by issue id. They
+ * only rank guides within a category that already matched.
+ */
+const MORE_KEYWORDS: Record<string, string[]> = {
+  'eviction-notice': [
+    'pay rent or quit',
+    'notice to pay',
+    'notice to vacate',
+    'perform or quit',
+    '3 day notice',
+    'three-day',
+    'legal papers',
+    'sued',
+    'suing',
+  ],
+  'lockout-or-threats': ['locked me out', 'locked us out', 'locks changed'],
+  pests: ['bed bug', 'bedbug', 'bugs', 'fleas', 'insects'],
+};
+
+const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+
+/** How many of the issue's keywords appear, each starting a word. */
 const count = (text: string, issue: TenantIssue) =>
-  issue.keywords.filter((k) => text.includes(k.toLowerCase())).length;
+  [...issue.keywords, ...(MORE_KEYWORDS[issue.id] ?? [])].filter((k) =>
+    new RegExp(`(?<![a-z0-9])${escape(k.toLowerCase())}`).test(text),
+  ).length;
+
+/**
+ * Issues that share the most keywords with the complaint, urgent guides first
+ * among those. If nothing matches, the category's first guides.
+ */
+function rank(text: string, issues: TenantIssue[]): TenantIssue[] {
+  const scored = issues.map((issue, order) => ({
+    issue,
+    order,
+    hits: count(text, issue),
+  }));
+  const hit = scored.filter((s) => s.hits > 0);
+  if (hit.length === 0) return issues.slice(0, 3);
+  const urgent = (s: (typeof hit)[number]) =>
+    s.issue.workflow === 'urgent' ? 1 : 0;
+  return hit
+    .sort(
+      (a, b) => urgent(b) - urgent(a) || b.hits - a.hits || a.order - b.order,
+    )
+    .slice(0, 3)
+    .map((s) => s.issue);
+}
 
 /** Sorts a complaint, in any order and any words, into the app's categories. */
 export function sortComplaint(text: string, issues: TenantIssue[]): Sorted[] {
@@ -42,14 +89,14 @@ export function sortComplaint(text: string, issues: TenantIssue[]): Sorted[] {
     .split(/(?<=[.!?])\s+|\n{2,}/)
     .map((s) => s.replace(/\s+/g, ' ').trim())
     .filter(Boolean);
-  const lower = text.toLowerCase();
+  const lower = text.replaceAll('’', "'").toLowerCase();
   return WORDS.flatMap(([category, words]) => {
     const said = sentences.filter((s) => words.test(s));
     if (said.length === 0) return [];
-    const matches = issues
-      .filter((i) => i.category === category)
-      .sort((a, b) => count(lower, b) - count(lower, a))
-      .slice(0, 3);
+    const matches = rank(
+      lower,
+      issues.filter((i) => i.category === category),
+    );
     return [{ category, said, issues: matches }];
   });
 }

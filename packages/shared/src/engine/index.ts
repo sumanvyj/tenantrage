@@ -6,6 +6,6 @@ export {
   NO_MATCH_EXPLANATION,
   URGENT_EXPLANATION,
 } from './generateActionPlan.ts';
-export { daysBetween } from './dates.ts';
+export { daysBetween, toDayNumber } from './dates.ts';
 export { renderTemplate } from './renderTemplate.ts';
 export * from './timeline.ts';

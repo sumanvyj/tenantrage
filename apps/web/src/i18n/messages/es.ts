@@ -151,6 +151,7 @@ export const es: Messages = {
       'Nada de lo que escriba o agregue sale de este dispositivo. Si actualiza la página, se borra.',
     unsorted:
       'Todavía no pudimos relacionar esto con una guía. Agregue más detalles o elija un tema abajo.',
+    matched: (topics: string[]) => `Temas encontrados: ${topics.join(', ')}`,
     noGuide: 'Todavía no tenemos una guía para esto.',
     counselorLink: 'Hable con un consejero de la Junta de Rentas (Rent Board)',
     orSearch: 'O busque entre todos los problemas',

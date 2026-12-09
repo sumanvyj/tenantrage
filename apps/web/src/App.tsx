@@ -42,6 +42,10 @@ export function App({ issues = ISSUES }: AppProps) {
   );
 
   const [fromLetter, setFromLetter] = useState<Record<string, string[]>>({});
+  // What the tenant typed or read from a photo on the home page, and answers
+  // found in it that they haven't confirmed yet. Memory only, never in the URL.
+  const [complaint, setComplaint] = useState('');
+  const [unconfirmed, setUnconfirmed] = useState<Record<string, Answers>>({});
 
   const issue =
     'id' in route ? issues.find((i) => i.id === route.id) : undefined;
@@ -90,12 +94,16 @@ export function App({ issues = ISSUES }: AppProps) {
         start={
           <ComplaintBox
             issues={issues}
+            text={complaint}
+            onTextChange={setComplaint}
             titleOf={(i) => localized.get(i.id)?.issue.title ?? i.title}
             onChoose={({ id, workflow }, found) => {
               if (workflow !== 'guided') return navigate({ name: 'issue', id });
-              setAnswersByIssue((prev) => ({ ...prev, [id]: found }));
+              // Found answers are only guesses: the tenant confirms them on the
+              // intake page before any plan or deadline is shown.
+              setUnconfirmed((prev) => ({ ...prev, [id]: found }));
               setFromLetter((prev) => ({ ...prev, [id]: Object.keys(found) }));
-              navigate({ name: 'plan', id });
+              navigate({ name: 'intake', id });
             }}
           />
         }
@@ -121,12 +129,13 @@ export function App({ issues = ISSUES }: AppProps) {
       <IntakePage
         issue={view.issue}
         contentStatus={view.status}
-        initialAnswers={answers ?? {}}
+        initialAnswers={{ ...answers, ...unconfirmed[issue.id] }}
         initialFromLetter={fromLetter[issue.id]}
         englishQuestions={issue.questions}
         onBack={() => navigate({ name: 'issue', id: issue.id })}
         onSubmit={(next) => {
           setAnswersByIssue((prev) => ({ ...prev, [issue.id]: next }));
+          setUnconfirmed(({ [issue.id]: _, ...rest }) => rest);
           navigate({ name: 'plan', id: issue.id });
         }}
       />

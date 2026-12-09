@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import type { Answers, TenantIssue } from '@ratl/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { findAnswers } from './findAnswers.ts';
@@ -7,6 +7,9 @@ import { sortComplaint } from './sortComplaint.ts';
 
 export interface ComplaintBoxProps {
   issues: TenantIssue[];
+  /** Kept by the app, in memory only, so it survives opening a guide. */
+  text: string;
+  onTextChange: (text: string) => void;
   onChoose: (issue: TenantIssue, answers: Answers) => void;
   /** Title to show for an issue in the reader's language. */
   titleOf?: (issue: TenantIssue) => string;
@@ -15,12 +18,27 @@ export interface ComplaintBoxProps {
 /** Say it all in one go; it's sorted by problem as you type. */
 export function ComplaintBox({
   issues,
+  text,
+  onTextChange,
   onChoose,
   titleOf = (issue) => issue.title,
 }: ComplaintBoxProps) {
   const { t, locale } = useI18n();
-  const [text, setText] = useState('');
   const sorted = sortComplaint(text, issues);
+  const unsorted = text.trim().length > 20 && sorted.length === 0;
+
+  // A short summary for screen readers, once typing pauses, instead of
+  // announcing the whole list on every keystroke.
+  const summary = unsorted
+    ? t.reader.unsorted
+    : sorted.length > 0
+      ? t.reader.matched(sorted.map((s) => t.categories[s.category]))
+      : '';
+  const [status, setStatus] = useState(summary);
+  useEffect(() => {
+    const timer = setTimeout(() => setStatus(summary), 1000);
+    return () => clearTimeout(timer);
+  }, [summary]);
 
   const choose = (issue: TenantIssue) =>
     onChoose(
@@ -40,23 +58,24 @@ export function ComplaintBox({
         rows={5}
         value={text}
         placeholder={t.reader.complaintPlaceholder}
-        onChange={(e) => setText(e.target.value)}
+        onChange={(e) => onTextChange(e.target.value)}
       />
       <PhotoButton
         label={t.reader.addLetterPhoto}
         onText={(letter) => {
           if (!/[a-z]{3,} [a-z]{2,} [a-z]{2,}/i.test(letter))
             return t.reader.unreadablePhoto;
-          setText((prev) => [prev.trim(), letter.trim()].join('\n\n').trim());
+          onTextChange([text.trim(), letter.trim()].join('\n\n').trim());
           return undefined;
         }}
       />
       <p className="help">{t.reader.privacy}</p>
       {locale !== 'en' && <p className="help">{t.reader.englishOnly}</p>}
-      <div aria-live="polite">
-        {text.trim().length > 20 && sorted.length === 0 && (
-          <p>{t.reader.unsorted}</p>
-        )}
+      <p role="status" className="visually-hidden">
+        {status}
+      </p>
+      <div>
+        {unsorted && <p>{t.reader.unsorted}</p>}
         {sorted.map(({ category, said, issues: matches }) => (
           <section key={category} className="reader">
             <h2>{t.categories[category]}</h2>
@@ -78,7 +97,11 @@ export function ComplaintBox({
             {matches.length === 0 && (
               <p>
                 {t.reader.noGuide}{' '}
-                <a href="https://www.sf.gov/speak-rent-board-counselor">
+                <a
+                  href="https://www.sf.gov/speak-rent-board-counselor"
+                  target="_blank"
+                  rel="noreferrer"
+                >
                   {t.reader.counselorLink}
                 </a>
               </p>
