@@ -19,7 +19,7 @@ A tenant rights portal for San Francisco. It turns local and California tenant l
 3. **Build your case.** For guided issues (unreturned deposit, unpaid deposit interest, lost housing services), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
-It's a fully static site with no backend, accounts or analytics. **Your answers never leave the browser tab**: they aren't saved to storage or put in the URL, and a refresh clears them. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site.
+It's a fully static site with no backend, accounts or analytics. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site.
 
 Under the hood, legal knowledge is **data, not code**:
 
@@ -37,7 +37,7 @@ Adding a new legal workflow means adding catalog data, not writing new UI or log
 
 ## Languages
 
-The app is available in English and San Francisco's required languages under its Language Access Ordinance: **中文** (Traditional Chinese), **Español**, **Filipino** and **Tiếng Việt**. It picks the browser's language and offers a switcher in the header. Only the language choice is remembered; answers never are.
+The app is available in English and San Francisco's required languages under its Language Access Ordinance: **中文** (Traditional Chinese), **Español**, **Filipino** and **Tiếng Việt**. It picks the browser's language and offers a switcher in the header. The language choice is remembered; answers are kept only as described above.
 
 - **App text** lives in [`apps/web/src/i18n/messages/`](apps/web/src/i18n/messages). `en.ts` is the source; the other languages are type-checked against it, so a missing string fails `pnpm typecheck`. They are AI translations pending native-speaker review.
 - **Legal content** can carry translations in the catalog (`TenantIssue.translations`), each marked `reviewedBy: 'human' | 'ai-only'`. Unreviewed (machine) translations are shown with a notice; issues without a translation appear in English with a notice. Rules and answers are the same in every language.

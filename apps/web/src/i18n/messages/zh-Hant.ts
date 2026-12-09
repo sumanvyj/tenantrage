@@ -80,7 +80,7 @@ export const zhHant: Messages = {
     back: '← 返回此問題',
     title: '建立您的個案。',
     privacy:
-      '您的答案只會留在此瀏覽器分頁內，絕不會儲存或傳送到任何地方；重新整理頁面就會清除。',
+      '您的答案只會保留在這部裝置上，絕不會傳送到任何地方。您可以在本頁底部刪除答案。',
     required: '（必填）',
     fieldRequired: '請回答這個問題。',
     negativeAmount: '請輸入 $0 或以上的金額。',
@@ -140,6 +140,28 @@ export const zhHant: Messages = {
     missingInfo: (labels: string[]) =>
       `我們需要更多資料，才能判斷此保障是否適用。請回答：${labels.join('；')}。`,
   },
+  saved: {
+    openPlan: '開啟我的計畫',
+    addToCalendar: '將期限加入行事曆',
+    unconfirmed: '尚未確認：請完成您的答案以便核對。',
+    myCases: '您的個案',
+    addCase: '新增另一個個案',
+    deleteCase: '刪除這個個案',
+    confirmCase: '要刪除這個個案嗎？您的其他個案會保留。此操作無法復原。',
+    ask: '之後還會回來嗎？請儲存您的計畫，除非您與他人共用這部裝置。',
+    notNow: '暫時不要',
+    saved: '已儲存在這部裝置上。',
+    label: '您儲存的答案',
+    tab: '即使重新整理頁面，您的答案仍會保留在這個分頁中。如要日後再回來查看，請儲存答案，但請勿儲存在與他人共用的裝置上。',
+    device:
+      '您的答案已儲存在這部裝置上。任何使用這部裝置的人都能開啟。如果一週沒有造訪，Safari 可能會刪除答案。',
+    blocked: '您的瀏覽器無法儲存答案。重新整理頁面就會清除答案。',
+    keep: '儲存在這部裝置上',
+    delete: '全部刪除',
+    confirm: '要刪除您的所有個案和答案嗎？此操作無法復原。',
+    deleted: '已刪除。本網站沒有保留您的任何答案。',
+    deleteFailed: '您的瀏覽器阻止了刪除。請在瀏覽器設定中清除本網站的資料。',
+  },
   reader: {
     complaintPlaceholder:
       '請用英文告訴我們發生了什麼事，例如：I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
@@ -152,7 +174,7 @@ export const zhHant: Messages = {
     reading: (percent: number) => `讀取中… ${percent}%`,
     deviceCantRead: '這部裝置無法在這裡讀取照片。您可以改為自行輸入答案。',
     photoTooLarge: '這張照片太大，無法在這裡讀取。請改用較小的照片或螢幕截圖。',
-    privacy: '您輸入或加入的任何內容都不會離開這部裝置，重新整理頁面就會清除。',
+    privacy: '您輸入或加入的任何內容都不會離開這部裝置。',
     unsorted: '我們還未能配對到相關指南。請補充更多細節，或在下方選擇主題。',
     matched: (topics: string[]) => `符合的主題：${topics.join('、')}`,
     noGuide: '我們目前還沒有這方面的指南。',
@@ -184,7 +206,7 @@ export const zhHant: Messages = {
   },
   error: {
     title: '出了點問題',
-    text: '此頁面無法正常運作。您的答案從未被儲存或傳送到任何地方，因此您可能需要重新輸入。',
+    text: '此頁面無法正常運作。您的答案從未離開這部裝置。請返回首頁繼續。',
     link: '前往首頁',
   },
 };

@@ -1,7 +1,23 @@
 import type { Timeline } from '@ratl/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
+import type { Messages } from '../../i18n/messages/en.ts';
 import { formatDate } from './format.ts';
 import './reader.css';
+
+/**
+ * The deadline in a few words. While answers that could change the result
+ * are missing, it's worded as "if this deadline applies", never as settled.
+ */
+export function deadlineText(
+  t: Messages,
+  { daysLate, confirmed }: Pick<Timeline, 'daysLate' | 'confirmed'>,
+): string {
+  if (daysLate > 0)
+    return confirmed ? t.timeline.late(daysLate) : t.timeline.passed(daysLate);
+  if (daysLate === 0)
+    return confirmed ? t.timeline.dueToday : t.timeline.ifDueToday;
+  return confirmed ? t.timeline.left(-daysLate) : t.timeline.ifLeft(-daysLate);
+}
 
 export function CaseTimeline({
   timeline: { daysLate, confirmed, events },
@@ -11,23 +27,9 @@ export function CaseTimeline({
   today: string;
 }) {
   const { t, locale } = useI18n();
-  // While answers that could change the result are missing, every case is
-  // worded as "if this deadline applies", never as settled.
-  const heading =
-    daysLate > 0
-      ? confirmed
-        ? t.timeline.late(daysLate)
-        : t.timeline.passed(daysLate)
-      : daysLate === 0
-        ? confirmed
-          ? t.timeline.dueToday
-          : t.timeline.ifDueToday
-        : confirmed
-          ? t.timeline.left(-daysLate)
-          : t.timeline.ifLeft(-daysLate);
   return (
     <section className="timeline">
-      <h2>{heading}</h2>
+      <h2>{deadlineText(t, { daysLate, confirmed })}</h2>
       <ol>
         {[...events, { date: today, label: t.timeline.today }]
           .sort((a, b) => a.date.localeCompare(b.date))

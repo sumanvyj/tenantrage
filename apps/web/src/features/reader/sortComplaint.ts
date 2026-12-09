@@ -11,7 +11,7 @@ export interface Sorted {
 const WORDS: [Category, RegExp][] = [
   [
     'harassment',
-    /\b(lock(ed|ing)? (me|us) out|lock-?out|chang(ed|ing) (the|my|our) locks?|locks changed|threat|harass|evict|retaliat|shut off|yell|discriminat|racist|section 8|voucher|immigration status|punish|revenge|getting back at|(after|because) i (complained|asked|reported)|notice to (quit|vacate|pay|perform)|pay (the |my |your )?(rent )?or quit|perform or quit|(3|three|30|60|90).day notice|(court|legal) papers|summons|unlawful detainer|being sued|sued me|suing me|served (me|us) (with )?papers)/i,
+    /\b(lock(ed|ing)? (me|us) out|lock-?out|chang(ed|ing) (the|my|our) locks?|locks changed|threat|harass|evict|retaliat|shut off|(cut|shut|turned) off (my|our|the) (power|electric\w*|lights|water|gas|heat|utilit\w+)|(cut|shut|turned) (my|our|the) (power|electric\w*|lights|water|gas|heat|utilit\w+) off|cut (my|our|the) (power|electric\w*|lights|water|gas|heat|utilit\w+)|(threw|throw(s|ing)?) (out )?(my|our) (things|stuff|belongings)|yell|discriminat|racist|section 8|voucher|immigration|punish|revenge|getting back at|(after|because) i (complained|asked|reported)|notice to (quit|vacate|pay|perform)|pay (the |my |your )?(rent )?or quit|perform or quit|(3|three|30|60|90).day notice|(court|legal) papers|summons|unlawful detainer|being sued|sued me|suing me|served (me|us) (with )?papers)/i,
   ],
   [
     'repairs',
@@ -19,16 +19,16 @@ const WORDS: [Category, RegExp][] = [
   ],
   [
     'privacy',
-    /\b(without (notice|asking|knocking|permission|warning)|unannounced|privacy|(came|comes|coming|walks?|walked|lets? (himself|herself|themsel\w+)) (in|into|inside)\b|enter(s|ed|ing)?\b)/i,
+    /\b(without (notice|asking|knocking|permission|warning)|unannounced|(shows?|showed|showing) up (in|inside|at) (my|our)|us(ed|es|ing) (his|her|their|a) (own )?keys?|privacy|(came|comes|coming|walks?|walked|lets? (himself|herself|themsel\w+)) (in|into|inside)\b|enter(s|ed|ing)?\b)/i,
   ],
   [
     'housing-services',
     /\b(laundry|parking|garage|storage|elevator|washer|dryer|took away|amenit)/i,
   ],
-  ['deposits', /\b(deposits?|(move.in|pet|cleaning) fees?)\b/i],
+  ['deposits', /\b(deposits?|money back|(move.in|pet|cleaning) fees?)\b/i],
   [
     'rent',
-    /\b(rent (increase|hike|went up)|(rais|increas)(e|ed|es|ing) (my |our |the )?rent|late fee)/i,
+    /\b(more rent|rent (increase|hike|went up|is going up|goes up)|(rais|increas)(e|ed|es|ing) (my |our |the )?rent|late fee)/i,
   ],
 ];
 
@@ -50,15 +50,23 @@ const MORE_KEYWORDS: Record<string, string[]> = {
   ],
   'lockout-or-threats': ['locked me out', 'locked us out', 'locks changed'],
   pests: ['bed bug', 'bedbug', 'bugs', 'fleas', 'insects'],
+  // A fee at move-in is this guide's subject; a deposit's wording is the other's.
+  'move-in-fees': ['move-in', 'move in'],
 };
 
 const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-/** How many of the issue's keywords appear, each starting a word. */
-const count = (text: string, issue: TenantIssue) =>
-  [...issue.keywords, ...(MORE_KEYWORDS[issue.id] ?? [])].filter((k) =>
-    new RegExp(`(?<![a-z0-9])${escape(k.toLowerCase())}`).test(text),
-  ).length;
+/**
+ * How many of the issue's keywords appear, each starting a word. One that's
+ * also in the guide's title counts a little more, to break ties.
+ */
+const count = (text: string, issue: TenantIssue) => {
+  const title = issue.title.toLowerCase();
+  return [...issue.keywords, ...(MORE_KEYWORDS[issue.id] ?? [])]
+    .map((k) => k.toLowerCase())
+    .filter((k) => new RegExp(`(?<![a-z0-9])${escape(k)}`).test(text))
+    .reduce((n, k) => n + (title.includes(k) ? 1.1 : 1), 0);
+};
 
 /**
  * Issues that share the most keywords with the complaint, urgent guides first

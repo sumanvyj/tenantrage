@@ -26,6 +26,8 @@ export interface IntakePageProps {
   /** Letters are in English, so they are matched to the English labels. */
   englishQuestions?: Question[];
   onBack: () => void;
+  /** Called as the tenant types, so a refresh loses nothing. */
+  onChange?: (answers: Answers, fromLetter: string[]) => void;
   onSubmit: (answers: Answers) => void;
   /** Whether the question text is translated; defaults to the English source. */
   contentStatus?: ContentStatus;
@@ -37,6 +39,7 @@ export function IntakePage({
   initialFromLetter = [],
   englishQuestions = issue.questions,
   onBack,
+  onChange,
   onSubmit,
   contentStatus = 'source',
 }: IntakePageProps) {
@@ -53,6 +56,11 @@ export function IntakePage({
     answersRef.current = answers;
   }, [answers]);
   const today = todayLocal();
+
+  useEffect(() => {
+    onChange?.(answers, fromLetter);
+    // Only the tenant's own changes matter, not a new callback.
+  }, [answers, fromLetter]);
 
   const setAnswer = (id: string, value: Answer | undefined) =>
     setAnswers((prev) => {

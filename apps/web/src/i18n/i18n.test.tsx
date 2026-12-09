@@ -22,6 +22,7 @@ const go = (hash: string) =>
 beforeEach(() => {
   window.location.hash = '#/';
   window.localStorage.clear();
+  window.sessionStorage.clear();
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 
@@ -172,6 +173,27 @@ describe('App in Spanish', () => {
     expect(
       screen.getByText(/Estimado\/a \[Nombre del arrendador\]/),
     ).toBeInTheDocument();
+  });
+});
+
+describe('an issue with only its homepage text translated', () => {
+  it('is translated on the homepage, with a warning, and opens in English', async () => {
+    const issue: TenantIssue = {
+      ...fixtureGuidedIssue,
+      translations: { vi: { reviewedBy: 'ai-only', title: 'Tiền đặt cọc' } },
+    };
+    render(
+      <I18nProvider initialLocale="vi">
+        <App issues={[issue]} />
+      </I18nProvider>,
+    );
+    const { content } = MESSAGES.vi;
+    expect(screen.getByText('Tiền đặt cọc', { selector: '.issue-title' }));
+    expect(screen.getByText(content.unreviewed)).toBeInTheDocument();
+
+    await go(`#/issues/${issue.id}`);
+    expect(screen.getByText(issue.title)).toHaveAttribute('lang', 'en');
+    expect(screen.getByText(content.englishOnly)).toBeInTheDocument();
   });
 });
 

@@ -7,9 +7,9 @@ import { sortComplaint } from './sortComplaint.ts';
 
 export interface ComplaintBoxProps {
   issues: TenantIssue[];
-  /** Kept by the app, in memory only, so it survives opening a guide. */
+  /** Kept by the app, so it survives opening a guide. */
   text: string;
-  onTextChange: (text: string) => void;
+  setText: (change: (prev: string) => string) => void;
   onChoose: (issue: TenantIssue, answers: Answers) => void;
   /** Title to show for an issue in the reader's language. */
   titleOf?: (issue: TenantIssue) => string;
@@ -19,7 +19,7 @@ export interface ComplaintBoxProps {
 export function ComplaintBox({
   issues,
   text,
-  onTextChange,
+  setText,
   onChoose,
   titleOf = (issue) => issue.title,
 }: ComplaintBoxProps) {
@@ -58,14 +58,14 @@ export function ComplaintBox({
         rows={5}
         value={text}
         placeholder={t.reader.complaintPlaceholder}
-        onChange={(e) => onTextChange(e.target.value)}
+        onChange={(e) => setText(() => e.target.value)}
       />
       <PhotoButton
         label={t.reader.addLetterPhoto}
         onText={(letter) => {
           if (!/[a-z]{3,} [a-z]{2,} [a-z]{2,}/i.test(letter))
             return t.reader.unreadablePhoto;
-          onTextChange([text.trim(), letter.trim()].join('\n\n').trim());
+          setText((prev) => [prev.trim(), letter.trim()].join('\n\n').trim());
           return undefined;
         }}
       />

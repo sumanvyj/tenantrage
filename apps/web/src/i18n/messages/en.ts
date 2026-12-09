@@ -83,7 +83,7 @@ export const en = {
     back: '← Back to the issue',
     title: 'Build your case.',
     privacy:
-      'Your answers stay only in this browser tab. They are never saved or sent anywhere, and refreshing the page clears them.',
+      'Your answers stay on this device and are never sent anywhere. You can delete them at the bottom of this page.',
     required: '(required)',
     fieldRequired: 'Please answer this question.',
     negativeAmount: 'Enter an amount of $0 or more.',
@@ -144,6 +144,30 @@ export const en = {
     missingInfo: (labels: string[]) =>
       `We need more information to tell if this protection applies. Please answer: ${labels.join('; ')}.`,
   },
+  saved: {
+    openPlan: 'Open my plan',
+    addToCalendar: 'Add deadline to calendar',
+    unconfirmed: 'Not confirmed yet: finish your answers to check.',
+    myCases: 'Your cases',
+    addCase: 'Add another case',
+    deleteCase: 'Delete this case',
+    confirmCase:
+      "Delete this case? Your other cases stay. You can't undo this.",
+    ask: 'Coming back later? Save your plan, unless you share this device.',
+    notNow: 'Not now',
+    saved: 'Saved on this device.',
+    label: 'Your saved answers',
+    tab: 'Your answers are kept in this tab, even if you refresh. Save them to come back later, but not on a shared device.',
+    device:
+      'Your answers are saved on this device. Anyone who uses it can open them. Safari may delete them after a week without a visit.',
+    blocked: "Your browser won't save your answers. A refresh will clear them.",
+    keep: 'Save on this device',
+    delete: 'Delete everything',
+    confirm: "Delete all your cases and answers? You can't undo this.",
+    deleted: 'Deleted. This site has none of your answers.',
+    deleteFailed:
+      "Your browser blocked deleting. Clear this site's data in your browser settings.",
+  },
   reader: {
     complaintPlaceholder:
       'Tell us what happened. For example: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
@@ -159,8 +183,7 @@ export const en = {
       "This device can't read photos here. You can type the answers instead.",
     photoTooLarge:
       'This photo is too large to read here. Try a smaller photo or a screenshot.',
-    privacy:
-      'Nothing you type or add leaves this device. Refreshing the page clears it.',
+    privacy: 'Nothing you type or add leaves this device.',
     unsorted:
       "We couldn't match that to a guide yet. Add a few more details, or pick a topic below.",
     /** Short status read out by screen readers as the tenant types. */
@@ -200,7 +223,7 @@ export const en = {
   },
   error: {
     title: 'Something went wrong',
-    text: 'This page stopped working. Your answers were never saved or sent anywhere, so you may need to enter them again.',
+    text: 'This page stopped working. Your answers never left this device. Go back to the home page to continue.',
     link: 'Go to the home page',
   },
 };

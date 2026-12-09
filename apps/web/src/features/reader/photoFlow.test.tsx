@@ -15,6 +15,7 @@ const COMPLAINT =
 const complaintBox = () => screen.getByLabelText("What's your landlord doing?");
 
 beforeEach(() => {
+  sessionStorage.clear();
   window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   // "Oct 15" has no year, so pin today: the deadline must not depend on

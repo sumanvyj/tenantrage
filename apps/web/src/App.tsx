@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useMemo, useRef } from 'react';
 import {
   buildTimeline,
   generateActionPlan,
@@ -9,14 +9,33 @@ import {
 import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { DiscoveryPage } from './features/discovery/DiscoveryPage.tsx';
 import { IssueDetailPage } from './features/discovery/IssueDetailPage.tsx';
-import { Layout } from './features/discovery/Layout.tsx';
+import { contentLang } from './features/discovery/IssueDetailPage.tsx';
+import { ContentNotice, Layout } from './features/discovery/Layout.tsx';
 import { CaseTimeline } from './features/reader/CaseTimeline.tsx';
 import { ComplaintBox } from './features/reader/ComplaintBox.tsx';
+import {
+  MissingQuestions,
+  oneTapQuestions,
+} from './features/reader/MissingQuestions.tsx';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { IntakePage } from './features/resolution/IntakePage.tsx';
+import { SavedBar } from './features/saved/SavedBar.tsx';
+import { SavePrompt } from './features/saved/SavePrompt.tsx';
+import { CaseNav, SavedCases } from './features/saved/SavedCases.tsx';
+import {
+  issueIdOf,
+  newCaseId,
+  sameCase,
+  useSaved,
+  type Saved,
+} from './features/saved/useSaved.ts';
 import { useI18n } from './i18n/I18nProvider.tsx';
 import type { Messages } from './i18n/messages/en.ts';
-import { localizeExplanation, localizeIssue } from './i18n/localizeIssue.ts';
+import {
+  localizeExplanation,
+  localizeIssue,
+  type LocalizedIssue,
+} from './i18n/localizeIssue.ts';
 import {
   hrefFor,
   navigate,
@@ -41,25 +60,24 @@ export function App(props: AppProps) {
 
 function AppRoutes({ issues = ISSUES }: AppProps) {
   const route = useRoute();
+  // Kept on the tenant's device only. See useSaved.
+  const store = useSaved();
+  const { answers: answersByIssue, fromLetter, complaint } = store.saved;
+  type Change<T> = (prev: T) => T;
+  const setAnswersByIssue = (change: Change<Saved['answers']>) =>
+    store.setPart('answers', change);
+  const setFromLetter = (change: Change<Saved['fromLetter']>) =>
+    store.setPart('fromLetter', change);
   const { t, locale } = useI18n();
   const localized = useMemo(
     () => new Map(issues.map((i) => [i.id, localizeIssue(i, locale)])),
     [issues, locale],
   );
-  // Answers live only in memory, keyed by issue id. Never persisted.
-  const [answersByIssue, setAnswersByIssue] = useState<Record<string, Answers>>(
-    {},
-  );
 
-  const [fromLetter, setFromLetter] = useState<Record<string, string[]>>({});
-  // What the tenant typed or read from a photo on the home page, and answers
-  // found in it that they haven't confirmed yet. Memory only, never in the URL.
-  const [complaint, setComplaint] = useState('');
-  const [unconfirmed, setUnconfirmed] = useState<Record<string, Answers>>({});
-
-  const issue =
-    'id' in route ? issues.find((i) => i.id === route.id) : undefined;
-  const answers = issue ? answersByIssue[issue.id] : undefined;
+  // On the question and plan pages, the route's id is a case id.
+  const caseId = 'id' in route ? route.id : '';
+  const issue = issues.find((i) => i.id === issueIdOf(caseId));
+  const answers = issue ? answersByIssue[caseId] : undefined;
 
   const redirect = redirectFor(route, issue, answers);
   const redirectHref = redirect && hrefFor(redirect);
@@ -68,7 +86,12 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
     // Re-run only when the target changes, not on every new route object.
   }, [redirectHref]);
 
-  const view = issue ? localized.get(issue.id) : undefined;
+  // With only its homepage text translated, a guide stays in English.
+  const local = issue && localized.get(issue.id);
+  const view: LocalizedIssue | undefined =
+    issue && local?.translation && !local.translation.summary
+      ? { issue, status: 'english-fallback' }
+      : local;
 
   const title = redirect ? undefined : titleFor(t, route, view?.issue.title);
   useEffect(() => {
@@ -124,20 +147,43 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
         issues={issues.map((i) => localized.get(i.id)?.issue ?? i)}
         onSelectIssue={(id) => navigate({ name: 'issue', id })}
         start={
-          <ComplaintBox
-            issues={issues}
-            text={complaint}
-            onTextChange={setComplaint}
-            titleOf={(i) => localized.get(i.id)?.issue.title ?? i.title}
-            onChoose={({ id, workflow }, found) => {
-              if (workflow !== 'guided') return navigate({ name: 'issue', id });
-              // Found answers are only guesses: the tenant confirms them on the
-              // intake page before any plan or deadline is shown.
-              setUnconfirmed((prev) => ({ ...prev, [id]: found }));
-              setFromLetter((prev) => ({ ...prev, [id]: Object.keys(found) }));
-              navigate({ name: 'intake', id });
-            }}
-          />
+          <>
+            {[...localized.values()].some((l) => l.status === 'unreviewed') && (
+              <ContentNotice status="unreviewed" />
+            )}
+            <SavedCases
+              issues={issues.map((i) => localized.get(i.id)?.issue ?? i)}
+              store={store}
+              today={todayLocal()}
+            />
+            {store.isEmpty && <SavedBar store={store} />}
+            <ComplaintBox
+              issues={issues}
+              text={complaint}
+              setText={(change) => store.setPart('complaint', change)}
+              titleOf={(i) => localized.get(i.id)?.issue.title ?? i.title}
+              onChoose={({ id, workflow }, found) => {
+                if (workflow !== 'guided')
+                  return navigate({ name: 'issue', id });
+                const existing = sameCase(id, store.saved);
+                if (existing) return navigate({ name: 'plan', id: existing });
+                // Found answers are only guesses: the tenant confirms them on
+                // the questions page before any plan or deadline is shown.
+                const next = newCaseId(id, store.saved);
+                setAnswersByIssue((prev) => ({ ...prev, [next]: found }));
+                setFromLetter((prev) => ({
+                  ...prev,
+                  [next]: Object.keys(found),
+                }));
+                store.setPart('started', (prev) => ({
+                  ...prev,
+                  [next]: complaint,
+                }));
+                navigate({ name: 'intake', id: next });
+              }}
+            />
+            {!store.isEmpty && <SavedBar store={store} />}
+          </>
         }
       />
     );
@@ -153,47 +199,71 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
           return related ? [related] : [];
         })}
         onBack={() => navigate({ name: 'home' })}
-        onStart={() => navigate({ name: 'intake', id: issue.id })}
+        onStart={() =>
+          navigate({ name: 'intake', id: newCaseId(issue.id, store.saved) })
+        }
       />
     );
   } else if (route.name === 'intake') {
     page = (
       <IntakePage
-        key={issue.id}
+        key={caseId}
         issue={view.issue}
         contentStatus={view.status}
-        initialAnswers={{ ...answers, ...unconfirmed[issue.id] }}
-        initialFromLetter={fromLetter[issue.id]}
+        initialAnswers={answers ?? {}}
+        initialFromLetter={fromLetter[caseId]}
         englishQuestions={issue.questions}
         onBack={() => navigate({ name: 'issue', id: issue.id })}
+        onChange={(next, letter) => {
+          // Until something is answered there is no case to keep.
+          if (!answers && Object.keys(next).length === 0) return;
+          setAnswersByIssue((prev) => ({ ...prev, [caseId]: next }));
+          setFromLetter((prev) => ({ ...prev, [caseId]: letter }));
+        }}
         onSubmit={(next) => {
-          setAnswersByIssue((prev) => ({ ...prev, [issue.id]: next }));
-          setUnconfirmed(({ [issue.id]: _, ...rest }) => rest);
-          navigate({ name: 'plan', id: issue.id });
+          setAnswersByIssue((prev) => ({ ...prev, [caseId]: next }));
+          navigate({ name: 'plan', id: caseId });
         }}
       />
     );
   } else if (plan && answers) {
     const timeline = buildTimeline(view.issue, answers, todayLocal());
+    const missing =
+      plan.plan.applicability === 'needs-more-information'
+        ? oneTapQuestions(view.issue.questions, answers)
+        : [];
+    // The letter states facts the tenant hasn't confirmed until these are answered.
+    const ready = missing.length === 0;
     page = (
       <ActionPlanPage
-        key={issue.id}
+        key={caseId}
         timeline={
-          timeline && <CaseTimeline timeline={timeline} today={todayLocal()} />
+          <>
+            {timeline && (
+              <CaseTimeline timeline={timeline} today={todayLocal()} />
+            )}
+            <MissingQuestions
+              questions={missing}
+              lang={contentLang(view.status)}
+              onAnswer={(id, value) =>
+                setAnswersByIssue((prev) => ({
+                  ...prev,
+                  [caseId]: { ...prev[caseId], [id]: value },
+                }))
+              }
+            />
+          </>
         }
         issue={view.issue}
-        plan={plan.plan}
+        plan={ready ? plan.plan : { ...plan.plan, letter: undefined }}
         letterTranslation={plan.translatedLetter}
         contentStatus={view.status}
-        onBack={() => navigate({ name: 'intake', id: issue.id })}
+        onBack={() => navigate({ name: 'intake', id: caseId })}
         onRestart={() => {
-          setAnswersByIssue((prev) => {
-            const next = { ...prev };
-            delete next[issue.id];
-            return next;
-          });
-          setFromLetter((prev) => ({ ...prev, [issue.id]: [] }));
-          navigate({ name: 'home' });
+          if (!window.confirm(t.saved.confirmCase)) return;
+          store.removeCase(caseId);
+          // Replace: the plan must not redirect to its questions first.
+          navigate({ name: 'home' }, { replace: true });
         }}
       />
     );
@@ -201,12 +271,19 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
     page = null;
   }
 
-  return <Layout>{page}</Layout>;
+  return (
+    <Layout>
+      {route.name !== 'home' && <CaseNav store={store} />}
+      {page}
+      {plan && <SavePrompt store={store} />}
+      {route.name !== 'home' && <SavedBar store={store} />}
+    </Layout>
+  );
 }
 
 /**
  * Intake and plan routes exist only for guided issues, and a plan needs
- * answers (they're lost on refresh), so send the user back a step.
+ * answers, so send the user back a step.
  */
 function redirectFor(
   route: Route,
@@ -216,7 +293,7 @@ function redirectFor(
   if (!issue || (route.name !== 'intake' && route.name !== 'plan')) return;
   if (issue.workflow !== 'guided') return { name: 'issue', id: issue.id };
   if (route.name === 'plan' && !answers)
-    return { name: 'intake', id: issue.id };
+    return { name: 'intake', id: route.id };
   return;
 }
 

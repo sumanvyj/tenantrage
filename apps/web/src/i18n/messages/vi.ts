@@ -84,7 +84,7 @@ export const vi: Messages = {
     back: '← Quay lại vấn đề',
     title: 'Xây dựng hồ sơ của quý vị.',
     privacy:
-      'Câu trả lời của quý vị chỉ nằm trong thẻ trình duyệt này. Chúng không bao giờ được lưu hay gửi đi đâu, và sẽ bị xóa khi quý vị tải lại trang.',
+      'Câu trả lời của quý vị chỉ nằm trên thiết bị này và không bao giờ được gửi đi bất cứ đâu. Quý vị có thể xóa ở cuối trang này.',
     required: '(bắt buộc)',
     fieldRequired: 'Vui lòng trả lời câu hỏi này.',
     negativeAmount: 'Vui lòng nhập số tiền từ $0 trở lên.',
@@ -147,6 +147,32 @@ export const vi: Messages = {
     missingInfo: (labels: string[]) =>
       `Chúng tôi cần thêm thông tin để biết quyền bảo vệ này có áp dụng hay không. Vui lòng trả lời: ${labels.join('; ')}.`,
   },
+  saved: {
+    openPlan: 'Mở kế hoạch của tôi',
+    addToCalendar: 'Thêm hạn chót vào lịch',
+    unconfirmed: 'Chưa được xác nhận: hãy trả lời hết các câu hỏi để kiểm tra.',
+    myCases: 'Các vụ việc của quý vị',
+    addCase: 'Thêm vụ việc khác',
+    deleteCase: 'Xóa vụ việc này',
+    confirmCase:
+      'Xóa vụ việc này? Các vụ việc khác vẫn được giữ lại. Không thể hoàn tác.',
+    ask: 'Quý vị sẽ quay lại sau? Hãy lưu kế hoạch, trừ khi dùng chung thiết bị này.',
+    notNow: 'Để sau',
+    saved: 'Đã lưu trên thiết bị này.',
+    label: 'Câu trả lời đã lưu của quý vị',
+    tab: 'Câu trả lời của quý vị được giữ trong thẻ này, kể cả khi tải lại trang. Hãy lưu lại để quay lại sau, nhưng đừng lưu trên thiết bị dùng chung.',
+    device:
+      'Câu trả lời của quý vị đã được lưu trên thiết bị này. Bất cứ ai dùng thiết bị đều có thể mở xem. Safari có thể xóa chúng sau một tuần quý vị không truy cập.',
+    blocked:
+      'Trình duyệt không cho lưu câu trả lời. Chúng sẽ bị xóa khi quý vị tải lại trang.',
+    keep: 'Lưu trên thiết bị này',
+    delete: 'Xóa tất cả',
+    confirm:
+      'Xóa tất cả vụ việc và câu trả lời của quý vị? Không thể hoàn tác.',
+    deleted: 'Đã xóa. Trang này không còn câu trả lời nào của quý vị.',
+    deleteFailed:
+      'Trình duyệt đã chặn việc xóa. Hãy xóa dữ liệu của trang này trong phần cài đặt trình duyệt.',
+  },
   reader: {
     complaintPlaceholder:
       'Hãy kể cho chúng tôi chuyện gì đã xảy ra bằng tiếng Anh. Ví dụ: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
@@ -163,7 +189,7 @@ export const vi: Messages = {
     photoTooLarge:
       'Ảnh này quá lớn để đọc ở đây. Quý vị hãy thử ảnh nhỏ hơn hoặc ảnh chụp màn hình.',
     privacy:
-      'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này. Tải lại trang sẽ xóa sạch.',
+      'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này.',
     unsorted:
       'Chúng tôi chưa tìm thấy hướng dẫn phù hợp. Quý vị hãy thêm vài chi tiết nữa, hoặc chọn chủ đề bên dưới.',
     matched: (topics: string[]) => `Chủ đề phù hợp: ${topics.join(', ')}`,
@@ -200,7 +226,7 @@ export const vi: Messages = {
   },
   error: {
     title: 'Đã xảy ra lỗi',
-    text: 'Trang này đã ngừng hoạt động. Câu trả lời của quý vị không bao giờ được lưu hay gửi đi đâu, nên quý vị có thể cần nhập lại.',
+    text: 'Trang này đã ngừng hoạt động. Câu trả lời của quý vị chưa bao giờ rời khỏi thiết bị này. Hãy quay lại trang chủ để tiếp tục.',
     link: 'Về trang chủ',
   },
 };

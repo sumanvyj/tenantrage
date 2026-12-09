@@ -85,7 +85,7 @@ export const es: Messages = {
     back: '← Volver al problema',
     title: 'Arme su caso.',
     privacy:
-      'Sus respuestas se quedan solo en esta pestaña del navegador. Nunca se guardan ni se envían a ningún lugar, y se borran si actualiza la página.',
+      'Sus respuestas se quedan en este dispositivo y nunca se envían a ningún lugar. Puede borrarlas al final de esta página.',
     required: '(obligatorio)',
     fieldRequired: 'Por favor, responda esta pregunta.',
     negativeAmount: 'Escriba una cantidad de $0 o más.',
@@ -150,6 +150,32 @@ export const es: Messages = {
     missingInfo: (labels: string[]) =>
       `Necesitamos más información para saber si esta protección se aplica. Por favor, responda: ${labels.join('; ')}.`,
   },
+  saved: {
+    openPlan: 'Abrir mi plan',
+    addToCalendar: 'Agregar la fecha límite al calendario',
+    unconfirmed:
+      'Aún no está confirmado: complete sus respuestas para verificarlo.',
+    myCases: 'Sus casos',
+    addCase: 'Agregar otro caso',
+    deleteCase: 'Borrar este caso',
+    confirmCase:
+      '¿Borrar este caso? Sus otros casos se conservan. No se puede deshacer.',
+    ask: '¿Va a volver más tarde? Guarde su plan, salvo que comparta este dispositivo.',
+    notNow: 'Ahora no',
+    saved: 'Guardado en este dispositivo.',
+    label: 'Sus respuestas guardadas',
+    tab: 'Sus respuestas se conservan en esta pestaña, aunque actualice la página. Guárdelas para volver más tarde, pero no en un dispositivo compartido.',
+    device:
+      'Sus respuestas están guardadas en este dispositivo. Cualquier persona que lo use puede abrirlas. Safari puede borrarlas después de una semana sin visitar el sitio.',
+    blocked:
+      'Su navegador no permite guardar sus respuestas. Se borrarán si actualiza la página.',
+    keep: 'Guardar en este dispositivo',
+    delete: 'Borrar todo',
+    confirm: '¿Borrar todos sus casos y respuestas? No se puede deshacer.',
+    deleted: 'Borradas. Este sitio no tiene ninguna de sus respuestas.',
+    deleteFailed:
+      'Su navegador impidió borrarlas. Borre los datos de este sitio en la configuración del navegador.',
+  },
   reader: {
     complaintPlaceholder:
       'Cuéntenos qué pasó en inglés. Por ejemplo: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
@@ -164,8 +190,7 @@ export const es: Messages = {
       'Este dispositivo no puede leer fotos aquí. Puede escribir las respuestas.',
     photoTooLarge:
       'Esta foto es demasiado grande para leerla aquí. Pruebe con una foto más pequeña o una captura de pantalla.',
-    privacy:
-      'Nada de lo que escriba o agregue sale de este dispositivo. Si actualiza la página, se borra.',
+    privacy: 'Nada de lo que escriba o agregue sale de este dispositivo.',
     unsorted:
       'Todavía no pudimos relacionar esto con una guía. Agregue más detalles o elija un tema abajo.',
     matched: (topics: string[]) => `Temas encontrados: ${topics.join(', ')}`,
@@ -205,7 +230,7 @@ export const es: Messages = {
   },
   error: {
     title: 'Algo salió mal',
-    text: 'Esta página dejó de funcionar. Sus respuestas nunca se guardaron ni se enviaron a ningún lugar, así que es posible que tenga que volver a escribirlas.',
+    text: 'Esta página dejó de funcionar. Sus respuestas nunca salieron de este dispositivo. Vuelva a la página de inicio para continuar.',
     link: 'Ir a la página principal',
   },
 };
