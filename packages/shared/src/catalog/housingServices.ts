@@ -1,15 +1,6 @@
-// Workflow 2: decreased housing services (SF Rent Ordinance; Rent Board Rules
-// and Regulations §10.10). Owned by the legal catalog workstream (B2).
-//
-// DRAFT: every source is 'ai-only' until a human opens the URL and matches the
-// quote. §37.2 quotes were copied from amlegal in a browser on the checkedOn
-// date; Rent Board Rule §10.10 from the sf.gov Rules page (Part X, dated
-// Aug 13, 2024), checked identical to the current complete Rules PDF
-// (625_RR_Complete_1-13-26.pdf, pp. Part X-1 to X-2).
-
 import type { LegalSource, TenantIssue } from '../types.ts';
 
-const CHECKED_ON = '2026-12-03';
+const CHECKED_ON = '2026-12-08';
 const PETITION_PAGE =
   'https://sf.gov/request-rent-reduction-decreased-housing-services';
 const HOUSING_SERVICES_PAGE = 'https://sf.gov/information/housing-services';
@@ -64,10 +55,26 @@ const rule10_10 = (id: string, sub: string, quote: string): LegalSource => ({
 });
 
 const sources: LegalSource[] = [
+  {
+    id: 'sf-admin-37.8-services',
+    title: 'S.F. Administrative Code § 37.8 (Tenant arbitration)',
+    citation: 'S.F. Admin. Code § 37.8(b)(2)(A)',
+    url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16194',
+    jurisdiction: 'SF',
+    checkedOn: CHECKED_ON,
+    verifiedBy: 'ai-only',
+    quote:
+      'may request arbitration hearings where a landlord has substantially decreased services without a corresponding reduction in rent',
+  },
+  ordinance(
+    'sf-admin-37.2r-seismic',
+    '37.2(r)',
+    'For such temporary severance of one or more of the specified housing services due to mandatory seismic work required by Building Code Chapter 34B, tenants will not be entitled to a reduction in rent',
+  ),
   rule10_10(
     'sf-rules-10.10a',
     '(a)',
-    'A tenant may petition for a reduction of base rent where a landlord, without a corresponding reduction in rent, has (1) substantially decreased housing services, including any service added after commencement of the tenancy and for which additional consideration was paid when it was provided',
+    'substantially decreased housing services, including any service added after commencement of the tenancy and for which additional consideration was paid when it was provided',
   ),
   rule10_10(
     'sf-rules-10.10a-expected',
@@ -155,7 +162,7 @@ const decreasedHousingServices: TenantIssue = {
   shortDescription:
     'If a service that came with your rent is removed or reduced, you may be able to ask the Rent Board for a rent reduction.',
   summary:
-    'Under San Francisco’s Rent Ordinance, “housing services” include parking, laundry facilities, heat, elevator service, repairs, furnishings and other services connected with your unit. Parking, garages, storage spaces and laundry rooms supplied with your unit cannot be taken away without just cause, and any substantial reduction or removal of a housing service must be offset by a corresponding reduction in rent. If your landlord reduces or removes a service without lowering your rent, tenants in rent-controlled units can petition the Rent Board for a rent reduction. Filing is free. The Rent Board cannot force your landlord to restore the service; it can only order a rent reduction, and reductions are generally limited to the year before you file. Whether you qualify depends on your unit and the facts, so this tool does not assume you do.',
+    'Under San Francisco’s Rent Ordinance, “housing services” include parking, laundry facilities, heat, elevator service, repairs, furnishings and other services connected with your unit. The Ordinance generally requires a corresponding rent reduction for a substantial service loss. Special rules apply to temporary losses during mandatory seismic work. If your landlord reduces or removes a service without lowering your rent, tenants in rent-controlled units can petition the Rent Board for a rent reduction. Filing is free. The Rent Board cannot force your landlord to restore the service; it can only order a rent reduction, and reductions are generally limited to the year before you file. Whether you qualify depends on your unit and the facts, so this tool does not assume you do.',
   keywords: [
     'housing services',
     'decreased services',
@@ -177,9 +184,10 @@ const decreasedHousingServices: TenantIssue = {
     'Your landlord substantially reduced or removed the service without reducing your rent.',
   ],
   exceptions: [
-    'The petition is not available for most tenants in units built after June 13, 1979, or in affordable housing units such as Section 8.',
+    'Most newer units and many government-regulated units are excluded from this petition. Coverage depends on the unit and program; ask the Rent Board rather than assuming all affordable housing is excluded.',
     'Rent reductions are limited to the one year before the petition is filed, unless there are extraordinary circumstances or the landlord had long-term notice of the problem.',
-    'A service added after your tenancy began counts only if you paid extra for it.',
+    'Services added later without extra payment need individual review, including whether they were promised or reasonably expected.',
+    'Temporary severance for mandatory seismic work may instead require compensation or a substitute service under Chapter 65A; ask a counselor to review it.',
     'The Rent Board can order a rent reduction but cannot require the landlord to restore the service.',
   ],
   sources,
@@ -220,7 +228,7 @@ const decreasedHousingServices: TenantIssue = {
       id: 'rentControlled',
       label: 'Is your unit covered by San Francisco rent control?',
       helpText:
-        'The petition is not available for most units built after June 13, 1979, or affordable housing such as Section 8. If you are not sure, a tenant counselor or the Rent Board can help you check.',
+        'The petition is not available for most units built after June 13, 1979, or some government-regulated housing. Coverage has exceptions; if you are not sure, a tenant counselor or the Rent Board can help you check.',
       type: 'select',
       options: [
         { label: 'Yes', value: 'yes' },
@@ -259,6 +267,15 @@ const decreasedHousingServices: TenantIssue = {
       affectsEligibility: true,
     },
     {
+      id: 'substantialLoss',
+      label: 'Was the loss substantial?',
+      helpText:
+        'Describe the duration and practical effect. The Rent Board decides whether a decrease is substantial.',
+      type: 'boolean',
+      allowUnsure: true,
+      affectsEligibility: true,
+    },
+    {
       id: 'rentReduced',
       label: 'Did your landlord lower your rent to make up for the loss?',
       type: 'boolean',
@@ -279,6 +296,14 @@ const decreasedHousingServices: TenantIssue = {
   eligibilityRules: [
     {
       conditions: [
+        { questionId: 'substantialLoss', operator: 'eq', value: false },
+      ],
+      outcome: 'uncertain',
+      explanation:
+        'A decrease must be substantial under Rule 10.10. A counselor can help assess the duration and effect of the loss.',
+    },
+    {
+      conditions: [
         { questionId: 'rentControlled', operator: 'eq', value: 'no' },
       ],
       outcome: 'exception',
@@ -287,23 +312,24 @@ const decreasedHousingServices: TenantIssue = {
     },
     {
       conditions: [{ questionId: 'rentReduced', operator: 'eq', value: true }],
-      outcome: 'exception',
+      outcome: 'uncertain',
       explanation:
-        'Your landlord already reduced your rent for the loss. A petition covers decreases made without a corresponding rent reduction.',
+        'Your landlord reduced your rent. Ask a counselor whether the amount corresponds to the lost service before deciding whether to petition.',
     },
     {
       conditions: [
         { questionId: 'includedAtStart', operator: 'eq', value: 'no' },
       ],
-      outcome: 'exception',
+      outcome: 'uncertain',
       explanation:
-        'Under Rent Board Rule 10.10, a service added after your tenancy began counts only if you paid extra for it. A tenant counselor can help if you think the service was promised earlier.',
+        'Rule 10.10 expressly includes later-added services for which additional consideration was paid. A counselor should review whether an unpaid later service was otherwise promised or reasonably expected.',
     },
     {
       conditions: [
         { questionId: 'rentControlled', operator: 'eq', value: 'yes' },
         { questionId: 'includedAtStart', operator: 'neq', value: 'no' },
         { questionId: 'rentReduced', operator: 'eq', value: false },
+        { questionId: 'substantialLoss', operator: 'eq', value: true },
       ],
       outcome: 'possible',
       explanation:
@@ -320,7 +346,7 @@ const decreasedHousingServices: TenantIssue = {
     {
       title: 'Tell your landlord in writing',
       description:
-        'Send the letter below asking your landlord to restore the service or reduce your rent, and keep a copy. Notice is not required before you file a petition, but proof that your landlord knew about the problem can matter: rent reductions normally go back only one year before filing, and long-term notice to the landlord is one of the exceptions.',
+        'Send the letter below asking your landlord to restore the service or reduce your rent, and keep a copy. Rule 10.10 does not state a separate requirement that you personally notify the landlord before filing. Actual notice can come from you or another reliable source, and constructive notice may also matter. Keep proof of notice: rent reductions normally go back only one year before filing, and long-term notice to the landlord is one of the exceptions.',
       sourceIds: [
         'sf-admin-37.2r-offset',
         'sf-rules-10.10c',
@@ -335,6 +361,7 @@ const decreasedHousingServices: TenantIssue = {
       sourceIds: [
         'sf-rules-10.10a',
         'sf-rules-10.10b',
+        'sf-admin-37.8-services',
         'sf-admin-37.2r-petition',
         'sf-decrease-petition-overview',
         'sf-tenant-petitions-fee',
@@ -342,6 +369,8 @@ const decreasedHousingServices: TenantIssue = {
       when: [
         { questionId: 'rentControlled', operator: 'eq', value: 'yes' },
         { questionId: 'rentReduced', operator: 'eq', value: false },
+        { questionId: 'includedAtStart', operator: 'neq', value: 'no' },
+        { questionId: 'substantialLoss', operator: 'eq', value: true },
       ],
     },
     {
@@ -350,6 +379,12 @@ const decreasedHousingServices: TenantIssue = {
         'Rent reductions are generally limited to the one year before you file, unless your landlord had long-term notice of the problem or there are extraordinary circumstances.',
       sourceIds: ['sf-rules-10.10c', 'sf-decrease-petition-one-year'],
       when: [{ questionId: 'rentControlled', operator: 'eq', value: 'yes' }],
+    },
+    {
+      title: 'Check special situations with a counselor',
+      description:
+        'Temporary service losses for mandatory seismic work have a different compensation or substitute-service process. Ask the Rent Board to review the work and your coverage.',
+      sourceIds: ['sf-admin-37.2r-seismic', 'sf-decrease-petition-coverage'],
     },
     {
       title: 'Know what the Rent Board can do',
@@ -373,13 +408,13 @@ const decreasedHousingServices: TenantIssue = {
     '',
     'Dear {{landlordName}},',
     '',
-    'I am writing about a housing service at {{unitAddress}} that was part of my tenancy and has been removed or reduced: {{serviceDescription}}. This change began on or about {{lossDate}}, and my rent has not been reduced.',
+    'I am writing about a housing service at {{unitAddress}} that I understand was part of my tenancy and has been removed or reduced: {{serviceDescription}}. This change began on or about {{lossDate}}. I would like to discuss whether any rent adjustment appropriately reflects this change.',
     '',
     'Please restore this service. If you do not intend to restore it, please let me know in writing what corresponding reduction in rent you propose.',
     '',
-    'San Francisco Administrative Code section 37.2(r) provides that any severance, substantial reduction, or removal of a housing service shall be offset by a corresponding reduction in rent, and that a tenant may petition the Rent Board to determine the amount. I would prefer to resolve this directly with you.',
+    'San Francisco Administrative Code section 37.2(r) generally provides for a corresponding rent reduction when a housing service is substantially reduced or removed, subject to coverage and special rules such as temporary severance for mandatory seismic work. I would prefer to resolve this directly with you.',
     '',
-    'I would appreciate a response within 14 days of this letter.',
+    'I would appreciate a response within 14 days of this letter. This is a requested response date, not a statutory deadline.',
     '',
     'Sincerely,',
     '{{tenantName}}',
