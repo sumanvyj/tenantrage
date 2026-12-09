@@ -9,9 +9,9 @@ const entryWithoutNotice: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My landlord comes in without notice',
   shortDescription:
-    'Your landlord enters without reasonable notice or a permitted purpose.',
+    'Your landlord may only enter your home for specific legal reasons and usually must give you reasonable written notice first.',
   summary:
-    'Civil Code § 1954 permits entry only for specified purposes, such as emergencies, necessary or agreed repairs and services, certain showings, abandonment or surrender, a court order, and specified statutory inspections. Usually the landlord must give reasonable written notice stating the date, approximate time and purpose, and enter during normal business hours. Twenty-four hours is presumed reasonable absent contrary evidence; it is not an absolute minimum in every case. Entry cannot be abused or used to harass you.',
+    'Write down every entry and ask your landlord for proper written notice—but talk to a tenant counselor before refusing entry. Under Civil Code § 1954, your landlord may enter your home only for specific reasons: emergencies, necessary or agreed repairs or services, certain showings, after you abandon or give up the unit, a court order, or specific inspections allowed by law. In most cases, your landlord must give you reasonable written notice with the date, approximate time, and reason, and may enter only during normal business hours. Twenty-four hours’ notice is presumed reasonable unless evidence shows otherwise, though it is not a strict minimum in every case. Your landlord may not abuse the right to enter or use it to harass you.',
   keywords: [
     'privacy',
     'entry',
@@ -28,14 +28,14 @@ const entryWithoutNotice: TenantIssue = {
   workflow: 'information',
   eligibility: [
     'You rent your home in California.',
-    'Your landlord or their agent came in without proper notice.',
+    'Your landlord, or someone acting for them, came into your home without proper notice or a permitted reason.',
   ],
   exceptions: [
-    'No notice is required for an emergency, after abandonment or surrender, or when you are present and consent at the time of entry.',
-    'For purchaser showings, oral notice is allowed if the required written sale notice was given within 120 days; 24 hours is presumed reasonable, and written evidence must be left inside after entry.',
-    'You may orally agree to entry for agreed repairs or services, including the date and approximate time within one week of the agreement.',
-    'Mailing at least six days before entry is presumed reasonable absent contrary evidence; it is not an absolute rule for all mailed notices.',
-    'Entry outside normal business hours requires consent at the time of entry, except for emergency or abandonment or surrender.',
+    'No notice is required in an emergency, after you abandon or move out and turn over (surrender) the unit, or when you are home and agree to let them in at the time.',
+    'If the landlord is showing the home to buyers, spoken notice (in person or by phone) is allowed if the landlord gave you written notice within 120 days before the spoken notice that the property is for sale. Twenty-four hours is presumed reasonable, and the landlord or agent must leave written proof of the visit inside your unit at the time of entry.',
+    'You and your landlord can agree out loud (orally) to an entry for agreed repairs or services, as long as you agree on the date and approximate time and the visit is within one week of your agreement.',
+    'If the landlord mails the notice, mailing it at least 6 days before the visit is presumed reasonable unless evidence shows otherwise; it is not an absolute rule for every mailed notice.',
+    'To enter outside normal business hours, your landlord needs your consent at the time of entry, except in an emergency or after you abandon or surrender the unit.',
   ],
   sources: [
     rechecked(
@@ -219,15 +219,15 @@ const entryWithoutNotice: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Write down each entry',
+      title: 'Keep a log of each entry',
       description:
-        'Note the date, time, who came in, the reason they gave and any notice you received.',
+        'Write down the date, time, who came in, the reason they gave, and what notice (if any) you got.',
       sourceIds: ['civ-entry-purpose'],
     },
     {
-      title: 'Ask for reasonable written notice',
+      title: 'Ask in writing for proper notice',
       description:
-        'Ask for notice stating the date, approximate time and permitted purpose of entry. Twenty-four hours is presumed reasonable absent contrary evidence; exceptions apply. Keep a copy of your request.',
+        'Send your landlord a short message asking for reasonable written notice with the date, approximate time, and legal reason before entering. Twenty-four hours is presumed reasonable unless evidence shows otherwise, though exceptions apply. Save a copy of your message.',
       sourceIds: [
         'sf-entry-notice',
         'civ-entry-written',
@@ -236,29 +236,29 @@ const entryWithoutNotice: TenantIssue = {
       ],
     },
     {
-      title: 'If it keeps happening, talk to a tenant counselor',
+      title: 'Talk to a tenant counselor before refusing entry',
       description:
-        'Get advice before you refuse entry. Unreasonably refusing a proper request could put your housing at risk.',
+        'Get advice before you refuse entry. Unreasonably refusing a lawful entry request could be a basis for eviction and put your housing at risk.',
       sourceIds: ['sf-entry-refusal'],
     },
   ],
   evidenceChecklist: [
-    'A log of each entry, with dates and times',
-    'Any entry notices you received',
-    'Messages with your landlord about entry',
+    'A log of every entry, with dates and times',
+    'Any entry notices your landlord gave you',
+    'Texts, emails, or letters with your landlord about entering your unit',
     'Photos or video of the entry, if you have them',
   ],
   escalationResources: [
     {
       title: 'San Francisco Rent Board counselors',
       description:
-        'Free counseling on Rent Ordinance topics at 415-252-4600, weekdays 9 am to 12 pm and 1 pm to 4 pm. They cannot give legal advice.',
+        'Free counseling on San Francisco Rent Ordinance topics at 415-252-4600, weekdays 9 am to 12 pm and 1 pm to 4 pm. They cannot give legal advice.',
       url: 'https://www.sf.gov/speak-rent-board-counselor',
     },
     {
       title: 'Housing Rights Committee of San Francisco',
       description:
-        'Tenant counseling at 415-703-8644. Check the page for current hours. They do not give legal advice.',
+        'Tenant counseling at 415-703-8644. Check their page for current hours. They do not give legal advice.',
       url: 'https://www.hrcsf.org/tenant-counseling-services',
     },
   ],
@@ -269,11 +269,11 @@ export const lockoutOrThreats: TenantIssue = {
   relatedIssueIds: ['eviction-notice', 'sf-landlord-harassment'],
   category: 'harassment',
   jurisdiction: 'SF',
-  title: 'My landlord locked me out, cut my utilities or is threatening me',
+  title: 'My landlord locked me out, cut my utilities, or is threatening me',
   shortDescription:
-    'Your landlord changed the locks, shut off utilities, removed your things or is threatening you.',
+    'Your landlord changed the locks, shut off your utilities, took your belongings, or is threatening you. Get legal help today.',
   summary:
-    'Get local legal help today. Civil Code § 789.3 prohibits willful utility interruptions and lockouts intended to terminate a residential tenancy, and also addresses removing doors, windows or belongings. San Francisco law also prohibits bad-faith threats of physical harm. A landlord must use the legal eviction process. A court may award damages for a violation; ask a lawyer about urgent relief and returning to your home.',
+    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, remove outside doors or windows, or take your belongings without your prior written consent in order to make you move out. San Francisco law also bans landlords from threatening you with physical harm in bad faith. A court may award damages (money to cover your losses) if your landlord breaks these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
   keywords: [
     'locked out',
     'lockout',
@@ -293,12 +293,12 @@ export const lockoutOrThreats: TenantIssue = {
   workflow: 'urgent',
   eligibility: [
     'You rent your home in San Francisco.',
-    'Your landlord locked you out, shut off utilities, removed your things or is threatening you.',
+    'Your landlord locked you out, shut off your utilities, removed your belongings, or is threatening you.',
   ],
   exceptions: [
-    'A sheriff can remove a tenant after a court judgment. If you have court papers or a sheriff notice, get legal help right away.',
-    'Ask a counselor or lawyer whether the San Francisco harassment rules cover your home.',
-    'Section 789.3 has specific intent requirements, a personal-property procedure exception, and exclusions for occupancies defined in § 1940(b); ask a lawyer how they apply.',
+    'A sheriff or other legal authority can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.',
+    'Ask a tenant counselor or lawyer whether San Francisco’s tenant harassment law covers your home.',
+    'Civil Code § 789.3 has specific rules about the landlord’s intent to end your tenancy, an exception for legal personal-property procedures, and exclusions for certain occupancies defined in Civil Code § 1940(b). Ask a lawyer how they apply to you.',
   ],
   sources: [
     rechecked(
@@ -460,9 +460,9 @@ export const lockoutOrThreats: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Get qualified help today',
+      title: 'Get legal help today',
       description:
-        'If you are in danger, call 911 first. Then call the Eviction Defense Collaborative at 415-659-9184. Tell them you are locked out, without utilities or being threatened.',
+        'If you are in immediate danger, call 911 first. Then call the Eviction Defense Collaborative at 415-659-9184 right away. Tell them you are locked out, without utilities, or being threatened.',
       sourceIds: [
         'oag-lockouts',
         'sf-evictions',
@@ -473,42 +473,42 @@ export const lockoutOrThreats: TenantIssue = {
       ],
     },
     {
-      title: 'Save proof if it is safe',
+      title: 'Save proof, only if it is safe',
       description:
-        'Take photos of the locks, shutoffs or damage. Keep every message and write down what happened and when.',
+        'If you can do so safely, take photos or video of changed locks, utility shutoffs, or damage. Save every text, email, or voicemail, and write down what happened and when.',
       sourceIds: ['sf-harassment'],
     },
     {
       title: 'Report it to the Rent Board',
       description:
-        'You can file a Report of Alleged Wrongful Eviction. This does not replace getting legal help today. A Rent Board report does not delay or prevent a court eviction.',
+        'You can file a Report of Alleged Wrongful Eviction with the SF Rent Board. Do this in addition to—not instead of—calling a lawyer today. Filing a Rent Board report does not stop or delay a court eviction.',
       sourceIds: ['sf-report', 'sf-report-no-delay'],
     },
   ],
   evidenceChecklist: [
-    'Lease, mail or bills showing you live there',
-    'Photos or video of changed locks, shutoffs or damage',
-    'Texts, emails, voicemails or notices from your landlord',
-    'Dates, times and names of witnesses',
-    'Any court papers or sheriff notices',
+    'Your lease, mail, or utility bills showing you live there',
+    'Photos or video of changed locks, utility shutoffs, or damage',
+    'Texts, emails, voicemails, or notices from your landlord',
+    'Dates, times, and names of any witnesses',
+    'Any court papers or sheriff’s notices you received',
   ],
   escalationResources: [
     {
       title: 'Eviction Defense Collaborative',
       description:
-        'Free legal help for San Francisco tenants facing eviction. Call 415-659-9184 or check the page for drop-in hours at 976 Mission Street.',
+        'Free legal help for San Francisco tenants facing eviction. Call 415-659-9184 or check their page for drop-in hours at 976 Mission Street.',
       url: 'https://evictiondefense.org/legal-assistance-services/',
     },
     {
       title: 'Housing Rights Committee of San Francisco',
       description:
-        'Tenant counseling at 415-703-8644. Check the page for current hours. They do not give legal advice.',
+        'Tenant counseling at 415-703-8644. Check their page for current hours. They do not give legal advice.',
       url: 'https://www.hrcsf.org/tenant-counseling-services',
     },
     {
       title: 'San Francisco Rent Board counselors',
       description:
-        'Free counseling on Rent Ordinance topics at 415-252-4600, weekdays 9 am to 12 pm and 1 pm to 4 pm. They cannot give legal advice.',
+        'Free counseling on San Francisco Rent Ordinance topics at 415-252-4600, weekdays 9 am to 12 pm and 1 pm to 4 pm. They cannot give legal advice.',
       url: 'https://www.sf.gov/speak-rent-board-counselor',
     },
   ],

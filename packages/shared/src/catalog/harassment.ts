@@ -9,9 +9,9 @@ const harassment: TenantIssue = {
   jurisdiction: 'SF',
   title: 'My landlord is harassing me (San Francisco)',
   shortDescription:
-    'San Francisco law bans landlords from harassing tenants in bad faith, including threats, abusing entry and cutting services.',
+    'San Francisco law bans landlords from harassing tenants in bad faith—including making threats, abusing entry rights, or cutting off services.',
   summary:
-    'San Francisco’s Rent Ordinance (Section 37.10B) lists things a landlord, or anyone working for them, may not do in bad faith. These include cutting off services, refusing required repairs, abusing the right to enter, threatening physical harm, and refusing lawful rent payments. You can report harassment to the Rent Board, and some kinds (cutting services or failing to repair) can support a petition for a rent reduction. A court may award damages for violations. A tenant counselor or lawyer can help you decide what to do.',
+    'Keep a dated log of what happens, and talk to a tenant counselor or lawyer about your options. Under San Francisco’s Rent Ordinance (S.F. Admin. Code § 37.10B), your landlord—and anyone working for them—may not harass you by doing certain listed acts in bad faith. These include cutting off required housing services, failing to make required repairs, abusing the right to enter your home, threatening physical harm, refusing to accept a lawful rent payment, or asking for private information like your citizenship status or Social Security number. You can report harassment to the SF Rent Board. If the harassment involves cut services or missed repairs, you may also be able to ask the Rent Board for a rent reduction. A court may award damages for violations.',
   keywords: [
     'harassment',
     'harass',
@@ -24,13 +24,13 @@ const harassment: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent in San Francisco.',
-    'Your landlord, or someone acting for them, did one of the things listed in Section 37.10B in bad faith.',
+    'You rent your home in San Francisco.',
+    'Your landlord, or someone working for them, did one of the acts listed in S.F. Admin. Code § 37.10B in bad faith.',
   ],
   exceptions: [
-    'Section 37.10B doesn’t stop a landlord from evicting a tenant through lawful legal means.',
-    'Rent Board rent reductions are limited to the service and repair items, (a)(1)–(3).',
-    'The AmLegal editor’s note identifies invalid provisions, including (a)(7) and (c)(6), and an unenforceable phrase in (a). Ask a lawyer about the enforceable bad-faith standard and remedies.',
+    'Section 37.10B does not stop a landlord from carrying out a lawful eviction through the proper legal process.',
+    'The Rent Board can only grant a rent reduction for the housing-service and repair violations in § 37.10B(a)(1)–(3), not for the other harassment items.',
+    'Some parts of Section 37.10B cannot be enforced. The published code’s editor’s note lists invalid parts, including (a)(7), (c)(6), and a phrase in (a). Ask a lawyer about the enforceable bad-faith standard and what remedies are available.',
   ],
   sources: [
     rechecked(
@@ -225,41 +225,41 @@ const harassment: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Keep a log',
+      title: 'Keep a dated log',
       description:
-        'Write down each incident with the date, time, what happened and who was there. Save texts, emails, voicemails, photos and video.',
+        'Write down every incident with the date, time, what happened, and who saw or heard it. Save all texts, emails, letters, voicemails, photos, and videos.',
       sourceIds: ['sf-harassment-intro'],
     },
     {
       title: 'Report it to the Rent Board',
       description:
-        'File a Report of Alleged Wrongful Eviction. For harassment covered by Section 37.10B, the Rent Board will ask the landlord for a written response within seven days. Filing a report does not delay or prevent a court eviction.',
+        'You can file a Report of Alleged Wrongful Eviction with the SF Rent Board. For covered harassment under Section 37.10B, the Rent Board will tell your landlord to send a written response within 7 days. Filing a report does not stop or delay a court eviction.',
       sourceIds: ['sf-report-harassment', 'sf-report-no-delay'],
     },
     {
       title: 'Ask about a rent reduction',
       description:
-        'If the harassment involves cutting services or failing to make repairs, you may be able to petition the Rent Board for a rent reduction.',
+        'If your landlord cut off required housing services or failed to make required repairs, you may be able to file a petition with the Rent Board to lower your rent.',
       sourceIds: ['sf-harassment-rent-board'],
     },
     {
       title: 'Talk to a tenant counselor or lawyer',
       description:
-        'They can help you decide whether to take further action. If you feel physically unsafe, call 911.',
+        'A counselor or lawyer can help you decide your next steps. If you feel physically unsafe, call 911 right away.',
       sourceIds: ['sf-harassment-threats'],
     },
   ],
   evidenceChecklist: [
     'A dated log of each incident',
-    'Texts, emails, letters and voicemails from the landlord or their agents',
-    'Photos or video',
-    'Names and contact details of witnesses',
+    'Texts, emails, letters, and voicemails from your landlord or people working for them',
+    'Photos or video showing what happened',
+    'Names and contact information of any witnesses',
   ],
   escalationResources: [
     {
       title: 'SF Rent Board: Report a wrongful eviction or harassment',
       description:
-        'File a Report of Alleged Wrongful Eviction, including reports of landlord harassment.',
+        'File a Report of Alleged Wrongful Eviction, which also covers reports of landlord harassment.',
       url: 'https://www.sf.gov/report-wrongful-eviction',
     },
     {
@@ -285,9 +285,9 @@ const buyout: TenantIssue = {
   jurisdiction: 'SF',
   title: 'My landlord is offering me money to move out (San Francisco)',
   shortDescription:
-    'You don’t have to accept a buyout. San Francisco landlords must give you a disclosure first, and you can cancel within 45 days.',
+    'You do not have to accept a buyout. In San Francisco, your landlord must give you a disclosure form before talks begin, and you generally have 45 days after signing to cancel.',
   summary:
-    'Before buyout negotiations, San Francisco landlords must give each tenant a Rent Board disclosure form. You may refuse negotiations or an agreement and consult a lawyer. Agreements must be written and cannot be signed sooner than 30 days after negotiations start. You generally have through the 45th day after all parties sign to rescind. The landlord must file an unrescinded agreement with the Rent Board during days 46–59 after all parties sign. Missing required terms or initials can affect validity and rescission rights. Get advice before signing or moving out.',
+    'You can say no to a buyout offer, and you should talk to a lawyer or tenant counselor before you sign anything or move out. Under S.F. Admin. Code § 37.9E, before buyout talks begin, your landlord must give each tenant in the unit a written disclosure form from the SF Rent Board. You have the right to refuse talks or any agreement, and you may consult a lawyer first. Any buyout agreement must be in writing and cannot be signed until at least 30 days after talks start. After everyone signs, you generally have up to and including 45 days to cancel (rescind) the agreement. If you do not cancel, your landlord must file the agreement with the Rent Board between days 46 and 59 after everyone signs. If required terms or tenant initials are missing, the agreement may not be valid and you may have extra rights to cancel.',
   keywords: [
     'buyout',
     'buy out',
@@ -299,12 +299,12 @@ const buyout: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent in San Francisco and your landlord wants to pay you to move out.',
+    'You rent your home in San Francisco and your landlord is offering to pay you to move out.',
   ],
   exceptions: [
-    'An agreement to settle a pending eviction (unlawful detainer) case is not a buyout agreement under this law.',
-    'Specified substitute-unit agreements under Planning Code § 317.2(d)(2)(D)(ii), subparagraph a., are also excluded.',
-    'The 45-day period is not an absolute limit for defective agreements: § 37.9E(f) permits rescission at any time for specified failures. Ask a lawyer before assuming your rights have expired.',
+    'An agreement to settle an active eviction lawsuit (called an unlawful detainer case) is not a buyout agreement under this law.',
+    'Certain agreements to move into a substitute unit under Planning Code § 317.2(d)(2)(D)(ii), subparagraph a., are also not covered by this law.',
+    'The 45-day deadline does not always end your right to cancel. Under S.F. Admin. Code § 37.9E(f), an agreement that misses required items is not effective and may be canceled at any time. Ask a lawyer before assuming your time has run out.',
   ],
   sources: [
     rechecked(
@@ -477,27 +477,27 @@ const buyout: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'You don’t have to negotiate',
+      title: 'Know that you can say no',
       description:
-        'You have the right to say no to buyout talks and to any buyout agreement.',
+        'You do not have to talk about a buyout, and you do not have to sign any buyout agreement.',
       sourceIds: ['sf-buyout-right-to-refuse'],
     },
     {
-      title: 'Ask for the disclosure form',
+      title: 'Ask for the Rent Board disclosure form',
       description:
-        'The landlord must give you a Rent Board disclosure form before starting buyout negotiations.',
+        'Before buyout talks start, your landlord must give each tenant in your unit a written disclosure form from the SF Rent Board.',
       sourceIds: ['sf-buyout-disclosure', 'sf-buyout-before-talks'],
     },
     {
-      title: 'Get advice before signing',
+      title: 'Talk to a lawyer or counselor before signing',
       description:
-        'You may consult a lawyer or tenant counselor first. Leaving a rent-controlled unit can be hard to undo.',
+        'You have the right to talk to a lawyer or tenant counselor first. Giving up a rent-controlled home is hard to undo.',
       sourceIds: ['sf-buyout-attorney'],
     },
     {
-      title: 'Check the agreement and filing',
+      title: 'Check the waiting period and filing rules',
       description:
-        'The agreement must be written and signed no sooner than 30 days after negotiations begin. The landlord must file an unrescinded agreement with the Rent Board on days 46–59 after all parties sign; rescinded agreements need not be filed. Ask the Rent Board about filing records.',
+        'Any buyout agreement must be in writing and cannot be signed sooner than 30 days after talks begin. If you do not cancel, your landlord must file the agreement with the Rent Board between days 46 and 59 after everyone signs. Canceled agreements do not need to be filed. You can ask the Rent Board about filing records.',
       sourceIds: [
         'sf-buyout-writing-wait',
         'sf-buyout-filing',
@@ -505,9 +505,9 @@ const buyout: TenantIssue = {
       ],
     },
     {
-      title: 'Act promptly if you want to cancel',
+      title: 'Act fast if you want to cancel',
       description:
-        'The ordinary rescission period runs through the 45th day after all parties sign. Hand deliver, email or mail a statement to the landlord within that period and keep proof. Ask a lawyer promptly about defective agreements and any additional rights.',
+        'You normally have up to and including 45 days after everyone signs to cancel (rescind). Hand-deliver, email, or mail a statement to your landlord saying you have canceled (rescinded) the buyout agreement, and keep proof. If you think the agreement is missing required terms or initials, ask a lawyer right away about your right to cancel.',
       sourceIds: [
         'sf-buyout-rescission-rule',
         'sf-buyout-rescission-method',
@@ -515,22 +515,22 @@ const buyout: TenantIssue = {
       ],
     },
     {
-      title: 'Report threats',
+      title: 'Report threats or pressure',
       description:
-        'Offers that come with threats or intimidation can be harassment. You can report them to the Rent Board.',
+        'If your landlord tries to force you out using buyout offers along with threats or intimidation, that can be unlawful harassment. You can report it to the Rent Board.',
       sourceIds: ['sf-harassment-buyout-threats'],
     },
   ],
   evidenceChecklist: [
-    'The disclosure form, if you got one, and the date you got it',
-    'Every written offer and message about the buyout',
-    'The date you signed any agreement',
+    'The Rent Board disclosure form, if your landlord gave you one, and the date you got it',
+    'Every written buyout offer and message about the buyout',
+    'The date any agreement was signed, and proof of any cancellation notice you sent',
   ],
   escalationResources: [
     {
       title: 'S.F. Admin. Code § 37.9E: Tenant buyout agreements',
       description:
-        'The buyout ordinance published by American Legal Publishing.',
+        'Read the full San Francisco buyout law on American Legal Publishing.',
       url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-49496',
     },
     {
@@ -542,7 +542,7 @@ const buyout: TenantIssue = {
     {
       title: 'SF Rent Board: Report a wrongful eviction or harassment',
       description:
-        'File a Report of Alleged Wrongful Eviction, including reports of landlord harassment.',
+        'File a Report of Alleged Wrongful Eviction, which also covers reports of landlord harassment.',
       url: 'https://www.sf.gov/report-wrongful-eviction',
     },
   ],
