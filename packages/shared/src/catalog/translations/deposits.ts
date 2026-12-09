@@ -112,7 +112,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Considere el Tribunal de Reclamos Menores',
           description:
-            'Si su propietario no responde, puede presentar un reclamo en el Tribunal de Reclamos Menores (Small Claims Court). Por lo general, las personas individuales pueden demandar allí por hasta $12,500. Si el tribunal determina que su propietario retuvo el depósito de mala fe, puede otorgar hasta el doble del depósito además de sus daños reales.',
+            'Si su propietario no responde, puede presentar un reclamo en el Tribunal de Reclamos Menores. Por lo general, las personas individuales pueden demandar allí por hasta $12,500. Si el tribunal determina que su propietario retuvo el depósito de mala fe, puede otorgar hasta el doble del depósito además de sus daños reales.',
         },
       ],
       evidenceChecklist: [
@@ -141,7 +141,7 @@ export const translations: IssueTranslations = {
         '',
         '{{forwardingAddress}}',
         '',
-        'Agradecería una respuesta dentro de los 14 días a partir de esta carta. Si no recibo respuesta, podría presentar un reclamo en el Tribunal de Reclamos Menores (Small Claims Court).',
+        'Agradecería una respuesta dentro de los 14 días a partir de esta carta. Si no recibo respuesta, podría presentar un reclamo en el Tribunal de Reclamos Menores.',
         '',
         'Atentamente,',
         '{{tenantName}}',
@@ -152,7 +152,7 @@ export const translations: IssueTranslations = {
       title: '房東扣留了我的押金',
       shortDescription: '您已搬走，但房東仍未退還押金，也沒有寄出扣款清單。',
       summary:
-        '如果您搬走已超過 21 天，您可以書面要求房東退還押金。根據加州法律，房東必須在您搬出後的 21 個日曆日內，以法定許可的方式退還剩餘押金，並提供扣款明細表（費用清單）。房東可在這 21 天內以預付郵資的一等郵件寄出支票，因此第 21 天之後才收到，單憑這一點並不能證明房東逾期。電子付款及多名租客的規定，也可能影響退款方式。扣款受到限制：房東可以扣除未付租金、超出正常損耗的損壞費用以及必要的清潔費，絕不能因正常損耗本身扣款。如果維修和清潔扣款合計超過 $125，房東通常必須隨明細表附上收據或其他證明文件及規定拍攝的照片。如果您簽署了合法的放棄聲明，或房東因維修或單據尚未完成而提供善意估價，最初需提供的文件可能會有所不同。如果寫信給房東後仍未取回押金，您可以向小額錢債法庭 (Small Claims Court) 提出申索。如果法庭裁定房東惡意扣留押金，除了實際損失外，法庭還可能判處最高兩倍押金的賠償。',
+        '如果您搬走已超過 21 天，您可以書面要求房東退還押金。根據加州法律，房東必須在您搬出後的 21 個日曆日內，以法定許可的方式退還剩餘押金，並提供扣款清單（費用明細表）。房東可在這 21 天內以預付郵資的一等郵件寄出支票，因此第 21 天之後才收到，單憑這一點並不能證明房東逾期。電子付款及多名租客的規定，也可能影響退款方式。扣款受到限制：房東可以扣除未付租金、超出正常損耗的損壞費用以及必要的清潔費，絕不能因正常損耗本身扣款。如果維修和清潔扣款合計超過 $125，房東通常必須隨費用明細表附上收據或其他證明文件及規定拍攝的照片。如果您簽署了合法的放棄聲明，或房東因維修或單據尚未完成而提供善意估價，最初需提供的文件可能會有所不同。如果寫信給房東後仍未取回押金，您可以向小額索償法庭 (Small Claims Court) 提出申索。如果法庭裁定房東惡意扣留押金，除了實際損失外，法庭還可能判處最高兩倍押金的賠償。',
       keywords: [
         '押金',
         '按金',
@@ -171,12 +171,12 @@ export const translations: IssueTranslations = {
       eligibility: [
         '您曾為在加州租住的住所支付押金。',
         '您已經搬走。',
-        '您搬走已超過 21 個日曆日，但仍未收到押金或扣款清單（扣款明細表）。',
+        '您搬走已超過 21 個日曆日，但仍未收到押金或扣款清單（費用明細表）。',
       ],
       exceptions: [
         '如果距離您搬走只有 21 個日曆日或更少，您的房東可能仍在法定期限內。',
         '房東可以扣除未付租金、超出正常損耗的損壞，以及為使住所恢復到您入住時清潔程度所需的清潔費，前提是必須逐項列出每筆費用。',
-        '如果維修與清潔扣款合計不超過 $125，或者您簽署了法律允許的放棄聲明，房東最初不必附上收據或照片。即使如此，您仍可在收到明細表後的 14 個日曆日內要求提供這些文件。如果房東因維修未完工或帳單尚未齊全而提供法律允許的善意估價，房東必須在完工或收到帳單後的 14 個日曆日內補發正式文件。',
+        '如果維修與清潔扣款合計不超過 $125，或者您簽署了法律允許的放棄聲明，房東最初不必附上收據或照片。即使如此，您仍可在收到費用明細表後的 14 個日曆日內要求提供這些文件。如果房東因維修未完工或帳單尚未齊全而提供法律允許的善意估價，房東必須在完工或收到帳單後的 14 個日曆日內補發正式文件。',
       ],
       questions: {
         tenantName: { label: '您的全名' },
@@ -212,7 +212,7 @@ export const translations: IssueTranslations = {
         '您表示已收到全額押金，因此沒有剩餘款項需要追討。',
         '您搬走還不到 21 天（含第 21 天），房東可能仍在法定期限內。',
         '您搬走已超過 21 天，但仍未收到押金或扣款清單。請詢問房東是否已寄出以及何時寄出——如果房東按時寄出，第 21 天後才收到本身並不能證明逾期。',
-        '已超過 21 天，房東扣留了您的部分押金，但沒有提供扣款清單（扣款明細表）。',
+        '已超過 21 天，房東扣留了您的部分押金，但沒有提供扣款清單（費用明細表）。',
         '您收到了扣款清單。請仔細核對每一項收費——房東不能就正常損耗向您扣款。',
       ],
       actionSteps: [
@@ -229,7 +229,7 @@ export const translations: IssueTranslations = {
         {
           title: '寄出書面要求',
           description:
-            '詢問房東是否已寄出退款和扣款清單以及寄出日期；如果收到郵件，請保留信封和郵戳。寄出下方的信件，要求退還剩餘押金或提供扣款明細表。請保留副本並記下寄出日期。信中提到的 14 天回覆時間只是禮貌請求，並非法律期限。',
+            '詢問房東是否已寄出退款和扣款清單以及寄出日期；如果收到郵件，請保留信封和郵戳。寄出下方的信件，要求退還剩餘押金或提供費用明細表。請保留副本並記下寄出日期。信中提到的 14 天回覆時間只是禮貌請求，並非法律期限。',
         },
         {
           title: '核對每一筆扣款',
@@ -242,9 +242,9 @@ export const translations: IssueTranslations = {
             '如果您在收到扣款清單後的 14 個日曆日內提出要求，房東必須寄出維修和清潔所需的證明副本，包括相關帳單、發票、收據，或房東自行施工的工作與時薪說明，以及規定拍攝的照片。房東必須在收到您的要求後 14 個日曆日內寄出。法律允許的善意估價另有後續補件期限。',
         },
         {
-          title: '考慮向小額錢債法庭申索',
+          title: '考慮向小額索償法庭申索',
           description:
-            '如果房東不作回應，您可以向小額錢債法庭 (Small Claims Court) 提出申索。個人在該法庭通常最高可追討 $12,500。如果法庭裁定房東惡意扣留押金，除了您的實際損失外，還可能判處最高兩倍押金的賠償。',
+            '如果房東不作回應，您可以向小額索償法庭提出申索。個人在該法庭通常最高可追討 $12,500。如果法庭裁定房東惡意扣留押金，除了您的實際損失外，還可能判處最高兩倍押金的賠償。',
         },
       ],
       evidenceChecklist: [
@@ -253,7 +253,7 @@ export const translations: IssueTranslations = {
         '您自己在入住和搬出時拍攝的住所照片或影片',
         '您搬出日期的證明（交還鑰匙記錄、訊息或搬家收據）',
         '您曾向房東提供新郵寄地址的證明',
-        '任何扣款清單（扣款明細表）、收據、部分退款，以及顯示寄出日期的信封或郵戳',
+        '任何扣款清單（費用明細表）、收據、部分退款，以及顯示寄出日期的信封或郵戳',
         '房東拍攝的照片：2025 年 7 月 1 日或之後開始的租約，須有入住照片；2025 年 4 月 1 日起，凡從押金扣除維修或清潔費，須有施工前後的照片（Civil Code § 1950.5(g), (h)(2)(D)）',
         '您寄給房東的每封信件或訊息的副本（含日期）',
       ],
@@ -267,13 +267,13 @@ export const translations: IssueTranslations = {
         '',
         '我已於 {{moveOutDate}} 搬出 {{unitAddress}} 並交還鑰匙。我當時支付了 {{depositAmount}} 的押金。',
         '',
-        '根據加州民法第 1950.5(h) 條（California Civil Code section 1950.5(h)），請就我的押金提供說明，包括任何扣款項目、任何剩餘款項，以及任何已寄出退款或扣款明細表的日期與方式。',
+        '根據加州民法第 1950.5(h) 條（California Civil Code section 1950.5(h)），請就我的押金提供說明，包括任何扣款項目、任何剩餘款項，以及任何已寄出退款或費用明細表的日期與方式。',
         '',
-        '請提供扣款明細表及任何規定的證明文件與照片，並請與我聯絡以確認退款方式。我目前的郵寄地址如下：',
+        '請提供費用明細表及任何規定的證明文件與照片，並請與我聯絡以確認退款方式。我目前的郵寄地址如下：',
         '',
         '{{forwardingAddress}}',
         '',
-        '懇請於本信發出後 14 天內回覆。如未收到您的回覆，我可能會向小額錢債法庭 (Small Claims Court) 提出申索。',
+        '懇請於本信發出後 14 天內回覆。如未收到您的回覆，我可能會向小額索償法庭提出申索。',
         '',
         '此致',
         '{{tenantName}}',
@@ -283,9 +283,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: 'Hindi ibinalik ng landlord ko ang deposito ko',
       shortDescription:
-        'Umalis na kayo sa tirahan, at hindi pa ibinabalik ng landlord ninyo ang inyong deposito o nagpadala ng listahan ng mga kaltas.',
+        'Umalis na kayo sa tirahan, at hindi pa ibinabalik ng landlord ninyo ang inyong deposito o nagpadala ng listahan ng mga bawas.',
       summary:
-        'Maaari kayong humiling nang nakasulat na ibalik ang inyong security deposit kung mahigit 21 araw na mula nang umalis kayo. Sa California, may 21 araw sa kalendaryo ang inyong landlord matapos kayong umalis upang magpadala ng detalyadong listahan ng mga singil (itemized statement) at ibalik ang natitirang deposito gamit ang pinapayagang paraan. Maaaring magpadala ang landlord ng tseke sa pamamagitan ng first-class mail na bayad na ang selyo sa loob ng 21 araw na iyon, kaya hindi agad patunay ng pagkahuli kung dumating ito pagkatapos ng ika-21 araw. Maaari ring makaapekto sa paraan ng pagbabalik ang mga tuntunin para sa elektronikong bayad at kapag marami ang nangungupahan. Limitado ang mga kaltas: maaaring magkaltas ang landlord para sa hindi nabayarang upa, pinsalang higit sa normal na pagkaluma at pagkasira (normal wear and tear), at kinakailangang paglilinis—hindi kailanman para sa normal na pagkaluma mismo. Kung ang kabuuang kaltas para sa pagkukumpuni at paglilinis ay lampas sa $125, karaniwang dapat isama ng landlord ang mga resibo o ibang dokumento at ang mga kinakailangang litrato kasama ng listahan. Ang isang balidong waiver, o ang tapat na pagtataya (good-faith estimate) habang hindi pa tapos ang trabaho o wala pa ang mga dokumento, ay maaaring makaapekto sa kailangang ipadala sa simula. Kung hindi pa rin ninyo makuha ang inyong deposito matapos sumulat sa landlord, maaari kayong magsampa ng habol sa Small Claims Court (Hukuman para sa Maliliit na Habol). Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may masamang intensiyon (bad faith), maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
+        'Maaari kayong humiling nang nakasulat na ibalik ang inyong deposito (security deposit) kung mahigit 21 araw na mula nang umalis kayo. Sa California, may 21 araw sa kalendaryo ang inyong landlord matapos kayong umalis upang magpadala ng detalyadong listahan ng mga singil (itemized statement) at ibalik ang natitirang deposito gamit ang pinapayagang paraan. Maaaring magpadala ang landlord ng tseke sa pamamagitan ng first-class mail na bayad na ang selyo sa loob ng 21 araw na iyon, kaya hindi agad patunay ng pagkahuli kung dumating ito pagkatapos ng ika-21 araw. Maaari ring makaapekto sa paraan ng pagbabalik ang mga tuntunin para sa elektronikong bayad at kapag maraming tenant. Limitado ang mga bawas: maaaring magbawas ang landlord para sa hindi nabayarang upa, pinsalang higit sa normal na pagkasira o pagkaluma (normal wear and tear), at kinakailangang paglilinis—hindi kailanman para sa normal na pagkasira o pagkaluma mismo. Kung ang kabuuang bawas para sa pagkukumpuni at paglilinis ay lampas sa $125, karaniwang dapat isama ng landlord ang mga resibo o ibang dokumento at ang mga kinakailangang litrato kasama ng listahan. Ang isang balidong waiver, o ang tapat na pagtataya (good-faith estimate) habang hindi pa tapos ang trabaho o wala pa ang mga dokumento, ay maaaring makaapekto sa kailangang ipadala sa simula. Kung hindi pa rin ninyo makuha ang inyong deposito matapos sumulat sa landlord, maaari kayong magsampa ng habol sa Small Claims Court. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
       keywords: [
         'deposito',
         'security deposit',
@@ -301,13 +301,13 @@ export const translations: IssueTranslations = {
         'small claims',
       ],
       eligibility: [
-        'Nagbayad kayo ng security deposit para sa isang bahay na inupahan ninyo sa California.',
+        'Nagbayad kayo ng deposito para sa isang bahay na inupahan ninyo sa California.',
         'Umalis na kayo sa inuupahan.',
-        'Mahigit 21 araw sa kalendaryo na ang lumipas mula nang umalis kayo, at hindi pa kayo nakatanggap ng deposito o ng listahan ng mga singil (itemized statement).',
+        'Mahigit 21 araw sa kalendaryo na ang lumipas mula nang umalis kayo, at hindi pa kayo nakatanggap ng deposito o ng detalyadong listahan ng mga singil.',
       ],
       exceptions: [
         'Kung 21 araw sa kalendaryo o mas kaunti pa lang ang lumipas mula nang umalis kayo, maaaring nasa loob pa ng palugit ang inyong landlord.',
-        'Maaaring magkaltas ang inyong landlord para sa hindi nabayarang upa, pinsalang higit sa normal na pagkaluma at pagkasira, at paglilinis na kailangan para maging kasinglinis ng tirahan noong lumipat kayo, basta nakalista ang bawat singil.',
+        'Maaaring magbawas ang inyong landlord para sa hindi nabayarang upa, pinsalang higit sa normal na pagkasira o pagkaluma, at paglilinis na kailangan para maging kasinglinis ng tirahan noong lumipat kayo, basta nakalista ang bawat singil.',
         'Hindi kailangang magpadala ng resibo o litrato sa simula ang landlord kung ang kabuuang singil sa pagkukumpuni at paglilinis ay $125 o mas mababa, o kung pumirma kayo sa isang pinapayagang waiver. Gayunman, maaari pa rin ninyong hingin ang mga dokumentong iyon sa loob ng 14 araw sa kalendaryo matapos matanggap ang listahan. Kung nagpadala ang landlord ng pinapayagang tapat na pagtataya (good-faith estimate) dahil hindi pa tapos ang pagkukumpuni o wala pa ang mga bill, kailangan nilang magpadala ng pinal na dokumento sa loob ng 14 araw sa kalendaryo matapos matapos ang trabaho o makuha ang mga bill.',
       ],
       questions: {
@@ -321,7 +321,7 @@ export const translations: IssueTranslations = {
             'Nagbibilang ang batas mula sa araw na umalis kayo sa tirahan, hindi sa petsa ng pagtatapos ng kontrata. Kung magkaibang araw kayo umalis at nagbalik ng susi, magtanong sa isang tenant counselor kung aling petsa ang susundin.',
         },
         depositAmount: {
-          label: 'Halaga ng security deposit',
+          label: 'Halaga ng deposito',
           helpText:
             'Ang kabuuang deposito na binayaran ninyo nang lumipat kayo, sa dolyar.',
         },
@@ -351,14 +351,14 @@ export const translations: IssueTranslations = {
         'Sinabi ninyong naibalik na ang buong deposito ninyo, kaya wala nang natitirang hihilingin.',
         '21 araw o mas kaunti pa lang mula nang umalis kayo, kaya maaaring nasa loob pa ng legal na palugit ang inyong landlord.',
         'Mahigit 21 araw na mula nang umalis kayo at wala pa kayong natatanggap na deposito o listahan ng mga singil. Tanungin ang inyong landlord kung kailan at kung naipadala na nila ito—kung naipadala nila ito nang nasa oras sa koreo, hindi agad patunay ng pagkahuli ang pagdating nito pagkatapos ng ika-21 araw.',
-        'Mahigit 21 araw na ang lumipas, at may itinirang bahagi ng deposito ang inyong landlord nang hindi nagpapadala ng listahan ng mga singil (itemized statement).',
-        'Nakatanggap kayo ng listahan ng mga singil. Suriing mabuti ang bawat isa—hindi kayo maaaring singilin ng landlord para sa normal na pagkaluma at pagkasira.',
+        'Mahigit 21 araw na ang lumipas, at may itinirang bahagi ng deposito ang inyong landlord nang hindi nagpapadala ng detalyadong listahan ng mga singil.',
+        'Nakatanggap kayo ng listahan ng mga singil. Suriing mabuti ang bawat isa—hindi kayo maaaring singilin ng landlord para sa normal na pagkasira o pagkaluma.',
       ],
       actionSteps: [
         {
           title: 'Ipunin ang inyong mga dokumento',
           description:
-            'Kolektahin ang inyong kontrata ng pag-upa (lease), patunay na nagbayad kayo ng deposito, mga litrato noong lumipat at umalis kayo, at anumang mensahe sa landlord tungkol sa pag-alis. Maaari ninyong patunayan ang deposito gamit ang kontrata, resibo, tsekeng na-encash, o iba pang mapagkakatiwalaang patunay.',
+            'Kolektahin ang inyong kontrata ng upa (lease), patunay na nagbayad kayo ng deposito, mga litrato noong lumipat at umalis kayo, at anumang mensahe sa landlord tungkol sa pag-alis. Maaari ninyong patunayan ang deposito gamit ang kontrata, resibo, tsekeng na-encash, o iba pang mapagkakatiwalaang patunay.',
         },
         {
           title: 'Hintayin ang 21-araw na palugit',
@@ -368,12 +368,12 @@ export const translations: IssueTranslations = {
         {
           title: 'Magpadala ng nakasulat na kahilingan',
           description:
-            'Tanungin ang inyong landlord kung naipadala na nila ang refund at listahan ng mga singil at kung kailan, at itago ang sobre at postmark kung dumating ito. Ipadala ang sulat sa ibaba upang hingin ang natitirang deposito o ang itemized statement. Magtabi ng kopya at isulat ang petsa ng pagpapadala. Ang 14 araw na hinihiling na sagot sa sulat ay magalang na pakiusap lamang, hindi legal na palugit.',
+            'Tanungin ang inyong landlord kung naipadala na nila ang refund at listahan ng mga singil at kung kailan, at itago ang sobre at postmark kung dumating ito. Ipadala ang sulat sa ibaba upang hingin ang natitirang deposito o ang detalyadong listahan. Magtabi ng kopya at isulat ang petsa ng pagpapadala. Ang 14 araw na hinihiling na sagot sa sulat ay magalang na pakiusap lamang, hindi legal na palugit.',
         },
         {
           title: 'Suriin ang bawat singil',
           description:
-            'Ikumpara ang bawat singil sa listahan sa mga litrato ninyo noong lumipat at umalis kayo. Hindi kayo maaaring singilin ng landlord para sa normal na pagkaluma at pagkasira o para sa pinsalang naroon na bago kayo lumipat.',
+            'Ikumpara ang bawat singil sa listahan sa mga litrato ninyo noong lumipat at umalis kayo. Hindi kayo maaaring singilin ng landlord para sa normal na pagkasira o pagkaluma o para sa pinsalang naroon na bago kayo lumipat.',
         },
         {
           title: 'Humingi ng mga resibo at litrato',
@@ -383,32 +383,32 @@ export const translations: IssueTranslations = {
         {
           title: 'Pag-isipan ang Small Claims Court',
           description:
-            'Kung hindi sumagot ang inyong landlord, maaari kayong magsampa ng habol sa Small Claims Court (Hukuman para sa Maliliit na Habol). Karaniwang maaaring maghabol ang isang indibidwal nang hanggang $12,500 doon. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may masamang intensiyon (bad faith), maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
+            'Kung hindi sumagot ang inyong landlord, maaari kayong magsampa ng habol sa Small Claims Court. Karaniwang maaaring maghabol ang isang indibidwal nang hanggang $12,500 doon. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
         },
       ],
       evidenceChecklist: [
-        'Ang inyong kontrata ng pag-upa (lease o rental agreement)',
+        'Ang inyong kontrata ng upa (lease) o rental agreement',
         'Patunay ng depositong binayaran ninyo (tsekeng na-encash, resibo, rekord sa bangko, o bahagi ng kontrata)',
         'Sarili ninyong mga litrato o video ng bahay noong lumipat at umalis kayo',
         'Patunay ng araw na umalis kayo (pagbabalik ng susi, mga mensahe, o resibo ng paglipat)',
         'Patunay na ibinigay ninyo sa landlord ang bago ninyong mailing address',
-        'Anumang listahan ng mga singil (itemized statement), resibo, bahagyang refund, at mga sobre o postmark na nagpapakita kung kailan ito ipinadala',
-        'Mga litrato mula sa landlord: para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, mga litrato noong paglipat; simula Abril 1, 2025, mga litrato bago at pagkatapos ng anumang pagkukumpuni o paglilinis na ikinaltas sa deposito (Civil Code § 1950.5(g), (h)(2)(D))',
+        'Anumang detalyadong listahan ng mga singil, resibo, bahagyang refund, at mga sobre o postmark na nagpapakita kung kailan ito ipinadala',
+        'Mga litrato mula sa landlord: para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, mga litrato noong paglipat; simula Abril 1, 2025, mga litrato bago at pagkatapos ng anumang pagkukumpuni o paglilinis na ibinawas sa deposito (Civil Code § 1950.5(g), (h)(2)(D))',
         'Mga kopya ng bawat sulat o mensaheng ipinadala ninyo sa landlord, kasama ang mga petsa',
       ],
       letterTemplate: [
         '{{today}}',
         '',
         'Para kay: {{landlordName}}',
-        'Paksa: Security deposit para sa {{unitAddress}}',
+        'Paksa: Deposito para sa {{unitAddress}}',
         '',
         'Mahal na {{landlordName}},',
         '',
-        'Umalis po ako sa {{unitAddress}} at ibinalik ang mga susi noong {{moveOutDate}}. Nagbayad po ako ng security deposit na {{depositAmount}}.',
+        'Umalis po ako sa {{unitAddress}} at ibinalik ang mga susi noong {{moveOutDate}}. Nagbayad po ako ng deposito na {{depositAmount}}.',
         '',
-        'Sa ilalim ng California Civil Code section 1950.5(h), pakipadala po ang update tungkol sa aking security deposit. Pakisama po ang anumang kaltas, anumang natitirang balanse, at ang petsa at paraan ng anumang refund o itemized statement na naipadala na ninyo.',
+        'Sa ilalim ng California Civil Code section 1950.5(h), pakipadala po ang update tungkol sa aking deposito. Pakisama po ang anumang bawas, anumang natitirang balanse, at ang petsa at paraan ng anumang refund o detalyadong listahan na naipadala na ninyo.',
         '',
-        'Pakipadala rin po ang itemized statement kasama ang anumang kinakailangang sumusuportang dokumento at mga litrato. Makipag-ugnayan din po sana kayo sa akin upang kumpirmahin kung paano ninyo ipapadala ang refund. Ang kasalukuyan kong mailing address ay:',
+        'Pakipadala rin po ang detalyadong listahan kasama ang anumang kinakailangang sumusuportang dokumento at mga litrato. Makipag-ugnayan din po sana kayo sa akin upang kumpirmahin kung paano ninyo ipapadala ang refund. Ang kasalukuyan kong mailing address ay:',
         '',
         '{{forwardingAddress}}',
         '',
@@ -424,7 +424,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Quý vị đã dọn ra nhưng chủ nhà vẫn chưa hoàn lại tiền đặt cọc hay gửi bảng kê các khoản khấu trừ.',
       summary:
-        'Quý vị có thể viết thư yêu cầu hoàn lại tiền đặt cọc nếu đã quá 21 ngày kể từ khi dọn ra. Tại California, trong vòng 21 ngày theo lịch sau khi quý vị dọn ra, chủ nhà phải gửi bảng kê chi tiết các khoản khấu trừ (itemized statement) và hoàn trả số tiền cọc còn lại theo phương thức được phép. Chủ nhà có thể gửi séc bằng thư hạng nhất đã trả trước bưu phí trong thời hạn 21 ngày đó, nên việc nhận được sau ngày thứ 21 tự nó không chứng minh là trễ hạn. Các quy định về thanh toán điện tử và trường hợp nhiều người thuê nhà cũng có thể ảnh hưởng đến cách hoàn tiền. Các khoản khấu trừ bị giới hạn: chủ nhà có thể trừ tiền thuê nhà còn thiếu, hư hại vượt quá mức hao mòn tự nhiên và chi phí dọn dẹp cần thiết—không bao giờ được trừ hao mòn tự nhiên. Nếu tổng chi phí sửa chữa và dọn dẹp vượt quá $125, thông thường chủ nhà phải gửi kèm biên lai hoặc chứng từ khác và các ảnh chụp theo quy định cùng với bảng kê. Giấy từ bỏ quyền hợp lệ, hoặc bảng ước tính thiện chí khi công việc hay chứng từ chưa hoàn tất, có thể ảnh hưởng đến giấy tờ phải gửi lúc đầu. Nếu sau khi viết thư cho chủ nhà mà vẫn chưa nhận được tiền đặt cọc, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ (Small Claims Court). Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách ác ý (bad faith), tòa có thể buộc bồi thường tối đa gấp đôi số tiền đặt cọc ngoài thiệt hại thực tế.',
+        'Quý vị có thể viết thư yêu cầu hoàn lại tiền đặt cọc nếu đã quá 21 ngày kể từ khi dọn ra. Tại California, trong vòng 21 ngày theo lịch sau khi quý vị dọn ra, chủ nhà phải gửi bảng kê chi tiết các khoản khấu trừ (itemized statement) và hoàn trả số tiền đặt cọc còn lại theo phương thức được phép. Chủ nhà có thể gửi séc bằng thư hạng nhất đã trả trước bưu phí trong thời hạn 21 ngày đó, nên việc nhận được sau ngày thứ 21 tự nó không chứng minh là trễ hạn. Các quy định về thanh toán điện tử và trường hợp nhiều người thuê nhà cũng có thể ảnh hưởng đến cách hoàn tiền. Các khoản khấu trừ bị giới hạn: chủ nhà có thể trừ tiền thuê nhà còn thiếu, hư hại vượt quá mức hao mòn tự nhiên và chi phí dọn dẹp cần thiết—không bao giờ được trừ hao mòn tự nhiên. Nếu tổng chi phí sửa chữa và dọn dẹp vượt quá $125, thông thường chủ nhà phải gửi kèm biên lai hoặc chứng từ khác và các ảnh chụp theo quy định cùng với bảng kê. Giấy từ bỏ quyền hợp lệ, hoặc bảng ước tính thiện chí khi công việc hay chứng từ chưa hoàn tất, có thể ảnh hưởng đến giấy tờ phải gửi lúc đầu. Nếu sau khi viết thư cho chủ nhà mà vẫn chưa nhận được tiền đặt cọc, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ (Small Claims Court). Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách thiếu thiện chí (bad faith), tòa có thể buộc bồi thường tối đa gấp đôi số tiền đặt cọc ngoài thiệt hại thực tế.',
       keywords: [
         'tiền đặt cọc',
         'tiền cọc',
@@ -442,7 +442,7 @@ export const translations: IssueTranslations = {
       eligibility: [
         'Quý vị đã đóng tiền đặt cọc cho một chỗ ở thuê tại California.',
         'Quý vị đã dọn ra.',
-        'Đã quá 21 ngày theo lịch kể từ khi quý vị dọn ra và quý vị chưa nhận được tiền đặt cọc hay bảng kê chi tiết các khoản khấu trừ (itemized statement).',
+        'Đã quá 21 ngày theo lịch kể từ khi quý vị dọn ra và quý vị chưa nhận được tiền đặt cọc hay bảng kê chi tiết các khoản khấu trừ.',
       ],
       exceptions: [
         'Nếu mới qua 21 ngày theo lịch hoặc ít hơn kể từ khi quý vị dọn ra, chủ nhà vẫn có thể đang trong thời hạn gửi trả.',
@@ -490,7 +490,7 @@ export const translations: IssueTranslations = {
         'Quý vị cho biết đã nhận lại toàn bộ tiền đặt cọc nên không còn khoản nào cần yêu cầu thêm.',
         'Mới qua 21 ngày hoặc ít hơn kể từ khi quý vị dọn ra, nên chủ nhà có thể vẫn đang trong thời hạn luật định.',
         'Đã quá 21 ngày kể từ khi quý vị dọn ra và quý vị chưa nhận được tiền đặt cọc hay bảng kê chi tiết. Hãy hỏi chủ nhà xem họ đã gửi chưa và gửi khi nào—nếu họ gửi qua bưu điện đúng hạn, việc thư đến sau ngày thứ 21 tự nó không chứng minh là họ trễ hạn.',
-        'Đã quá 21 ngày và chủ nhà giữ lại một phần tiền đặt cọc của quý vị mà không gửi bảng kê chi tiết các khoản khấu trừ (itemized statement).',
+        'Đã quá 21 ngày và chủ nhà giữ lại một phần tiền đặt cọc của quý vị mà không gửi bảng kê chi tiết các khoản khấu trừ.',
         'Quý vị đã nhận được bảng kê các khoản khấu trừ. Hãy kiểm tra kỹ từng khoản—chủ nhà không được tính phí hao mòn tự nhiên.',
       ],
       actionSteps: [
@@ -502,7 +502,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Chờ hết thời hạn 21 ngày',
           description:
-            'Chủ nhà có 21 ngày theo lịch sau khi quý vị dọn ra để gửi bảng kê các khoản khấu trừ và hoàn trả số tiền còn lại theo phương thức được phép. Nếu họ gửi séc qua thư hạng nhất đúng hạn, séc không nhất thiết phải đến tay quý vị vào ngày thứ 21. Nếu quý vị đã trả tiền thuê hoặc tiền cọc bằng hình thức điện tử, hãy cung cấp tài khoản ngân hàng bằng văn bản hoặc thỏa thuận bằng văn bản một cách hoàn tiền khác. Hãy cung cấp địa chỉ nhận thư hiện tại bằng văn bản; nếu không, thư từ sẽ được gửi đến địa chỉ cũ mà quý vị vừa dọn đi.',
+            'Chủ nhà có 21 ngày theo lịch sau khi quý vị dọn ra để gửi bảng kê các khoản khấu trừ và hoàn trả số tiền còn lại theo phương thức được phép. Nếu họ gửi séc qua thư hạng nhất đúng hạn, séc không nhất thiết phải đến tay quý vị vào ngày thứ 21. Nếu quý vị đã trả tiền thuê nhà hoặc tiền đặt cọc bằng hình thức điện tử, hãy cung cấp tài khoản ngân hàng bằng văn bản hoặc thỏa thuận bằng văn bản một cách hoàn tiền khác. Hãy cung cấp địa chỉ nhận thư hiện tại bằng văn bản; nếu không, thư từ sẽ được gửi đến địa chỉ cũ mà quý vị vừa dọn đi.',
         },
         {
           title: 'Gửi yêu cầu bằng văn bản',
@@ -522,7 +522,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Cân nhắc Tòa án Khiếu nại Nhỏ',
           description:
-            'Nếu chủ nhà không phản hồi, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ (Small Claims Court). Cá nhân thường có thể kiện đòi tối đa $12,500 tại đây. Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách ác ý (bad faith), tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế của quý vị.',
+            'Nếu chủ nhà không phản hồi, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ. Cá nhân thường có thể kiện đòi tối đa $12,500 tại đây. Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách thiếu thiện chí, tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế của quý vị.',
         },
       ],
       evidenceChecklist: [
@@ -531,8 +531,8 @@ export const translations: IssueTranslations = {
         'Ảnh hoặc video do quý vị tự chụp/quay căn nhà lúc dọn vào và dọn ra',
         'Bằng chứng ngày quý vị dọn ra (việc trả chìa khóa, tin nhắn hoặc biên lai chuyển nhà)',
         'Bằng chứng quý vị đã cung cấp địa chỉ nhận thư mới cho chủ nhà',
-        'Mọi bảng kê chi tiết (itemized statement), biên lai, khoản hoàn lại một phần và phong bì hoặc dấu bưu điện cho thấy ngày gửi',
-        'Ảnh chụp của chủ nhà: đối với các hợp đồng thuê bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, ảnh lúc dọn vào; từ ngày 1 tháng 4 năm 2025 trở đi, ảnh chụp trước và sau mọi việc sửa chữa hoặc dọn dẹp bị trừ vào tiền cọc (Civil Code § 1950.5(g), (h)(2)(D))',
+        'Mọi bảng kê chi tiết, biên lai, khoản hoàn lại một phần và phong bì hoặc dấu bưu điện cho thấy ngày gửi',
+        'Ảnh chụp của chủ nhà: đối với các hợp đồng thuê nhà bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, ảnh lúc dọn vào; từ ngày 1 tháng 4 năm 2025 trở đi, ảnh chụp trước và sau mọi việc sửa chữa hoặc dọn dẹp bị trừ vào tiền đặt cọc (Civil Code § 1950.5(g), (h)(2)(D))',
         'Bản sao mọi lá thư hoặc tin nhắn quý vị gửi cho chủ nhà, kèm theo ngày tháng',
       ],
       letterTemplate: [
@@ -551,7 +551,7 @@ export const translations: IssueTranslations = {
         '',
         '{{forwardingAddress}}',
         '',
-        'Tôi mong nhận được phản hồi trong vòng 14 ngày kể từ ngày ghi trên thư này. Nếu không nhận được hồi âm, tôi có thể nộp đơn khiếu nại tại Tòa án Khiếu nại Nhỏ (Small Claims Court).',
+        'Tôi mong nhận được phản hồi trong vòng 14 ngày kể từ ngày ghi trên thư này. Nếu không nhận được hồi âm, tôi có thể nộp đơn khiếu nại tại Tòa án Khiếu nại Nhỏ.',
         '',
         'Trân trọng,',
         '{{tenantName}}',
@@ -565,7 +565,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'En San Francisco, los propietarios deben pagar intereses anuales sobre los depósitos retenidos durante al menos un año.',
       summary:
-        'Usted puede pedirle a su propietario por escrito un estado de cuentas y el pago de cualquier interés pendiente sobre su depósito de seguridad. En San Francisco, los propietarios deben pagar interés simple (interés solo sobre el depósito mismo) por cualquier depósito de seguridad que hayan retenido durante al menos un año. Deben pagarlo cada año en la fecha anual de vencimiento —por lo general, el aniversario de cuando recibieron el depósito, para depósitos recibidos después del 1 de septiembre de 1983—, ya sea mediante un pago directo o como crédito aplicado a su renta. Esto cubre casi todas las viviendas de renta de la ciudad, incluso las que no tienen control de rentas. La excepción son las viviendas donde una agencia del gobierno ayuda a pagar o subsidia su renta. La Junta de Rentas de San Francisco (San Francisco Rent Board) fija la tasa de interés cada año a partir del 1 de marzo. Un propietario que solicite el reembolso autorizado de la tarifa de la Junta de Rentas puede descontar esa tarifa de su próximo pago de intereses. Una vez que su depósito se haya retenido durante al menos un año, cualquier interés acumulado sin pagar vence dentro de las dos semanas posteriores a su mudanza, aunque su propietario puede retener una parte para deducciones permitidas si el depósito solo no alcanza. Cualquier cláusula del contrato que renuncie a estos derechos es nula (no tiene validez). Las disputas sobre intereses del depósito generalmente van al Tribunal de Reclamos Menores (Small Claims Court), no a la Junta de Rentas.',
+        'Usted puede pedirle a su propietario por escrito un estado de cuentas y el pago de cualquier interés pendiente sobre su depósito de seguridad. En San Francisco, los propietarios deben pagar interés simple (interés solo sobre el depósito mismo) por cualquier depósito de seguridad que hayan retenido durante al menos un año. Deben pagarlo cada año en la fecha anual de vencimiento —por lo general, el aniversario de cuando recibieron el depósito, para depósitos recibidos después del 1 de septiembre de 1983—, ya sea mediante un pago directo o como crédito aplicado a su renta. Esto cubre casi todas las viviendas de renta de la ciudad, incluso las que no tienen control de rentas. La excepción son las viviendas donde una agencia del gobierno ayuda a pagar o subsidia su renta. La Junta de Rentas (Rent Board) fija la tasa de interés cada año a partir del 1 de marzo. Un propietario que solicite el reembolso autorizado de la tarifa de la Junta de Rentas puede descontar esa tarifa de su próximo pago de intereses. Una vez que su depósito se haya retenido durante al menos un año, cualquier interés acumulado sin pagar vence dentro de las dos semanas posteriores a su mudanza, aunque su propietario puede retener una parte para deducciones permitidas si el depósito solo no alcanza. Cualquier cláusula del contrato que renuncie a estos derechos es nula (no tiene validez). Las disputas sobre intereses del depósito generalmente van al Tribunal de Reclamos Menores (Small Claims Court), no a la Junta de Rentas.',
       keywords: [
         'intereses del depósito',
         'interés sobre el depósito',
@@ -585,9 +585,9 @@ export const translations: IssueTranslations = {
         'Su renta no recibe asistencia ni subsidio de una agencia del gobierno.',
       ],
       exceptions: [
-        'Las viviendas donde una agencia del gobierno ayuda a pagar o subsidia su renta (como la Sección 8 / Section 8) no están cubiertas.',
+        'Las viviendas donde una agencia del gobierno ayuda a pagar o subsidia su renta (como Section 8) no están cubiertas.',
         'No se deben intereses si su propietario ha retenido el depósito durante menos de un año.',
-        'Si su propietario solicita el reembolso anual autorizado de la tarifa de la Junta de Rentas (Rent Board), puede descontarlo de su próximo pago de intereses. Usted puede pedir un desglose que muestre tanto la tarifa como los intereses pendientes.',
+        'Si su propietario solicita el reembolso anual autorizado de la tarifa de la Junta de Rentas, puede descontarlo de su próximo pago de intereses. Usted puede pedir un desglose que muestre tanto la tarifa como los intereses pendientes.',
       ],
       questions: {
         tenantName: { label: 'Su nombre completo' },
@@ -612,7 +612,7 @@ export const translations: IssueTranslations = {
         },
         subsidized: {
           label:
-            '¿Una agencia del gobierno ayuda a pagar o subsidia su renta (por ejemplo, Sección 8 / Section 8)?',
+            '¿Una agencia del gobierno ayuda a pagar o subsidia su renta (por ejemplo, Section 8)?',
         },
         interestReceived: {
           label:
@@ -647,7 +647,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida un desglose por escrito',
           description:
-            'Envíe la carta de abajo para pedirle a su propietario un desglose por escrito (un estado de cuentas) de los intereses adeudados sobre su depósito y el pago de cualquier interés pendiente. La Junta de Rentas (Rent Board) publica la tasa de cada año; la carta no indica un monto en dólares.',
+            'Envíe la carta de abajo para pedirle a su propietario un desglose por escrito (un estado de cuentas) de los intereses adeudados sobre su depósito y el pago de cualquier interés pendiente. La Junta de Rentas publica la tasa de cada año; la carta no indica un monto en dólares.',
         },
         {
           title: 'Si ya se mudó',
@@ -657,7 +657,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Considere el Tribunal de Reclamos Menores',
           description:
-            'Si su propietario no paga, las disputas sobre intereses del depósito generalmente se deciden en el Tribunal de Reclamos Menores (Small Claims Court). La Junta de Rentas (Rent Board) no decide estas disputas.',
+            'Si su propietario no paga, las disputas sobre intereses del depósito generalmente se deciden en el Tribunal de Reclamos Menores. La Junta de Rentas no decide estas disputas.',
         },
       ],
       evidenceChecklist: [
@@ -676,7 +676,7 @@ export const translations: IssueTranslations = {
         '',
         'Pagué un depósito de seguridad de {{depositAmount}} por {{unitAddress}}, el cual usted recibió el {{depositDate}}.',
         '',
-        'Le pido que revise mi depósito de acuerdo con la sección 49.2 del Código Administrativo de San Francisco (San Francisco Administrative Code section 49.2), incluida la regla de retención de un año y la excepción para rentas asistidas o subsidiadas por el gobierno. Si corresponde pagar intereses, por favor verifique los pagos o créditos de renta según las tasas anuales de la Junta de Rentas (Rent Board).',
+        'Le pido que revise mi depósito de acuerdo con la sección 49.2 del Código Administrativo de San Francisco (San Francisco Administrative Code section 49.2), incluida la regla de retención de un año y la excepción para rentas asistidas o subsidiadas por el gobierno. Si corresponde pagar intereses, por favor verifique los pagos o créditos de renta según las tasas anuales de la Junta de Rentas.',
         '',
         'Por favor envíeme un estado de cuentas por escrito que muestre los intereses adeudados por cada año en que ha retenido mi depósito, cualquier pago o crédito de renta ya aplicado y cualquier deducción realizada. También le pido que pague cualquier interés pendiente.',
         '',
@@ -691,7 +691,7 @@ export const translations: IssueTranslations = {
       title: '房東從未支付我的押金利息',
       shortDescription: '三藩市房東必須為持有至少一年的押金每年支付利息。',
       summary:
-        '您可以書面要求房東提供帳目明細並支付任何未付的押金利息。在三藩市，只要房東持有您的押金至少滿一年，就必須按單利（僅就押金本金計息）支付利息。房東必須在每年的到期日支付（如押金是在 1983 年 9 月 1 日之後收取，通常為收款週年日），方式為直接付款或從租金中抵扣。此規定幾乎涵蓋本市所有出租住所，包括不受租金管制的單位。唯一例外是租金獲得政府機構補助或資助的住所。三藩市租務委員會 (San Francisco Rent Board) 每年會訂定新利率，並於 3 月 1 日生效。如果房東要求分攤法律允許的租務委員會年度費用，可以從下次支付的利息中扣除該費用。一旦押金持有滿一年，當您搬走時，任何尚未支付的累計利息都必須在您搬出後兩星期內支付；不過若押金本身不足以支付合法扣款，房東可保留部分利息。租約中任何放棄這些權利的條款均屬無效。有關押金利息的爭議通常由小額錢債法庭 (Small Claims Court) 處理，而非租務委員會。',
+        '您可以書面要求房東提供帳目明細並支付任何未付的押金利息。在三藩市，只要房東持有您的押金至少滿一年，就必須按單利（僅就押金本金計息）支付利息。房東必須在每年的到期日支付（如押金是在 1983 年 9 月 1 日之後收取，通常為收款週年日），方式為直接付款或從租金中抵扣。此規定幾乎涵蓋本市所有出租住所，包括不受租金管制的單位。唯一例外是租金獲得政府機構補助或資助的住所。租務委員會 (Rent Board) 每年會訂定新利率，並於 3 月 1 日生效。如果房東要求分攤法律允許的租務委員會年度費用，可以從下次支付的利息中扣除該費用。一旦押金持有滿一年，當您搬走時，任何尚未支付的累計利息都必須在您搬出後兩星期內支付；不過若押金本身不足以支付合法扣款，房東可保留部分利息。租約中任何放棄這些權利的條款均屬無效。有關押金利息的爭議通常由小額索償法庭 (Small Claims Court) 處理，而非租務委員會。',
       keywords: [
         '押金利息',
         '按金利息',
@@ -710,9 +710,9 @@ export const translations: IssueTranslations = {
         '您的租金沒有獲得政府機構補助或資助。',
       ],
       exceptions: [
-        '租金獲得政府機構補助或資助的住所（例如第 8 條房屋補助 Section 8）不適用此規定。',
+        '租金獲得政府機構補助或資助的住所（例如 Section 8 房屋補助）不適用此規定。',
         '如果房東持有押金未滿一年，則無須支付利息。',
-        '如果房東要求分攤法律允許的租務委員會 (Rent Board) 年度費用，可以從下次利息付款中扣除。您可以要求提供顯示該費用與未付利息的明細。',
+        '如果房東要求分攤法律允許的租務委員會年度費用，可以從下次利息付款中扣除。您可以要求提供顯示該費用與未付利息的明細。',
       ],
       questions: {
         tenantName: { label: '您的全名' },
@@ -732,7 +732,7 @@ export const translations: IssueTranslations = {
         },
         subsidized: {
           label:
-            '您的租金是否由政府機構協助支付或補助（例如第 8 條房屋補助 Section 8）？',
+            '您的租金是否由政府機構協助支付或補助（例如 Section 8 房屋補助）？',
         },
         interestReceived: {
           label: '您是否收過押金利息（直接付款或抵扣租金）？',
@@ -766,7 +766,7 @@ export const translations: IssueTranslations = {
         {
           title: '要求書面明細帳目',
           description:
-            '寄出下方的信件，要求房東提供押金應付利息的書面明細帳目，並支付任何未付利息。租務委員會 (Rent Board) 公布各年度利率；信中不會列出具體美元金額。',
+            '寄出下方的信件，要求房東提供押金應付利息的書面明細帳目，並支付任何未付利息。租務委員會公布各年度利率；信中不會列出具體美元金額。',
         },
         {
           title: '如果您已經搬走',
@@ -774,9 +774,9 @@ export const translations: IssueTranslations = {
             '如果房東持有您的押金至少滿一年，所有未付的累計利息（包括最後未滿一年期間按比例計算的部分）都應在您搬出後兩星期內支付。如果押金本身不足以支付合法扣款，房東可保留部分利息。',
         },
         {
-          title: '考慮向小額錢債法庭申索',
+          title: '考慮向小額索償法庭申索',
           description:
-            '如果房東不支付，押金利息爭議通常由小額錢債法庭 (Small Claims Court) 裁決。租務委員會 (Rent Board) 不處理這類爭議。',
+            '如果房東不支付，押金利息爭議通常由小額索償法庭裁決。租務委員會不處理這類爭議。',
         },
       ],
       evidenceChecklist: [
@@ -795,7 +795,7 @@ export const translations: IssueTranslations = {
         '',
         '本人就 {{unitAddress}} 支付了 {{depositAmount}} 的押金，您於 {{depositDate}} 收訖。',
         '',
-        '請根據三藩市行政法典第 49.2 條（San Francisco Administrative Code section 49.2），包括持有一年的規定以及政府補助或資助租金的例外情況，檢視本人的押金。如應支付利息，請按租務委員會 (Rent Board) 的年度利率核對付款或租金抵扣。',
+        '請根據三藩市行政法典第 49.2 條（San Francisco Administrative Code section 49.2），包括持有一年的規定以及政府補助或資助租金的例外情況，檢視本人的押金。如應支付利息，請按租務委員會的年度利率核對付款或租金抵扣。',
         '',
         '請寄給我一份書面明細帳目，列出您持有押金期間每年應付的利息、已支付或已抵扣租金的金額，以及任何已作出的扣款，並請支付任何未付的利息。',
         '',
@@ -812,7 +812,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Kailangang magbayad ng taunang interes ang mga landlord sa San Francisco para sa mga depositong hawak nang hindi bababa sa isang taon.',
       summary:
-        'Maaari kayong humiling nang nakasulat sa inyong landlord ng nakasulat na kwenta (accounting) at bayad para sa anumang hindi pa nabayarang interes sa inyong security deposit. Sa San Francisco, kailangang magbayad ng simpleng interes (interes sa mismong deposito) ang mga landlord para sa anumang security deposit na hawak nila nang hindi bababa sa isang taon. Kailangan nila itong bayaran taon-taon sa taunang takdang petsa—karaniwang anibersaryo ng petsa kung kailan nila natanggap ang deposito para sa mga depositong natanggap pagkatapos ng Setyembre 1, 1983—bilang direktang bayad o bilang kredito sa inyong upa. Saklaw nito ang halos lahat ng inuupahang bahay sa lungsod, kabilang ang mga unit na walang rent control. Ang eksepsiyon ay ang pabahay kung saan tinutulungan o sinusustentuhan (subsidized) ng ahensiya ng gobyerno ang inyong upa. Itinatakda ng San Francisco Rent Board (Lupon sa Upa ng San Francisco) ang antas ng interes bawat taon, simula Marso 1. Ang landlord na humihingi ng pinapayagang reimbursement ng bayarin sa Rent Board ay maaaring magkaltas niyon sa inyong susunod na bayad sa interes. Kapag nahawakan na ang deposito nang hindi bababa sa isang taon, ang anumang hindi pa nabayarang naipong interes ay dapat bayaran sa loob ng dalawang linggo matapos kayong umalis, bagaman maaaring itabi ng landlord ang bahagi nito para sa pinapayagang kaltas kung hindi sapat ang deposito lamang. Walang bisa (void) ang anumang bahagi ng kontrata na nagsusuko sa mga karapatang ito. Ang mga pagtatalo tungkol sa interes ng deposito ay karaniwang dinidinig sa Small Claims Court (Hukuman para sa Maliliit na Habol), hindi sa Rent Board.',
+        'Maaari kayong humiling nang nakasulat sa inyong landlord ng nakasulat na kwenta (accounting) at bayad para sa anumang hindi pa nabayarang interes sa inyong deposito (security deposit). Sa San Francisco, kailangang magbayad ng simpleng interes (interes sa mismong deposito) ang mga landlord para sa anumang deposito na hawak nila nang hindi bababa sa isang taon. Kailangan nila itong bayaran taon-taon sa taunang takdang petsa—karaniwang anibersaryo ng petsa kung kailan nila natanggap ang deposito para sa mga depositong natanggap pagkatapos ng Setyembre 1, 1983—bilang direktang bayad o bilang kredito sa inyong upa. Saklaw nito ang halos lahat ng inuupahang bahay sa lungsod, kabilang ang mga unit na walang rent control. Ang eksepsiyon ay ang pabahay kung saan tinutulungan o sinusustentuhan (subsidized) ng ahensiya ng gobyerno ang inyong upa. Itinatakda ng Rent Board ang antas ng interes bawat taon, simula Marso 1. Ang landlord na humihingi ng pinapayagang reimbursement ng bayarin sa Rent Board ay maaaring magbawas niyon sa inyong susunod na bayad sa interes. Kapag nahawakan na ang deposito nang hindi bababa sa isang taon, ang anumang hindi pa nabayarang naipong interes ay dapat bayaran sa loob ng dalawang linggo matapos kayong umalis, bagaman maaaring itabi ng landlord ang bahagi nito para sa pinapayagang bawas kung hindi sapat ang deposito lamang. Walang bisa (void) ang anumang bahagi ng kontrata na nagsusuko sa mga karapatang ito. Ang mga pagtatalo tungkol sa interes ng deposito ay karaniwang dinidinig sa Small Claims Court, hindi sa Rent Board.',
       keywords: [
         'interes ng deposito',
         'interes sa security deposit',
@@ -826,25 +826,24 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Nangungupahan kayo sa isang bahay sa San Francisco.',
-        'Hawak na ng inyong landlord ang inyong security deposit nang hindi bababa sa isang taon.',
+        'Hawak na ng inyong landlord ang inyong deposito nang hindi bababa sa isang taon.',
         'Hindi tinutulungan o sinusustentuhan ng ahensiya ng gobyerno ang inyong upa.',
       ],
       exceptions: [
         'Hindi saklaw ang mga bahay kung saan tinutulungan o sinusustentuhan ng ahensiya ng gobyerno ang upa (gaya ng Section 8).',
         'Walang utang na interes kung wala pang isang taong hawak ng landlord ang deposito.',
-        'Kung humihingi ang landlord ng pinapayagang taunang reimbursement ng bayarin sa Rent Board (Lupon sa Upa), maaari nila itong ikaltas sa inyong susunod na bayad sa interes. Maaari kayong humingi ng detalyadong kwenta na nagpapakita ng bayarin at ng hindi pa nabayarang interes.',
+        'Kung humihingi ang landlord ng pinapayagang taunang reimbursement ng bayarin sa Rent Board, maaari nila itong ibawas sa inyong susunod na bayad sa interes. Maaari kayong humingi ng detalyadong kwenta na nagpapakita ng bayarin at ng hindi pa nabayarang interes.',
       ],
       questions: {
         tenantName: { label: 'Ang inyong buong pangalan' },
         landlordName: { label: 'Pangalan ng landlord o property manager' },
         unitAddress: { label: 'Address ng inyong unit sa San Francisco' },
         depositDate: {
-          label:
-            'Petsa kung kailan natanggap ng landlord ang inyong security deposit',
+          label: 'Petsa kung kailan natanggap ng landlord ang inyong deposito',
           helpText:
             'Karaniwang ang araw na lumipat kayo o pumirma sa kontrata. Para sa mga depositong natanggap pagkatapos ng Setyembre 1, 1983, ito ang karaniwang nagtatakda ng taunang takdang petsa. Setyembre 1 ang ginagamit para sa mas naunang deposito.',
         },
-        depositAmount: { label: 'Halaga ng security deposit' },
+        depositAmount: { label: 'Halaga ng deposito' },
         inSanFrancisco: {
           label: 'Nasa San Francisco ba ang inuupahang bahay?',
         },
@@ -886,26 +885,26 @@ export const translations: IssueTranslations = {
         {
           title: 'Hanapin ang mga rekord ng inyong deposito',
           description:
-            'Ipunin ang inyong kontrata ng pag-upa at patunay kung magkano ang deposito at kung kailan ito natanggap ng landlord. Suriin ang inyong mga rekord ng upa para sa anumang bayad sa interes o kredito sa upa.',
+            'Ipunin ang inyong kontrata ng upa at patunay kung magkano ang deposito at kung kailan ito natanggap ng landlord. Suriin ang inyong mga rekord ng upa para sa anumang bayad sa interes o kredito sa upa.',
         },
         {
           title: 'Humingi ng nakasulat na kwenta',
           description:
-            'Ipadala ang sulat sa ibaba upang humiling sa inyong landlord ng nakasulat na kwenta (accounting) ng interes na dapat ibayad sa deposito at bayad para sa anumang hindi pa nabayarang interes. Inilalathala ng Rent Board (Lupon sa Upa) ang antas ng interes para sa bawat taon; walang nakalagay na halaga sa dolyar sa sulat.',
+            'Ipadala ang sulat sa ibaba upang humiling sa inyong landlord ng nakasulat na kwenta (accounting) ng interes na dapat ibayad sa deposito at bayad para sa anumang hindi pa nabayarang interes. Inilalathala ng Rent Board ang antas ng interes para sa bawat taon; walang nakalagay na halaga sa dolyar sa sulat.',
         },
         {
           title: 'Kung umalis na kayo',
           description:
-            'Kung nahawakan ng landlord ang inyong deposito nang hindi bababa sa isang taon, ang anumang hindi pa nabayarang naipong interes—kasama ang katumbas na bahagi (pro-rated) para sa huling bahagi ng taon—ay dapat bayaran sa loob ng dalawang linggo matapos kayong umalis. Maaaring itabi ng landlord ang bahagi nito para sa mga pinapayagang kaltas kung hindi sapat ang deposito lamang.',
+            'Kung nahawakan ng landlord ang inyong deposito nang hindi bababa sa isang taon, ang anumang hindi pa nabayarang naipong interes—kasama ang katumbas na bahagi (pro-rated) para sa huling bahagi ng taon—ay dapat bayaran sa loob ng dalawang linggo matapos kayong umalis. Maaaring itabi ng landlord ang bahagi nito para sa mga pinapayagang bawas kung hindi sapat ang deposito lamang.',
         },
         {
           title: 'Pag-isipan ang Small Claims Court',
           description:
-            'Kung hindi magbayad ang landlord, ang mga pagtatalo sa interes ng deposito ay karaniwang dinidinig sa Small Claims Court (Hukuman para sa Maliliit na Habol). Hindi nagpapasya ang Rent Board sa ganitong mga pagtatalo.',
+            'Kung hindi magbayad ang landlord, ang mga pagtatalo sa interes ng deposito ay karaniwang dinidinig sa Small Claims Court. Hindi nagpapasya ang Rent Board sa ganitong mga pagtatalo.',
         },
       ],
       evidenceChecklist: [
-        'Ang inyong kontrata ng pag-upa na nagpapakita ng halaga ng deposito',
+        'Ang inyong kontrata ng upa na nagpapakita ng halaga ng deposito',
         'Patunay ng petsa kung kailan natanggap ng landlord ang inyong deposito',
         'Mga resibo ng upa o rekord sa bangko na nagpapakita ng anumang bayad sa interes o kredito sa upa',
         'Mga kopya ng anumang sulat na ipinadala ninyo sa landlord, kasama ang mga petsa',
@@ -914,15 +913,15 @@ export const translations: IssueTranslations = {
         '{{today}}',
         '',
         'Para kay: {{landlordName}}',
-        'Paksa: Interes sa security deposit para sa {{unitAddress}}',
+        'Paksa: Interes sa deposito para sa {{unitAddress}}',
         '',
         'Mahal na {{landlordName}},',
         '',
-        'Nagbayad po ako ng security deposit na {{depositAmount}} para sa {{unitAddress}}, na natanggap ninyo noong {{depositDate}}.',
+        'Nagbayad po ako ng deposito na {{depositAmount}} para sa {{unitAddress}}, na natanggap ninyo noong {{depositDate}}.',
         '',
         'Pakisuri po ang aking deposito sa ilalim ng San Francisco Administrative Code section 49.2, kasama ang tuntunin sa isang taong paghawak at ang eksepsiyon para sa upa na tinutulungan o sinusustentuhan ng gobyerno. Kung may dapat bayarang interes, pakisuri po ang mga bayad o kredito sa upa batay sa taunang antas ng Rent Board.',
         '',
-        'Pakipadala po sa akin ang nakasulat na kwenta (accounting) na nagpapakita ng interes na nararapat para sa bawat taong hawak ninyo ang deposito ko, anumang bayad o kredito sa upa na naibigay na, at anumang kaltas na ginawa. Pakibayaran din po ang anumang hindi pa nabayarang interes.',
+        'Pakipadala po sa akin ang nakasulat na kwenta (accounting) na nagpapakita ng interes na nararapat para sa bawat taong hawak ninyo ang deposito ko, anumang bayad o kredito sa upa na naibigay na, at anumang bawas na ginawa. Pakibayaran din po ang anumang hindi pa nabayarang interes.',
         '',
         'Lubos ko pong pahahalagahan ang tugon sa loob ng 14 na araw mula sa petsa ng sulat na ito.',
         '',
@@ -936,7 +935,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Chủ nhà tại San Francisco phải trả tiền lãi hằng năm cho tiền đặt cọc đã giữ từ một năm trở lên.',
       summary:
-        'Quý vị có thể gửi văn bản yêu cầu chủ nhà sao kê chi tiết và thanh toán mọi khoản tiền lãi chưa trả trên tiền đặt cọc. Tại San Francisco, chủ nhà phải trả lãi đơn (tiền lãi tính trên chính khoản tiền đặt cọc) cho mọi khoản tiền đặt cọc mà họ giữ ít nhất một năm. Họ phải trả mỗi năm vào ngày đến hạn hằng năm—thường là ngày kỷ niệm ngày nhận tiền đặt cọc đối với các khoản cọc nhận sau ngày 1 tháng 9 năm 1983—bằng cách trả trực tiếp hoặc khấu trừ vào tiền thuê nhà. Quy định này áp dụng cho hầu hết các căn hộ cho thuê trong thành phố, kể cả những căn không thuộc diện kiểm soát tiền thuê. Ngoại lệ là nhà ở có tiền thuê được cơ quan chính phủ hỗ trợ hoặc trợ cấp. Ủy ban Thuê nhà San Francisco (San Francisco Rent Board) ấn định mức lãi suất mỗi năm, có hiệu lực từ ngày 1 tháng 3. Chủ nhà yêu cầu khoản hoàn trả lệ phí Ủy ban Thuê nhà được phép có thể trừ khoản phí đó vào lần trả lãi tiếp theo. Khi tiền đặt cọc đã được giữ ít nhất một năm, mọi tiền lãi phát sinh chưa trả phải được thanh toán trong vòng hai tuần sau khi quý vị dọn ra, mặc dù chủ nhà có thể giữ lại một phần cho các khoản khấu trừ được phép nếu chỉ riêng tiền đặt cọc không đủ. Mọi điều khoản trong hợp đồng từ bỏ các quyền này đều vô hiệu. Tranh chấp về tiền lãi đặt cọc thường do Tòa án Khiếu nại Nhỏ (Small Claims Court) giải quyết, không phải Ủy ban Thuê nhà.',
+        'Quý vị có thể gửi văn bản yêu cầu chủ nhà sao kê chi tiết và thanh toán mọi khoản tiền lãi chưa trả trên tiền đặt cọc. Tại San Francisco, chủ nhà phải trả lãi đơn (tiền lãi tính trên chính khoản tiền đặt cọc) cho mọi khoản tiền đặt cọc mà họ giữ ít nhất một năm. Họ phải trả mỗi năm vào ngày đến hạn hằng năm—thường là ngày kỷ niệm ngày nhận tiền đặt cọc đối với các khoản tiền đặt cọc nhận sau ngày 1 tháng 9 năm 1983—bằng cách trả trực tiếp hoặc khấu trừ vào tiền thuê nhà. Quy định này áp dụng cho hầu hết các căn hộ cho thuê trong thành phố, kể cả những căn không thuộc diện kiểm soát tiền thuê nhà. Ngoại lệ là nhà ở có tiền thuê được cơ quan chính phủ hỗ trợ hoặc trợ cấp. Ủy ban Thuê nhà (Rent Board) ấn định mức lãi suất mỗi năm, có hiệu lực từ ngày 1 tháng 3. Chủ nhà yêu cầu khoản hoàn trả lệ phí Ủy ban Thuê nhà được phép có thể trừ khoản phí đó vào lần trả lãi tiếp theo. Khi tiền đặt cọc đã được giữ ít nhất một năm, mọi tiền lãi phát sinh chưa trả phải được thanh toán trong vòng hai tuần sau khi quý vị dọn ra, mặc dù chủ nhà có thể giữ lại một phần cho các khoản khấu trừ được phép nếu chỉ riêng tiền đặt cọc không đủ. Mọi điều khoản trong hợp đồng từ bỏ các quyền này đều vô hiệu. Tranh chấp về tiền lãi đặt cọc thường do Tòa án Khiếu nại Nhỏ (Small Claims Court) giải quyết, không phải Ủy ban Thuê nhà.',
       keywords: [
         'tiền lãi đặt cọc',
         'lãi tiền cọc',
@@ -957,7 +956,7 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Những chỗ ở có tiền thuê được cơ quan chính phủ hỗ trợ hoặc trợ cấp (như Section 8) không thuộc diện áp dụng.',
         'Không có tiền lãi phải trả nếu chủ nhà giữ tiền đặt cọc chưa đủ một năm.',
-        'Nếu chủ nhà yêu cầu khoản hoàn trả lệ phí Ủy ban Thuê nhà (Rent Board) hằng năm được phép, họ có thể trừ vào lần trả lãi tiếp theo. Quý vị có thể yêu cầu bảng tính chi tiết ghi rõ cả khoản phí lẫn số tiền lãi chưa trả.',
+        'Nếu chủ nhà yêu cầu khoản hoàn trả lệ phí Ủy ban Thuê nhà hằng năm được phép, họ có thể trừ vào lần trả lãi tiếp theo. Quý vị có thể yêu cầu bảng tính chi tiết ghi rõ cả khoản phí lẫn số tiền lãi chưa trả.',
       ],
       questions: {
         tenantName: { label: 'Họ và tên đầy đủ của quý vị' },
@@ -966,7 +965,7 @@ export const translations: IssueTranslations = {
         depositDate: {
           label: 'Ngày chủ nhà nhận tiền đặt cọc của quý vị',
           helpText:
-            'Thường là ngày quý vị dọn vào hoặc ký hợp đồng thuê nhà. Đối với tiền đặt cọc nhận sau ngày 1 tháng 9 năm 1983, ngày này thường xác định ngày đến hạn hằng năm. Các khoản cọc trước đó áp dụng ngày 1 tháng 9.',
+            'Thường là ngày quý vị dọn vào hoặc ký hợp đồng thuê nhà. Đối với tiền đặt cọc nhận sau ngày 1 tháng 9 năm 1983, ngày này thường xác định ngày đến hạn hằng năm. Các khoản tiền đặt cọc trước đó áp dụng ngày 1 tháng 9.',
         },
         depositAmount: { label: 'Số tiền đặt cọc' },
         inSanFrancisco: {
@@ -1015,7 +1014,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu bản sao kê chi tiết bằng văn bản',
           description:
-            'Gửi lá thư dưới đây để yêu cầu chủ nhà cung cấp bản sao kê chi tiết bằng văn bản về tiền lãi phải trả trên tiền đặt cọc và thanh toán mọi khoản lãi chưa trả. Ủy ban Thuê nhà (Rent Board) công bố lãi suất của từng năm; lá thư không ghi một số tiền đô la cụ thể.',
+            'Gửi lá thư dưới đây để yêu cầu chủ nhà cung cấp bản sao kê chi tiết bằng văn bản về tiền lãi phải trả trên tiền đặt cọc và thanh toán mọi khoản lãi chưa trả. Ủy ban Thuê nhà công bố lãi suất của từng năm; lá thư không ghi một số tiền đô la cụ thể.',
         },
         {
           title: 'Nếu quý vị đã dọn ra',
@@ -1025,7 +1024,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Cân nhắc Tòa án Khiếu nại Nhỏ',
           description:
-            'Nếu chủ nhà không thanh toán, tranh chấp về tiền lãi đặt cọc thường do Tòa án Khiếu nại Nhỏ (Small Claims Court) quyết định. Ủy ban Thuê nhà (Rent Board) không giải quyết các tranh chấp này.',
+            'Nếu chủ nhà không thanh toán, tranh chấp về tiền lãi đặt cọc thường do Tòa án Khiếu nại Nhỏ quyết định. Ủy ban Thuê nhà không giải quyết các tranh chấp này.',
         },
       ],
       evidenceChecklist: [
@@ -1044,7 +1043,7 @@ export const translations: IssueTranslations = {
         '',
         'Tôi đã đóng khoản tiền đặt cọc {{depositAmount}} cho căn hộ {{unitAddress}}, được quý vị nhận vào ngày {{depositDate}}.',
         '',
-        'Xin vui lòng xem xét khoản tiền đặt cọc của tôi theo điều 49.2 Bộ luật Hành chính San Francisco (San Francisco Administrative Code section 49.2), bao gồm quy định giữ cọc một năm và ngoại lệ đối với tiền thuê được chính phủ hỗ trợ hoặc trợ cấp. Nếu có tiền lãi phải trả, xin vui lòng đối chiếu các khoản thanh toán hoặc khấu trừ tiền thuê với mức lãi suất hằng năm của Ủy ban Thuê nhà (Rent Board).',
+        'Xin vui lòng xem xét khoản tiền đặt cọc của tôi theo điều 49.2 Bộ luật Hành chính San Francisco (San Francisco Administrative Code section 49.2), bao gồm quy định giữ tiền đặt cọc một năm và ngoại lệ đối với tiền thuê được chính phủ hỗ trợ hoặc trợ cấp. Nếu có tiền lãi phải trả, xin vui lòng đối chiếu các khoản thanh toán hoặc khấu trừ tiền thuê với mức lãi suất hằng năm của Ủy ban Thuê nhà.',
         '',
         'Xin vui lòng gửi cho tôi bản sao kê bằng văn bản nêu rõ tiền lãi phải trả cho từng năm quý vị giữ tiền đặt cọc của tôi, mọi khoản thanh toán hoặc khấu trừ vào tiền thuê đã áp dụng và bất kỳ khoản khấu trừ nào đã thực hiện. Xin cũng vui lòng thanh toán số tiền lãi chưa trả.',
         '',
@@ -1103,7 +1102,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '在加州，無論這筆費用叫什麼名稱，租約都不能將任何押金標示為「不可退還」。',
       summary:
-        '即使您的租約寫明某筆押金或費用「不可退還」，您在搬出時仍有權收到扣款清單和任何剩餘退款。在加州，租約或租賃協議不能將押金的任何部分標示為「不可退還」。押金包括租約開始時為支付未付租金、損壞或清潔等項目而收取的任何款項、費用或收費——即使房東稱之為「清潔費」、「寵物押金」或「入住費」。在您搬出後，房東只能基於法律允許的理由扣留這筆款項，而且必須給您一份扣款清單（扣款明細表）。',
+        '即使您的租約寫明某筆押金或費用「不可退還」，您在搬出時仍有權收到扣款清單和任何剩餘退款。在加州，租約或租賃協議不能將押金的任何部分標示為「不可退還」。押金包括租約開始時為支付未付租金、損壞或清潔等項目而收取的任何款項、費用或收費——即使房東稱之為「清潔費」、「寵物押金」或「入住費」。在您搬出後，房東只能基於法律允許的理由扣留這筆款項，而且必須給您一份扣款清單（費用明細表）。',
       keywords: [
         '不可退還',
         '不退還',
@@ -1116,7 +1115,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: ['您在加州租住住所，並在租約開始時支付了押金或相關費用。'],
       exceptions: [
-        '只要逐項列明每筆收費（扣款明細表），房東仍可扣除為支付未付租金、超出正常損耗的損壞或清潔所需的合理金額。',
+        '只要逐項列明每筆收費（費用明細表），房東仍可扣除為支付未付租金、超出正常損耗的損壞或清潔所需的合理金額。',
       ],
       actionSteps: [
         {
@@ -1127,7 +1126,7 @@ export const translations: IssueTranslations = {
         {
           title: '搬出時期待收到扣款清單',
           description:
-            '房東在您搬出後有 21 個日曆日，須以法定許可的方式退還任何餘款，並寄給您一份扣款清單（扣款明細表）。如果房東按時以一等郵件寄出支票，不必在第 21 天前送達。',
+            '房東在您搬出後有 21 個日曆日，須以法定許可的方式退還任何餘款，並寄給您一份扣款清單（費用明細表）。如果房東按時以一等郵件寄出支票，不必在第 21 天前送達。',
         },
       ],
       evidenceChecklist: [
@@ -1140,9 +1139,9 @@ export const translations: IssueTranslations = {
       title:
         'Sinasabi sa kontrata ko na “nonrefundable” ang bahagi ng deposito ko',
       shortDescription:
-        'Sa California, hindi maaaring tawaging “nonrefundable” sa kontrata ang anumang security deposit, anuman ang itawag sa bayaring iyon.',
+        'Sa California, hindi maaaring tawaging “nonrefundable” sa kontrata ang anumang deposito (security deposit), anuman ang itawag sa bayaring iyon.',
       summary:
-        'Maaari pa rin kayong umasa ng listahan ng mga singil at anumang matitirang refund pag-alis ninyo, kahit sabihin sa kontrata na “nonrefundable” ang isang deposito o bayarin. Sa California, hindi maaaring lagyan ng tatak na “nonrefundable” sa kontrata ng pag-upa (lease) o rental agreement ang anumang bahagi ng security deposit. Kasama sa security deposit ang anumang bayad, fee, o singil na kinolekta sa simula ng inyong pangungupahan upang saklawin ang mga bagay tulad ng hindi nabayarang upa, pinsala, o paglilinis—kahit tawagin pa ito ng landlord na “cleaning fee,” “pet deposit,” o “move-in fee.” Pagkatapos ninyong umalis, maaari lamang itabi ng landlord ang perang iyon para sa mga dahilang pinapayagan ng batas, at dapat silang magbigay sa inyo ng listahan ng mga singil (itemized statement).',
+        'Maaari pa rin kayong umasa ng listahan ng mga singil at anumang matitirang refund pag-alis ninyo, kahit sabihin sa kontrata na “nonrefundable” ang isang deposito o bayarin. Sa California, hindi maaaring lagyan ng tatak na “nonrefundable” sa kontrata ng upa (lease) o rental agreement ang anumang bahagi ng deposito (security deposit). Kasama sa deposito ang anumang bayad, fee, o singil na kinolekta sa simula ng inyong pangungupahan upang saklawin ang mga bagay tulad ng hindi nabayarang upa, pinsala, o paglilinis—kahit tawagin pa ito ng landlord na “cleaning fee,” “pet deposit,” o “move-in fee.” Pagkatapos ninyong umalis, maaari lamang itabi ng landlord ang perang iyon para sa mga dahilang pinapayagan ng batas, at dapat silang magbigay sa inyo ng detalyadong listahan (itemized statement).',
       keywords: [
         'nonrefundable',
         'hindi maibabalik',
@@ -1156,22 +1155,22 @@ export const translations: IssueTranslations = {
         'Nangungupahan kayo sa isang bahay sa California at nagbayad ng deposito o fee nang magsimula ang inyong pangungupahan.',
       ],
       exceptions: [
-        'Maaari pa ring itabi ng inyong landlord ang makatuwirang halagang kailangan para sa hindi nabayarang upa, pinsalang higit sa normal na pagkaluma at pagkasira, o paglilinis, basta ilista nila ang bawat singil (itemized statement).',
+        'Maaari pa ring itabi ng inyong landlord ang makatuwirang halagang kailangan para sa hindi nabayarang upa, pinsalang higit sa normal na pagkasira o pagkaluma, o paglilinis, basta ilista nila ang bawat singil sa detalyadong listahan.',
       ],
       actionSteps: [
         {
           title: 'Alamin na walang bisa ang sugnay na “nonrefundable”',
           description:
-            'Hindi maaaring gawing nonrefundable ng isang kontrata ang anumang security deposit. Kasama rito ang mga paunang bayarin na nagsisilbing security, gaya ng cleaning fee, pet deposit, o move-in fee.',
+            'Hindi maaaring gawing nonrefundable ng isang kontrata ang anumang deposito. Kasama rito ang mga paunang bayarin na nagsisilbing security, gaya ng cleaning fee, pet deposit, o move-in fee.',
         },
         {
           title: 'Umasa ng listahan ng mga singil pag-alis ninyo',
           description:
-            'May 21 araw sa kalendaryo ang inyong landlord matapos kayong umalis upang ibalik ang anumang natitirang pera gamit ang pinapayagang paraan at padalhan kayo ng listahan ng mga singil (itemized statement). Kung magpadala sila ng tseke sa first-class mail nang nasa oras, hindi ito kailangang dumating bago o sa ika-21 araw.',
+            'May 21 araw sa kalendaryo ang inyong landlord matapos kayong umalis upang ibalik ang anumang natitirang pera gamit ang pinapayagang paraan at padalhan kayo ng detalyadong listahan ng mga singil. Kung magpadala sila ng tseke sa first-class mail nang nasa oras, hindi ito kailangang dumating bago o sa ika-21 araw.',
         },
       ],
       evidenceChecklist: [
-        'Ang inyong kontrata ng pag-upa na nagpapakita ng tuntuning “nonrefundable”',
+        'Ang inyong kontrata ng upa na nagpapakita ng tuntuning “nonrefundable”',
         'Mga resibo para sa bawat deposito at bayaring binayaran ninyo nang lumipat kayo',
       ],
     },
@@ -1181,7 +1180,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Tại California, hợp đồng không được ghi bất kỳ khoản tiền đặt cọc nào là “không hoàn lại”, dù khoản phí đó được gọi bằng tên gì.',
       summary:
-        'Quý vị vẫn có quyền nhận bảng kê các khoản khấu trừ và bất kỳ số tiền hoàn lại nào còn dư khi dọn ra, ngay cả khi hợp đồng ghi một khoản đặt cọc hay lệ phí là “không hoàn lại” (nonrefundable). Tại California, hợp đồng thuê nhà không được ghi bất kỳ phần nào của tiền đặt cọc là “không hoàn lại”. Tiền đặt cọc bao gồm mọi khoản thanh toán, lệ phí hoặc khoản thu khi bắt đầu thuê nhà để trang trải cho những việc như tiền thuê còn thiếu, hư hại hoặc dọn dẹp—ngay cả khi chủ nhà gọi đó là “phí dọn dẹp” (cleaning fee), “tiền cọc thú cưng” (pet deposit) hay “phí dọn vào” (move-in fee). Sau khi quý vị dọn ra, chủ nhà chỉ được giữ số tiền đó vì những lý do pháp luật cho phép và phải đưa cho quý vị bảng kê chi tiết các khoản khấu trừ (itemized statement).',
+        'Quý vị vẫn có quyền nhận bảng kê các khoản khấu trừ và bất kỳ số tiền hoàn lại nào còn dư khi dọn ra, ngay cả khi hợp đồng ghi một khoản đặt cọc hay lệ phí là “không hoàn lại” (nonrefundable). Tại California, hợp đồng thuê nhà không được ghi bất kỳ phần nào của tiền đặt cọc là “không hoàn lại”. Tiền đặt cọc bao gồm mọi khoản thanh toán, lệ phí hoặc khoản thu khi bắt đầu thuê nhà để trang trải cho những việc như tiền thuê còn thiếu, hư hại hoặc dọn dẹp—ngay cả khi chủ nhà gọi đó là “phí dọn dẹp” (cleaning fee), “tiền đặt cọc thú cưng” (pet deposit) hay “phí dọn vào” (move-in fee). Sau khi quý vị dọn ra, chủ nhà chỉ được giữ số tiền đó vì những lý do pháp luật cho phép và phải đưa cho quý vị bảng kê chi tiết các khoản khấu trừ (itemized statement).',
       keywords: [
         'không hoàn lại',
         'nonrefundable',
@@ -1195,19 +1194,19 @@ export const translations: IssueTranslations = {
         'Quý vị thuê nhà tại California và đã đóng một khoản đặt cọc hoặc lệ phí khi bắt đầu thuê.',
       ],
       exceptions: [
-        'Chủ nhà vẫn có thể giữ lại các khoản tiền cần thiết hợp lý cho tiền thuê còn thiếu, hư hại vượt quá hao mòn tự nhiên hoặc việc dọn dẹp, miễn là họ liệt kê rõ từng khoản (itemized statement).',
+        'Chủ nhà vẫn có thể giữ lại các khoản tiền cần thiết hợp lý cho tiền thuê còn thiếu, hư hại vượt quá hao mòn tự nhiên hoặc việc dọn dẹp, miễn là họ liệt kê rõ từng khoản trong bảng kê chi tiết.',
       ],
       actionSteps: [
         {
           title:
             'Biết rằng điều khoản “không hoàn lại” không có giá trị áp dụng',
           description:
-            'Hợp đồng không thể biến bất kỳ khoản tiền đặt cọc nào thành khoản không hoàn lại. Điều này bao gồm các khoản phí trả trước có tính chất như tiền đặt cọc, chẳng hạn phí dọn dẹp, tiền cọc thú cưng hoặc phí dọn vào.',
+            'Hợp đồng không thể biến bất kỳ khoản tiền đặt cọc nào thành khoản không hoàn lại. Điều này bao gồm các khoản phí trả trước có tính chất như tiền đặt cọc, chẳng hạn phí dọn dẹp, tiền đặt cọc thú cưng hoặc phí dọn vào.',
         },
         {
           title: 'Chờ nhận bảng kê các khoản khấu trừ khi dọn ra',
           description:
-            'Chủ nhà có 21 ngày theo lịch sau khi quý vị dọn ra để hoàn trả số tiền còn lại theo phương thức được phép và gửi bảng kê chi tiết các khoản khấu trừ (itemized statement). Nếu họ gửi séc qua thư hạng nhất đúng hạn, séc không nhất thiết phải đến tay quý vị vào ngày thứ 21.',
+            'Chủ nhà có 21 ngày theo lịch sau khi quý vị dọn ra để hoàn trả số tiền còn lại theo phương thức được phép và gửi bảng kê chi tiết các khoản khấu trừ. Nếu họ gửi séc qua thư hạng nhất đúng hạn, séc không nhất thiết phải đến tay quý vị vào ngày thứ 21.',
         },
       ],
       evidenceChecklist: [
@@ -1261,9 +1260,9 @@ export const translations: IssueTranslations = {
         },
         {
           title:
-            'Impugne los cargos por escrito y luego considere Reclamos Menores',
+            'Impugne los cargos por escrito y luego considere el Tribunal de Reclamos Menores',
           description:
-            'Escríbale a su propietario detallando cada cargo con el que no está de acuerdo y por qué. Si no llegan a un acuerdo, puede presentar un reclamo en el Tribunal de Reclamos Menores (Small Claims Court). Si el tribunal determina que su propietario retuvo su depósito de mala fe, puede otorgar hasta el doble del depósito además de sus daños reales.',
+            'Escríbale a su propietario detallando cada cargo con el que no está de acuerdo y por qué. Si no llegan a un acuerdo, puede presentar un reclamo en el Tribunal de Reclamos Menores. Si el tribunal determina que su propietario retuvo su depósito de mala fe, puede otorgar hasta el doble del depósito además de sus daños reales.',
         },
       ],
       evidenceChecklist: [
@@ -1280,7 +1279,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '房東不能因正常損耗或您入住前已存在的損壞而從押金中扣款。',
       summary:
-        '您可以書面質疑不合理的收費、在收到扣款明細表後的 14 個日曆日內要求提供收據和照片，必要時可向小額錢債法庭 (Small Claims Court) 提出申索。在加州，房東只能將您的押金用於未付租金、超出正常損耗的損壞、為使住所恢復至您入住時清潔程度所需的清潔費，以及租約涵蓋的特定個人財物。房東不能就正常損耗、您入住前已存在的損壞向您收費，也不能收取專業地毯清潔或其他專業清潔費，除非為使住所恢復到入住時的狀態（不計正常損耗）而合理需要該等清潔。房東必須逐項列出每筆費用（扣款明細表）。如果法庭裁定房東惡意扣留您的押金，除了實際損失外，法庭還可能判處最高兩倍押金的賠償。',
+        '您可以書面質疑不合理的收費、在收到費用明細表後的 14 個日曆日內要求提供收據和照片，必要時可向小額索償法庭 (Small Claims Court) 提出申索。在加州，房東只能將您的押金用於未付租金、超出正常損耗的損壞、為使住所恢復至您入住時清潔程度所需的清潔費，以及租約涵蓋的特定個人財物。房東不能就正常損耗、您入住前已存在的損壞向您收費，也不能收取專業地毯清潔或其他專業清潔費，除非為使住所恢復到入住時的狀態（不計正常損耗）而合理需要該等清潔。房東必須逐項列出每筆費用（費用明細表）。如果法庭裁定房東惡意扣留您的押金，除了實際損失外，法庭還可能判處最高兩倍押金的賠償。',
       keywords: [
         '正常損耗',
         '扣款',
@@ -1292,11 +1291,11 @@ export const translations: IssueTranslations = {
         '損壞',
       ],
       eligibility: [
-        '您搬出了在加州租住的住所，並收到從押金中扣除費用的清單（扣款明細表）。',
+        '您搬出了在加州租住的住所，並收到從押金中扣除費用的清單（費用明細表）。',
       ],
       exceptions: [
         '房東可以就您或您的訪客造成、超出正常損耗的損壞收費，也可以就為使住所恢復至入住時清潔程度所需的清潔收費。',
-        '如果維修與清潔扣款合計不超過 $125，或您簽署了法律允許的放棄聲明，房東最初不必附上收據或照片。在收到明細表後的 14 個日曆日內提出書面要求，即可恢復房東提供這些文件的義務。如果房東因維修未完工或帳單尚未齊全而提供法律允許的善意估價，房東必須在完工或收到帳單後的 14 個日曆日內補發正式文件。',
+        '如果維修與清潔扣款合計不超過 $125，或您簽署了法律允許的放棄聲明，房東最初不必附上收據或照片。在收到費用明細表後的 14 個日曆日內提出書面要求，即可恢復房東提供這些文件的義務。如果房東因維修未完工或帳單尚未齊全而提供法律允許的善意估價，房東必須在完工或收到帳單後的 14 個日曆日內補發正式文件。',
       ],
       actionSteps: [
         {
@@ -1315,13 +1314,13 @@ export const translations: IssueTranslations = {
             '在收到扣款清單後的 14 個日曆日內，寫信向房東索取規定的維修與清潔證明文件及照片。房東必須在收到您的要求後 14 個日曆日內寄出。法律允許的善意估價另有後續補件期限。',
         },
         {
-          title: '以書面提出異議，必要時考慮小額錢債法庭',
+          title: '以書面提出異議，必要時考慮小額索償法庭',
           description:
-            '寫信給房東，逐項列出您不同意的收費與原因。如果無法協商解決，您可以向小額錢債法庭 (Small Claims Court) 提出申索。如果法庭裁定房東惡意扣留您的押金，除了您的實際損失外，還可能判處最高兩倍押金的賠償。',
+            '寫信給房東，逐項列出您不同意的收費與原因。如果無法協商解決，您可以向小額索償法庭提出申索。如果法庭裁定房東惡意扣留您的押金，除了您的實際損失外，還可能判處最高兩倍押金的賠償。',
         },
       ],
       evidenceChecklist: [
-        '扣款清單（扣款明細表）及任何退款支票',
+        '扣款清單（費用明細表）及任何退款支票',
         '您入住和搬出時拍攝的照片或影片',
         '任何入住檢查清單或檢查報告',
         '房東寄給您的收據和照片',
@@ -1331,11 +1330,11 @@ export const translations: IssueTranslations = {
     fil: {
       reviewedBy: 'ai-only',
       title:
-        'Kinaltasan ng landlord ko ang deposito ko para sa normal na pagkaluma at pagkasira',
+        'Binawasan ng landlord ko ang deposito ko para sa normal na pagkasira o pagkaluma',
       shortDescription:
-        'Hindi kayo maaaring singilin ng landlord sa inyong deposito para sa normal na pagkaluma at pagkasira o para sa pinsalang naroon na bago kayo lumipat.',
+        'Hindi kayo maaaring singilin ng landlord sa inyong deposito para sa normal na pagkasira o pagkaluma o para sa pinsalang naroon na bago kayo lumipat.',
       summary:
-        'Maaari ninyong tutulan nang nakasulat ang hindi patas na mga singil, humingi ng mga resibo at litrato sa loob ng 14 araw sa kalendaryo matapos matanggap ang itemized statement, at magdala ng kaso sa Small Claims Court (Hukuman para sa Maliliit na Habol) kung kinakailangan. Sa California, maaari lamang gamitin ng inyong landlord ang security deposit para sa hindi nabayarang upa, pinsalang higit sa normal na pagkaluma at pagkasira (normal wear and tear), paglilinis na kailangan upang maiwang kasinglinis ng bahay noong lumipat kayo, at ilang personal na ari-arian na saklaw ng inyong kontrata. Hindi nila kayo maaaring singilin para sa normal na pagkaluma at pagkasira, para sa pinsalang naroon na bago kayo lumipat, o para sa propesyonal na paglilinis ng carpet o ibang paglilinis maliban kung makatuwirang kailangan ito upang maibalik ang bahay sa kondisyon nito noong lumipat kayo, hindi kabilang ang normal na pagkaluma. Dapat ilista ng landlord ang bawat singil (itemized statement). Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may masamang intensiyon (bad faith), maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
+        'Maaari ninyong tutulan nang nakasulat ang hindi patas na mga singil, humingi ng mga resibo at litrato sa loob ng 14 araw sa kalendaryo matapos matanggap ang detalyadong listahan (itemized statement), at magdala ng kaso sa Small Claims Court kung kinakailangan. Sa California, maaari lamang gamitin ng inyong landlord ang deposito (security deposit) para sa hindi nabayarang upa, pinsalang higit sa normal na pagkasira o pagkaluma (normal wear and tear), paglilinis na kailangan upang maiwang kasinglinis ng bahay noong lumipat kayo, at ilang personal na ari-arian na saklaw ng inyong kontrata. Hindi nila kayo maaaring singilin para sa normal na pagkasira o pagkaluma, para sa pinsalang naroon na bago kayo lumipat, o para sa propesyonal na paglilinis ng carpet o ibang paglilinis maliban kung makatuwirang kailangan ito upang maibalik ang bahay sa kondisyon nito noong lumipat kayo, hindi kabilang ang normal na pagkasira o pagkaluma. Dapat ilista ng landlord ang bawat singil sa detalyadong listahan. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
       keywords: [
         'normal wear and tear',
         'pagkaluma',
@@ -1347,22 +1346,22 @@ export const translations: IssueTranslations = {
         'pinsala',
       ],
       eligibility: [
-        'Umalis kayo sa isang bahay na inupahan ninyo sa California at nakatanggap ng listahan ng mga singil (itemized statement) na ikinaltas sa inyong deposito.',
+        'Umalis kayo sa isang bahay na inupahan ninyo sa California at nakatanggap ng detalyadong listahan ng mga singil na ibinawas sa inyong deposito.',
       ],
       exceptions: [
-        'Maaaring maningil ang landlord para sa pinsalang higit sa normal na pagkaluma at pagkasira na dulot ninyo o ng inyong mga bisita, at para sa paglilinis na kailangan upang maiwang kasinglinis ng bahay noong lumipat kayo.',
+        'Maaaring maningil ang landlord para sa pinsalang higit sa normal na pagkasira o pagkaluma na dulot ninyo o ng inyong mga bisita, at para sa paglilinis na kailangan upang maiwang kasinglinis ng bahay noong lumipat kayo.',
         'Hindi kailangang magpadala ng resibo o litrato sa simula ang landlord kung ang kabuuang singil sa pagkukumpuni at paglilinis ay $125 o mas mababa, o kung pumirma kayo sa isang pinapayagang waiver. Ang paghingi nang nakasulat sa loob ng 14 araw sa kalendaryo matapos matanggap ang listahan ay nagbabalik ng tungkulin ng landlord na ipadala ang mga ito. Kung nagpadala ang landlord ng pinapayagang tapat na pagtataya (good-faith estimate) dahil hindi pa tapos ang pagkukumpuni o wala pa ang mga bill, kailangan nilang magpadala ng pinal na dokumento sa loob ng 14 araw sa kalendaryo matapos matapos ang trabaho o makuha ang mga bill.',
       ],
       actionSteps: [
         {
           title: 'Suriin ang bawat singil sa listahan',
           description:
-            'Markahan ang anumang singil para sa normal na pagkaluma at pagkasira (gaya ng maliliit na gasgas o gasgas na carpet mula sa araw-araw na paggamit) o para sa pinsalang naroon na nang lumipat kayo. Hindi kayo maaaring singilin ng landlord para sa mga iyon.',
+            'Markahan ang anumang singil para sa normal na pagkasira o pagkaluma (gaya ng maliliit na gasgas o gasgas na carpet mula sa araw-araw na paggamit) o para sa pinsalang naroon na nang lumipat kayo. Hindi kayo maaaring singilin ng landlord para sa mga iyon.',
         },
         {
           title: 'Kwestiyunin ang singil sa propesyonal na paglilinis',
           description:
-            'Maaari lamang maningil ang landlord para sa propesyonal na paglilinis ng carpet o iba pang paglilinis kung makatuwirang kailangan ito upang maibalik ang bahay sa kondisyon nito noong lumipat kayo, hindi kabilang ang normal na pagkaluma.',
+            'Maaari lamang maningil ang landlord para sa propesyonal na paglilinis ng carpet o iba pang paglilinis kung makatuwirang kailangan ito upang maibalik ang bahay sa kondisyon nito noong lumipat kayo, hindi kabilang ang normal na pagkasira o pagkaluma.',
         },
         {
           title: 'Humingi ng mga resibo at litrato sa loob ng 14 araw',
@@ -1373,11 +1372,11 @@ export const translations: IssueTranslations = {
           title:
             'Tutulan ang mga singil nang nakasulat, pagkatapos ay pag-isipan ang Small Claims Court',
           description:
-            'Sumulat sa inyong landlord at ilista ang bawat singil na hindi ninyo sinasang-ayunan at kung bakit. Kung hindi ito maayos, maaari kayong magsampa ng habol sa Small Claims Court (Hukuman para sa Maliliit na Habol). Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may masamang intensiyon (bad faith), maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
+            'Sumulat sa inyong landlord at ilista ang bawat singil na hindi ninyo sinasang-ayunan at kung bakit. Kung hindi ito maayos, maaari kayong magsampa ng habol sa Small Claims Court. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
         },
       ],
       evidenceChecklist: [
-        'Ang listahan ng mga singil (itemized statement) at anumang tseke ng refund',
+        'Ang detalyadong listahan ng mga singil at anumang tseke ng refund',
         'Ang inyong mga litrato o video noong lumipat at umalis kayo',
         'Anumang checklist noong paglipat o ulat ng inspeksiyon',
         'Mga resibo at litratong ipinadala sa inyo ng landlord',
@@ -1390,7 +1389,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Chủ nhà không được trừ tiền đặt cọc của quý vị cho hao mòn tự nhiên hoặc những hư hại đã có sẵn trước khi quý vị dọn vào.',
       summary:
-        'Quý vị có thể phản đối bằng văn bản các khoản khấu trừ không công bằng, yêu cầu biên lai và ảnh chụp trong vòng 14 ngày theo lịch sau khi nhận bảng kê chi tiết, và đưa vụ việc ra Tòa án Khiếu nại Nhỏ (Small Claims Court) nếu cần. Tại California, chủ nhà chỉ được dùng tiền đặt cọc cho tiền thuê nhà còn thiếu, hư hại vượt quá hao mòn tự nhiên, việc dọn dẹp cần thiết để căn nhà sạch như lúc quý vị mới dọn vào và một số đồ đạc cá nhân được ghi trong hợp đồng. Họ không được tính phí hao mòn tự nhiên, hư hại đã có trước khi quý vị dọn vào, hoặc dịch vụ giặt thảm hay dọn dẹp chuyên nghiệp trừ khi thực sự cần thiết hợp lý để đưa căn nhà về tình trạng ban đầu khi dọn vào, không tính hao mòn tự nhiên. Chủ nhà phải liệt kê từng khoản khấu trừ (itemized statement). Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách ác ý (bad faith), tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế.',
+        'Quý vị có thể phản đối bằng văn bản các khoản khấu trừ không công bằng, yêu cầu biên lai và ảnh chụp trong vòng 14 ngày theo lịch sau khi nhận bảng kê chi tiết (itemized statement), và đưa vụ việc ra Tòa án Khiếu nại Nhỏ (Small Claims Court) nếu cần. Tại California, chủ nhà chỉ được dùng tiền đặt cọc cho tiền thuê nhà còn thiếu, hư hại vượt quá hao mòn tự nhiên, việc dọn dẹp cần thiết để căn nhà sạch như lúc quý vị mới dọn vào và một số đồ đạc cá nhân được ghi trong hợp đồng. Họ không được tính phí hao mòn tự nhiên, hư hại đã có trước khi quý vị dọn vào, hoặc dịch vụ giặt thảm hay dọn dẹp chuyên nghiệp trừ khi thực sự cần thiết hợp lý để đưa căn nhà về tình trạng ban đầu khi dọn vào, không tính hao mòn tự nhiên. Chủ nhà phải liệt kê từng khoản khấu trừ trong bảng kê chi tiết. Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách thiếu thiện chí (bad faith), tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế.',
       keywords: [
         'hao mòn tự nhiên',
         'wear and tear',
@@ -1402,7 +1401,7 @@ export const translations: IssueTranslations = {
         'hư hại',
       ],
       eligibility: [
-        'Quý vị đã dọn ra khỏi nhà thuê tại California và nhận được bảng kê chi tiết các khoản khấu trừ (itemized statement) từ tiền đặt cọc.',
+        'Quý vị đã dọn ra khỏi nhà thuê tại California và nhận được bảng kê chi tiết các khoản khấu trừ từ tiền đặt cọc.',
       ],
       exceptions: [
         'Chủ nhà có thể tính phí cho hư hại vượt quá hao mòn tự nhiên do quý vị hoặc khách của quý vị gây ra, và cho việc dọn dẹp cần thiết để căn nhà sạch như lúc quý vị mới dọn vào.',
@@ -1428,11 +1427,11 @@ export const translations: IssueTranslations = {
           title:
             'Phản đối các khoản khấu trừ bằng văn bản, sau đó cân nhắc Tòa án Khiếu nại Nhỏ',
           description:
-            'Viết thư cho chủ nhà liệt kê từng khoản phí quý vị không đồng ý và nêu rõ lý do. Nếu không giải quyết được, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ (Small Claims Court). Nếu tòa xác định chủ nhà giữ tiền cọc một cách ác ý (bad faith), tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế của quý vị.',
+            'Viết thư cho chủ nhà liệt kê từng khoản phí quý vị không đồng ý và nêu rõ lý do. Nếu không giải quyết được, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ. Nếu tòa xác định chủ nhà giữ tiền đặt cọc một cách thiếu thiện chí, tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế của quý vị.',
         },
       ],
       evidenceChecklist: [
-        'Bảng kê chi tiết các khoản khấu trừ (itemized statement) và bất kỳ séc hoàn tiền nào',
+        'Bảng kê chi tiết các khoản khấu trừ và bất kỳ séc hoàn tiền nào',
         'Ảnh hoặc video lúc dọn vào và dọn ra của quý vị',
         'Bất kỳ danh sách kiểm tra lúc dọn vào hoặc biên bản kiểm tra nào',
         'Biên lai và ảnh chụp do chủ nhà gửi cho quý vị',
@@ -1502,7 +1501,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '您可以在搬出前要求進行檢查，以便先有機會修補或處理問題。',
       summary:
-        '您可以在搬走前要求提前驗樓（初步檢查），讓自己有機會先處理問題並保障押金。當您或房東發出終止租約通知後，房東必須以書面告知您有權要求進行初步檢查並親自到場。如果您提出要求，檢查須在租期或租約結束前不早於兩星期進行。檢查後，房東必須給您一份預計扣款的維修或清潔清單（扣款明細表），您可以在搬走前自行處理這些項目。一般而言，房東日後不能就未列在該清單上的維修或清潔項目扣款，除非該問題在檢查時被您的物品遮擋，或該問題是在檢查之後才發生的。',
+        '您可以在搬走前要求提前驗樓（退租前初步檢查），讓自己有機會先處理問題並保障押金。當您或房東發出終止租約通知後，房東必須以書面告知您有權要求進行初步檢查並親自到場。如果您提出要求，檢查須在租期或租約結束前不早於兩星期進行。檢查後，房東必須給您一份預計扣款的維修或清潔清單（費用明細表），您可以在搬走前自行處理這些項目。一般而言，房東日後不能就未列在該清單上的維修或清潔項目扣款，除非該問題在檢查時被您的物品遮擋，或該問題是在檢查之後才發生的。',
       keywords: [
         '搬出',
         '退租',
@@ -1519,7 +1518,7 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         '如果在檢查期間有問題被您的物品遮擋，或檢查後才發生損壞，房東仍可就此收費。',
-        '這些檢查規定不適用於因欠租或違反租約而進行的特定驅逐情況。',
+        '這些檢查規定不適用於因欠租或違反租約而進行的特定迫遷情況。',
       ],
       actionSteps: [
         {
@@ -1530,7 +1529,7 @@ export const translations: IssueTranslations = {
         {
           title: '取得書面清單並盡力修補清理',
           description:
-            '檢查後，房東必須給您一份預計扣款的維修或清潔清單（扣款明細表）。您可以在搬走前自行修補或清潔這些項目，以避免被扣款。',
+            '檢查後，房東必須給您一份預計扣款的維修或清潔清單（費用明細表）。您可以在搬走前自行修補或清潔這些項目，以避免被扣款。',
         },
         {
           title: '保存這份清單',
@@ -1559,7 +1558,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Maaari kayong humiling ng inspeksiyon bago kayo umalis, para magkaroon kayo ng pagkakataong ayusin muna ang mga problema.',
       summary:
-        'Maaari kayong humiling ng maagang pag-iikot sa bahay (paunang inspeksiyon o initial inspection) bago kayo umalis upang magkaroon kayo ng pagkakataong ayusin ang mga problema at protektahan ang inyong deposito. Kapag nagbigay kayo o ang inyong landlord ng abiso upang tapusin ang pangungupahan, dapat kayong abisuhan nang nakasulat ng landlord na may karapatan kayong humiling ng inspeksiyong ito at dumalo rito. Kung hihiling kayo nito, gagawin ito nang hindi mas maaga sa dalawang linggo bago magtapos ang pangungupahan o kontrata. Pagkatapos ng inspeksiyon, dapat magbigay sa inyo ang landlord ng listahan ng mga pagkukumpuni o paglilinis na balak nilang singilin (itemized statement), at maaari ninyong ayusin ang mga iyon bago kayo umalis. Sa pangkalahatan, hindi na maaaring magkaltas kalaunan ang landlord sa deposito para sa pagkukumpuni o paglilinis na wala sa listahang iyon—maliban kung natakpan ito ng inyong mga gamit noong inspeksiyon o lumitaw ang mga problema pagkatapos nito.',
+        'Maaari kayong humiling ng maagang pag-iikot sa bahay (paunang inspeksiyon o initial inspection) bago kayo umalis upang magkaroon kayo ng pagkakataong ayusin ang mga problema at protektahan ang inyong deposito. Kapag nagbigay kayo o ang inyong landlord ng abiso upang tapusin ang pangungupahan, dapat kayong abisuhan nang nakasulat ng landlord na may karapatan kayong humiling ng inspeksiyong ito at dumalo rito. Kung hihiling kayo nito, gagawin ito nang hindi mas maaga sa dalawang linggo bago magtapos ang pangungupahan o kontrata. Pagkatapos ng inspeksiyon, dapat magbigay sa inyo ang landlord ng detalyadong listahan (itemized statement) ng mga pagkukumpuni o paglilinis na balak nilang singilin, at maaari ninyong ayusin ang mga iyon bago kayo umalis. Sa pangkalahatan, hindi na maaaring magbawas kalaunan ang landlord sa deposito para sa pagkukumpuni o paglilinis na wala sa listahang iyon—maliban kung natakpan ito ng inyong mga gamit noong inspeksiyon o lumitaw ang mga problema pagkatapos nito.',
       keywords: [
         'paglipat',
         'aalis na',
@@ -1574,28 +1573,28 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         'Maaari pa ring maningil ang inyong landlord para sa mga problemang natakpan ng inyong mga gamit noong inspeksiyon, o para sa pinsalang nangyari pagkatapos nito.',
-        'Hindi naaangkop ang mga tuntuning ito sa inspeksiyon sa ilang pagpapaalis (eviction) dahil sa hindi nabayarang upa o paglabag sa kontrata.',
+        'Hindi naaangkop ang mga tuntuning ito sa inspeksiyon sa ilang eviction dahil sa hindi nabayarang upa o paglabag sa kontrata.',
       ],
       actionSteps: [
         {
           title: 'Humingi ng paunang inspeksiyon nang nakasulat',
           description:
-            'Sumulat sa inyong landlord upang humiling ng paunang inspeksiyon (initial inspection) at sabihing gusto ninyong naroon kayo. Maaari itong mangyari nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata.',
+            'Sumulat sa inyong landlord upang humiling ng paunang inspeksiyon at sabihing gusto ninyong naroon kayo. Maaari itong mangyari nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata.',
         },
         {
           title: 'Kunin ang nakasulat na listahan at ayusin ang makakaya ninyo',
           description:
-            'Pagkatapos ng inspeksiyon, dapat magbigay sa inyo ang landlord ng listahan ng mga pagkukumpuni o paglilinis na balak nilang singilin (itemized statement). Maaari ninyong kumpunihin o linisin ang mga iyon bago umalis upang maiwasan ang mga kaltas.',
+            'Pagkatapos ng inspeksiyon, dapat magbigay sa inyo ang landlord ng detalyadong listahan ng mga pagkukumpuni o paglilinis na balak nilang singilin. Maaari ninyong kumpunihin o linisin ang mga iyon bago umalis upang maiwasan ang mga bawas.',
         },
         {
           title: 'Itago ang listahan',
           description:
-            'Sa pangkalahatan, hindi na maaaring magkaltas kalaunan ang landlord sa inyong deposito para sa pagkukumpuni o paglilinis na wala sa listahang iyon.',
+            'Sa pangkalahatan, hindi na maaaring magbawas kalaunan ang landlord sa inyong deposito para sa pagkukumpuni o paglilinis na wala sa listahang iyon.',
         },
         {
           title: 'Kumuha ng sarili ninyong mga litrato pag-alis',
           description:
-            'Kumuha ng litrato o video ng bawat kuwarto kapag ibinalik ninyo ang mga susi. Para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, kailangang kumuha ng landlord ng mga litrato sa paglipat. Simula Abril 1, 2025, kailangan nilang kumuha ng litrato matapos ninyong ibalik ang bahay, bago ang anumang pagkukumpuni o paglilinis na ikakaltas sa deposito, at matapos gawin ang trabahong iyon. Maliban kung may naaangkop na legal na eksepsiyon sa dokumentasyon, dapat ipadala ng landlord ang mga kinakailangang litrato kasama ng listahan ng mga singil.',
+            'Kumuha ng litrato o video ng bawat kuwarto kapag ibinalik ninyo ang mga susi. Para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, kailangang kumuha ng landlord ng mga litrato sa paglipat. Simula Abril 1, 2025, kailangan nilang kumuha ng litrato matapos ninyong ibalik ang bahay, bago ang anumang pagkukumpuni o paglilinis na ibabawas sa deposito, at matapos gawin ang trabahong iyon. Maliban kung may naaangkop na legal na eksepsiyon sa dokumentasyon, dapat ipadala ng landlord ang mga kinakailangang litrato kasama ng listahan ng mga singil.',
         },
       ],
       evidenceChecklist: [
@@ -1603,7 +1602,7 @@ export const translations: IssueTranslations = {
         'Ang listahan ng landlord ng mga iminungkahing pagkukumpuni o paglilinis mula sa inspeksiyon',
         'Mga resibo para sa anumang pagkukumpuni o paglilinis na ginawa ninyo mismo',
         'Mga litrato o video na may petsa ng bawat kuwarto nang umalis kayo',
-        'Mga litrato mula sa landlord: mga litrato sa paglipat para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, at mga litrato bago at pagkatapos ng kaltas simula Abril 1, 2025 (Civil Code § 1950.5(g), (h)(2)(D))',
+        'Mga litrato mula sa landlord: mga litrato sa paglipat para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, at mga litrato bago at pagkatapos ng bawas simula Abril 1, 2025 (Civil Code § 1950.5(g), (h)(2)(D))',
         'Patunay na ibinigay ninyo nang nakasulat ang bago ninyong mailing address',
       ],
     },
@@ -1613,7 +1612,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Quý vị có thể yêu cầu kiểm tra nhà trước khi dọn ra để có cơ hội sửa chữa các vấn đề trước.',
       summary:
-        'Quý vị có thể yêu cầu kiểm tra sơ bộ sớm (kiểm tra ban đầu / initial inspection) trước khi dọn ra để có cơ hội khắc phục các vấn đề và bảo vệ tiền đặt cọc của mình. Khi quý vị hoặc chủ nhà gửi thông báo chấm dứt việc thuê nhà, chủ nhà phải thông báo cho quý vị bằng văn bản rằng quý vị có quyền yêu cầu buổi kiểm tra này và có mặt tại đó. Nếu quý vị yêu cầu, buổi kiểm tra diễn ra không sớm hơn hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng. Sau buổi kiểm tra, chủ nhà phải đưa cho quý vị danh sách các khoản sửa chữa hoặc dọn dẹp dự kiến tính phí (itemized statement), và quý vị có thể tự xử lý những mục đó trước khi rời đi. Nói chung, chủ nhà không thể trừ tiền đặt cọc sau này cho những việc sửa chữa hay dọn dẹp không có trong danh sách đó—trừ khi chúng bị đồ đạc của quý vị che khuất trong buổi kiểm tra hoặc các vấn đề phát sinh sau đó.',
+        'Quý vị có thể yêu cầu kiểm tra sơ bộ sớm (kiểm tra ban đầu / initial inspection) trước khi dọn ra để có cơ hội khắc phục các vấn đề và bảo vệ tiền đặt cọc của mình. Khi quý vị hoặc chủ nhà gửi thông báo chấm dứt việc thuê nhà, chủ nhà phải thông báo cho quý vị bằng văn bản rằng quý vị có quyền yêu cầu buổi kiểm tra này và có mặt tại đó. Nếu quý vị yêu cầu, buổi kiểm tra diễn ra không sớm hơn hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng. Sau buổi kiểm tra, chủ nhà phải đưa cho quý vị bảng kê chi tiết (itemized statement) các khoản sửa chữa hoặc dọn dẹp dự kiến tính phí, và quý vị có thể tự xử lý những mục đó trước khi rời đi. Nói chung, chủ nhà không thể trừ tiền đặt cọc sau này cho những việc sửa chữa hay dọn dẹp không có trong danh sách đó—trừ khi chúng bị đồ đạc của quý vị che khuất trong buổi kiểm tra hoặc các vấn đề phát sinh sau đó.',
       keywords: [
         'dọn ra',
         'sắp dọn ra',
@@ -1624,7 +1623,7 @@ export const translations: IssueTranslations = {
         'bảo vệ tiền đặt cọc',
       ],
       eligibility: [
-        'Quý vị thuê nhà tại California, và quý vị hoặc chủ nhà đã gửi thông báo chấm dứt việc thuê nhà (hoặc hợp đồng thuê sắp hết hạn).',
+        'Quý vị thuê nhà tại California, và quý vị hoặc chủ nhà đã gửi thông báo chấm dứt việc thuê nhà (hoặc hợp đồng thuê nhà sắp hết hạn).',
       ],
       exceptions: [
         'Chủ nhà vẫn có thể tính phí cho những vấn đề bị đồ đạc của quý vị che khuất trong buổi kiểm tra, hoặc cho hư hại xảy ra sau buổi kiểm tra.',
@@ -1634,12 +1633,12 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu kiểm tra ban đầu bằng văn bản',
           description:
-            'Viết thư cho chủ nhà để yêu cầu buổi kiểm tra ban đầu (initial inspection) và nói rõ quý vị muốn có mặt. Buổi kiểm tra có thể diễn ra không sớm hơn hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng.',
+            'Viết thư cho chủ nhà để yêu cầu buổi kiểm tra ban đầu và nói rõ quý vị muốn có mặt. Buổi kiểm tra có thể diễn ra không sớm hơn hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng.',
         },
         {
           title: 'Nhận danh sách bằng văn bản và sửa chữa những gì có thể',
           description:
-            'Sau buổi kiểm tra, chủ nhà phải đưa cho quý vị danh sách các khoản sửa chữa hoặc dọn dẹp dự kiến tính phí (itemized statement). Quý vị có thể tự sửa hoặc dọn những mục đó trước khi dọn ra để tránh bị trừ tiền.',
+            'Sau buổi kiểm tra, chủ nhà phải đưa cho quý vị bảng kê chi tiết các khoản sửa chữa hoặc dọn dẹp dự kiến tính phí. Quý vị có thể tự sửa hoặc dọn những mục đó trước khi dọn ra để tránh bị trừ tiền.',
         },
         {
           title: 'Giữ lại danh sách đó',
@@ -1649,7 +1648,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Tự chụp ảnh lúc dọn ra',
           description:
-            'Chụp ảnh hoặc quay video mọi phòng khi quý vị trả chìa khóa. Đối với các hợp đồng thuê bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, chủ nhà phải chụp ảnh lúc dọn vào. Từ ngày 1 tháng 4 năm 2025 trở đi, họ phải chụp ảnh sau khi quý vị bàn giao nhà, trước khi thực hiện việc sửa chữa hoặc dọn dẹp bị trừ vào tiền cọc và sau khi hoàn tất công việc đó. Trừ khi có ngoại lệ pháp lý về chứng từ, chủ nhà phải gửi các ảnh bắt buộc kèm theo bảng kê các khoản khấu trừ.',
+            'Chụp ảnh hoặc quay video mọi phòng khi quý vị trả chìa khóa. Đối với các hợp đồng thuê nhà bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, chủ nhà phải chụp ảnh lúc dọn vào. Từ ngày 1 tháng 4 năm 2025 trở đi, họ phải chụp ảnh sau khi quý vị bàn giao nhà, trước khi thực hiện việc sửa chữa hoặc dọn dẹp bị trừ vào tiền đặt cọc và sau khi hoàn tất công việc đó. Trừ khi có ngoại lệ pháp lý về chứng từ, chủ nhà phải gửi các ảnh bắt buộc kèm theo bảng kê các khoản khấu trừ.',
         },
       ],
       evidenceChecklist: [
@@ -1657,7 +1656,7 @@ export const translations: IssueTranslations = {
         'Danh sách các khoản sửa chữa hoặc dọn dẹp dự kiến do chủ nhà lập từ buổi kiểm tra',
         'Biên lai cho bất kỳ việc sửa chữa hoặc dọn dẹp nào quý vị tự làm',
         'Ảnh hoặc video có ghi ngày của mọi phòng khi quý vị dọn ra',
-        'Ảnh chụp của chủ nhà: ảnh lúc dọn vào đối với hợp đồng thuê bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, và ảnh trước và sau cho các khoản khấu trừ từ ngày 1 tháng 4 năm 2025 trở đi (Civil Code § 1950.5(g), (h)(2)(D))',
+        'Ảnh chụp của chủ nhà: ảnh lúc dọn vào đối với hợp đồng thuê nhà bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, và ảnh trước và sau cho các khoản khấu trừ từ ngày 1 tháng 4 năm 2025 trở đi (Civil Code § 1950.5(g), (h)(2)(D))',
         'Bằng chứng quý vị đã cung cấp địa chỉ nhận thư mới bằng văn bản',
       ],
     },
@@ -1764,11 +1763,11 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
-      title: 'Masyadong mataas ang hinihinging security deposit ng landlord ko',
+      title: 'Masyadong mataas ang hinihinging deposito ng landlord ko',
       shortDescription:
-        'Sa California, karamihan sa mga security deposit na hiningi noong o pagkatapos ng Hulyo 1, 2024 ay may limitasyong katumbas ng isang buwang upa, maliban sa eksepsiyon para sa maliliit na landlord.',
+        'Sa California, karamihan sa mga deposito (security deposit) na hiningi noong o pagkatapos ng Hulyo 1, 2024 ay may limitasyong katumbas ng isang buwang upa, maliban sa eksepsiyon para sa maliliit na landlord.',
       summary:
-        'Maaari kayong humiling nang nakasulat sa inyong landlord na ipaliwanag o babaan ang hinihinging deposito, at ipasuri ito sa isang tenant counselor. Sa ilalim ng California Civil Code § 1950.5(c) (inamyendahan ng AB 12), kung humingi o kumolekta ang landlord ng security deposit noong o pagkatapos ng Hulyo 1, 2024, ang kabuuang deposito ay karaniwang hindi maaaring lumampas sa isang buwang upa—bukod pa sa upa para sa unang buwan. Ang limitasyong ito ay naaangkop sa parehong may kasangkapan (furnished) at walang kasangkapang (unfurnished) tirahan. Ang kwalipikadong maliit na landlord ay maaari lamang humingi nang hanggang dalawang buwang upa kung matutugunan nila ang parehong patakaran: sila ay isang indibidwal na tao (“natural person”) o isang LLC na binubuo lamang ng mga indibidwal na tao, at nagmamay-ari sila ng hindi hihigit sa dalawang paupahang ari-ariang pantirahan na may hindi hihigit sa apat na paupahang unit sa kabuuan. Ang ilang family trust ay itinuturing na indibidwal na tao sa ilalim ng patakarang ito. Hindi naaangkop ang eksepsiyon para sa maliit na landlord kung ang nag-aaplay na uupa ay isang miyembro ng militar (service member). Dahil maaaring hindi ninyo alam kung paano pagmamay-ari ng landlord ang ari-arian o kung ilang unit ang pagmamay-ari nila, hilingin sa kanilang linawin ito at ipasuri ang kahilingan sa isang tenant counselor.',
+        'Maaari kayong humiling nang nakasulat sa inyong landlord na ipaliwanag o babaan ang hinihinging deposito, at ipasuri ito sa isang tenant counselor. Sa ilalim ng California Civil Code § 1950.5(c) (inamyendahan ng AB 12), kung humingi o kumolekta ang landlord ng deposito (security deposit) noong o pagkatapos ng Hulyo 1, 2024, ang kabuuang deposito ay karaniwang hindi maaaring lumampas sa isang buwang upa—bukod pa sa upa para sa unang buwan. Ang limitasyong ito ay naaangkop sa parehong may kasangkapan (furnished) at walang kasangkapang (unfurnished) tirahan. Ang kwalipikadong maliit na landlord ay maaari lamang humingi nang hanggang dalawang buwang upa kung matutugunan nila ang parehong patakaran: sila ay isang indibidwal na tao (“natural person”) o isang LLC na binubuo lamang ng mga indibidwal na tao, at nagmamay-ari sila ng hindi hihigit sa dalawang paupahang ari-ariang pantirahan na may hindi hihigit sa apat na paupahang unit sa kabuuan. Ang ilang family trust ay itinuturing na indibidwal na tao sa ilalim ng patakarang ito. Hindi naaangkop ang eksepsiyon para sa maliit na landlord kung ang nag-aaplay na uupa ay isang miyembro ng militar (service member). Dahil maaaring hindi ninyo alam kung paano pagmamay-ari ng landlord ang ari-arian o kung ilang unit ang pagmamay-ari nila, hilingin sa kanilang linawin ito at ipasuri ang kahilingan sa isang tenant counselor.',
       keywords: [
         'masyadong mataas na deposito',
         'malaking deposito',
@@ -1780,7 +1779,7 @@ export const translations: IssueTranslations = {
         'deposito',
       ],
       eligibility: [
-        'Nangungupahan kayo o nag-aaplay upang umupa ng bahay sa California, at humingi o kumolekta ang landlord ng security deposit noong o pagkatapos ng Hulyo 1, 2024.',
+        'Nangungupahan kayo o nag-aaplay upang umupa ng bahay sa California, at humingi o kumolekta ang landlord ng deposito noong o pagkatapos ng Hulyo 1, 2024.',
       ],
       exceptions: [
         'Hindi naaangkop ang tuntuning ito sa mga depositong hiningi o kinolekta bago ang Hulyo 1, 2024. Hindi awtomatikong kailangang ibalik ang mas lumang deposito dahil lamang mas mataas ito sa bagong limitasyon.',
@@ -1791,7 +1790,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Itago ang mga petsa ng kahilingan at pagbabayad',
           description:
-            'Itago ang listing ng paupahan, kontrata ng pag-upa, kahilingan para sa deposito, at mga resibo. Tandaan pareho ang petsa nang hingin ng landlord ang deposito at ang petsa nang bayaran ninyo ito—hindi saklaw ng kasalukuyang limitasyon ang mga depositong hiningi o kinolekta bago ang Hulyo 1, 2024.',
+            'Itago ang listing ng paupahan, kontrata ng upa, kahilingan para sa deposito, at mga resibo. Tandaan pareho ang petsa nang hingin ng landlord ang deposito at ang petsa nang bayaran ninyo ito—hindi saklaw ng kasalukuyang limitasyon ang mga depositong hiningi o kinolekta bago ang Hulyo 1, 2024.',
         },
         {
           title:
@@ -1835,23 +1834,23 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Quy định này không áp dụng cho tiền đặt cọc được yêu cầu hoặc thu trước ngày 1 tháng 7 năm 2024. Khoản đặt cọc cũ hơn không tự động phải hoàn lại chỉ vì cao hơn mức giới hạn mới.',
         'Để thu tối đa hai tháng tiền thuê theo ngoại lệ dành cho chủ nhà nhỏ, chủ nhà phải đáp ứng cả quy định về hình thức sở hữu lẫn giới hạn số bất động sản/căn hộ—và ngoại lệ này không áp dụng nếu người nộp đơn thuê nhà là quân nhân (service member).',
-        'Luật cho phép riêng việc trả trước ít nhất sáu tháng tiền thuê đối với hợp đồng thuê từ sáu tháng trở lên, cũng như một số khoản phí do quý vị và chủ nhà thỏa thuận cho những thay đổi mà quý vị yêu cầu (ngoài việc dọn dẹp hoặc sửa chữa vốn thuộc trách nhiệm của người thuê trước). Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà trước khi đồng ý các điều khoản này.',
+        'Luật cho phép riêng việc trả trước ít nhất sáu tháng tiền thuê đối với hợp đồng thuê nhà từ sáu tháng trở lên, cũng như một số khoản phí do quý vị và chủ nhà thỏa thuận cho những thay đổi mà quý vị yêu cầu (ngoài việc dọn dẹp hoặc sửa chữa vốn thuộc trách nhiệm của người thuê nhà trước). Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà trước khi đồng ý các điều khoản này.',
       ],
       actionSteps: [
         {
           title: 'Lưu giữ ngày yêu cầu và ngày thanh toán',
           description:
-            'Giữ lại tin đăng cho thuê, hợp đồng thuê nhà, yêu cầu đóng tiền cọc và các biên lai. Ghi rõ cả ngày chủ nhà yêu cầu tiền cọc lẫn ngày quý vị thanh toán—mức giới hạn hiện tại không áp dụng cho tiền cọc được yêu cầu hoặc thu trước ngày 1 tháng 7 năm 2024.',
+            'Giữ lại tin đăng cho thuê, hợp đồng thuê nhà, yêu cầu đóng tiền đặt cọc và các biên lai. Ghi rõ cả ngày chủ nhà yêu cầu tiền đặt cọc lẫn ngày quý vị thanh toán—mức giới hạn hiện tại không áp dụng cho tiền đặt cọc được yêu cầu hoặc thu trước ngày 1 tháng 7 năm 2024.',
         },
         {
           title: 'Cộng tổng tiền đặt cọc và kiểm tra mọi ngoại lệ',
           description:
-            'Cộng tất cả các khoản phí trả trước hoặc tiền cọc mang tính chất đặt cọc và so sánh với tiền thuê hằng tháng của quý vị. Mức giới hạn thông thường là một tháng tiền thuê ngoài tiền thuê tháng đầu tiên. Nếu chủ nhà nói rằng ngoại lệ hai tháng dành cho chủ nhà nhỏ được áp dụng, hãy hỏi hình thức sở hữu bất động sản và tổng số bất động sản cũng như căn hộ cho thuê mà họ sở hữu. Nếu người nộp đơn thuê nhà là quân nhân, hãy nhờ chuyên viên tư vấn xem xét bất kỳ ngoại lệ nào mà chủ nhà nêu ra.',
+            'Cộng tất cả các khoản phí trả trước hoặc tiền đặt cọc mang tính chất đặt cọc và so sánh với tiền thuê hằng tháng của quý vị. Mức giới hạn thông thường là một tháng tiền thuê ngoài tiền thuê tháng đầu tiên. Nếu chủ nhà nói rằng ngoại lệ hai tháng dành cho chủ nhà nhỏ được áp dụng, hãy hỏi hình thức sở hữu bất động sản và tổng số bất động sản cũng như căn hộ cho thuê mà họ sở hữu. Nếu người nộp đơn thuê nhà là quân nhân, hãy nhờ chuyên viên tư vấn cho người thuê nhà xem xét bất kỳ ngoại lệ nào mà chủ nhà nêu ra.',
         },
         {
           title: 'Gửi văn bản yêu cầu giải thích hoặc giảm tiền đặt cọc',
           description:
-            'Viết thư cho chủ nhà nêu rõ các khoản tiền cùng ngày tháng, và hỏi số tiền cọc đó phù hợp thế nào với Civil Code § 1950.5(c). Hãy mang bất kỳ ngoại lệ nào chủ nhà nêu ra hoặc yêu cầu trả trước tiền thuê bất thường nào đến gặp chuyên viên tư vấn cho người thuê nhà trước khi quyết định cách xử lý.',
+            'Viết thư cho chủ nhà nêu rõ các khoản tiền cùng ngày tháng, và hỏi số tiền đặt cọc đó phù hợp thế nào với Civil Code § 1950.5(c). Hãy mang bất kỳ ngoại lệ nào chủ nhà nêu ra hoặc yêu cầu trả trước tiền thuê bất thường nào đến gặp chuyên viên tư vấn cho người thuê nhà trước khi quyết định cách xử lý.',
         },
       ],
       evidenceChecklist: [

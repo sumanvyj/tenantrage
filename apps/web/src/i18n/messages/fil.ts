@@ -23,7 +23,7 @@ export const fil: Messages = {
       `Maaaring luma na ang gabay na ito. Huling sinuri ng AI ang mga sanggunian nito noong ${date}, mahigit tatlong buwan na ang nakalipas, at walang abogadong sumuri nito. Nagbabago ang mga batas, kaya tingnan ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
     englishOnly: 'Sa ngayon, nasa Ingles lang ang gabay na ito.',
     unreviewed:
-      'AI ang nagsalin ng gabay na ito at wala pang taong sumuri nito. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
+      'AI ang nagsalin ng gabay na ito at walang taong sumuri nito. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
   },
   jurisdiction: {
     SF: 'Batas ng San Francisco',

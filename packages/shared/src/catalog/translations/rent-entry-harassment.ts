@@ -32,7 +32,7 @@ export const translations: IssueTranslations = {
         'Civil Code § 827(b) cubre los alquileres periódicos, como los contratos mes a mes. Si usted tiene un contrato de plazo fijo (por ejemplo, un contrato de un año), pregúntele a un consejero de inquilinos qué reglas se aplican.',
         'Si su renta cambia debido a una recertificación de ingresos o composición familiar exigida por la ley, se aplica la regla de aviso de 30 días en lugar de la de 90 días.',
         'Los avisos enviados por correo postal siguen Code of Civil Procedure § 1013, que puede agregar días adicionales. No cuente solo desde la fecha en que el aviso llegó a su buzón; pregúntele a un consejero cómo contar los días.',
-        'Otra ley, reglamento, acuerdo regulatorio registrado o contrato (como su contrato de alquiler) puede exigir un plazo de aviso más largo.',
+        'Otra ley, reglamento, acuerdo regulatorio registrado o contrato (como su contrato de arrendamiento) puede exigir un plazo de aviso más largo.',
         'Aunque el aviso sea correcto y a tiempo, su propietario igual no puede subir la renta por encima de ningún límite de renta que se aplique a su vivienda.',
       ],
       actionSteps: [
@@ -54,7 +54,7 @@ export const translations: IssueTranslations = {
       ],
       evidenceChecklist: [
         'El aviso o mensaje de aumento de renta, con la fecha en que lo recibió (y el sobre, si llegó por correo postal)',
-        'Su contrato de alquiler y comprobante del monto actual de su renta',
+        'Su contrato de arrendamiento y comprobante del monto actual de su renta',
       ],
     },
     'zh-Hant': {
@@ -115,7 +115,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Sa California, kailangang magbigay ng nakasulat na abiso ang landlord ninyo bago magtaas ng upa: hindi bababa sa 30 araw para sa pagtaas na 10% o mas mababa, at hindi bababa sa 90 araw kung higit sa 10%.',
       summary:
-        'Suriin kung nakasulat ang abiso ng pagtaas ng upa at kung sapat ang binigay na panahon. Sa ilalim ng Civil Code § 827, kung kayo ay nangungupahan nang buwan-buwan (month-to-month), lingguhan, o iba pang periodic tenancy (pangungupahang kusang nagre-renew na walang nakatakdang petsa ng pagtatapos), kailangang magbigay ang landlord ninyo ng nakasulat na abiso nang personal o sa pamamagitan ng koreo—hindi sapat ang tawag, text, o email. Dapat kayong makatanggap ng hindi bababa sa 30 araw na abiso para sa pagtaas na 10% o mas mababa, o hindi bababa sa 90 araw para sa higit sa 10%, kasama ang anumang iba pang pagtaas ng upa sa loob ng 12 buwan bago magkabisa ang bagong upa. Kung ipinadala ito sa koreo, maaaring magdagdag ng karagdagang araw ang mga patakaran sa koreo. Ang pagbabago ng upa dahil sa recertification ng kita o komposisyon ng pamilya (opisyal na pagsusuri ng inyong kita o mga kasama sa bahay) na itinatakda ng batas ay may 30-araw na eksepsiyon. Hindi pinahihintulutan ng tamang abiso ang landlord ninyo na labagin ang inyong kontrata (lease) o maningil nang higit sa pinapayagang limitasyon sa upa.',
+        'Suriin kung nakasulat ang abiso ng pagtaas ng upa at kung sapat ang binigay na panahon. Sa ilalim ng Civil Code § 827, kung kayo ay nangungupahan nang buwan-buwan (month-to-month), lingguhan, o iba pang periodic tenancy (pangungupahang kusang nagre-renew na walang nakatakdang petsa ng pagtatapos), kailangang magbigay ang landlord ninyo ng nakasulat na abiso nang personal o sa pamamagitan ng koreo—hindi sapat ang tawag, text, o email. Dapat kayong makatanggap ng hindi bababa sa 30 araw na abiso para sa pagtaas na 10% o mas mababa, o hindi bababa sa 90 araw para sa higit sa 10%, kasama ang anumang iba pang pagtaas ng upa sa loob ng 12 buwan bago magkabisa ang bagong upa. Kung ipinadala ito sa koreo, maaaring magdagdag ng karagdagang araw ang mga patakaran sa koreo. Ang pagbabago ng upa dahil sa recertification ng kita o komposisyon ng pamilya (opisyal na pagsusuri ng inyong kita o mga kasama sa bahay) na itinatakda ng batas ay may 30-araw na eksepsiyon. Hindi pinahihintulutan ng tamang abiso ang landlord ninyo na labagin ang inyong kontrata ng upa (lease) o maningil nang higit sa pinapayagang limitasyon sa upa.',
       keywords: [
         'pagtaas ng upa',
         'taas upa',
@@ -135,7 +135,7 @@ export const translations: IssueTranslations = {
         'Saklaw ng Civil Code § 827(b) ang mga periodic tenancy, tulad ng buwan-buwang pangungupahan. Kung mayroon kayong fixed-term lease (tulad ng isang taong kontrata), magtanong sa isang tenant counselor kung anong mga patakaran ang naaangkop.',
         'Kung nagbago ang inyong upa dahil sa recertification ng kita o komposisyon ng pamilya na itinatakda ng batas, ang 30-araw na patakaran sa abiso ang naaangkop sa halip na 90 araw.',
         'Ang mga abisong ipinadala sa koreo ay sumusunod sa Code of Civil Procedure § 1013, na maaaring magdagdag ng karagdagang araw. Huwag lamang magbilang mula sa petsa kung kailan dumating ang abiso sa inyong mailbox—magtanong sa isang counselor kung paano bibilangin ang mga araw.',
-        'Maaaring magtakda ng mas mahabang panahon ng abiso ang ibang batas, regulasyon, nakatalang kasunduang pangregulasyon (recorded regulatory agreement), o kontrata (tulad ng inyong lease).',
+        'Maaaring magtakda ng mas mahabang panahon ng abiso ang ibang batas, regulasyon, nakatalang kasunduang pangregulasyon (recorded regulatory agreement), o kontrata (tulad ng inyong kontrata ng upa).',
         'Kahit tama at nasa oras ang abiso, hindi pa rin maaaring itaas ng landlord ninyo ang upa nang higit sa anumang limitasyon sa upa na naaangkop sa inyong tirahan.',
       ],
       actionSteps: [
@@ -147,7 +147,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Bilangin nang mabuti ang mga araw ng abiso',
           description:
-            'Para sa mga periodic tenancy, suriin ang iminungkahing pagtaas kasama ng lahat ng iba pang pagtaas sa loob ng 12 buwan bago ito magkabisa. Ang kabuuang pagtaas na 10% o mas mababa ay karaniwang nangangailangan ng hindi bababa sa 30 araw na abiso, at ang higit sa 10% ay karaniwang nangangailangan ng hindi bababa sa 90 araw. Magtanong sa isang tenant counselor kung paano bibilangin ang mga araw para sa mga abisong ipinadala sa koreo, kinakailangang recertification, o mas mahabang panahon ng abiso sa inyong lease o ibang kasunduan.',
+            'Para sa mga periodic tenancy, suriin ang iminungkahing pagtaas kasama ng lahat ng iba pang pagtaas sa loob ng 12 buwan bago ito magkabisa. Ang kabuuang pagtaas na 10% o mas mababa ay karaniwang nangangailangan ng hindi bababa sa 30 araw na abiso, at ang higit sa 10% ay karaniwang nangangailangan ng hindi bababa sa 90 araw. Magtanong sa isang tenant counselor kung paano bibilangin ang mga araw para sa mga abisong ipinadala sa koreo, kinakailangang recertification, o mas mahabang panahon ng abiso sa inyong kontrata ng upa o ibang kasunduan.',
         },
         {
           title: 'Kausapin ang isang counselor kung kulang ang abiso',
@@ -157,7 +157,7 @@ export const translations: IssueTranslations = {
       ],
       evidenceChecklist: [
         'Ang abiso o mensahe ng pagtaas ng upa, kasama ang petsa kung kailan ninyo ito natanggap (at ang sobre, kung dumating ito sa koreo)',
-        'Ang inyong kontrata (lease) at patunay ng kasalukuyang halaga ng inyong upa',
+        'Ang inyong kontrata ng upa at patunay ng kasalukuyang halaga ng inyong upa',
       ],
     },
     vi: {
@@ -183,11 +183,11 @@ export const translations: IssueTranslations = {
         'Quý vị thuê nhà ở California theo hợp đồng từng tuần, từng tháng hoặc hợp đồng định kỳ khác (tự động gia hạn) thuộc phạm vi điều chỉnh của Civil Code § 827.',
       ],
       exceptions: [
-        'Civil Code § 827(b) áp dụng cho hợp đồng thuê định kỳ, như thuê từng tháng. Nếu quý vị có hợp đồng thuê có thời hạn cố định (chẳng hạn hợp đồng một năm), hãy hỏi chuyên viên tư vấn cho người thuê nhà xem quy định nào được áp dụng.',
+        'Civil Code § 827(b) áp dụng cho hợp đồng thuê nhà định kỳ, như thuê từng tháng. Nếu quý vị có hợp đồng thuê nhà có thời hạn cố định (chẳng hạn hợp đồng một năm), hãy hỏi chuyên viên tư vấn cho người thuê nhà xem quy định nào được áp dụng.',
         'Nếu tiền thuê nhà của quý vị thay đổi do việc tái thẩm định thu nhập hoặc thành phần hộ gia đình theo yêu cầu của luật, quy tắc báo trước 30 ngày sẽ được áp dụng thay vì 90 ngày.',
         'Thông báo gửi qua đường bưu điện tuân theo Code of Civil Procedure § 1013, có thể cộng thêm ngày. Đừng chỉ đếm từ ngày thư đến hộp thư của quý vị—hãy hỏi chuyên viên tư vấn cách tính ngày.',
         'Một luật, quy định, thỏa thuận quản lý đã đăng ký hoặc hợp đồng khác (chẳng hạn hợp đồng thuê nhà của quý vị) có thể yêu cầu thời gian báo trước dài hơn.',
-        'Ngay cả khi thông báo hợp lệ và đúng hạn, chủ nhà vẫn không thể tăng tiền thuê vượt quá bất kỳ giới hạn tiền thuê nào đang áp dụng cho chỗ ở của quý vị.',
+        'Ngay cả khi thông báo hợp lệ và đúng hạn, chủ nhà vẫn không thể tăng tiền thuê nhà vượt quá bất kỳ giới hạn tiền thuê nhà nào đang áp dụng cho chỗ ở của quý vị.',
       ],
       actionSteps: [
         {
@@ -198,7 +198,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Đếm kỹ số ngày báo trước',
           description:
-            'Với hợp đồng thuê định kỳ, hãy kiểm tra mức tăng được đề nghị cùng với tất cả các lần tăng khác trong 12 tháng trước ngày mức tăng đó có hiệu lực. Tổng mức tăng từ 10% trở xuống thường cần báo trước ít nhất 30 ngày, và trên 10% thường cần báo trước ít nhất 90 ngày. Hãy hỏi chuyên viên tư vấn cho người thuê nhà cách tính ngày đối với thư gửi qua bưu điện, trường hợp tái thẩm định bắt buộc, hoặc thời gian báo trước dài hơn trong hợp đồng hay thỏa thuận khác.',
+            'Với hợp đồng thuê nhà định kỳ, hãy kiểm tra mức tăng được đề nghị cùng với tất cả các lần tăng khác trong 12 tháng trước ngày mức tăng đó có hiệu lực. Tổng mức tăng từ 10% trở xuống thường cần báo trước ít nhất 30 ngày, và trên 10% thường cần báo trước ít nhất 90 ngày. Hãy hỏi chuyên viên tư vấn cho người thuê nhà cách tính ngày đối với thư gửi qua bưu điện, trường hợp tái thẩm định bắt buộc, hoặc thời gian báo trước dài hơn trong hợp đồng hay thỏa thuận khác.',
         },
         {
           title: 'Hỏi chuyên viên tư vấn nếu thông báo chưa đạt yêu cầu',
@@ -217,11 +217,11 @@ export const translations: IssueTranslations = {
     es: {
       reviewedBy: 'ai-only',
       title:
-        'Mi vivienda no tiene control de renta. ¿Hay algún límite a los aumentos de renta?',
+        'Mi vivienda no tiene control de rentas. ¿Hay algún límite a los aumentos de renta?',
       shortDescription:
-        'La Ley de Protección al Inquilino de California limita los aumentos anuales de renta para muchas viviendas que no están cubiertas por el control de renta local.',
+        'La Ley de Protección al Inquilino de California (Tenant Protection Act) limita los aumentos anuales de renta para muchas viviendas que no están cubiertas por el control de rentas local.',
       summary:
-        'Verifique primero si el control de renta de San Francisco cubre su vivienda y pregúntele a un consejero de inquilinos si se aplica el límite estatal de California. Para las viviendas cubiertas, Civil Code § 1947.12 (AB 1482) limita los aumentos de renta durante cualquier período de 12 meses al 5% más el cambio porcentual en el costo de vida, o al 10%, lo que sea menor. Ese límite se calcula sobre la renta bruta más baja cobrada por su unidad en los 12 meses anteriores a la fecha en que entra en vigor el aumento. Existen exenciones detalladas, incluidas reglas estrictas sobre el tipo de propietario y avisos por escrito para propiedades que se pueden vender por separado (como casas y condominios). Las leyes locales de control de renta más estrictas se aplican por separado. Esta guía no calcula su límite ni confirma si su vivienda está cubierta. La sección actual comenzó a aplicarse el 1 de abril de 2024 y está programada para ser derogada el 1 de enero de 2030.',
+        'Verifique primero si el control de rentas de San Francisco cubre su vivienda y pregúntele a un consejero de inquilinos si se aplica el límite estatal de California. Para las viviendas cubiertas, Civil Code § 1947.12 (AB 1482) limita los aumentos de renta durante cualquier período de 12 meses al 5% más el cambio porcentual en el costo de vida, o al 10%, lo que sea menor. Ese límite se calcula sobre la renta bruta más baja cobrada por su unidad en los 12 meses anteriores a la fecha en que entra en vigor el aumento. Existen exenciones detalladas, incluidas reglas estrictas sobre el tipo de propietario y avisos por escrito para propiedades que se pueden vender por separado (como casas y condominios). Las leyes locales de control de rentas más estrictas se aplican por separado. Esta guía no calcula su límite ni confirma si su vivienda está cubierta. La sección actual comenzó a aplicarse el 1 de abril de 2024 y está programada para ser derogada el 1 de enero de 2030.',
       keywords: [
         'AB 1482',
         'límite de renta',
@@ -235,23 +235,23 @@ export const translations: IssueTranslations = {
         'aumento de renta',
       ],
       eligibility: [
-        'Usted alquila una vivienda en California que no está cubierta por una ley local de control de renta con límites más estrictos.',
+        'Usted alquila una vivienda en California que no está cubierta por una ley local de control de rentas con límites más estrictos.',
         'Su vivienda no entra en ninguna de las categorías exentas de la ley indicadas abajo.',
       ],
       exceptions: [
-        'Vivienda asequible restringida por escritura, acuerdo regulatorio gubernamental, otro documento registrado o acuerdo de subsidio de vivienda según Civil Code § 1947.12(d)(1). Tener un vale de la Sección 8 (Section 8) por sí solo no hace que una vivienda a precio de mercado quede exenta.',
+        'Vivienda asequible restringida por escritura, acuerdo regulatorio gubernamental, otro documento registrado o acuerdo de subsidio de vivienda según Civil Code § 1947.12(d)(1). Tener un vale de Section 8 por sí solo no hace que una vivienda a precio de mercado quede exenta.',
         'Dormitorios estudiantiles que pertenecen y son operados por una universidad, colegio superior o escuela de kínder a 12.º grado (K–12).',
-        'Viviendas que ya están cubiertas por una ley local de control de renta o precios que limita los aumentos anuales a menos que el límite estatal.',
+        'Viviendas que ya están cubiertas por una ley local de control de rentas o precios que limita los aumentos anuales a menos que el límite estatal.',
         'Viviendas que recibieron un certificado de ocupación (certificate of occupancy) en los últimos 15 años, a menos que se trate de una casa móvil.',
-        'Viviendas que se pueden vender por separado de cualquier otra unidad (como casas unifamiliares, condominios o algunas casas móviles), pero solo si se cumplen ambas condiciones: (1) el propietario no es un fideicomiso de inversión inmobiliaria (REIT), una corporación, una LLC con al menos un miembro corporativo ni la administración de un parque de casas móviles (Civil Code § 1947.12(d)(5)(A)); y (2) usted recibió el aviso escrito de exención requerido. Para contratos iniciados o renovados a partir del 1 de julio de 2020 (1 de julio de 2022 para casas móviles), ese aviso debe figurar en el contrato de alquiler.',
+        'Viviendas que se pueden vender por separado de cualquier otra unidad (como casas unifamiliares, condominios o algunas casas móviles), pero solo si se cumplen ambas condiciones: (1) el propietario no es un fideicomiso de inversión inmobiliaria (REIT), una corporación, una LLC con al menos un miembro corporativo ni la administración de un parque de casas móviles (Civil Code § 1947.12(d)(5)(A)); y (2) usted recibió el aviso escrito de exención requerido. Para contratos iniciados o renovados a partir del 1 de julio de 2020 (1 de julio de 2022 para casas móviles), ese aviso debe figurar en el contrato de arrendamiento.',
         'Un dúplex (dos unidades en un mismo edificio) donde el propietario vivía en una de las unidades como su residencia principal cuando comenzó su alquiler y sigue viviendo allí, siempre que ninguna de las unidades sea una unidad de vivienda accesoria (ADU, como un apartamento anexo) ni una ADU junior.',
         'Personas que son dueñas de su propia casa móvil (Civil Code § 1947.12 no cubre a los propietarios de casas móviles, aunque alquilar una casa móvil es diferente).',
       ],
       actionSteps: [
         {
-          title: 'Verifique primero el control de renta de San Francisco',
+          title: 'Verifique primero el control de rentas de San Francisco',
           description:
-            'Pregúntele a la Junta de Rentas de San Francisco (SF Rent Board) si la ley de control de renta de San Francisco —que puede ofrecerle límites más fuertes— cubre su vivienda.',
+            'Pregúntele a la Junta de Rentas (Rent Board) si la ley de control de rentas de San Francisco —que puede ofrecerle límites más fuertes— cubre su vivienda.',
         },
         {
           title: 'Verifique si realmente se aplica una exención',
@@ -271,7 +271,7 @@ export const translations: IssueTranslations = {
       ],
       evidenceChecklist: [
         'Todos los avisos de aumento de renta que recibió en los últimos 12 meses',
-        'Su contrato de alquiler y los registros de sus pagos de renta',
+        'Su contrato de arrendamiento y los registros de sus pagos de renta',
         'Cualquier dato sobre quién es el propietario de la vivienda (una persona, una LLC o una corporación)',
       ],
     },
@@ -279,7 +279,7 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: '我的單位不受租金管制。加租有任何限制嗎？',
       shortDescription:
-        '加州《租客保護法》為許多不受地方租金管制涵蓋的住所設定了每年加租上限。',
+        '加州《租客保護法》(Tenant Protection Act) 為許多不受地方租金管制涵蓋的住所設定了每年加租上限。',
       summary:
         '請先確認您的住所是否受三藩市租金管制保障，並向租客輔導員查詢加州全州加租上限是否適用。對於受涵蓋的住所，Civil Code § 1947.12 (AB 1482) 將任何 12 個月內的加租上限限制在「5% 加上生活成本百分比變化，或 10%，以較低者為準」。該上限以加租生效前 12 個月內您的單位所收取的最低總租金為計算基準。此法律有詳細的豁免條款，包括對可單獨出售的物業（例如獨立屋和共管公寓）設下嚴格的業主資格及書面通知規定。保護力度更高的地方租金管制法律則另行適用。本指南不會計算您的加租上限，也無法確認您的住所是否受涵蓋。現行條文於 2024 年 4 月 1 日開始施行，並預定於 2030 年 1 月 1 日廢止。',
       keywords: [
@@ -299,7 +299,7 @@ export const translations: IssueTranslations = {
         '您的住所不屬於下方列出的法定豁免類別之一。',
       ],
       exceptions: [
-        '根據 Civil Code § 1947.12(d)(1) 受契據、政府監管協議、其他已登記文件或住房補助協議限制的可負擔房屋。單憑租客持有第 8 條房屋補助券 (Section 8 voucher)，並不會令市場租金房屋獲得豁免。',
+        '根據 Civil Code § 1947.12(d)(1) 受契據、政府監管協議、其他已登記文件或住房補助協議限制的可負擔房屋。單憑租客持有 Section 8 房屋補助券，並不會令市場租金房屋獲得豁免。',
         '由學院、大學或幼稚園至 12 年級學校擁有及營運的學生宿舍。',
         '已受地方租金或價格管制法律涵蓋、且該地方法律將每年加租限制在低於州政府上限的房屋。',
         '在過去 15 年內獲發入住許可證 (certificate of occupancy) 的房屋，但活動房屋 (mobilehome) 除外。',
@@ -311,7 +311,7 @@ export const translations: IssueTranslations = {
         {
           title: '先查核三藩市租金管制',
           description:
-            '詢問三藩市租務委員會 (SF Rent Board)，確認可能提供更強限制的三藩市租金管制法是否涵蓋您的住所。',
+            '詢問租務委員會 (Rent Board)，確認可能提供更強限制的三藩市租金管制法是否涵蓋您的住所。',
         },
         {
           title: '核對豁免條件是否真的適用',
@@ -342,7 +342,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Nililimitahan ng Tenant Protection Act ng California ang taunang pagtaas ng upa para sa maraming tirahan na hindi saklaw ng lokal na rent control.',
       summary:
-        'Suriin muna kung saklaw ng rent control (kontrol sa upa) ng San Francisco ang inyong tirahan, at magtanong sa isang tenant counselor kung naaangkop ang limitasyon ng buong estado ng California. Para sa mga saklaw na tirahan, nililimitahan ng Civil Code § 1947.12 (AB 1482) ang pagtaas ng upa sa loob ng anumang 12-buwang panahon sa 5% dagdag ang porsyentong pagbabago sa gastos sa pamumuhay (cost of living), o 10%, alinman ang mas mababa. Nakabatay ang limitasyong iyon sa pinakamababang kabuuang upa (gross rent) na siningil para sa inyong unit sa loob ng 12 buwan bago magkabisa ang pagtaas. May mga detalyadong eksepsiyon, kabilang ang mahigpit na patakaran sa may-ari at nakasulat na abiso para sa mga ari-ariang maaaring ibenta nang hiwalay (tulad ng mga bahay at condo). Hiwalay ang mas mahigpit na lokal na batas sa rent control. Hindi kinakalkula ng gabay na ito ang inyong limitasyon at hindi nito kinukumpirma kung saklaw ang inyong tirahan. Nagsimulang ipatupad ang kasalukuyang seksiyon noong Abril 1, 2024, at nakatakdang mapawalang-bisa sa Enero 1, 2030.',
+        'Suriin muna kung saklaw ng rent control ng San Francisco ang inyong tirahan, at magtanong sa isang tenant counselor kung naaangkop ang limitasyon ng buong estado ng California. Para sa mga saklaw na tirahan, nililimitahan ng Civil Code § 1947.12 (AB 1482) ang pagtaas ng upa sa loob ng anumang 12-buwang panahon sa 5% dagdag ang porsyentong pagbabago sa gastos sa pamumuhay (cost of living), o 10%, alinman ang mas mababa. Nakabatay ang limitasyong iyon sa pinakamababang kabuuang upa (gross rent) na siningil para sa inyong unit sa loob ng 12 buwan bago magkabisa ang pagtaas. May mga detalyadong eksepsiyon, kabilang ang mahigpit na patakaran sa may-ari at nakasulat na abiso para sa mga ari-ariang maaaring ibenta nang hiwalay (tulad ng mga bahay at condo). Hiwalay ang mas mahigpit na lokal na batas sa rent control. Hindi kinakalkula ng gabay na ito ang inyong limitasyon at hindi nito kinukumpirma kung saklaw ang inyong tirahan. Nagsimulang ipatupad ang kasalukuyang seksiyon noong Abril 1, 2024, at nakatakdang mapawalang-bisa sa Enero 1, 2030.',
       keywords: [
         'AB 1482',
         'tenant protection act',
@@ -364,7 +364,7 @@ export const translations: IssueTranslations = {
         'Mga dormitoryong pagmamay-ari at pinamamahalaan ng kolehiyo, unibersidad, o paaralang K–12.',
         'Pabahay na saklaw na ng lokal na batas sa rent control o pagkontrol ng presyo na naglilimita sa taunang pagtaas nang mas mababa kaysa sa limitasyon ng estado.',
         'Pabahay na nabigyan ng certificate of occupancy sa loob ng nakaraang 15 taon, maliban kung ito ay mobilehome.',
-        'Mga tirahang maaaring ibenta nang hiwalay sa ibang unit (tulad ng mga single-family house, condo, o ilang mobilehome), ngunit lamang kung matutugunan ang parehong kundisyon: (1) ang may-ari ay hindi real estate investment trust (REIT), korporasyon, LLC na may kahit isang miyembrong korporasyon, o pamunuan ng mobilehome park (Civil Code § 1947.12(d)(5)(A)); at (2) nakatanggap kayo ng kinakailangang nakasulat na abiso ng eksepsiyon. Para sa mga kontratang nagsimula o na-renew noong o pagkatapos ng Hulyo 1, 2020 (Hulyo 1, 2022 para sa mga mobilehome), dapat nakalagay ang abisong iyon sa kontrata ng upa.',
+        'Mga tirahang maaaring ibenta nang hiwalay sa ibang unit (tulad ng mga single-family house, condo, o ilang mobilehome), ngunit lamang kung matutugunan ang parehong kondisyon: (1) ang may-ari ay hindi real estate investment trust (REIT), korporasyon, LLC na may kahit isang miyembrong korporasyon, o pamunuan ng mobilehome park (Civil Code § 1947.12(d)(5)(A)); at (2) nakatanggap kayo ng kinakailangang nakasulat na abiso ng eksepsiyon. Para sa mga kontratang nagsimula o na-renew noong o pagkatapos ng Hulyo 1, 2020 (Hulyo 1, 2022 para sa mga mobilehome), dapat nakalagay ang abisong iyon sa kontrata ng upa.',
         'Isang duplex (dalawang unit sa iisang gusali) kung saan nakatira ang may-ari sa isang unit bilang pangunahing tirahan nang magsimula ang inyong pangungupahan at patuloy na nakatira roon, hangga’t walang unit na accessory dwelling unit (ADU, tulad ng in-law unit) o junior ADU.',
         'Mga taong may-ari ng kanilang mobilehome (hindi saklaw ng Civil Code § 1947.12 ang mga may-ari ng mobilehome, bagama’t iba ang pangungupahan ng mobilehome).',
       ],
@@ -372,7 +372,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Suriin muna ang rent control ng San Francisco',
           description:
-            'Magtanong sa SF Rent Board (Lupon ng Upa ng San Francisco) kung saklaw ng batas sa rent control ng San Francisco—na maaaring magbigay sa inyo ng mas mahigpit na limitasyon—ang inyong tirahan.',
+            'Magtanong sa Rent Board kung saklaw ng batas sa rent control ng San Francisco—na maaaring magbigay sa inyo ng mas mahigpit na limitasyon—ang inyong tirahan.',
         },
         {
           title: 'Suriin kung talagang naaangkop ang eksepsiyon',
@@ -393,18 +393,18 @@ export const translations: IssueTranslations = {
       ],
       evidenceChecklist: [
         'Bawat abiso ng pagtaas ng upa na natanggap ninyo sa nakaraang 12 buwan',
-        'Ang inyong kontrata (lease) at mga tala ng inyong mga bayad sa upa',
+        'Ang inyong kontrata ng upa (lease) at mga tala ng inyong mga bayad sa upa',
         'Anumang detalye tungkol sa kung sino ang may-ari ng ari-arian (indibidwal, LLC, o korporasyon)',
       ],
     },
     vi: {
       reviewedBy: 'ai-only',
       title:
-        'Nhà tôi không thuộc diện kiểm soát tiền thuê. Có giới hạn tăng tiền thuê không?',
+        'Nhà tôi không thuộc diện kiểm soát tiền thuê nhà. Có giới hạn tăng tiền thuê nhà không?',
       shortDescription:
-        'Đạo luật Bảo vệ Người thuê nhà của California giới hạn mức tăng tiền thuê hằng năm đối với nhiều chỗ ở không thuộc diện kiểm soát tiền thuê của địa phương.',
+        'Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act) giới hạn mức tăng tiền thuê nhà hằng năm đối với nhiều chỗ ở không thuộc diện kiểm soát tiền thuê nhà của địa phương.',
       summary:
-        'Trước tiên, hãy kiểm tra xem luật kiểm soát tiền thuê nhà (rent control) của San Francisco có bảo vệ chỗ ở của quý vị không, và hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần toàn tiểu bang California có áp dụng không. Đối với các chỗ ở thuộc diện áp dụng, Civil Code § 1947.12 (AB 1482) giới hạn mức tăng tiền thuê trong bất kỳ khoảng thời gian 12 tháng nào ở mức 5% cộng với tỷ lệ phần trăm thay đổi chi phí sinh hoạt, hoặc 10%, tùy mức nào thấp hơn. Giới hạn này được tính dựa trên mức tiền thuê gộp thấp nhất áp dụng cho căn hộ của quý vị trong 12 tháng trước ngày việc tăng tiền có hiệu lực. Luật có các trường hợp miễn trừ chi tiết, bao gồm quy định chặt chẽ về chủ sở hữu và thông báo bằng văn bản đối với những bất động sản có thể bán riêng lẻ (như nhà riêng và căn hộ chung cư condo). Các luật kiểm soát tiền thuê của địa phương có mức bảo vệ cao hơn sẽ áp dụng riêng. Hướng dẫn này không tính mức trần cho quý vị và không xác nhận chỗ ở của quý vị có thuộc diện được bảo vệ hay không. Điều luật hiện hành bắt đầu được áp dụng từ ngày 1 tháng 4 năm 2024 và dự kiến bị bãi bỏ vào ngày 1 tháng 1 năm 2030.',
+        'Trước tiên, hãy kiểm tra xem luật kiểm soát tiền thuê nhà của San Francisco có bảo vệ chỗ ở của quý vị không, và hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần toàn tiểu bang California có áp dụng không. Đối với các chỗ ở thuộc diện áp dụng, Civil Code § 1947.12 (AB 1482) giới hạn mức tăng tiền thuê nhà trong bất kỳ khoảng thời gian 12 tháng nào ở mức 5% cộng với tỷ lệ phần trăm thay đổi chi phí sinh hoạt, hoặc 10%, tùy mức nào thấp hơn. Giới hạn này được tính dựa trên mức tiền thuê gộp thấp nhất áp dụng cho căn hộ của quý vị trong 12 tháng trước ngày việc tăng tiền có hiệu lực. Luật có các trường hợp miễn trừ chi tiết, bao gồm quy định chặt chẽ về chủ sở hữu và thông báo bằng văn bản đối với những bất động sản có thể bán riêng lẻ (như nhà riêng và căn hộ chung cư condo). Các luật kiểm soát tiền thuê nhà của địa phương có mức bảo vệ cao hơn sẽ áp dụng riêng. Hướng dẫn này không tính mức trần cho quý vị và không xác nhận chỗ ở của quý vị có thuộc diện được bảo vệ hay không. Điều luật hiện hành bắt đầu được áp dụng từ ngày 1 tháng 4 năm 2024 và dự kiến bị bãi bỏ vào ngày 1 tháng 1 năm 2030.',
       keywords: [
         'AB 1482',
         'giới hạn tăng tiền thuê',
@@ -418,23 +418,24 @@ export const translations: IssueTranslations = {
         'luật bảo vệ người thuê nhà',
       ],
       eligibility: [
-        'Quý vị thuê nhà tại California và chỗ ở đó không thuộc diện điều chỉnh của luật kiểm soát tiền thuê địa phương có giới hạn chặt chẽ hơn.',
+        'Quý vị thuê nhà tại California và chỗ ở đó không thuộc diện điều chỉnh của luật kiểm soát tiền thuê nhà địa phương có giới hạn chặt chẽ hơn.',
         'Chỗ ở của quý vị không nằm trong bất kỳ diện miễn trừ nào của đạo luật được liệt kê bên dưới.',
       ],
       exceptions: [
         'Nhà ở giá phải chăng bị ràng buộc bởi chứng thư sở hữu (deed), thỏa thuận quản lý với chính phủ, văn bản đã đăng ký khác, hoặc thỏa thuận trợ cấp nhà ở theo Civil Code § 1947.12(d)(1). Chỉ riêng việc quý vị có phiếu trợ cấp nhà ở Section 8 không làm cho nhà cho thuê theo giá thị trường bị miễn trừ.',
         'Ký túc xá do trường cao đẳng, đại học hoặc trường phổ thông từ mẫu giáo đến lớp 12 sở hữu và điều hành.',
-        'Nhà ở đã được bảo vệ bởi luật kiểm soát tiền thuê hoặc kiểm soát giá của địa phương giới hạn mức tăng hằng năm thấp hơn mức trần của tiểu bang.',
+        'Nhà ở đã được bảo vệ bởi luật kiểm soát tiền thuê nhà hoặc kiểm soát giá của địa phương giới hạn mức tăng hằng năm thấp hơn mức trần của tiểu bang.',
         'Nhà ở đã được cấp giấy phép cư trú (certificate of occupancy) trong vòng 15 năm qua, trừ trường hợp là nhà di động (mobilehome).',
         'Nhà có thể bán tách biệt với bất kỳ đơn vị nào khác (như nhà riêng một gia đình, condo hoặc một số nhà di động), nhưng chỉ khi đáp ứng cả hai điều kiện: (1) chủ sở hữu không phải là quỹ tín thác đầu tư bất động sản (REIT), công ty cổ phần (corporation), công ty LLC có ít nhất một thành viên là công ty cổ phần, hoặc ban quản lý khu nhà di động (Civil Code § 1947.12(d)(5)(A)); và (2) quý vị đã nhận được thông báo miễn trừ bằng văn bản theo quy định. Với các hợp đồng bắt đầu hoặc gia hạn từ ngày 1 tháng 7 năm 2020 trở đi (ngày 1 tháng 7 năm 2022 đối với nhà di động), thông báo này phải nằm trong hợp đồng thuê nhà.',
-        'Nhà song lập (hai căn trong cùng một tòa nhà) mà chủ sở hữu đã sống ở một căn làm nơi cư trú chính khi hợp đồng thuê của quý vị bắt đầu và vẫn tiếp tục sống ở đó, miễn là không có căn nào là đơn vị nhà ở phụ (ADU, như phòng phụ in-law) hoặc ADU loại nhỏ (junior ADU).',
+        'Nhà song lập (hai căn trong cùng một tòa nhà) mà chủ sở hữu đã sống ở một căn làm nơi cư trú chính khi hợp đồng thuê nhà của quý vị bắt đầu và vẫn tiếp tục sống ở đó, miễn là không có căn nào là đơn vị nhà ở phụ (ADU, như phòng phụ in-law) hoặc ADU loại nhỏ (junior ADU).',
         'Người sở hữu nhà di động của chính họ (Civil Code § 1947.12 không áp dụng cho chủ sở hữu nhà di động, dù việc thuê nhà di động lại khác).',
       ],
       actionSteps: [
         {
-          title: 'Kiểm tra luật kiểm soát tiền thuê của San Francisco trước',
+          title:
+            'Kiểm tra luật kiểm soát tiền thuê nhà của San Francisco trước',
           description:
-            'Hỏi Ủy ban Thuê nhà San Francisco (SF Rent Board) xem luật kiểm soát tiền thuê nhà của San Francisco—vốn có thể mang lại mức bảo vệ chặt chẽ hơn—có áp dụng cho chỗ ở của quý vị hay không.',
+            'Hỏi Ủy ban Thuê nhà (Rent Board) xem luật kiểm soát tiền thuê nhà của San Francisco—vốn có thể mang lại mức bảo vệ chặt chẽ hơn—có áp dụng cho chỗ ở của quý vị hay không.',
         },
         {
           title: 'Kiểm tra xem trường hợp miễn trừ có thực sự áp dụng không',
@@ -444,7 +445,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Thu thập hồ sơ tiền thuê nhà trong 12 tháng qua',
           description:
-            'Mang mọi thông báo tăng tiền thuê và biên lai hoặc hồ sơ đóng tiền thuê trong 12 tháng qua đến gặp chuyên viên tư vấn. Luật tính mức trần dựa trên mức tiền thuê gộp thấp nhất trong thời gian đó. Hướng dẫn này không tính mức tăng được phép cho quý vị.',
+            'Mang mọi thông báo tăng tiền thuê nhà và biên lai hoặc hồ sơ đóng tiền thuê trong 12 tháng qua đến gặp chuyên viên tư vấn. Luật tính mức trần dựa trên mức tiền thuê gộp thấp nhất trong thời gian đó. Hướng dẫn này không tính mức tăng được phép cho quý vị.',
         },
         {
           title: 'Hỏi chuyên viên tư vấn trước khi phản hồi',
@@ -558,7 +559,7 @@ export const translations: IssueTranslations = {
         {
           title: '拒絕進入前先諮詢租客輔導員',
           description:
-            '拒絕對方進入前請先尋求意見。不合理地拒絕合法的進入要求可能成為驅逐理由，危及您的居住權。',
+            '拒絕對方進入前請先尋求意見。不合理地拒絕合法的進入要求可能成為迫遷理由，危及您的居住權。',
         },
       ],
       evidenceChecklist: [
@@ -612,7 +613,7 @@ export const translations: IssueTranslations = {
           title:
             'Kausapin ang isang tenant counselor bago tumangging magpapasok',
           description:
-            'Humingi muna ng payo bago kayo tumangging magpapasok. Ang hindi makatwirang pagtanggi sa isang legal na kahilingan sa pagpasok ay maaaring maging batayan ng pagpapaalis (eviction) at maglagay sa panganib sa inyong tirahan.',
+            'Humingi muna ng payo bago kayo tumangging magpapasok. Ang hindi makatwirang pagtanggi sa isang legal na kahilingan sa pagpasok ay maaaring maging batayan ng eviction at maglagay sa panganib sa inyong tirahan.',
         },
       ],
       evidenceChecklist: [
@@ -712,7 +713,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Busque ayuda legal hoy mismo',
           description:
-            'Si está en peligro inmediato, llame al 911 primero. Luego llame de inmediato a Eviction Defense Collaborative (Colaborativa de Defensa contra el Desalojo) al 415-659-9184. Dígales que le cerraron el acceso, le cortaron los servicios o lo están amenazando.',
+            'Si está en peligro inmediato, llame al 911 primero. Luego llame de inmediato a Colaborativo de Defensa contra Desalojos (Eviction Defense Collaborative) al 415-659-9184. Dígales que le cerraron el acceso, le cortaron los servicios o lo están amenazando.',
         },
         {
           title: 'Guarde pruebas, solo si es seguro hacerlo',
@@ -722,11 +723,11 @@ export const translations: IssueTranslations = {
         {
           title: 'Repórtelo ante la Junta de Rentas (Rent Board)',
           description:
-            'Puede presentar un Informe de Presunto Desalojo Injustificado (Report of Alleged Wrongful Eviction) ante la Junta de Rentas de San Francisco (SF Rent Board). Hágalo además de llamar a un abogado hoy mismo, no en lugar de hacerlo. Presentar un informe ante la Junta de Rentas no detiene ni retrasa un desalojo judicial.',
+            'Puede presentar un Informe de Presunto Desalojo Injustificado (Report of Alleged Wrongful Eviction) ante la Junta de Rentas. Hágalo además de llamar a un abogado hoy mismo, no en lugar de hacerlo. Presentar un informe ante la Junta de Rentas no detiene ni retrasa un desalojo judicial.',
         },
       ],
       evidenceChecklist: [
-        'Su contrato de alquiler, correo postal o facturas de servicios que demuestren que usted vive allí',
+        'Su contrato de arrendamiento, correo postal o facturas de servicios que demuestren que usted vive allí',
         'Fotos o videos de cerraduras cambiadas, cortes de servicios públicos o daños',
         'Mensajes de texto, correos electrónicos, mensajes de voz o avisos de su propietario',
         'Fechas, horas y nombres de cualquier testigo',
@@ -739,7 +740,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '您的房東更換門鎖、切斷水電煤氣、搬走您的財物或威脅您。請今天就尋求法律協助。',
       summary:
-        '請今天就尋求當地法律協助——如果您處於危險之中，請先撥打 911。您的房東不能自行強迫您搬走，必須透過法院的合法驅逐程序辦理。根據 Civil Code § 789.3，房東不得為了迫使您搬走而故意中斷您的水電煤氣等公用事業服務、將您鎖在門外、拆除大門或外窗。法律也規範為此目的在未經您事先書面同意下搬走您的個人財物，但須注意下述個人財物程序的例外。三藩市法律也禁止房東惡意 (in bad faith) 威脅對您造成人身傷害。如果房東違反這些法律，法院可能會判處損害賠償。請立即詢問律師如何返回您的住所，以及如何向法院申請緊急保護令。',
+        '請今天就尋求當地法律協助——如果您處於危險之中，請先撥打 911。您的房東不能自行強迫您搬走，必須透過法院的合法迫遷程序辦理。根據 Civil Code § 789.3，房東不得為了迫使您搬走而故意中斷您的水電煤氣等公用事業服務、將您鎖在門外、拆除大門或外窗。法律也規範為此目的在未經您事先書面同意下搬走您的個人財物，但須注意下述個人財物程序的例外。三藩市法律也禁止房東惡意 (in bad faith) 威脅對您造成人身傷害。如果房東違反這些法律，法院可能會判處損害賠償。請立即詢問律師如何返回您的住所，以及如何向法院申請緊急保護令。',
       keywords: [
         '被鎖在門外',
         '換鎖',
@@ -758,7 +759,7 @@ export const translations: IssueTranslations = {
         '您的房東把您鎖在門外、切斷您的水電等公用事業服務、搬走您的物品或正在威脅您。',
       ],
       exceptions: [
-        '在法院作出判決後，治安官 (sheriff)可以執行驅逐。如果您收到法院文件或治安官通知，請立即尋求法律協助。',
+        '在法院作出判決後，治安官 (sheriff) 可以執行迫遷。如果您收到法院文件或治安官通知，請立即尋求法律協助。',
         '請向租客輔導員或律師查詢三藩市的租客反騷擾法是否涵蓋您的住所。',
         'Civil Code § 789.3 對房東意圖終止租約有特定規定，並包含合法處理個人財物程序的例外條款，以及排除 Civil Code § 1940(b) 所界定的特定住宿類型。請詢問律師這些規定如何適用於您。',
       ],
@@ -766,7 +767,7 @@ export const translations: IssueTranslations = {
         {
           title: '今天就尋求法律協助',
           description:
-            '如果您有即時危險，請先打 911。然後立即致電反驅逐辯護合作社 (Eviction Defense Collaborative)，電話 415-659-9184。告訴他們您被鎖在門外、被斷水電或正受到威脅。',
+            '如果您有即時危險，請先打 911。然後立即致電反迫遷辯護協作組織 (Eviction Defense Collaborative)，電話 415-659-9184。告訴他們您被鎖在門外、被斷水電或正受到威脅。',
         },
         {
           title: '僅在安全的情況下保留證據',
@@ -776,7 +777,7 @@ export const translations: IssueTranslations = {
         {
           title: '向租務委員會 (Rent Board) 舉報',
           description:
-            '您可以向三藩市租務委員會 (SF Rent Board) 提交「涉嫌不當驅逐報告」(Report of Alleged Wrongful Eviction)。請將此作為今天聯絡律師以外的額外步驟，而非替代方案。向租務委員會提交報告並不會停止或延緩法院的驅逐程序。',
+            '您可以向租務委員會提交「涉嫌不當迫遷報告」(Report of Alleged Wrongful Eviction)。請將此作為今天聯絡律師以外的額外步驟，而非替代方案。向租務委員會提交報告並不會停止或延緩法院的迫遷程序。',
         },
       ],
       evidenceChecklist: [
@@ -794,7 +795,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Pinalitan ng landlord ninyo ang mga kandado, pinutol ang inyong utilities, kinuha ang inyong mga gamit, o pinagbabantaan kayo. Humingi ng legal na tulong ngayong araw.',
       summary:
-        'Humingi ng lokal na legal na tulong ngayong araw—at tumawag muna sa 911 kung nasa panganib kayo. Hindi kayo maaaring pilitin ng landlord ninyo na umalis nang mag-isa; kailangan niyang sundin ang legal na proseso ng pagpapaalis (eviction) sa korte. Sa ilalim ng Civil Code § 789.3, hindi maaaring sadyang putulin ng landlord ang inyong utilities, ikandado kayo sa labas, alisin ang mga panlabas na pinto o bintana, upang mapilitan kayong umalis. Saklaw din ng batas ang pagkuha ng inyong mga gamit nang walang paunang nakasulat na pahintulot ninyo para sa layuning iyon, na napapailalim sa eksepsiyon sa pamamaraan para sa personal na ari-arian sa ibaba. Ipinagbabawal din ng batas ng San Francisco ang mga landlord na pagbantaan kayo ng pisikal na pananakit nang may bad faith. Maaaring maggawad ang korte ng danyos kung nilabag ng landlord ninyo ang mga batas na ito. Magtanong agad sa isang abogado tungkol sa pagbalik sa inyong tirahan at paghingi sa korte ng agarang proteksiyon.',
+        'Humingi ng lokal na legal na tulong ngayong araw—at tumawag muna sa 911 kung nasa panganib kayo. Hindi kayo maaaring pilitin ng landlord ninyo na umalis nang mag-isa; kailangan niyang sundin ang legal na proseso ng eviction sa korte. Sa ilalim ng Civil Code § 789.3, hindi maaaring sadyang putulin ng landlord ang inyong utilities, ikandado kayo sa labas, alisin ang mga panlabas na pinto o bintana, upang mapilitan kayong umalis. Saklaw din ng batas ang pagkuha ng inyong mga gamit nang walang paunang nakasulat na pahintulot ninyo para sa layuning iyon, na napapailalim sa eksepsiyon sa pamamaraan para sa personal na ari-arian sa ibaba. Ipinagbabawal din ng batas ng San Francisco ang mga landlord na pagbantaan kayo ng pisikal na pananakit nang may bad faith. Maaaring maggawad ang korte ng danyos kung nilabag ng landlord ninyo ang mga batas na ito. Magtanong agad sa isang abogado tungkol sa pagbalik sa inyong tirahan at paghingi sa korte ng agarang proteksiyon.',
       keywords: [
         'lockout',
         'ikinandado sa labas',
@@ -813,15 +814,15 @@ export const translations: IssueTranslations = {
         'Ikinandado kayo ng landlord ninyo sa labas, pinutol ang inyong utilities, inalis ang inyong mga gamit, o pinagbabantaan kayo.',
       ],
       exceptions: [
-        'Ang isang sheriff ay maaaring magpaalis sa nangungupahan matapos ang hatol ng korte. Kung nakatanggap kayo ng mga papeles mula sa korte o abiso ng sheriff, humingi agad ng legal na tulong.',
-        'Magtanong sa isang tenant counselor o abogado kung saklaw ng batas laban sa panliligalig sa nangungupahan ng San Francisco ang inyong tirahan.',
+        'Ang isang sheriff ay maaaring magpaalis sa tenant matapos ang hatol ng korte. Kung nakatanggap kayo ng mga papeles mula sa korte o abiso ng sheriff, humingi agad ng legal na tulong.',
+        'Magtanong sa isang tenant counselor o abogado kung saklaw ng batas laban sa panliligalig sa tenant ng San Francisco ang inyong tirahan.',
         'May mga tiyak na patakaran ang Civil Code § 789.3 tungkol sa layunin ng landlord na wakasan ang inyong pangungupahan, isang eksepsiyon para sa mga legal na pamamaraan sa personal na ari-arian, at mga hindi kasama para sa ilang paninirahan na tinukoy sa Civil Code § 1940(b). Magtanong sa isang abogado kung paano ito naaangkop sa inyo.',
       ],
       actionSteps: [
         {
           title: 'Humingi ng legal na tulong ngayong araw',
           description:
-            'Kung nasa agarang panganib kayo, tumawag muna sa 911. Pagkatapos ay tumawag agad sa Eviction Defense Collaborative (samahan para sa libreng legal na tulong laban sa eviction) sa 415-659-9184. Sabihin sa kanila na ikinandado kayo sa labas, walang utilities, o pinagbabantaan kayo.',
+            'Kung nasa agarang panganib kayo, tumawag muna sa 911. Pagkatapos ay tumawag agad sa Eviction Defense Collaborative sa 415-659-9184. Sabihin sa kanila na ikinandado kayo sa labas, walang utilities, o pinagbabantaan kayo.',
         },
         {
           title: 'Magtago ng patunay, lamang kung ligtas ito',
@@ -831,11 +832,11 @@ export const translations: IssueTranslations = {
         {
           title: 'Iulat ito sa Rent Board',
           description:
-            'Maaari kayong maghain ng Report of Alleged Wrongful Eviction (Ulat ng Hinihinalang Maling Pagpapaalis) sa SF Rent Board (Lupon ng Upa ng San Francisco). Gawin ito bilang dagdag sa—hindi kapalit ng—pagtawag sa isang abogado ngayong araw. Ang paghahain ng ulat sa Rent Board ay hindi humihinto o nagpapabagal sa eviction sa korte.',
+            'Maaari kayong maghain ng Report of Alleged Wrongful Eviction sa Rent Board. Gawin ito bilang dagdag sa—hindi kapalit ng—pagtawag sa isang abogado ngayong araw. Ang paghahain ng ulat sa Rent Board ay hindi humihinto o nagpapabagal sa eviction sa korte.',
         },
       ],
       evidenceChecklist: [
-        'Ang inyong kontrata (lease), mga sulat, o bayarin sa utilities na nagpapakitang nakatira kayo roon',
+        'Ang inyong kontrata ng upa (lease), mga sulat, o bayarin sa utilities na nagpapakitang nakatira kayo roon',
         'Mga litrato o video ng pinalitang kandado, pagkaputol ng utilities, o mga sira',
         'Mga text, email, voicemail, o abiso mula sa landlord ninyo',
         'Mga petsa, oras, at pangalan ng sinumang saksi',
@@ -869,13 +870,13 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Cảnh sát trưởng (sheriff) có thể buộc người thuê nhà rời đi sau khi có phán quyết của tòa án. Nếu quý vị nhận được giấy tờ tòa án hoặc thông báo của cảnh sát trưởng, hãy tìm trợ giúp pháp lý ngay lập tức.',
         'Hãy hỏi chuyên viên tư vấn cho người thuê nhà hoặc luật sư xem luật chống quấy rối người thuê nhà của San Francisco có áp dụng cho chỗ ở của quý vị không.',
-        'Civil Code § 789.3 có các quy định cụ thể về ý định chấm dứt hợp đồng thuê của chủ nhà, một ngoại lệ cho các thủ tục pháp lý đối với tài sản cá nhân, và loại trừ một số loại hình lưu trú được định nghĩa tại Civil Code § 1940(b). Hãy hỏi luật sư xem những quy định này áp dụng với trường hợp của quý vị như thế nào.',
+        'Civil Code § 789.3 có các quy định cụ thể về ý định chấm dứt hợp đồng thuê nhà của chủ nhà, một ngoại lệ cho các thủ tục pháp lý đối với tài sản cá nhân, và loại trừ một số loại hình lưu trú được định nghĩa tại Civil Code § 1940(b). Hãy hỏi luật sư xem những quy định này áp dụng với trường hợp của quý vị như thế nào.',
       ],
       actionSteps: [
         {
           title: 'Tìm trợ giúp pháp lý ngay hôm nay',
           description:
-            'Nếu quý vị đang gặp nguy hiểm tức thì, hãy gọi 911 trước. Sau đó, gọi ngay cho Eviction Defense Collaborative (Tổ chức Bảo vệ Chống Trục xuất) theo số 415-659-9184. Cho họ biết quý vị đang bị khóa cửa không cho vào nhà, bị cắt điện nước hoặc đang bị đe dọa.',
+            'Nếu quý vị đang gặp nguy hiểm tức thì, hãy gọi 911 trước. Sau đó, gọi ngay cho Tổ chức Bảo vệ Chống Trục xuất (Eviction Defense Collaborative) theo số 415-659-9184. Cho họ biết quý vị đang bị khóa cửa không cho vào nhà, bị cắt điện nước hoặc đang bị đe dọa.',
         },
         {
           title: 'Lưu lại bằng chứng, nhưng chỉ khi an toàn',
@@ -885,7 +886,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Báo cáo lên Ủy ban Thuê nhà (Rent Board)',
           description:
-            'Quý vị có thể nộp Báo cáo Nghi ngờ Trục xuất Trái luật (Report of Alleged Wrongful Eviction) lên Ủy ban Thuê nhà San Francisco (SF Rent Board). Hãy làm việc này song song—chứ không thay thế—cho việc gọi luật sư ngay hôm nay. Việc nộp báo cáo lên Ủy ban Thuê nhà không ngăn chặn hay trì hoãn thủ tục trục xuất tại tòa án.',
+            'Quý vị có thể nộp Báo cáo Nghi ngờ Trục xuất Trái luật (Report of Alleged Wrongful Eviction) lên Ủy ban Thuê nhà. Hãy làm việc này song song—chứ không thay thế—cho việc gọi luật sư ngay hôm nay. Việc nộp báo cáo lên Ủy ban Thuê nhà không ngăn chặn hay trì hoãn thủ tục trục xuất tại tòa án.',
         },
       ],
       evidenceChecklist: [
@@ -905,7 +906,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'La ley de San Francisco prohíbe a los propietarios acosar a los inquilinos de mala fe, incluidas amenazas, abuso del derecho de entrada o corte de servicios.',
       summary:
-        'Lleve un registro con fechas de lo que está pasando y hable con un consejero de inquilinos o un abogado sobre sus opciones. Según la Ordenanza de Rentas de San Francisco (S.F. Admin. Code § 37.10B), su propietario —y cualquier persona que trabaje para él— no puede acosarlo realizando ciertos actos enumerados de mala fe. Estos incluyen cortar servicios de vivienda obligatorios, no hacer reparaciones exigidas, abusar del derecho de entrada a su vivienda, amenazar con daño físico, negarse a aceptar un pago legal de renta o pedir información que viole su derecho a la privacidad, incluido su estatus migratorio o de ciudadanía o su número de Seguro Social. Puede reportar el acoso ante la Junta de Rentas de San Francisco (SF Rent Board). Si el acoso consiste en cortar servicios o no hacer reparaciones, también podría pedirle a la Junta de Rentas una reducción de renta. Un tribunal puede otorgar una indemnización por daños y perjuicios por infracciones.',
+        'Lleve un registro con fechas de lo que está pasando y hable con un consejero de inquilinos o un abogado sobre sus opciones. Según la Ordenanza de Rentas de San Francisco (San Francisco Rent Ordinance, S.F. Admin. Code § 37.10B), su propietario —y cualquier persona que trabaje para él— no puede acosarlo realizando ciertos actos enumerados de mala fe. Estos incluyen cortar servicios de vivienda obligatorios, no hacer reparaciones exigidas, abusar del derecho de entrada a su vivienda, amenazar con daño físico, negarse a aceptar un pago legal de renta o pedir información que viole su derecho a la privacidad, incluido su estatus migratorio o de ciudadanía o su número de Seguro Social. Puede reportar el acoso ante la Junta de Rentas (Rent Board). Si el acoso consiste en cortar servicios o no hacer reparaciones, también podría pedirle a la Junta de Rentas una reducción de renta. Un tribunal puede otorgar una indemnización por daños y perjuicios por infracciones.',
       keywords: [
         'acoso',
         'hostigamiento',
@@ -934,9 +935,9 @@ export const translations: IssueTranslations = {
             'Anote cada incidente con la fecha, la hora, qué pasó y quién lo vio o escuchó. Guarde todos los mensajes de texto, correos electrónicos, cartas, mensajes de voz, fotos y videos.',
         },
         {
-          title: 'Repórtelo ante la Junta de Rentas (Rent Board)',
+          title: 'Repórtelo ante la Junta de Rentas',
           description:
-            'Puede presentar un Informe de Presunto Desalojo Injustificado (Report of Alleged Wrongful Eviction) ante la Junta de Rentas de San Francisco (SF Rent Board). Para el acoso cubierto por Section 37.10B, la Junta de Rentas le indicará a su propietario que envíe una respuesta por escrito en un plazo de 7 días. Presentar un informe no detiene ni retrasa un desalojo judicial.',
+            'Puede presentar un Informe de Presunto Desalojo Injustificado (Report of Alleged Wrongful Eviction) ante la Junta de Rentas. Para el acoso cubierto por Section 37.10B, la Junta de Rentas le indicará a su propietario que envíe una respuesta por escrito en un plazo de 7 días. Presentar un informe no detiene ni retrasa un desalojo judicial.',
         },
         {
           title: 'Pregunte por una reducción de renta',
@@ -962,7 +963,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '三藩市法律禁止房東惡意騷擾租客，包括作出威脅、濫用進入權或切斷服務。',
       summary:
-        '請為發生的事件保留附有日期的記錄，並與租客輔導員或律師討論您的選擇。根據三藩市《租務條例》(Rent Ordinance，S.F. Admin. Code § 37.10B)，您的房東及為其工作的任何人，均不得惡意 (in bad faith) 作出法例列明的特定騷擾行為。這些行為包括切斷規定的住房服務、拒絕進行規定的維修、濫用進入您住所的權利、威脅造成人身傷害、拒絕接受合法的租金付款，或索取侵犯您隱私權的資料，包括公民身分、居留身分或社會安全號碼。您可以向三藩市租務委員會 (SF Rent Board) 舉報騷擾行為。如果騷擾涉及切斷服務或未進行維修，您也可能可以向租務委員會申請減租。對於違法行為，法院可能會判處損害賠償。',
+        '請為發生的事件保留附有日期的記錄，並與租客輔導員或律師討論您的選擇。根據三藩市《租務條例》(San Francisco Rent Ordinance, S.F. Admin. Code § 37.10B)，您的房東及為其工作的任何人，均不得惡意 (in bad faith) 作出法例列明的特定騷擾行為。這些行為包括切斷規定的住房服務、拒絕進行規定的維修、濫用進入您住所的權利、威脅造成人身傷害、拒絕接受合法的租金付款，或索取侵犯您私隱權的資料，包括公民身分、居留身分或社會安全號碼。您可以向租務委員會 (Rent Board) 舉報騷擾行為。如果騷擾涉及切斷服務或未進行維修，您也可能可以向租務委員會申請減租。對於違法行為，法院可能會判處損害賠償。',
       keywords: [
         '騷擾',
         '恐嚇',
@@ -980,7 +981,7 @@ export const translations: IssueTranslations = {
         '您的房東或為其工作的人惡意作出了 S.F. Admin. Code § 37.10B 所列明的其中一項行為。',
       ],
       exceptions: [
-        'Section 37.10B 不會阻止房東透過正當法律程序進行合法驅逐。',
+        'Section 37.10B 不會阻止房東透過正當法律程序進行合法迫遷。',
         '租務委員會只能針對 § 37.10B(a)(1)–(3) 所列的住房服務及維修違規批出減租，不能就其他騷擾項目減租。',
         'Section 37.10B 的部分條文無法強制執行。已出版法典的編者註列出了無效部分，包括 (a)(7)、(c)(6) 以及 (a) 款中的一句措辭。請向律師查詢可強制執行的惡意標準及可用的補救措施。',
       ],
@@ -991,14 +992,14 @@ export const translations: IssueTranslations = {
             '記下每次事件的日期、時間、發生了什麼事，以及誰看到或聽到。保存所有短訊、電郵、信件、語音留言、照片和影片。',
         },
         {
-          title: '向租務委員會 (Rent Board) 舉報',
+          title: '向租務委員會舉報',
           description:
-            '您可以向三藩市租務委員會 (SF Rent Board) 提交「涉嫌不當驅逐報告」(Report of Alleged Wrongful Eviction)。對於 Section 37.10B 涵蓋的騷擾，租務委員會會要求房東在 7 天內提交書面回覆。提交報告並不會停止或延緩法院的驅逐程序。',
+            '您可以向租務委員會提交「涉嫌不當迫遷報告」(Report of Alleged Wrongful Eviction)。對於 Section 37.10B 涵蓋的騷擾，租務委員會會要求房東在 7 天內提交書面回覆。提交報告並不會停止或延緩法院的迫遷程序。',
         },
         {
           title: '查詢申請減租',
           description:
-            '如果房東切斷了規定的住房服務或未進行規定的維修，您可能可以向租務委員會遞交申請要求降低租金。',
+            '如果房東切斷了規定的住房服務或未進行規定的維修，您可能可以向租務委員會提交請願書要求減租。',
         },
         {
           title: '與租客輔導員或律師商談',
@@ -1017,9 +1018,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: 'Nililigalig ako ng landlord ko (San Francisco)',
       shortDescription:
-        'Ipinagbabawal ng batas ng San Francisco ang mga landlord na ligaligin ang mga nangungupahan nang may bad faith—kabilang ang pagbabanta, pang-aabuso sa karapatang pumasok, o pagputol ng mga serbisyo.',
+        'Ipinagbabawal ng batas ng San Francisco ang mga landlord na ligaligin ang mga tenant nang may bad faith—kabilang ang pagbabanta, pang-aabuso sa karapatang pumasok, o pagputol ng mga serbisyo.',
       summary:
-        'Magtala nang may petsa ng mga nangyayari, at kausapin ang isang tenant counselor o abogado tungkol sa inyong mga opsyon. Sa ilalim ng Rent Ordinance ng San Francisco (S.F. Admin. Code § 37.10B), ang landlord ninyo—at sinumang nagtatrabaho para sa kanya—ay hindi maaaring mangligalig sa inyo sa pamamagitan ng paggawa ng ilang nakalistang gawain nang may bad faith. Kabilang dito ang pagputol sa kinakailangang mga serbisyo sa pabahay, hindi paggawa ng kinakailangang pagkukumpuni, pang-aabuso sa karapatang pumasok sa inyong tirahan, pagbabanta ng pisikal na pananakit, pagtangging tumanggap ng legal na bayad sa upa, o paghingi ng impormasyong lumalabag sa inyong karapatan sa privacy, kabilang ang inyong citizenship status o Social Security number. Maaari ninyong iulat ang panliligalig sa SF Rent Board (Lupon ng Upa ng San Francisco). Kung ang panliligalig ay may kinalaman sa pagputol ng serbisyo o hindi paggawa ng pagkukumpuni, maaari rin kayong humiling sa Rent Board ng bawas sa upa. Maaaring maggawad ang korte ng danyos para sa mga paglabag.',
+        'Magtala nang may petsa ng mga nangyayari, at kausapin ang isang tenant counselor o abogado tungkol sa inyong mga opsyon. Sa ilalim ng San Francisco Rent Ordinance (S.F. Admin. Code § 37.10B), ang landlord ninyo—at sinumang nagtatrabaho para sa kanya—ay hindi maaaring mangligalig sa inyo sa pamamagitan ng paggawa ng ilang nakalistang gawain nang may bad faith. Kabilang dito ang pagputol sa kinakailangang mga serbisyo sa pabahay, hindi paggawa ng kinakailangang pagkukumpuni, pang-aabuso sa karapatang pumasok sa inyong tirahan, pagbabanta ng pisikal na pananakit, pagtangging tumanggap ng legal na bayad sa upa, o paghingi ng impormasyong lumalabag sa inyong karapatan sa privacy, kabilang ang inyong citizenship status o Social Security number. Maaari ninyong iulat ang panliligalig sa Rent Board. Kung ang panliligalig ay may kinalaman sa pagputol ng serbisyo o hindi paggawa ng pagkukumpuni, maaari rin kayong humiling sa Rent Board ng bawas sa upa. Maaaring maggawad ang korte ng danyos para sa mga paglabag.',
       keywords: [
         'panliligalig',
         'harassment',
@@ -1037,7 +1038,7 @@ export const translations: IssueTranslations = {
         'Ginawa ng landlord ninyo, o ng isang taong nagtatrabaho para sa kanya, ang isa sa mga gawaing nakalista sa S.F. Admin. Code § 37.10B nang may bad faith.',
       ],
       exceptions: [
-        'Hindi pinipigilan ng Section 37.10B ang landlord na magsagawa ng legal na pagpapaalis (eviction) sa pamamagitan ng tamang proseso ng batas.',
+        'Hindi pinipigilan ng Section 37.10B ang landlord na magsagawa ng legal na eviction sa pamamagitan ng tamang proseso ng batas.',
         'Maaari lamang magbigay ang Rent Board ng bawas sa upa para sa mga paglabag sa serbisyo sa pabahay at pagkukumpuni sa § 37.10B(a)(1)–(3), hindi para sa iba pang uri ng panliligalig.',
         'Hindi maaaring ipatupad ang ilang bahagi ng Section 37.10B. Nakalista sa tala ng editor ng nailathalang kodigo ang mga bahaging walang bisa, kabilang ang (a)(7), (c)(6), at isang parirala sa (a). Magtanong sa isang abogado tungkol sa naipatutupad na pamantayan ng bad faith at kung anong mga remedyo ang magagamit.',
       ],
@@ -1050,7 +1051,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Iulat ito sa Rent Board',
           description:
-            'Maaari kayong maghain ng Report of Alleged Wrongful Eviction (Ulat ng Hinihinalang Maling Pagpapaalis) sa SF Rent Board (Lupon ng Upa ng San Francisco). Para sa saklaw na panliligalig sa ilalim ng Section 37.10B, sasabihan ng Rent Board ang landlord ninyo na magpadala ng nakasulat na sagot sa loob ng 7 araw. Ang paghahain ng ulat ay hindi humihinto o nagpapabagal sa eviction sa korte.',
+            'Maaari kayong maghain ng Report of Alleged Wrongful Eviction sa Rent Board. Para sa saklaw na panliligalig sa ilalim ng Section 37.10B, sasabihan ng Rent Board ang landlord ninyo na magpadala ng nakasulat na sagot sa loob ng 7 araw. Ang paghahain ng ulat ay hindi humihinto o nagpapabagal sa eviction sa korte.',
         },
         {
           title: 'Magtanong tungkol sa bawas sa upa',
@@ -1076,7 +1077,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Luật San Francisco cấm chủ nhà quấy rối người thuê nhà một cách thiếu thiện chí—bao gồm đe dọa, lạm dụng quyền vào nhà hoặc cắt dịch vụ.',
       summary:
-        'Hãy ghi nhật ký có ngày tháng về những gì đang xảy ra, và trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư về các lựa chọn của quý vị. Theo Sắc lệnh Thuê nhà của San Francisco (S.F. Admin. Code § 37.10B), chủ nhà—và bất kỳ ai làm việc cho họ—không được quấy rối quý vị bằng cách thực hiện một số hành vi được liệt kê một cách thiếu thiện chí (bad faith). Các hành vi này bao gồm cắt dịch vụ nhà ở bắt buộc, không thực hiện sửa chữa theo yêu cầu, lạm dụng quyền vào nhà quý vị, đe dọa gây hại thân thể, từ chối nhận tiền thuê nhà hợp pháp, hoặc đòi hỏi thông tin vi phạm quyền riêng tư của quý vị, bao gồm tình trạng quốc tịch hay số An sinh Xã hội. Quý vị có thể báo cáo hành vi quấy rối lên Ủy ban Thuê nhà San Francisco (SF Rent Board). Nếu hành vi quấy rối liên quan đến việc cắt dịch vụ hoặc không sửa chữa, quý vị cũng có thể nộp đơn xin Ủy ban Thuê nhà giảm tiền thuê. Tòa án có thể tuyên bồi thường thiệt hại đối với các hành vi vi phạm.',
+        'Hãy ghi nhật ký có ngày tháng về những gì đang xảy ra, và trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư về các lựa chọn của quý vị. Theo Sắc lệnh Thuê nhà San Francisco (San Francisco Rent Ordinance, S.F. Admin. Code § 37.10B), chủ nhà—và bất kỳ ai làm việc cho họ—không được quấy rối quý vị bằng cách thực hiện một số hành vi được liệt kê một cách thiếu thiện chí (bad faith). Các hành vi này bao gồm cắt dịch vụ nhà ở bắt buộc, không thực hiện sửa chữa theo yêu cầu, lạm dụng quyền vào nhà quý vị, đe dọa gây hại thân thể, từ chối nhận tiền thuê nhà hợp pháp, hoặc đòi hỏi thông tin vi phạm quyền riêng tư của quý vị, bao gồm tình trạng quốc tịch hay số An sinh Xã hội. Quý vị có thể báo cáo hành vi quấy rối lên Ủy ban Thuê nhà (Rent Board). Nếu hành vi quấy rối liên quan đến việc cắt dịch vụ hoặc không sửa chữa, quý vị cũng có thể nộp đơn xin Ủy ban Thuê nhà giảm tiền thuê nhà. Tòa án có thể tuyên bồi thường thiệt hại đối với các hành vi vi phạm.',
       keywords: [
         'quấy rối',
         'chủ nhà quấy rối',
@@ -1091,11 +1092,11 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Quý vị thuê nhà tại San Francisco.',
-        'Chủ nhà, hoặc người làm việc cho họ, đã thực hiện một trong các hành vi được liệt kê trong S.F. Admin. Code § 37.10B một cách thiếu thiện chí (bad faith).',
+        'Chủ nhà, hoặc người làm việc cho họ, đã thực hiện một trong các hành vi được liệt kê trong S.F. Admin. Code § 37.10B một cách thiếu thiện chí.',
       ],
       exceptions: [
         'Section 37.10B không ngăn cản chủ nhà thực hiện việc trục xuất hợp pháp thông qua đúng quy trình pháp lý.',
-        'Ủy ban Thuê nhà chỉ có thể quyết định giảm tiền thuê đối với các vi phạm về dịch vụ nhà ở và sửa chữa nêu tại § 37.10B(a)(1)–(3), không áp dụng cho các hành vi quấy rối khác.',
+        'Ủy ban Thuê nhà chỉ có thể quyết định giảm tiền thuê nhà đối với các vi phạm về dịch vụ nhà ở và sửa chữa nêu tại § 37.10B(a)(1)–(3), không áp dụng cho các hành vi quấy rối khác.',
         'Một số phần của Section 37.10B không thể thi hành. Ghi chú của ban biên tập trong bộ luật công bố liệt kê các phần không có hiệu lực, bao gồm (a)(7), (c)(6) và một cụm từ trong khoản (a). Hãy hỏi luật sư về tiêu chuẩn thiếu thiện chí có hiệu lực thi hành và các biện pháp khắc phục hiện có.',
       ],
       actionSteps: [
@@ -1105,14 +1106,14 @@ export const translations: IssueTranslations = {
             'Ghi lại từng sự việc kèm ngày, giờ, chuyện gì đã xảy ra và ai đã nhìn thấy hoặc nghe thấy. Lưu giữ mọi tin nhắn, email, thư từ, thư thoại, ảnh và video.',
         },
         {
-          title: 'Báo cáo lên Ủy ban Thuê nhà (Rent Board)',
+          title: 'Báo cáo lên Ủy ban Thuê nhà',
           description:
-            'Quý vị có thể nộp Báo cáo Nghi ngờ Trục xuất Trái luật (Report of Alleged Wrongful Eviction) lên Ủy ban Thuê nhà San Francisco (SF Rent Board). Đối với hành vi quấy rối thuộc phạm vi Section 37.10B, Ủy ban Thuê nhà sẽ yêu cầu chủ nhà gửi phản hồi bằng văn bản trong vòng 7 ngày. Việc nộp báo cáo không ngăn chặn hay trì hoãn thủ tục trục xuất tại tòa án.',
+            'Quý vị có thể nộp Báo cáo Nghi ngờ Trục xuất Trái luật (Report of Alleged Wrongful Eviction) lên Ủy ban Thuê nhà. Đối với hành vi quấy rối thuộc phạm vi Section 37.10B, Ủy ban Thuê nhà sẽ yêu cầu chủ nhà gửi phản hồi bằng văn bản trong vòng 7 ngày. Việc nộp báo cáo không ngăn chặn hay trì hoãn thủ tục trục xuất tại tòa án.',
         },
         {
           title: 'Hỏi về việc xin giảm tiền thuê nhà',
           description:
-            'Nếu chủ nhà cắt dịch vụ nhà ở bắt buộc hoặc không thực hiện sửa chữa theo quy định, quý vị có thể nộp đơn lên Ủy ban Thuê nhà để xin giảm tiền thuê.',
+            'Nếu chủ nhà cắt dịch vụ nhà ở bắt buộc hoặc không thực hiện sửa chữa theo quy định, quý vị có thể nộp đơn kiến nghị lên Ủy ban Thuê nhà để xin giảm tiền thuê nhà.',
         },
         {
           title:
@@ -1135,9 +1136,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: 'Mi propietario me ofrece dinero para que me mude (San Francisco)',
       shortDescription:
-        'Usted no tiene que aceptar un acuerdo de desocupación voluntaria (buyout). En San Francisco, su propietario debe darle un formulario de divulgación antes de iniciar conversaciones y, por lo general, usted tiene hasta el día 45 inclusive después de que todas las partes firmen para cancelar.',
+        'Usted no tiene que aceptar un acuerdo de compra de contrato (buyout). En San Francisco, su propietario debe darle un formulario de divulgación antes de iniciar conversaciones y, por lo general, usted tiene hasta el día 45 inclusive después de que todas las partes firmen para cancelar.',
       summary:
-        'Usted puede decir que no a una oferta de buyout y debería hablar con un abogado o un consejero de inquilinos antes de firmar nada o mudarse. Según S.F. Admin. Code § 37.9E, antes de iniciar negociaciones de buyout, su propietario debe entregar a cada inquilino de la unidad un formulario escrito de divulgación de la Junta de Rentas de San Francisco (SF Rent Board). Usted tiene derecho a rechazar las conversaciones o cualquier acuerdo, y puede consultar primero con un abogado. Todo acuerdo de buyout debe estar por escrito y no puede firmarse antes de que pasen al menos 30 días desde que empezaron las conversaciones. Después de que todos firmen, usted por lo general tiene hasta 45 días inclusive para cancelar (rescindir) el acuerdo. Si usted no cancela, su propietario debe presentar el acuerdo ante la Junta de Rentas entre los días 46 y 59 después de que todos hayan firmado. Si faltan cláusulas obligatorias o las iniciales de los inquilinos, el acuerdo puede no ser válido y usted podría tener derechos adicionales para cancelar.',
+        'Usted puede decir que no a una oferta de compra de contrato (buyout) y debería hablar con un abogado o un consejero de inquilinos antes de firmar nada o mudarse. Según S.F. Admin. Code § 37.9E, antes de iniciar negociaciones de buyout, su propietario debe entregar a cada inquilino de la unidad un formulario escrito de divulgación de la Junta de Rentas (Rent Board). Usted tiene derecho a rechazar las conversaciones o cualquier acuerdo, y puede consultar primero con un abogado. Todo acuerdo de buyout debe estar por escrito y no puede firmarse antes de que pasen al menos 30 días desde que empezaron las conversaciones. Después de que todos firmen, usted por lo general tiene hasta 45 días inclusive para cancelar (rescindir) el acuerdo. Si usted no cancela, su propietario debe presentar el acuerdo ante la Junta de Rentas entre los días 46 y 59 después de que todos hayan firmado. Si faltan cláusulas obligatorias o las iniciales de los inquilinos, el acuerdo puede no ser válido y usted podría tener derechos adicionales para cancelar.',
       keywords: [
         'buyout',
         'dinero para mudarme',
@@ -1153,7 +1154,7 @@ export const translations: IssueTranslations = {
         'Usted alquila su vivienda en San Francisco y su propietario le ofrece dinero para que se mude.',
       ],
       exceptions: [
-        'Un acuerdo para resolver una demanda de desalojo activa (llamada caso de retención ilícita o unlawful detainer) no es un acuerdo de buyout bajo esta ley.',
+        'Un acuerdo para resolver una demanda de desalojo activa (unlawful detainer) no es un acuerdo de buyout bajo esta ley.',
         'Ciertos acuerdos para mudarse a una unidad sustituta según Planning Code § 317.2(d)(2)(D)(ii), subpárrafo a., tampoco están cubiertos por esta ley.',
         'El plazo de 45 días no siempre termina su derecho a cancelar. Según S.F. Admin. Code § 37.9E(f), un acuerdo que no cumple los requisitos especificados en los apartados (f)(1)–(5) no tiene efecto y puede cancelarse en cualquier momento. Pregúntele a un abogado antes de asumir que se le acabó el tiempo.',
       ],
@@ -1166,12 +1167,12 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida el formulario de divulgación de la Junta de Rentas',
           description:
-            'Antes de comenzar las conversaciones de buyout, su propietario debe entregar a cada inquilino de su unidad un formulario escrito de divulgación de la Junta de Rentas de San Francisco (SF Rent Board).',
+            'Antes de comenzar las conversaciones de buyout, su propietario debe entregar a cada inquilino de su unidad un formulario escrito de divulgación de la Junta de Rentas.',
         },
         {
           title: 'Hable con un abogado o consejero antes de firmar',
           description:
-            'Usted tiene derecho a hablar primero con un abogado o un consejero de inquilinos. Dejar una vivienda con control de renta es difícil de deshacer.',
+            'Usted tiene derecho a hablar primero con un abogado o un consejero de inquilinos. Dejar una vivienda con control de rentas es difícil de deshacer.',
         },
         {
           title: 'Verifique el período de espera y las reglas de registro',
@@ -1199,9 +1200,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: '我的房東出錢叫我搬走（三藩市）',
       shortDescription:
-        '您不必接受買斷協議 (buyout)。在三藩市，房東在開始商談前必須先給您一份披露表格，而且所有當事人簽署後，您一般可在第 45 天結束前（含當天）取消。',
+        '您不必接受買斷租約協議 (buyout)。在三藩市，房東在開始商談前必須先給您一份披露表格，而且所有當事人簽署後，您一般可在第 45 天結束前（含當天）取消。',
       summary:
-        '您可以拒絕買斷 (buyout) 提議，而且在簽署任何文件或搬走之前，應先諮詢律師或租客輔導員。根據 S.F. Admin. Code § 37.9E，在開始買斷商談之前，您的房東必須向單位內的每位租客提供三藩市租務委員會 (SF Rent Board) 的書面披露表格。您有權拒絕商談或任何協議，並可先諮詢律師。任何買斷協議都必須採用書面形式，且在開始商談後至少滿 30 天才能簽署。在各方都簽署之後，您一般有最多 45 天（含第 45 天）可以取消（撤銷，rescind）該協議。如果您沒有取消，房東必須在各方簽署後的第 46 天至第 59 天之間將協議提交給租務委員會備案。如果協議缺少必要條款或租客簡簽 (initials)，該協議可能無效，您也可能擁有額外的取消權利。',
+        '您可以拒絕買斷租約提議 (buyout)，而且在簽署任何文件或搬走之前，應先諮詢律師或租客輔導員。根據 S.F. Admin. Code § 37.9E，在開始買斷商談之前，您的房東必須向單位內的每位租客提供租務委員會 (Rent Board) 的書面披露表格。您有權拒絕商談或任何協議，並可先諮詢律師。任何買斷協議都必須採用書面形式，且在開始商談後至少滿 30 天才能簽署。在各方都簽署之後，您一般有最多 45 天（含第 45 天）可以取消（撤銷，rescind）該協議。如果您沒有取消，房東必須在各方簽署後的第 46 天至第 59 天之間將協議提交給租務委員會備案。如果協議缺少必要條款或租客簡簽 (initials)，該協議可能無效，您也可能擁有額外的取消權利。',
       keywords: [
         '買斷',
         '買斷協議',
@@ -1216,7 +1217,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: ['您在三藩市租住房屋，而您的房東提出付錢請您搬走。'],
       exceptions: [
-        '用來和解正在進行中的驅逐訴訟（非法佔用訴訟，unlawful detainer）的協議，不屬於本法所指的買斷協議。',
+        '用來和解正在進行中的迫遷訴訟（非法佔用訴訟，unlawful detainer）的協議，不屬於本法所指的買斷協議。',
         '根據 Planning Code § 317.2(d)(2)(D)(ii) 第 a 小段搬入替代單位的特定協議，也不受本法涵蓋。',
         '45 天期限並不一定終止您的取消權利。根據 S.F. Admin. Code § 37.9E(f)，不符合第 (f)(1)–(5) 款指定要求的協議無效，且可隨時取消。在假定您的期限已過之前，請先諮詢律師。',
       ],
@@ -1228,7 +1229,7 @@ export const translations: IssueTranslations = {
         {
           title: '索取租務委員會披露表格',
           description:
-            '在買斷商談開始前，您的房東必須向單位內的每位租客提供三藩市租務委員會 (SF Rent Board) 的書面披露表格。',
+            '在買斷商談開始前，您的房東必須向單位內的每位租客提供租務委員會的書面披露表格。',
         },
         {
           title: '簽署前先諮詢律師或輔導員',
@@ -1243,7 +1244,7 @@ export const translations: IssueTranslations = {
         {
           title: '若想取消，請盡快行動',
           description:
-            '您通常在各方簽署後最多 45 天內（含第 45 天）可以取消（撤銷，rescind）。請在該期限內親自遞交、電郵或郵寄聲明給房東，表明您已取消（撤銷）該買斷協議，並保留寄送證明。請儘快向律師查詢有缺陷的協議及任何額外權利。',
+            '您通常在各方簽署後最多 45 天內（含第 45 天）可以取消（撤銷）。請在該期限內親自遞交、電郵或郵寄聲明給房東，表明您已取消（撤銷）該買斷協議，並保留寄送證明。請儘快向律師查詢有缺陷的協議及任何額外權利。',
         },
         {
           title: '舉報威脅或施壓',
@@ -1264,7 +1265,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Hindi ninyo kailangang tumanggap ng buyout. Sa San Francisco, kailangang magbigay ang landlord ninyo ng disclosure form bago magsimula ang usapan, at karaniwang mayroon kayong hanggang at kabilang ang ika-45 araw pagkatapos pumirma ang lahat ng panig upang magkansela.',
       summary:
-        'Maaari kayong tumanggi sa alok na buyout (alok na bayad upang umalis), at dapat kayong makipag-usap sa isang abogado o tenant counselor bago pumirma ng kahit ano o umalis. Sa ilalim ng S.F. Admin. Code § 37.9E, bago magsimula ang usapan tungkol sa buyout, kailangang bigyan ng landlord ninyo ang bawat nangungupahan sa unit ng nakasulat na disclosure form mula sa SF Rent Board (Lupon ng Upa ng San Francisco). May karapatan kayong tumanggi sa usapan o sa anumang kasunduan, at maaari muna kayong kumonsulta sa abogado. Ang anumang kasunduan sa buyout ay dapat nakasulat at hindi maaaring pirmahan nang mas maaga sa 30 araw matapos magsimula ang usapan. Pagkatapos pumirma ng lahat, karaniwang mayroon kayong hanggang at kabilang ang ika-45 araw upang kanselahin (rescind) ang kasunduan. Kung hindi kayo nagkansela, kailangang ihain ng landlord ninyo ang kasunduan sa Rent Board sa pagitan ng ika-46 at ika-59 na araw matapos pumirma ang lahat. Kung kulang ang kinakailangang mga tuntunin o inisyal ng nangungupahan, maaaring hindi balido ang kasunduan at maaaring may karagdagang karapatan kayong magkansela.',
+        'Maaari kayong tumanggi sa alok na buyout (alok na bayad upang umalis), at dapat kayong makipag-usap sa isang abogado o tenant counselor bago pumirma ng kahit ano o umalis. Sa ilalim ng S.F. Admin. Code § 37.9E, bago magsimula ang usapan tungkol sa buyout, kailangang bigyan ng landlord ninyo ang bawat tenant sa unit ng nakasulat na disclosure form mula sa Rent Board. May karapatan kayong tumanggi sa usapan o sa anumang kasunduan, at maaari muna kayong kumonsulta sa abogado. Ang anumang kasunduan sa buyout ay dapat nakasulat at hindi maaaring pirmahan nang mas maaga sa 30 araw matapos magsimula ang usapan. Pagkatapos pumirma ng lahat, karaniwang mayroon kayong hanggang at kabilang ang ika-45 araw upang kanselahin (rescind) ang kasunduan. Kung hindi kayo nagkansela, kailangang ihain ng landlord ninyo ang kasunduan sa Rent Board sa pagitan ng ika-46 at ika-59 na araw matapos pumirma ang lahat. Kung kulang ang kinakailangang mga tuntunin o inisyal ng tenant, maaaring hindi balido ang kasunduan at maaaring may karagdagang karapatan kayong magkansela.',
       keywords: [
         'buyout',
         'binabayaran para umalis',
@@ -1279,7 +1280,7 @@ export const translations: IssueTranslations = {
         'Nangungupahan kayo sa San Francisco at nag-aalok ang landlord ninyo na bayaran kayo upang umalis.',
       ],
       exceptions: [
-        'Ang kasunduan upang ayusin ang isang nakabinbing kaso ng pagpapaalis (tinatawag na unlawful detainer case) ay hindi buyout agreement sa ilalim ng batas na ito.',
+        'Ang kasunduan upang ayusin ang isang nakabinbing kaso ng eviction (unlawful detainer) ay hindi kasunduan sa buyout sa ilalim ng batas na ito.',
         'Hindi rin saklaw ng batas na ito ang ilang kasunduang lumipat sa kapalit na unit sa ilalim ng Planning Code § 317.2(d)(2)(D)(ii), subparagraph a.',
         'Hindi laging tinatapos ng 45-araw na deadline ang inyong karapatang magkansela. Sa ilalim ng S.F. Admin. Code § 37.9E(f), ang kasunduang hindi nakatutugon sa mga tinukoy na kinakailangan sa mga subsection (f)(1)–(5) ay walang bisa at maaaring kanselahin anumang oras. Magtanong sa isang abogado bago ipalagay na tapos na ang inyong panahon.',
       ],
@@ -1292,7 +1293,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Hingin ang disclosure form ng Rent Board',
           description:
-            'Bago magsimula ang usapan sa buyout, kailangang bigyan ng landlord ninyo ang bawat nangungupahan sa inyong unit ng nakasulat na disclosure form mula sa SF Rent Board (Lupon ng Upa ng San Francisco).',
+            'Bago magsimula ang usapan sa buyout, kailangang bigyan ng landlord ninyo ang bawat tenant sa inyong unit ng nakasulat na disclosure form mula sa Rent Board.',
         },
         {
           title: 'Kausapin ang isang abogado o counselor bago pumirma',
@@ -1318,7 +1319,7 @@ export const translations: IssueTranslations = {
       ],
       evidenceChecklist: [
         'Ang disclosure form ng Rent Board, kung binigyan kayo ng landlord ninyo, at ang petsa kung kailan ninyo ito natanggap',
-        'Bawat nakasulat na alok ng buyout at mensahe tungkol sa buyout',
+        'Bawat nakasulat na alok na buyout at mensahe tungkol sa buyout',
         'Ang petsa kung kailan pinirmahan ang anumang kasunduan, at patunay ng anumang abiso ng pagkansela na ipinadala ninyo',
       ],
     },
@@ -1328,7 +1329,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Quý vị không bắt buộc phải chấp nhận thỏa thuận mua lại hợp đồng thuê (buyout). Tại San Francisco, chủ nhà phải đưa mẫu công bố thông tin trước khi thương lượng, và quý vị thường có đến hết ngày thứ 45 sau khi tất cả các bên ký để hủy bỏ.',
       summary:
-        'Quý vị có quyền từ chối đề nghị trả tiền để dọn đi (buyout), và nên trao đổi với luật sư hoặc chuyên viên tư vấn cho người thuê nhà trước khi ký bất cứ giấy tờ nào hay dọn đi. Theo S.F. Admin. Code § 37.9E, trước khi bắt đầu thương lượng buyout, chủ nhà phải cung cấp cho từng người thuê trong căn hộ một mẫu công bố thông tin bằng văn bản của Ủy ban Thuê nhà San Francisco (SF Rent Board). Quý vị có quyền từ chối thương lượng hoặc từ chối mọi thỏa thuận, và có thể tham khảo ý kiến luật sư trước. Mọi thỏa thuận buyout phải được lập bằng văn bản và không được ký sớm hơn 30 ngày kể từ khi bắt đầu thương lượng. Sau khi tất cả các bên đã ký, quý vị thường có tối đa và bao gồm ngày thứ 45 để hủy bỏ (rescind) thỏa thuận. Nếu quý vị không hủy bỏ, chủ nhà phải nộp thỏa thuận cho Ủy ban Thuê nhà từ ngày thứ 46 đến ngày thứ 59 sau khi tất cả các bên đã ký. Nếu thiếu các điều khoản bắt buộc hoặc chữ ký tắt của người thuê, thỏa thuận có thể không có hiệu lực và quý vị có thể có thêm quyền hủy bỏ.',
+        'Quý vị có quyền từ chối đề nghị mua lại hợp đồng thuê (buyout), và nên trao đổi với luật sư hoặc chuyên viên tư vấn cho người thuê nhà trước khi ký bất cứ giấy tờ nào hay dọn đi. Theo S.F. Admin. Code § 37.9E, trước khi bắt đầu thương lượng buyout, chủ nhà phải cung cấp cho từng người thuê nhà trong căn hộ một mẫu công bố thông tin bằng văn bản của Ủy ban Thuê nhà (Rent Board). Quý vị có quyền từ chối thương lượng hoặc từ chối mọi thỏa thuận, và có thể tham khảo ý kiến luật sư trước. Mọi thỏa thuận buyout phải được lập bằng văn bản và không được ký sớm hơn 30 ngày kể từ khi bắt đầu thương lượng. Sau khi tất cả các bên đã ký, quý vị thường có tối đa và bao gồm ngày thứ 45 để hủy bỏ (rescind) thỏa thuận. Nếu quý vị không hủy bỏ, chủ nhà phải nộp thỏa thuận cho Ủy ban Thuê nhà từ ngày thứ 46 đến ngày thứ 59 sau khi tất cả các bên đã ký. Nếu thiếu các điều khoản bắt buộc hoặc chữ ký tắt của người thuê nhà, thỏa thuận có thể không có hiệu lực và quý vị có thể có thêm quyền hủy bỏ.',
       keywords: [
         'buyout',
         'trả tiền để dọn đi',
@@ -1343,7 +1344,7 @@ export const translations: IssueTranslations = {
         'Quý vị thuê nhà tại San Francisco và chủ nhà đang đề nghị trả tiền để quý vị dọn đi.',
       ],
       exceptions: [
-        'Thỏa thuận dàn xếp một vụ kiện trục xuất đang chờ xử lý (gọi là vụ kiện unlawful detainer) không phải là thỏa thuận buyout theo luật này.',
+        'Thỏa thuận dàn xếp một vụ kiện trục xuất (unlawful detainer) đang chờ xử lý không phải là thỏa thuận buyout theo luật này.',
         'Một số thỏa thuận chuyển sang căn hộ thay thế theo Planning Code § 317.2(d)(2)(D)(ii), tiểu mục a., cũng không thuộc phạm vi điều chỉnh của luật này.',
         'Thời hạn 45 ngày không phải lúc nào cũng chấm dứt quyền hủy bỏ của quý vị. Theo S.F. Admin. Code § 37.9E(f), thỏa thuận không đáp ứng các yêu cầu cụ thể tại các khoản (f)(1)–(5) sẽ không có hiệu lực và có thể bị hủy bỏ bất cứ lúc nào. Hãy hỏi luật sư trước khi cho rằng thời hạn của quý vị đã hết.',
       ],
@@ -1356,12 +1357,12 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu mẫu công bố thông tin của Ủy ban Thuê nhà',
           description:
-            'Trước khi bắt đầu thương lượng buyout, chủ nhà phải đưa cho từng người thuê trong căn hộ một mẫu công bố thông tin bằng văn bản của Ủy ban Thuê nhà San Francisco (SF Rent Board).',
+            'Trước khi bắt đầu thương lượng buyout, chủ nhà phải đưa cho từng người thuê nhà trong căn hộ một mẫu công bố thông tin bằng văn bản của Ủy ban Thuê nhà.',
         },
         {
           title: 'Hỏi luật sư hoặc chuyên viên tư vấn trước khi ký',
           description:
-            'Quý vị có quyền trao đổi với luật sư hoặc chuyên viên tư vấn cho người thuê nhà trước. Việc từ bỏ một chỗ ở thuộc diện kiểm soát tiền thuê nhà (rent control) rất khó đảo ngược.',
+            'Quý vị có quyền trao đổi với luật sư hoặc chuyên viên tư vấn cho người thuê nhà trước. Việc từ bỏ một chỗ ở thuộc diện kiểm soát tiền thuê nhà rất khó đảo ngược.',
         },
         {
           title: 'Kiểm tra thời gian chờ và quy định nộp hồ sơ',
