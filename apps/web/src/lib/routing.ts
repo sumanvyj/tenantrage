@@ -15,7 +15,13 @@ export function parseHash(hash: string): Route {
   const match = /^\/issues\/([^/]+)(?:\/(intake|plan))?$/.exec(path);
   if (!match) return { name: 'not-found' };
 
-  const id = decodeURIComponent(match[1]!);
+  let id: string;
+  try {
+    id = decodeURIComponent(match[1]!);
+  } catch {
+    // A malformed escape like `%` or a cut-off `%E0%A4%A` throws URIError.
+    return { name: 'not-found' };
+  }
   const sub = match[2];
   if (sub === 'intake') return { name: 'intake', id };
   if (sub === 'plan') return { name: 'plan', id };

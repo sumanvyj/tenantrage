@@ -4,11 +4,15 @@ import type { Messages } from './en.ts';
 export const es: Messages = {
   meta: {
     documentTitle: 'Rage Against the Landlord',
+    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    intakeTitle: (issue: string) => `Arme su caso: ${issue}`,
+    planTitle: (issue: string) => `Su plan de acción: ${issue}`,
   },
   language: {
     label: 'Idioma',
   },
   layout: {
+    skipLink: 'Saltar al contenido principal',
     brandTag: 'San Francisco',
     methodologyLink: 'Cómo investigamos la ley',
     disclaimer:
@@ -81,6 +85,10 @@ export const es: Messages = {
       'Sus respuestas se quedan solo en esta pestaña del navegador. Nunca se guardan ni se envían a ningún lugar, y se borran si actualiza la página.',
     required: '(obligatorio)',
     fieldRequired: 'Por favor, responda esta pregunta.',
+    negativeAmount: 'Escriba una cantidad de $0 o más.',
+    invalidDate:
+      'Escriba una fecha completa, con un año de cuatro dígitos, de 1900 en adelante.',
+    futureDate: 'Esta fecha es futura. Escriba la fecha en que ocurrió.',
     yes: 'Sí',
     no: 'No',
     unsure: 'No estoy seguro/a',
@@ -187,5 +195,10 @@ export const es: Messages = {
     title: 'Página no encontrada',
     text: 'No pudimos encontrar esa página ni esa guía.',
     link: 'Ver todos los problemas',
+  },
+  error: {
+    title: 'Algo salió mal',
+    text: 'Esta página dejó de funcionar. Sus respuestas nunca se guardaron ni se enviaron a ningún lugar, así que es posible que tenga que volver a escribirlas.',
+    link: 'Ir a la página principal',
   },
 };

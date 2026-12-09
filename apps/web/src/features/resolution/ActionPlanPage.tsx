@@ -3,7 +3,7 @@ import type { ActionPlan, Applicability, TenantIssue } from '@ratl/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import type { Messages } from '../../i18n/messages/en.ts';
-import { disclaimerText, latestCheckedOn } from '../../lib/disclaimer.ts';
+import { disclaimerText, oldestCheckedOn } from '../../lib/disclaimer.ts';
 import {
   contentLang,
   ResourceList,
@@ -77,7 +77,9 @@ export function ActionPlanPage({
       <button type="button" className="link-button" onClick={onBack}>
         {t.plan.back}
       </button>
-      <h1 className="page-title">{t.plan.title}</h1>
+      <h1 className="page-title" tabIndex={-1}>
+        {t.plan.title}
+      </h1>
       <p className="lede" lang={lang}>
         {issue.title}
       </p>
@@ -133,7 +135,7 @@ export function ActionPlanPage({
         <section className="letter">
           <h2 className="section-title">{t.plan.letterTitle}</h2>
           <p className="disclaimer">
-            {disclaimerText(t, latestCheckedOn(plan.sources))}
+            {disclaimerText(t, oldestCheckedOn(plan.sources))}
           </p>
           {locale !== 'en' && (
             <p className="help">{t.plan.letterEnglishNote}</p>
@@ -232,6 +234,6 @@ export function planAsText(
     ...plan.sources.map((s) => `- ${s.citation}: ${s.url}`),
   ];
   if (plan.letter !== undefined) lines.push('', t.plan.textLetter, letter);
-  lines.push('', disclaimerText(t, latestCheckedOn(plan.sources)));
+  lines.push('', disclaimerText(t, oldestCheckedOn(plan.sources)));
   return lines.join('\n');
 }

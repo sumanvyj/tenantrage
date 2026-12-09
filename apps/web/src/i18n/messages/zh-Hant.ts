@@ -4,11 +4,15 @@ import type { Messages } from './en.ts';
 export const zhHant: Messages = {
   meta: {
     documentTitle: 'Rage Against the Landlord',
+    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    intakeTitle: (issue: string) => `建立您的個案：${issue}`,
+    planTitle: (issue: string) => `您的行動計劃：${issue}`,
   },
   language: {
     label: '語言',
   },
   layout: {
+    skipLink: '跳到主要內容',
     brandTag: '三藩市',
     methodologyLink: '我們如何研究法律',
     disclaimer:
@@ -77,6 +81,9 @@ export const zhHant: Messages = {
       '您的答案只會留在此瀏覽器分頁內，絕不會儲存或傳送到任何地方；重新整理頁面就會清除。',
     required: '（必填）',
     fieldRequired: '請回答這個問題。',
+    negativeAmount: '請輸入 $0 或以上的金額。',
+    invalidDate: '請輸入完整日期，年份為四位數，且不早於 1900 年。',
+    futureDate: '這個日期在未來。請輸入事情發生的日期。',
     yes: '是',
     no: '否',
     unsure: '不確定',
@@ -170,5 +177,10 @@ export const zhHant: Messages = {
     title: '找不到頁面',
     text: '我們找不到該頁面或指南。',
     link: '查看所有問題',
+  },
+  error: {
+    title: '出了點問題',
+    text: '此頁面無法正常運作。您的答案從未被儲存或傳送到任何地方，因此您可能需要重新輸入。',
+    link: '前往首頁',
   },
 };

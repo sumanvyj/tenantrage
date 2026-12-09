@@ -4,11 +4,15 @@ import type { Messages } from './en.ts';
 export const vi: Messages = {
   meta: {
     documentTitle: 'Rage Against the Landlord',
+    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    intakeTitle: (issue: string) => `Xây dựng hồ sơ của quý vị: ${issue}`,
+    planTitle: (issue: string) => `Kế hoạch hành động của quý vị: ${issue}`,
   },
   language: {
     label: 'Ngôn ngữ',
   },
   layout: {
+    skipLink: 'Chuyển đến nội dung chính',
     brandTag: 'San Francisco',
     methodologyLink: 'Cách chúng tôi nghiên cứu luật',
     disclaimer:
@@ -80,6 +84,10 @@ export const vi: Messages = {
       'Câu trả lời của quý vị chỉ nằm trong thẻ trình duyệt này. Chúng không bao giờ được lưu hay gửi đi đâu, và sẽ bị xóa khi quý vị tải lại trang.',
     required: '(bắt buộc)',
     fieldRequired: 'Vui lòng trả lời câu hỏi này.',
+    negativeAmount: 'Vui lòng nhập số tiền từ $0 trở lên.',
+    invalidDate:
+      'Vui lòng nhập ngày đầy đủ với năm có bốn chữ số, từ năm 1900 trở đi.',
+    futureDate: 'Ngày này ở tương lai. Vui lòng nhập ngày sự việc đã xảy ra.',
     yes: 'Có',
     no: 'Không',
     unsure: 'Không chắc',
@@ -182,5 +190,10 @@ export const vi: Messages = {
     title: 'Không tìm thấy trang',
     text: 'Chúng tôi không tìm thấy trang hoặc hướng dẫn đó.',
     link: 'Xem tất cả vấn đề',
+  },
+  error: {
+    title: 'Đã xảy ra lỗi',
+    text: 'Trang này đã ngừng hoạt động. Câu trả lời của quý vị không bao giờ được lưu hay gửi đi đâu, nên quý vị có thể cần nhập lại.',
+    link: 'Về trang chủ',
   },
 };

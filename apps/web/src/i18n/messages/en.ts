@@ -4,11 +4,15 @@
 export const en = {
   meta: {
     documentTitle: 'Rage Against the Landlord',
+    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    intakeTitle: (issue: string) => `Build your case: ${issue}`,
+    planTitle: (issue: string) => `Your action plan: ${issue}`,
   },
   language: {
     label: 'Language',
   },
   layout: {
+    skipLink: 'Skip to main content',
     brandTag: 'San Francisco',
     methodologyLink: 'How we research the law',
     disclaimer:
@@ -80,6 +84,9 @@ export const en = {
       'Your answers stay only in this browser tab. They are never saved or sent anywhere, and refreshing the page clears them.',
     required: '(required)',
     fieldRequired: 'Please answer this question.',
+    negativeAmount: 'Enter an amount of $0 or more.',
+    invalidDate: 'Enter a full date with a four-digit year, 1900 or later.',
+    futureDate: 'This date is in the future. Enter the date it happened.',
     yes: 'Yes',
     no: 'No',
     unsure: 'Not sure',
@@ -183,6 +190,11 @@ export const en = {
     title: 'Page not found',
     text: "We couldn't find that page or guide.",
     link: 'See all issues',
+  },
+  error: {
+    title: 'Something went wrong',
+    text: 'This page stopped working. Your answers were never saved or sent anywhere, so you may need to enter them again.',
+    link: 'Go to the home page',
   },
 };
 

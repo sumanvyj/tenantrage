@@ -3,6 +3,18 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!--
+      Everything loads from this site; nothing goes to a third party.
+      'wasm-unsafe-eval' lets the photo reader compile its WebAssembly
+      (libheif runs on this page). style-src allows 'unsafe-inline' only
+      because the Vite dev server injects CSS as <style> tags; the build
+      doesn't need it. No inline scripts are allowed, and the OCR worker is a
+      same-origin file (workerBlobURL: false), not a blob.
+    -->
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+    />
     <title>Rage Against the Landlord</title>
   </head>
   <body>

@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildTimeline,
   generateActionPlan,
@@ -6,6 +6,7 @@ import {
   type Answers,
   type TenantIssue,
 } from '@ratl/shared';
+import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { DiscoveryPage } from './features/discovery/DiscoveryPage.tsx';
 import { IssueDetailPage } from './features/discovery/IssueDetailPage.tsx';
 import { Layout } from './features/discovery/Layout.tsx';
@@ -14,6 +15,7 @@ import { ComplaintBox } from './features/reader/ComplaintBox.tsx';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { IntakePage } from './features/resolution/IntakePage.tsx';
 import { useI18n } from './i18n/I18nProvider.tsx';
+import type { Messages } from './i18n/messages/en.ts';
 import { localizeExplanation, localizeIssue } from './i18n/localizeIssue.ts';
 import {
   hrefFor,
@@ -29,7 +31,15 @@ export interface AppProps {
   issues?: TenantIssue[];
 }
 
-export function App({ issues = ISSUES }: AppProps) {
+export function App(props: AppProps) {
+  return (
+    <ErrorBoundary>
+      <AppRoutes {...props} />
+    </ErrorBoundary>
+  );
+}
+
+function AppRoutes({ issues = ISSUES }: AppProps) {
   const route = useRoute();
   const { t, locale } = useI18n();
   const localized = useMemo(
@@ -59,6 +69,28 @@ export function App({ issues = ISSUES }: AppProps) {
   }, [redirectHref]);
 
   const view = issue ? localized.get(issue.id) : undefined;
+
+  const title = redirect ? undefined : titleFor(t, route, view?.issue.title);
+  useEffect(() => {
+    if (title) document.title = title;
+  }, [title]);
+
+  // Screen readers get no signal from a hash change, so once each new page
+  // (after any redirect) has rendered, move focus to its heading.
+  const routeKey = 'id' in route ? `${route.name}/${route.id}` : route.name;
+  // undefined before the first page; null while a redirect replaces the page.
+  const shownRoute = useRef<string | null | undefined>(undefined);
+  useEffect(() => {
+    if (redirect) {
+      shownRoute.current = null;
+      return;
+    }
+    const previous = shownRoute.current;
+    shownRoute.current = routeKey;
+    // Not on first load: the browser already starts at the top of the page.
+    if (previous === undefined || previous === routeKey) return;
+    focusPage();
+  }, [routeKey, redirectHref]);
 
   // The letter to send is always rendered from the English issue; everything
   // else (and the letter's translated copy) from the localized one.
@@ -127,6 +159,7 @@ export function App({ issues = ISSUES }: AppProps) {
   } else if (route.name === 'intake') {
     page = (
       <IntakePage
+        key={issue.id}
         issue={view.issue}
         contentStatus={view.status}
         initialAnswers={{ ...answers, ...unconfirmed[issue.id] }}
@@ -187,11 +220,37 @@ function redirectFor(
   return;
 }
 
+/** The browser tab title for each page, so it's announced and findable. */
+function titleFor(
+  t: Messages,
+  route: Route,
+  issueTitle: string | undefined,
+): string {
+  if (route.name === 'home') return t.meta.documentTitle;
+  if (issueTitle === undefined) return t.meta.pageTitle(t.notFound.title);
+  if (route.name === 'intake')
+    return t.meta.pageTitle(t.meta.intakeTitle(issueTitle));
+  if (route.name === 'plan')
+    return t.meta.pageTitle(t.meta.planTitle(issueTitle));
+  return t.meta.pageTitle(issueTitle);
+}
+
+/** Focuses the page's main heading, or the main landmark if it has none. */
+function focusPage() {
+  const main = document.getElementById('main');
+  const heading = main?.querySelector('h1');
+  if (heading && !heading.hasAttribute('tabindex'))
+    heading.setAttribute('tabindex', '-1');
+  (heading ?? main)?.focus({ preventScroll: true });
+}
+
 function NotFound() {
   const { t } = useI18n();
   return (
     <div>
-      <h1 className="page-title">{t.notFound.title}</h1>
+      <h1 className="page-title" tabIndex={-1}>
+        {t.notFound.title}
+      </h1>
       <p>{t.notFound.text}</p>
       <a className="button" href="#/">
         {t.notFound.link}

@@ -4,11 +4,15 @@ import type { Messages } from './en.ts';
 export const fil: Messages = {
   meta: {
     documentTitle: 'Rage Against the Landlord',
+    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    intakeTitle: (issue: string) => `Buuin ang inyong kaso: ${issue}`,
+    planTitle: (issue: string) => `Ang inyong plano ng aksyon: ${issue}`,
   },
   language: {
     label: 'Wika',
   },
   layout: {
+    skipLink: 'Lumaktaw sa pangunahing nilalaman',
     brandTag: 'San Francisco',
     methodologyLink: 'Paano namin sinasaliksik ang batas',
     disclaimer:
@@ -81,6 +85,11 @@ export const fil: Messages = {
       'Mananatili lang ang inyong mga sagot sa tab na ito ng browser. Hindi kailanman sine-save o ipinapadala kahit saan ang mga ito, at mabubura kapag ni-refresh ninyo ang page.',
     required: '(kailangan)',
     fieldRequired: 'Pakisagot ang tanong na ito.',
+    negativeAmount: 'Maglagay ng halagang $0 o higit pa.',
+    invalidDate:
+      'Maglagay ng buong petsa na may apat na digit na taon, 1900 o mas bago.',
+    futureDate:
+      'Nasa hinaharap ang petsang ito. Ilagay ang petsa kung kailan ito nangyari.',
     yes: 'Oo',
     no: 'Hindi',
     unsure: 'Hindi sigurado',
@@ -183,5 +192,10 @@ export const fil: Messages = {
     title: 'Hindi nakita ang page',
     text: 'Hindi namin mahanap ang page o gabay na iyon.',
     link: 'Tingnan ang lahat ng isyu',
+  },
+  error: {
+    title: 'May nangyaring mali',
+    text: 'Huminto sa paggana ang page na ito. Hindi kailanman na-save o naipadala kahit saan ang inyong mga sagot, kaya maaaring kailangan ninyong ilagay muli ang mga ito.',
+    link: 'Pumunta sa home page',
   },
 };

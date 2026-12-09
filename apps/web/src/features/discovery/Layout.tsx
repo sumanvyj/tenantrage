@@ -23,6 +23,17 @@ export function Layout({ children }: LayoutProps) {
   const { t, locale, setLocale } = useI18n();
   return (
     <div className="site">
+      <a
+        className="skip-link"
+        href="#main"
+        onClick={(e) => {
+          // A plain #main would be read as a route by the hash router.
+          e.preventDefault();
+          document.getElementById('main')?.focus();
+        }}
+      >
+        {t.layout.skipLink}
+      </a>
       <header className="site-header">
         <div className="site-header-inner">
           <a className="brand" href="#/">
@@ -49,7 +60,9 @@ export function Layout({ children }: LayoutProps) {
           </label>
         </div>
       </header>
-      <main className="site-main">{children}</main>
+      <main id="main" className="site-main" tabIndex={-1}>
+        {children}
+      </main>
       <footer className="site-footer">
         <p>{disclaimerText(t)}</p>
         <p>
