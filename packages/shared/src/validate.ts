@@ -78,6 +78,21 @@ export function validateIssues(issues: TenantIssue[]): string[] {
           );
     }
 
+    // A question nothing reads only costs the tenant time. The letter fields
+    // are exempt: guided issues must ask them (checked below).
+    const used = new Set<string>(LETTER_FIELDS);
+    for (const rule of issue.eligibilityRules)
+      for (const c of rule.conditions) used.add(c.questionId);
+    for (const step of issue.actionSteps)
+      for (const c of step.when ?? []) used.add(c.questionId);
+    for (const [, token] of issue.letterTemplate?.matchAll(PLACEHOLDER) ?? [])
+      if (token) used.add(token);
+    for (const q of issue.questions)
+      if (!used.has(q.id))
+        errors.push(
+          `${at}: question "${q.id}" is not used by any rule, step or letter`,
+        );
+
     if (issue.workflow === 'guided') {
       if (issue.questions.length === 0)
         errors.push(`${at}: guided issue has no questions`);
@@ -133,6 +148,7 @@ function validateTranslations(
     tooLong('exceptions', tr.exceptions, issue.exceptions);
     tooLong('evidenceChecklist', tr.evidenceChecklist, issue.evidenceChecklist);
     tooLong('ruleExplanations', tr.ruleExplanations, issue.eligibilityRules);
+    tooLong('ruleDeadlines', tr.ruleDeadlines, issue.eligibilityRules);
     tooLong('actionSteps', tr.actionSteps, issue.actionSteps);
 
     for (const [id, q] of Object.entries(tr.questions ?? {})) {
