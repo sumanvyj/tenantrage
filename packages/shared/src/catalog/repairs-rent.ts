@@ -9,7 +9,7 @@ const SF_RENT_PETITION =
   'https://www.sf.gov/report-unlawful-rent-increase-or-request-review-your-rent-history';
 
 const checked: Pick<LegalSource, 'checkedOn' | 'verifiedBy'> = {
-  checkedOn: '2026-12-03',
+  checkedOn: '2026-12-08',
   verifiedBy: 'ai-only',
 };
 
@@ -28,7 +28,7 @@ const repairsNotMade: TenantIssue = {
   shortDescription:
     'Your home has mold, leaks, no heat or another serious problem, and your landlord has not fixed it.',
   summary:
-    'California landlords must keep rental homes safe and well maintained. In San Francisco, you can ask a city inspector to check the problem.',
+    'California Civil Code § 1941.1 sets minimum habitability standards, including weather protection, working plumbing and heating. In San Francisco, ask a city inspector to check serious problems. Civil Code § 1942.4 provides protections in certain cited, uncorrected substandard conditions; an attorney should assess its requirements. If conditions threaten health or safety, seek qualified help promptly.',
   keywords: [
     'repairs',
     'mold',
@@ -44,7 +44,7 @@ const repairsNotMade: TenantIssue = {
     'habitability',
     'building inspection',
   ],
-  workflow: 'information',
+  workflow: 'urgent',
   eligibility: [
     'You rent a home in San Francisco.',
     'Your home has a health or safety problem that needs repair.',
@@ -52,9 +52,80 @@ const repairsNotMade: TenantIssue = {
   exceptions: ['If you caused the damage, you may have to pay for the repair.'],
   sources: [
     {
+      id: 'civ-1942.4-danger',
+      title: 'California Civil Code: Cited substandard conditions',
+      citation: 'Cal. Civ. Code § 1942.4(a)(1)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'conditions listed in that section exist to an extent that endangers the life, limb, health, property, safety, or welfare of the public or the occupants of the dwelling.',
+    },
+    {
+      id: 'civ-1941.1-weather',
+      title: 'California Civil Code: Habitability standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(1)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'Effective waterproofing and weather protection of roof and exterior walls, including unbroken windows and doors.',
+    },
+    {
+      id: 'civ-1941.1-heat',
+      title: 'California Civil Code: Habitability standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(4)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'Heating facilities that conformed with applicable law at the time of installation, maintained in good working order.',
+    },
+    {
+      id: 'civ-1941.1-plumbing',
+      title: 'California Civil Code: Habitability standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(2)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'Plumbing or gas facilities that conformed to applicable law in effect at the time of installation, maintained in good working order.',
+    },
+    {
+      id: 'civ-1942.4-notice',
+      title: 'California Civil Code: Cited substandard conditions',
+      citation: 'Cal. Civ. Code § 1942.4(a)(2)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'has notified the landlord or the landlord’s agent in writing of his or her obligations to abate the nuisance or repair the substandard conditions.',
+    },
+    {
+      id: 'civ-1942.4-delay',
+      title: 'California Civil Code: Cited substandard conditions',
+      citation: 'Cal. Civ. Code § 1942.4(a)(3)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'The conditions have existed and have not been abated 35 days beyond the date of service of the notice specified in paragraph (2) and the delay is without good cause.',
+    },
+    {
+      id: 'civ-1942.4-tenant',
+      title: 'California Civil Code: Cited substandard conditions',
+      citation: 'Cal. Civ. Code § 1942.4(a)(4)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'The conditions were not caused by an act or omission of the tenant or lessee in violation of Section 1929 or 1941.2.',
+    },
+    {
       id: 'oag-habitability',
       title: 'California Attorney General: Landlord-Tenant Issues',
-      citation: 'Cal. Civ. Code § 1941.1',
+      citation:
+        'California Attorney General tenant summary (secondary guidance)',
       url: OAG_TENANTS,
       jurisdiction: 'CA',
       ...checked,
@@ -97,15 +168,27 @@ const repairsNotMade: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
+      title: 'Get qualified help for dangerous conditions',
+      description:
+        'Contact a city inspector promptly and seek emergency or medical help as appropriate if the condition threatens health or safety. Ask a tenant counselor or attorney for help with housing decisions.',
+      sourceIds: ['civ-1941.1-heat', 'sf-building-complaint'],
+    },
+    {
       title: 'Ask for repairs in writing',
       description:
         'List each problem and ask for a repair date. Keep a copy, and take photos or videos.',
-      sourceIds: ['oag-habitability', 'oag-mold', 'sf-repair-steps'],
+      sourceIds: [
+        'civ-1941.1-weather',
+        'civ-1941.1-heat',
+        'civ-1941.1-plumbing',
+        'oag-mold',
+        'sf-repair-steps',
+      ],
     },
     {
       title: 'Follow up if nothing happens',
       description:
-        'The Rent Board says 30 days is reasonable for most repairs, but one or two days may be reasonable for critical problems, such as no heat in cold weather.',
+        'Follow up with the landlord and request an inspection if the problem remains unresolved. The appropriate response time depends on the condition; do not wait for a routine repair schedule when there is a health or safety danger.',
       sourceIds: ['sf-repair-steps'],
     },
     {
@@ -115,9 +198,20 @@ const repairsNotMade: TenantIssue = {
       sourceIds: ['sf-building-complaint'],
     },
     {
+      title: 'Have an attorney review cited, unresolved conditions',
+      description:
+        'Civil Code § 1942.4 has multiple requirements, including a qualifying serious condition, an inspection and written notice from an enforcement officer, an uncorrected condition 35 days after service without good cause for delay, and conditions not caused by the tenant in violation of the specified duties. Ask an attorney whether all requirements apply. This is not a general 35-day repair deadline or permission to stop paying rent.',
+      sourceIds: [
+        'civ-1942.4-danger',
+        'civ-1942.4-notice',
+        'civ-1942.4-delay',
+        'civ-1942.4-tenant',
+      ],
+    },
+    {
       title: 'Ask a Rent Board counselor about your options',
       description:
-        'You may be able to petition for a lower rent while the problem continues. Get advice before you change what you pay.',
+        'Ask a counselor about Rent Ordinance coverage and a decrease-in-services petition. Repair-and-deduct under Civil Code § 1942 and rent withholding have specific state-law requirements; this tool does not recommend or condemn either. Get individualized advice before changing what you pay.',
       sourceIds: ['sf-repair-steps'],
     },
   ],
@@ -145,7 +239,7 @@ const rentIncrease: TenantIssue = {
   shortDescription:
     'Your landlord raised your rent by a lot, or did not give you proper notice.',
   summary:
-    'If your San Francisco home is rent controlled, the yearly increase is limited. The limit is 1.6% for increases that take effect from March 1, 2026 through February 28, 2027. Your landlord must also give you written notice.',
+    'San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Banked increases and authorized passthroughs can affect the total; ask the Rent Board to review your notice and coverage. See the separate California rent cap issue for AB 1482.',
   keywords: [
     'rent increase',
     'raise rent',
@@ -188,14 +282,35 @@ const rentIncrease: TenantIssue = {
       quote: '30-day written notice of the proposed rent increase',
     },
     {
-      id: 'oag-rent-cap',
-      title: 'California Attorney General: Landlord-Tenant Issues',
-      citation: 'Cal. Civ. Code § 1947.12',
-      url: OAG_TENANTS,
-      jurisdiction: 'CA',
+      id: 'sf-rent-ordinance',
+      title: 'S.F. Administrative Code: Rent limitations',
+      citation: 'S.F. Admin. Code § 37.3(b)(1)',
+      url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-70881',
+      jurisdiction: 'SF',
       ...checked,
       quote:
-        'The Tenant Protection Act caps rent increases for most residential tenants in California.',
+        'Which portion of the rent increase reflects the annual increase, and/or a banked amount, if any;',
+    },
+    {
+      id: 'sf-allowed-increase-2027',
+      title: 'San Francisco Rent Board: Learn about rent increases',
+      citation:
+        'Rent Board annual allowable increase, March 2027–February 2028',
+      url: SF_RENT_INCREASES,
+      jurisdiction: 'SF',
+      ...checked,
+      quote:
+        'Effective March 1, 2027, the allowed rent increase percentage is 2.3%. The percentage is effective through February 29, 2028.',
+    },
+    {
+      id: 'sf-increase-proposal',
+      title:
+        'San Francisco Rent Board: Proposed changes to rent increase limitations',
+      citation: 'Rent Board notice posted November 9, 2026 (File No. 261020)',
+      url: SF_RENT_INCREASES,
+      jurisdiction: 'SF',
+      ...checked,
+      quote: 'This legislation has not been enacted and is subject to change.',
     },
     {
       id: 'sf-rent-petition',
@@ -213,20 +328,24 @@ const rentIncrease: TenantIssue = {
     {
       title: 'Check your notice',
       description:
-        'It must be in writing and arrive at least 30 days before the increase, or 90 days if the increase is more than 10%. Add 5 days if it was mailed.',
-      sourceIds: ['sf-increase-notice'],
+        'Keep the written notice and envelope. Have a counselor check the timing, service method, and whether the notice separates the annual increase, banked increases and other charges. See the separate rent increase notice issue.',
+      sourceIds: ['sf-increase-notice', 'sf-rent-ordinance'],
     },
     {
       title: 'Find out which limit applies',
       description:
-        'Ask a Rent Board counselor if your home is rent controlled. If it is not, ask about the state limit.',
-      sourceIds: ['sf-allowed-increase', 'oag-rent-cap'],
+        'Ask a Rent Board counselor whether SF annual rent limits apply to your tenancy. For the separate state protection, use the California rent cap issue; the SF annual percentage is not the AB 1482 cap.',
+      sourceIds: ['sf-allowed-increase', 'sf-rent-ordinance'],
     },
     {
       title: 'Compare the increase with the limit',
       description:
-        'For rent-controlled homes, use the percentage in effect on the day the increase starts. It changes to 2.3% on March 1, 2027.',
-      sourceIds: ['sf-allowed-increase'],
+        'Use the SF annual percentage in effect when the increase starts. Banked increases and authorized passthroughs require separate review. The Rent Board page also flags proposed legislation affecting banked and capital improvement increases; confirm its current status before relying on those rules.',
+      sourceIds: [
+        'sf-allowed-increase',
+        'sf-allowed-increase-2027',
+        'sf-increase-proposal',
+      ],
     },
     {
       title: 'Ask the Rent Board to review it',
@@ -242,6 +361,17 @@ const rentIncrease: TenantIssue = {
     'Proof of the rent you have paid',
   ],
   escalationResources: [
+    {
+      title: 'California rent cap (AB 1482)',
+      description: 'Separate statewide coverage, limits and exceptions.',
+      url: '#/issues/ca-rent-cap',
+    },
+    {
+      title: 'Rent increase notice',
+      description:
+        'Check notice requirements separately from the SF annual limit.',
+      url: '#/issues/rent-increase-notice',
+    },
     rentBoardCounselors,
     {
       title: 'Rent Board petition for an unlawful rent increase',
