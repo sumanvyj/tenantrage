@@ -223,6 +223,11 @@
 }
 
 /* Lesser-known rights: one line each, so "All issues" stays close. */
+/* The heading's underline is the list's top line, so no gap below it. */
+.featured .section-title {
+  margin-bottom: 0;
+}
+
 .featured-list {
   display: grid;
   margin: 0;
