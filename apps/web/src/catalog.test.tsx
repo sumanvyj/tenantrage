@@ -4,6 +4,7 @@ import { fixtureIssues, tenantIssues, type TenantIssue } from '@ratl/shared';
 import { App } from './App.tsx';
 import { CheckedNotice } from './features/discovery/Layout.tsx';
 import { freshAsOf } from './lib/disclaimer.ts';
+import { hrefFor } from './lib/routing.ts';
 
 const go = (hash: string) =>
   act(() => {
@@ -126,7 +127,7 @@ describe('related guides', () => {
     render(<App issues={[{ ...a!, relatedIssueIds: [b!.id] }, b!]} />);
     await go(`#/issues/${a!.id}`);
     const link = screen.getByRole('link', { name: b!.title });
-    expect(link).toHaveAttribute('href', `#/issues/${b!.id}`);
+    expect(link).toHaveAttribute('href', hrefFor({ name: 'issue', id: b!.id }));
     expect(link).not.toHaveAttribute('target');
   });
 
@@ -187,7 +188,10 @@ describe('featured section', () => {
       'First hook →',
       'Second hook →',
     ]);
-    expect(links[0]).toHaveAttribute('href', `#/issues/${b!.id}`);
+    expect(links[0]).toHaveAttribute(
+      'href',
+      hrefFor({ name: 'issue', id: b!.id }),
+    );
   });
 });
 

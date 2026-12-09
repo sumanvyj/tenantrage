@@ -153,6 +153,7 @@ textarea {
 }
 
 .link-button {
+  display: inline-block;
   padding: 0;
   margin-bottom: var(--space-4);
   background: none;

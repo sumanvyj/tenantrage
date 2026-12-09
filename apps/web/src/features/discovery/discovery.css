@@ -179,8 +179,9 @@
   background: #fff;
   border: var(--border);
   border-radius: var(--radius);
+  color: inherit;
   text-align: left;
-  cursor: pointer;
+  text-decoration: none;
 }
 
 .issue-card:hover {

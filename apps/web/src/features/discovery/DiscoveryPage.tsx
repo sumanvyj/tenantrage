@@ -6,16 +6,11 @@ import { CATEGORIES, CATEGORY_ICONS, searchIssues } from './categories.ts';
 
 export interface DiscoveryPageProps {
   issues: TenantIssue[];
-  onSelectIssue: (id: string) => void;
   /** The main way in, above the search box. */
   start?: ReactNode;
 }
 
-export function DiscoveryPage({
-  issues,
-  onSelectIssue,
-  start,
-}: DiscoveryPageProps) {
+export function DiscoveryPage({ issues, start }: DiscoveryPageProps) {
   const { t } = useI18n();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | null>(null);
@@ -140,29 +135,22 @@ export function DiscoveryPage({
             </button>
           </div>
         ) : (
-          <IssueList issues={results} onSelectIssue={onSelectIssue} />
+          <IssueList issues={results} />
         )}
       </section>
     </div>
   );
 }
 
-function IssueList({
-  issues,
-  onSelectIssue,
-}: {
-  issues: TenantIssue[];
-  onSelectIssue: (id: string) => void;
-}) {
+function IssueList({ issues }: { issues: TenantIssue[] }) {
   const { t } = useI18n();
   return (
     <ul className="issue-list">
       {issues.map((issue) => (
         <li key={issue.id}>
-          <button
-            type="button"
+          <a
             className="issue-card"
-            onClick={() => onSelectIssue(issue.id)}
+            href={hrefFor({ name: 'issue', id: issue.id })}
           >
             <span className="issue-meta">
               <span className={`badge badge-${issue.jurisdiction}`}>
@@ -176,7 +164,7 @@ function IssueList({
             </span>
             <span className="issue-title">{issue.title}</span>
             <span className="issue-desc">{issue.shortDescription}</span>
-          </button>
+          </a>
         </li>
       ))}
     </ul>

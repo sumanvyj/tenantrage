@@ -14,7 +14,7 @@ import {
   oldestCheckedOn,
   STALE_AFTER_DAYS,
 } from '../../lib/disclaimer.ts';
-import { todayLocal } from '../../lib/routing.ts';
+import { hrefFor, todayLocal } from '../../lib/routing.ts';
 import './discovery.css';
 
 export interface LayoutProps {
@@ -29,7 +29,7 @@ export function Layout({ children }: LayoutProps) {
         className="skip-link"
         href="#main"
         onClick={(e) => {
-          // A plain #main would be read as a route by the hash router.
+          // On case pages the hash holds the route, so don't change it.
           e.preventDefault();
           document.getElementById('main')?.focus();
         }}
@@ -38,7 +38,7 @@ export function Layout({ children }: LayoutProps) {
       </a>
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href="#/">
+          <a className="brand" href={hrefFor({ name: 'home' })}>
             <span className="brand-name" lang="en">
               Rage Against the Landlord
             </span>

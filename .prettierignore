@@ -1,5 +1,6 @@
 pnpm-lock.yaml
 dist/
+dist-ssr/
 coverage/
 .turbo/
 apps/web/public/ocr/

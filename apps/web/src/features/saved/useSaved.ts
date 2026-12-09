@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useState } from 'react';
 import type { Answers } from '@ratl/shared';
+import { navigate } from '../../lib/routing.ts';
 
 export const KEY = 'ratl-case';
 
@@ -127,7 +128,7 @@ export function useSaved() {
     const onStorage = (e: StorageEvent) => {
       if (e.key !== KEY && e.key !== null) return;
       setState(load);
-      if (!e.newValue) window.location.hash = '#/';
+      if (!e.newValue) navigate({ name: 'home' }, { replace: true });
     };
     window.addEventListener('storage', onStorage);
     return () => window.removeEventListener('storage', onStorage);

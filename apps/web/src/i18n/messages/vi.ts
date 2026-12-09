@@ -5,6 +5,8 @@ export const vi: Messages = {
   meta: {
     documentTitle:
       'Rage Against the Landlord: quyền của người thuê nhà tại San Francisco',
+    description:
+      'Hướng dẫn miễn phí về quyền của người thuê nhà tại San Francisco, bằng năm ngôn ngữ. Trả lời vài câu hỏi để nhận kế hoạch hành động và thư gửi chủ nhà.',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Xây dựng hồ sơ của quý vị: ${issue}`,
     planTitle: (issue: string) => `Kế hoạch hành động của quý vị: ${issue}`,

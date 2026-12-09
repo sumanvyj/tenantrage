@@ -4,7 +4,7 @@ import { tenantIssues, type TenantIssue } from '@ratl/shared';
 import { App } from './App.tsx';
 import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { I18nProvider } from './i18n/I18nProvider.tsx';
-import { parseHash } from './lib/routing.ts';
+import { hrefFor, parseLocation } from './lib/routing.ts';
 
 const go = (hash: string) =>
   act(() => {
@@ -27,9 +27,11 @@ afterEach(() => {
 
 describe('malformed links', () => {
   it('parse as not found instead of throwing', () => {
-    expect(parseHash('#/issues/%')).toEqual({ name: 'not-found' });
-    expect(parseHash('#/issues/%E0%A4%A')).toEqual({ name: 'not-found' });
-    expect(parseHash('#/issues/%E0%A4%A/intake')).toEqual({
+    expect(parseLocation('/', '#/issues/%')).toEqual({ name: 'not-found' });
+    expect(parseLocation('/', '#/issues/%E0%A4%A')).toEqual({
+      name: 'not-found',
+    });
+    expect(parseLocation('/', '#/issues/%E0%A4%A/intake')).toEqual({
       name: 'not-found',
     });
   });
@@ -58,7 +60,7 @@ describe('error boundary', () => {
     ).toHaveFocus();
     expect(
       screen.getByRole('link', { name: 'Go to the home page' }),
-    ).toHaveAttribute('href', '#/');
+    ).toHaveAttribute('href', hrefFor({ name: 'home' }));
     expect(document.title).toBe(
       'Something went wrong – Rage Against the Landlord',
     );

@@ -2,7 +2,7 @@ import { fixtureGuidedIssue, fixtureIssues } from '@ratl/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
-import { todayLocal } from '../../lib/routing.ts';
+import { hrefFor, todayLocal } from '../../lib/routing.ts';
 import { KEY } from './useSaved.ts';
 
 beforeEach(() => {
@@ -70,7 +70,9 @@ it('deletes everything from any page and goes home', async () => {
   render(<App issues={fixtureIssues} />);
   await go(`#/issues/${fixtureGuidedIssue.id}/intake`);
   fireEvent.click(screen.getByText('Delete everything'));
-  expect(window.location.hash).toBe('#/');
+  expect(`${window.location.pathname}${window.location.hash}`).toBe(
+    hrefFor({ name: 'home' }),
+  );
   expect(box().value).toBe('');
   expect(screen.getByText(/^Deleted\./)).toBeVisible();
   expect(screen.queryByText(/deadline passed/)).toBeNull();

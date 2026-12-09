@@ -4,6 +4,8 @@
 export const en = {
   meta: {
     documentTitle: 'Rage Against the Landlord: San Francisco tenant rights',
+    description:
+      'Free San Francisco tenant rights guides in five languages. Answer a few questions to get an action plan and a letter to your landlord.',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Build your case: ${issue}`,
     planTitle: (issue: string) => `Your action plan: ${issue}`,

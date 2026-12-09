@@ -5,6 +5,8 @@ export const fil: Messages = {
   meta: {
     documentTitle:
       'Rage Against the Landlord: mga karapatan ng tenant sa San Francisco',
+    description:
+      'Libreng gabay sa mga karapatan ng tenant sa San Francisco, sa limang wika. Sagutin ang ilang tanong para makakuha ng plano ng aksyon at sulat para sa inyong landlord.',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Buuin ang inyong kaso: ${issue}`,
     planTitle: (issue: string) => `Ang inyong plano ng aksyon: ${issue}`,

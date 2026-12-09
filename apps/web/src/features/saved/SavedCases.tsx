@@ -34,7 +34,7 @@ export function CaseNav({ store }: { store: Store }) {
   if (count === 0) return null;
   return (
     <nav className="actions case-nav">
-      <a className="button" href="#/">
+      <a className="button" href={hrefFor({ name: 'home' })}>
         {t.myCases} ({count})
       </a>
       <AddCase store={store} />

@@ -1,5 +1,6 @@
 import { Component, useEffect, useRef, type ReactNode } from 'react';
 import { useI18n } from './i18n/I18nProvider.tsx';
+import { hrefFor, onRouteChange } from './lib/routing.ts';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -24,12 +25,14 @@ export class ErrorBoundary extends Component<
     return { failed: true };
   }
 
+  private stopListening?: () => void;
+
   componentDidMount() {
-    window.addEventListener('hashchange', this.reset);
+    this.stopListening = onRouteChange(this.reset);
   }
 
   componentWillUnmount() {
-    window.removeEventListener('hashchange', this.reset);
+    this.stopListening?.();
   }
 
   componentDidCatch(error: unknown) {
@@ -65,8 +68,8 @@ function ErrorPage({ onHome }: { onHome: () => void }) {
         {t.error.title}
       </h1>
       <p>{t.error.text}</p>
-      {/* Already on #/ means no hashchange, so reset directly too. */}
-      <a className="button" href="#/" onClick={onHome}>
+      {/* Already home means no route change, so reset directly too. */}
+      <a className="button" href={hrefFor({ name: 'home' })} onClick={onHome}>
         {t.error.link}
       </a>
     </main>

@@ -4,6 +4,8 @@ import type { Messages } from './en.ts';
 export const zhHant: Messages = {
   meta: {
     documentTitle: 'Rage Against the Landlord：三藩市租客權益',
+    description:
+      '免費的三藩市租客權益指南，提供五種語言。回答幾個問題，就可以取得行動計劃和寫給房東的信。',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `建立您的個案：${issue}`,
     planTitle: (issue: string) => `您的行動計劃：${issue}`,

@@ -7,7 +7,6 @@ import { ContentNotice, CheckedNotice } from './Layout.tsx';
 
 export interface IssueDetailPageProps {
   issue: TenantIssue;
-  onBack: () => void;
   onStart: () => void;
   /** Whether the issue text is translated; defaults to the English source. */
   contentStatus?: ContentStatus;
@@ -21,7 +20,6 @@ export const contentLang = (status: ContentStatus | undefined) =>
 
 export function IssueDetailPage({
   issue,
-  onBack,
   onStart,
   contentStatus = 'source',
   related = [],
@@ -33,9 +31,9 @@ export function IssueDetailPage({
 
   return (
     <article className="detail">
-      <button type="button" className="link-button" onClick={onBack}>
+      <a className="link-button" href={hrefFor({ name: 'home' })}>
         {t.detail.back}
-      </button>
+      </a>
 
       <ContentNotice status={contentStatus} />
       <CheckedNotice issue={issue} />

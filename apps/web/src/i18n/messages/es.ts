@@ -5,6 +5,8 @@ export const es: Messages = {
   meta: {
     documentTitle:
       'Rage Against the Landlord: derechos de inquilinos en San Francisco',
+    description:
+      'Guías gratuitas sobre los derechos de los inquilinos en San Francisco, en cinco idiomas. Responda unas preguntas para obtener un plan de acción y una carta para su propietario.',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Arme su caso: ${issue}`,
     planTitle: (issue: string) => `Su plan de acción: ${issue}`,

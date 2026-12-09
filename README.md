@@ -53,7 +53,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server runs on `$SESH_SESSION_PORT` when set (see [Sesh](#working-with-sesh)), otherwise on http://localhost:5173.
+The dev server runs on `$SESH_SESSION_PORT` when set (see [Sesh](#working-with-sesh)), otherwise on port 5173. The app lives under the same subfolder as on GitHub Pages: http://localhost:5173/rage-against-the-landlord/.
 
 ### Commands
 
@@ -82,14 +82,16 @@ Two more, for the legal catalog:
 ```
 apps/web/                      Vite + React app (@ratl/web)
   index.html                   Meta tags, icons, Content Security Policy
-  public/                      Favicon, share image, sitemap, manifest
+  public/                      Favicon, share image, manifest
+  scripts/prerender.ts         Writes each page's HTML at build time
   public/ocr/                  Bundled photo reader (Tesseract, libheif) and licenses
   src/App.tsx                  Routing and wiring
   src/features/discovery/      Homepage, search, issue pages, header/footer
   src/features/reader/         Complaint box, photo reader, timeline
   src/features/resolution/     Questionnaire and action plan
   src/i18n/                    UI translations and catalog localization
-  src/lib/                     Hash routing, disclaimer, source-check status
+  src/lib/                     Routing, page metadata, disclaimer, source-check status
+  src/prerender.tsx            The build-time pages and sitemap
   src/styles/                  Design tokens and global styles
 
 packages/shared/               Shared TypeScript (@ratl/shared), no build step
@@ -111,7 +113,7 @@ docs/translation-glossary.md   Key terms in all five languages
 ## Tech stack
 
 - **TypeScript 7** in strict mode, with `noUncheckedIndexedAccess` and `verbatimModuleSyntax`
-- **React 19** and **Vite 8**, with hash routing and no router dependency
+- **React 19** and **Vite 8**, with a small History API router and no router dependency
 - **Vitest 5** with jsdom and Testing Library
 - **pnpm 12** workspaces and **Turborepo 2**
 - **Prettier** with single quotes
@@ -142,11 +144,26 @@ The independent [source-check workflow](.github/workflows/check-sources.yml) run
 
 ## Deployment
 
-Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, check formatting, build, then publish `apps/web/dist` to GitHub Pages. Pull requests and other branches run the same checks in [`ci.yml`](.github/workflows/ci.yml) without deploying. Vite uses `base: './'` and the app uses hash routes (`#/issues/<id>`), so deep links work under the repo subpath.
+Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, check formatting, build, then publish `apps/web/dist` to GitHub Pages. Pull requests and other branches run the same checks in [`ci.yml`](.github/workflows/ci.yml) without deploying. Vite uses `base: '/rage-against-the-landlord/'`.
+
+The build writes a real HTML file for each public page, so they load directly and work without JavaScript:
+
+| Address                                                             | Page                                                 |
+| ------------------------------------------------------------------- | ---------------------------------------------------- |
+| `/rage-against-the-landlord/`                                       | Home                                                 |
+| `/rage-against-the-landlord/issues/<id>/`                           | One guide, with its own title, description and text  |
+| `/rage-against-the-landlord/case/#/issues/<case>/intake` or `/plan` | A tenant's questions and action plan                 |
+| anything else                                                       | `404.html`, served by GitHub Pages with a 404 status |
+
+Case pages share one empty file. Which guide and which case stay after the `#`, so they never reach the server, GitHub's logs or a referrer. Answers are never in any address. GitHub Pages does see which guide pages are opened, like any web host.
 
 ### Search and link previews
 
-`index.html` has the page description, canonical URL, Open Graph and Twitter tags (with [`og-image.png`](apps/web/public/og-image.png)), and schema.org data. [`sitemap.xml`](apps/web/public/sitemap.xml) lists the site's one URL: search engines ignore everything after `#`, so individual guides can't be indexed. There's no `robots.txt`, because crawlers only read one at the domain root (`sumanvyj.github.io`), not under a project site. The absolute site URL appears in `index.html` and `sitemap.xml`; change both if the site moves.
+`pnpm build` runs `vite build`, then renders [`src/prerender.tsx`](apps/web/src/prerender.tsx) in Node and [`scripts/prerender.ts`](apps/web/scripts/prerender.ts) writes the pages. Each page gets its own title, description, canonical URL and Open Graph tags between the `page-head` markers in `index.html`; [`src/lib/head.ts`](apps/web/src/lib/head.ts) builds them, and the app updates the same tags as the tenant moves between pages. Share images use [`og-image.png`](apps/web/public/og-image.png).
+
+The pages carry schema.org data: the home page describes the app and lists the "Rights you might not know you have" guides as an `ItemList`, and each guide page is a `WebPage`. Case pages and the 404 page are marked `noindex`. The build also writes `sitemap.xml` with the home page and every guide, without `lastmod`, because the site doesn't track when each guide's content changed.
+
+There's no `robots.txt`, because crawlers only read one at the domain root (`sumanvyj.github.io`), not under a project site. The site's address is in `vite.config.ts` (`base`), `src/lib/head.ts` (`SITE_ORIGIN`) and `index.html`; change all three if the site moves.
 
 ## Working with Sesh
 

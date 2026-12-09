@@ -8,7 +8,7 @@ import {
 } from '@ratl/shared';
 import { App } from './App.tsx';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
-import { parseHash } from './lib/routing.ts';
+import { BASE, hrefFor, parseLocation } from './lib/routing.ts';
 
 const go = (hash: string) =>
   act(() => {
@@ -26,14 +26,45 @@ afterEach(() => {
   vi.restoreAllMocks();
 });
 
-describe('parseHash', () => {
-  it('parses every route', () => {
-    expect(parseHash('')).toEqual({ name: 'home' });
-    expect(parseHash('#/')).toEqual({ name: 'home' });
-    expect(parseHash('#/issues/a')).toEqual({ name: 'issue', id: 'a' });
-    expect(parseHash('#/issues/a/intake')).toEqual({ name: 'intake', id: 'a' });
-    expect(parseHash('#/issues/a/plan/')).toEqual({ name: 'plan', id: 'a' });
-    expect(parseHash('#/nope')).toEqual({ name: 'not-found' });
+describe('routes', () => {
+  const B = BASE;
+  it('reads guides from the path and case steps from the hash', () => {
+    expect(parseLocation(B, '')).toEqual({ name: 'home' });
+    expect(parseLocation(`${B}index.html`, '')).toEqual({ name: 'home' });
+    expect(parseLocation(`${B}issues/a/`, '')).toEqual({
+      name: 'issue',
+      id: 'a',
+    });
+    expect(parseLocation(`${B}issues/a`, '#main')).toEqual({
+      name: 'issue',
+      id: 'a',
+    });
+    expect(parseLocation(`${B}case/`, '#/issues/a~2/intake')).toEqual({
+      name: 'intake',
+      id: 'a~2',
+    });
+    expect(parseLocation(`${B}case/`, '#/issues/a/plan/')).toEqual({
+      name: 'plan',
+      id: 'a',
+    });
+    expect(parseLocation(`${B}case/`, '')).toEqual({ name: 'not-found' });
+    expect(parseLocation(`${B}nope/`, '')).toEqual({ name: 'not-found' });
+  });
+
+  it('keeps case details after the #, and guides on real paths', () => {
+    expect(hrefFor({ name: 'home' })).toBe(B);
+    expect(hrefFor({ name: 'issue', id: 'a b' })).toBe(`${B}issues/a%20b/`);
+    expect(hrefFor({ name: 'plan', id: 'a~2' })).toBe(
+      `${B}case/#/issues/a~2/plan`,
+    );
+    for (const route of [
+      { name: 'issue', id: 'x' },
+      { name: 'intake', id: 'x~3' },
+      { name: 'plan', id: 'x' },
+    ] as const) {
+      const url = new URL(hrefFor(route), 'https://example.org');
+      expect(parseLocation(url.pathname, url.hash)).toEqual(route);
+    }
   });
 });
 
@@ -57,7 +88,9 @@ describe('App', () => {
   it('walks from an issue to an action plan', async () => {
     render(<App issues={fixtureIssues} />);
     fireEvent.click(screen.getAllByText(fixtureGuidedIssue.title)[0]!);
-    expect(window.location.hash).toBe(`#/issues/${fixtureGuidedIssue.id}`);
+    expect(`${window.location.pathname}${window.location.hash}`).toBe(
+      hrefFor({ name: 'issue', id: fixtureGuidedIssue.id }),
+    );
     await go(window.location.hash);
 
     fireEvent.click(screen.getByRole('button', { name: 'Build your case' }));
@@ -108,7 +141,9 @@ describe('App', () => {
   it('has no questionnaire for informational issues', async () => {
     render(<App issues={fixtureIssues} />);
     await go(`#/issues/${fixtureInfoIssue.id}/intake`);
-    expect(window.location.hash).toBe(`#/issues/${fixtureInfoIssue.id}`);
+    expect(`${window.location.pathname}${window.location.hash}`).toBe(
+      hrefFor({ name: 'issue', id: fixtureInfoIssue.id }),
+    );
   });
 
   it('shows not found for unknown issues', async () => {

@@ -30,12 +30,12 @@ import {
   type Saved,
 } from './features/saved/useSaved.ts';
 import { useI18n } from './i18n/I18nProvider.tsx';
-import type { Messages } from './i18n/messages/en.ts';
 import {
   localizeExplanation,
   localizeIssue,
   type LocalizedIssue,
 } from './i18n/localizeIssue.ts';
+import { applyHead, headFor } from './lib/head.ts';
 import {
   hrefFor,
   navigate,
@@ -48,6 +48,8 @@ const ISSUES: TenantIssue[] = tenantIssues;
 
 export interface AppProps {
   issues?: TenantIssue[];
+  /** The page to render when there is no browser (build-time pages). */
+  url?: string;
 }
 
 export function App(props: AppProps) {
@@ -58,8 +60,8 @@ export function App(props: AppProps) {
   );
 }
 
-function AppRoutes({ issues = ISSUES }: AppProps) {
-  const route = useRoute();
+function AppRoutes({ issues = ISSUES, url }: AppProps) {
+  const route = useRoute(url);
   // Kept on the tenant's device only. See useSaved.
   const store = useSaved();
   const { answers: answersByIssue, fromLetter, complaint } = store.saved;
@@ -74,9 +76,11 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
     [issues, locale],
   );
 
-  // On the question and plan pages, the route's id is a case id.
+  // On the question and plan pages, the route's id is a case id. A guide's
+  // own page needs its exact id, so /issues/foo~2/ is not a copy of foo.
   const caseId = 'id' in route ? route.id : '';
-  const issue = issues.find((i) => i.id === issueIdOf(caseId));
+  const issueId = route.name === 'issue' ? caseId : issueIdOf(caseId);
+  const issue = issues.find((i) => i.id === issueId);
   const answers = issue ? answersByIssue[caseId] : undefined;
 
   const redirect = redirectFor(route, issue, answers);
@@ -93,10 +97,12 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
       ? { issue, status: 'english-fallback' }
       : local;
 
-  const title = redirect ? undefined : titleFor(t, route, view?.issue.title);
+  // Each page's title, description, canonical URL and whether it may be
+  // indexed. Guide pages are also written with these at build time.
+  const head = redirect ? undefined : headFor(t, route, view?.issue);
   useEffect(() => {
-    if (title) document.title = title;
-  }, [title]);
+    if (head) applyHead(head);
+  }, [head?.title, head?.description, head?.url, head?.noindex]);
 
   // Screen readers get no signal from a hash change, so once each new page
   // (after any redirect) has rendered, move focus to its heading.
@@ -145,7 +151,6 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
     page = (
       <DiscoveryPage
         issues={issues.map((i) => localized.get(i.id)?.issue ?? i)}
-        onSelectIssue={(id) => navigate({ name: 'issue', id })}
         start={
           <>
             {[...localized.values()].some((l) => l.status === 'unreviewed') && (
@@ -198,7 +203,6 @@ function AppRoutes({ issues = ISSUES }: AppProps) {
           const related = localized.get(id)?.issue;
           return related ? [related] : [];
         })}
-        onBack={() => navigate({ name: 'home' })}
         onStart={() =>
           navigate({ name: 'intake', id: newCaseId(issue.id, store.saved) })
         }
@@ -297,21 +301,6 @@ function redirectFor(
   return;
 }
 
-/** The browser tab title for each page, so it's announced and findable. */
-function titleFor(
-  t: Messages,
-  route: Route,
-  issueTitle: string | undefined,
-): string {
-  if (route.name === 'home') return t.meta.documentTitle;
-  if (issueTitle === undefined) return t.meta.pageTitle(t.notFound.title);
-  if (route.name === 'intake')
-    return t.meta.pageTitle(t.meta.intakeTitle(issueTitle));
-  if (route.name === 'plan')
-    return t.meta.pageTitle(t.meta.planTitle(issueTitle));
-  return t.meta.pageTitle(issueTitle);
-}
-
 /** Focuses the page's main heading, or the main landmark if it has none. */
 function focusPage() {
   const main = document.getElementById('main');
@@ -329,7 +318,7 @@ function NotFound() {
         {t.notFound.title}
       </h1>
       <p>{t.notFound.text}</p>
-      <a className="button" href="#/">
+      <a className="button" href={hrefFor({ name: 'home' })}>
         {t.notFound.link}
       </a>
     </div>

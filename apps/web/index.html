@@ -15,6 +15,12 @@
       http-equiv="Content-Security-Policy"
       content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
+    <!--
+      Everything between page-head markers differs per page. The build
+      (scripts/prerender.ts) rewrites it for each guide, and the app updates
+      the same tags as the tenant moves between pages (src/lib/head.ts).
+    -->
+    <!-- page-head -->
     <title>Rage Against the Landlord: San Francisco tenant rights</title>
     <meta
       name="description"
@@ -24,6 +30,19 @@
       rel="canonical"
       href="https://sumanvyj.github.io/rage-against-the-landlord/"
     />
+    <meta
+      property="og:title"
+      content="Rage Against the Landlord: San Francisco tenant rights"
+    />
+    <meta
+      property="og:description"
+      content="Free San Francisco tenant rights guides in five languages. Answer a few questions to get an action plan and a letter to your landlord."
+    />
+    <meta
+      property="og:url"
+      content="https://sumanvyj.github.io/rage-against-the-landlord/"
+    />
+    <!-- /page-head -->
     <meta name="theme-color" content="#b3121b" />
 
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
@@ -34,15 +53,6 @@
     <!-- Link previews. Images need absolute URLs. -->
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="Rage Against the Landlord" />
-    <meta property="og:title" content="Rage Against the Landlord" />
-    <meta
-      property="og:description"
-      content="Your landlord has lawyers. You have us. Free San Francisco tenant rights guides in five languages."
-    />
-    <meta
-      property="og:url"
-      content="https://sumanvyj.github.io/rage-against-the-landlord/"
-    />
     <meta
       property="og:image"
       content="https://sumanvyj.github.io/rage-against-the-landlord/og-image.png"
@@ -59,23 +69,6 @@
     <meta property="og:locale:alternate" content="fil_PH" />
     <meta property="og:locale:alternate" content="vi_VN" />
     <meta name="twitter:card" content="summary_large_image" />
-
-    <!-- A data block, not a script: the CSP doesn't apply to it. -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "WebApplication",
-        "name": "Rage Against the Landlord",
-        "url": "https://sumanvyj.github.io/rage-against-the-landlord/",
-        "description": "Free San Francisco tenant rights guides in five languages, with an action plan and a letter to your landlord.",
-        "applicationCategory": "ReferenceApplication",
-        "operatingSystem": "Any",
-        "inLanguage": ["en", "zh-Hant", "es", "fil", "vi"],
-        "isAccessibleForFree": true,
-        "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
-        "areaServed": { "@type": "City", "name": "San Francisco" }
-      }
-    </script>
   </head>
   <body>
     <div id="root"></div>

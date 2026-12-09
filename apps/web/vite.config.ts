@@ -6,9 +6,9 @@ import react from '@vitejs/plugin-react';
 const port = Number(process.env.SESH_SESSION_PORT ?? 5173);
 
 export default defineConfig({
-  // Relative asset paths: works under /rage-against-the-landlord/ on GitHub
-  // Pages and locally, because hash routing always serves index.html.
-  base: './',
+  // The site lives under /rage-against-the-landlord/ on GitHub Pages. Pages
+  // are real paths (/issues/<id>/), so assets need absolute URLs.
+  base: '/rage-against-the-landlord/',
   plugins: [react()],
   server: { port, strictPort: true },
   preview: { port, strictPort: true },
