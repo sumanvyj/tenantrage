@@ -7,7 +7,7 @@ A tenant rights portal for San Francisco. It turns local and California tenant l
 **Live site:** https://sumanvyj.github.io/rage-against-the-landlord/
 
 > [!IMPORTANT]
-> For the hackathon demo, the site shows **draft** legal guides whose sources a person hasn't verified yet. They're labelled "Draft". To show only verified content, set `SHOW_DRAFTS` to `false` in [`apps/web/src/lib/catalog.ts`](apps/web/src/lib/catalog.ts).
+> The legal guides are researched and checked by AI, not reviewed by a lawyer or any other person. Every quote is matched against the official page, re-checked weekly, and each guide shows when its sources were last checked (with a warning after 90 days). See [docs/methodology.md](docs/methodology.md).
 
 > [!NOTE]
 > Rage Against the Landlord provides AI-assisted legal information, not legal advice or representation. Laws change; verify with the linked sources or a tenant counselor.
@@ -24,7 +24,7 @@ It's a fully static site with no backend, accounts or analytics. **Your answers 
 Under the hood, legal knowledge is **data, not code**:
 
 ```
- Legal research (dev time, AI-assisted + human-verified)
+ Legal research (dev time, AI-drafted + AI-checked)
             │
             ▼
  Catalog: TenantIssue[]  ──►  Engine: generateActionPlan()  ──►  UI
@@ -40,7 +40,7 @@ Adding a new legal workflow means adding catalog data, not writing new UI or log
 The app is available in English and San Francisco's required languages under its Language Access Ordinance: **中文** (Traditional Chinese), **Español**, **Filipino** and **Tiếng Việt**. It picks the browser's language and offers a switcher in the header. Only the language choice is remembered; answers never are.
 
 - **App text** lives in [`apps/web/src/i18n/messages/`](apps/web/src/i18n/messages). `en.ts` is the source; the other languages are type-checked against it, so a missing string fails `pnpm typecheck`. They are AI translations pending native-speaker review.
-- **Legal content** can carry translations in the catalog (`TenantIssue.translations`), each marked `reviewedBy: 'human' | 'ai-only'`. Unreviewed translations are shown with a warning while `SHOW_DRAFTS` is on, and hidden otherwise (the legal text then appears in English with a notice). Rules and answers are the same in every language.
+- **Legal content** can carry translations in the catalog (`TenantIssue.translations`), each marked `reviewedBy: 'human' | 'ai-only'`. Unreviewed (machine) translations are shown with a notice; issues without a translation appear in English with a notice. Rules and answers are the same in every language.
 - **Letters** stay in English, because landlords, courts and the Rent Board work in English. A translated copy is shown so the tenant knows what they're sending.
 
 ## Getting started
@@ -103,7 +103,7 @@ PLAN.md                      MVP plan, task breakdown and ownership
 
 Two workstreams build this in parallel. The full plan is in [PLAN.md](PLAN.md).
 
-- **Legal catalog.** Researches SF and California tenant law and turns it into catalog data in `packages/shared/src/catalog/`. Every source is human-verified against a quote from the law before it ships.
+- **Legal catalog.** Researches SF and California tenant law and turns it into catalog data in `packages/shared/src/catalog/`. Every source carries a verbatim quote that an AI agent matched against the official page; see [docs/verification/](docs/verification).
 - **App.** Builds the UI, engine and deployment against the fixtures, then switches to the real catalog.
 
 The hand-off between them is [`types.ts`](packages/shared/src/types.ts) and [`validate.ts`](packages/shared/src/validate.ts). Change those only when both workstreams agree.

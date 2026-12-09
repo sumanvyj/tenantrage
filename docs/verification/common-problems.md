@@ -77,7 +77,7 @@ Common-problem resources now use these audited shared constants instead of borro
 - §1950.6: AB 1170, effective January 1, 2026. A person should check the current CPI-adjusted cap and whether the chosen screening process, application order, written criteria, receipts, credit-report delivery and refunds comply. This slice asks for review rather than calculating a refund or deadline.
 - CCP §1167: AB 2347, effective January 1, 2025. Confirm the actual service method and date, judicial holidays and special service rules, including address confidentiality; no calendar calculator is provided.
 
-## Human sign-off — methodology §4
+## Checking checklist (methodology §4)
 
 Each checklist is deliberately unchecked. Record reviewer/date and complete all applicable checks before flipping any source to `human`. These five issues have no questions, eligibility rules or letter templates: guided intake/letter/date-boundary checks are N/A, but a person should confirm their absence and exercise the informational/urgent action plan. Use the three Task H applicability scenarios where relevant; no deposit-return timeline is implemented in this slice.
 

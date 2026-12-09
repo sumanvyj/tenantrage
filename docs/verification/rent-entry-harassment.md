@@ -135,7 +135,7 @@ A qualified person should check:
 
 The EDC legal-assistance page was fetched and confirms 415-659-9184 and 976 Mission Street; the HRCSF page confirms 415-703-8644 and its no-legal-advice limitation. Rent Board department/counseling and reporting pages also loaded. LawHelpCA reset the HTTP connection; its existing resource link and description remain unchanged, and the fetched AG page still directs tenants there. This is a resource-access limitation, not a failed legal source quotation. AmLegal’s resource URL is the same successfully browser-fetched ordinance URL. No issue in these three files has inline `translations`, so there are no inline translations to mark stale; any separately maintained copies of this changed English content need review.
 
-## Human sign-off (methodology § 4)
+## Checking checklist (methodology §4)
 
 Repeat the checklist for each issue below. All boxes deliberately remain unchecked; only a person may change `verifiedBy` to `human`. These six entries have no questionnaire, eligibility rules or letter template; mark those checks not applicable after confirming that remains true.
 

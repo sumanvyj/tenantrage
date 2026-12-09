@@ -148,7 +148,7 @@ Unique source-id totals (including the removed historical id): **2 fixed quote, 
 - Task H scenarios 1 and 3 were exercised for this slice. Scenario 2 concerns another worker's housing-services file and was not changed here.
 - Final `pnpm typecheck`: passed for both packages. Final `pnpm test`: passed (36 shared tests and 48 web tests; web results replayed from Turbo cache). Existing React act-environment warnings were present in the replayed web output. Final `pnpm exec prettier --check .`: passed for the entire repository. `git diff --check`: passed.
 
-## Human sign-off
+## Checking checklist (methodology §4)
 
 Complete this checklist **separately for each** of: `deposit-not-returned`, `deposit-interest-unpaid`, `deposit-nonrefundable`, `deposit-unfair-deductions`, `deposit-pre-move-out-inspection`, `deposit-too-high`. Use the issue's source rows above as the source inventory; do not flip unrelated issues or shared helpers globally.
 

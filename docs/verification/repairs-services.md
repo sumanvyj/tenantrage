@@ -87,7 +87,7 @@ No changed issue object has a `translations` property in these three files, so t
 - A person should assess all § 1942.4 requirements and exceptions before advising on remedies, and consult current § 1942 before advising on repair-and-deduct. No self-help recommendation is made here.
 - A health or code officer must evaluate disputed mold conditions, including whether moisture-surface growth is minor. This catalog cannot diagnose medical risk or determine a violation from a photograph.
 
-## Human sign-off checklists (methodology § 4)
+## Checking checklist (methodology §4)
 
 Leave every source `ai-only` until these checks are completed by a person. Check each issue separately; source dates become the person's actual review date.
 

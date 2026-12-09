@@ -1,6 +1,6 @@
 // Shared source and resource helpers for the informational catalog entries.
 // Every quote must appear verbatim on the linked page; sources stay 'ai-only'
-// until a human opens the URL and matches the quote.
+// unless a person also checks them; that isn't required to publish.
 
 import type { Jurisdiction, LegalSource, Resource } from '../types.ts';
 
@@ -29,8 +29,7 @@ export const pageSource = (
 
 /**
  * Marks a helper-built source as re-checked on a later date (the page was
- * fetched again and the quote still matches). Still 'ai-only' until a person
- * verifies it.
+ * fetched again and the quote still matches). Stays 'ai-only'.
  */
 export const rechecked = (
   source: LegalSource,

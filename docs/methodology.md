@@ -1,8 +1,10 @@
 # Methodology: from law to workflow
 
-Rage Against the Landlord turns San Francisco and California tenant law into structured, interactive workflows. AI does the reading and drafting at development time; people check every quote; and the app itself runs a small, deterministic rules engine in the browser. No AI runs when you use the site, and nothing you type leaves your device.
+Rage Against the Landlord turns San Francisco and California tenant law into structured, interactive workflows. AI does the reading, drafting and checking at development time, and the app itself runs a small, deterministic rules engine in the browser. No AI runs when you use the site, and nothing you type leaves your device.
 
 This page explains how a catalog entry is made, how it is checked, and what its limits are.
+
+> **No person or lawyer reviews the content.** Every quote is matched against the official page by AI agents, and an automated job re-checks them every week. The site says so on every guide, along with the date of the check. That makes the rules below, and the source re-check, the only safeguards, so they are not optional.
 
 ## 1. Pipeline
 
@@ -11,7 +13,7 @@ official source  ──►  AI-assisted extraction  ──►  TenantIssue (Type
  (statute, rules,       (prompt below)               packages/shared/src/catalog/
   agency guidance)                                         │
         ▲                                                  ▼
-        └──── human verification (open URL, match quote) ◄─ validateIssues() in CI
+        └──── AI quote check + weekly re-check ◄─────────── validateIssues() in CI
                                                            │
                                                            ▼
                                               browser: generateActionPlan()
@@ -21,8 +23,9 @@ official source  ──►  AI-assisted extraction  ──►  TenantIssue (Type
 1. **Collect sources.** Only official, current government sources: California Legislative Information (leginfo.legislature.ca.gov), the San Francisco codes on American Legal Publishing (codelibrary.amlegal.com), the SF Rent Board (sf.gov), the California Attorney General (oag.ca.gov) and California Courts Self-Help (selfhelp.courts.ca.gov). The agent must read the page itself, not search snippets, and record the date it read it.
 2. **Extract.** An AI agent reads the full text and fills in a `TenantIssue` (see `packages/shared/src/types.ts`): plain-English summary, eligibility, exceptions, intake questions, declarative eligibility rules, conditional action steps, an evidence checklist, a letter template and escalation resources. Each material claim is tied to a `LegalSource` with a short verbatim `quote`.
 3. **Validate.** `validateIssues()` runs in `pnpm test` and fails on broken references: unknown question or source IDs, letter placeholders with no question, missing letter fields, bad dates, empty quotes or non-HTTPS URLs.
-4. **Verify by hand.** A person opens every source URL and checks that the quote appears verbatim and supports the claim it is attached to. Only then is the source marked `verifiedBy: 'human'`. Issues with any `ai-only` source are hidden in production.
-5. **Run.** In the browser, `generateActionPlan(issue, answers, today)` evaluates the rules. Exceptions win over positive signals; missing answers produce "needs more information"; urgent issues always point to legal help first. Letters are filled in from the template and the tenant's own answers, and unanswered fields stay as visible `[Field name]` placeholders.
+4. **Check.** A separate AI agent (not the one that drafted the entry) fetches every source URL, confirms the quote appears verbatim and supports the claim it is attached to, fixes or removes anything that doesn't, and sets `checkedOn`. Its findings go in `docs/verification/`. Where the right reading of the law was unclear, more than one model was asked and the more cautious answer won. Sources stay `verifiedBy: 'ai-only'`; `'human'` is kept for any check a person does later, but nothing waits for one.
+5. **Re-check.** A weekly job re-fetches every source and fails if a quote no longer appears or a page can't be read (see the README's "Source checks"). In the app, each guide shows the date of its oldest source check, and turns that into a warning once it is more than 90 days old.
+6. **Run.** In the browser, `generateActionPlan(issue, answers, today)` evaluates the rules. Exceptions win over positive signals; missing answers produce "needs more information"; urgent issues always point to legal help first. Letters are filled in from the template and the tenant's own answers, and unanswered fields stay as visible `[Field name]` placeholders.
 
 ## 2. Rules for the content
 
@@ -73,12 +76,12 @@ Requirements:
    it does not accuse the landlord of breaking the law or threaten penalties.
 8. Do not recommend withholding rent, repair-and-deduct, or ignoring notices.
 9. After the object, list: (a) every claim you left out because you could not
-   verify it, and (b) open legal questions a human should check.
+   verify it, and (b) open legal questions to check against the full text.
 ```
 
-## 4. Verification checklist
+## 4. Checking checklist
 
-For each issue, before setting any source to `verifiedBy: 'human'`:
+The checking agent works through this for each issue before updating `checkedOn`. A person who wants to double-check can use it too:
 
 - [ ] Open every source URL in a browser. It loads, is an official government page, and is the current version.
 - [ ] The `quote` appears on the page verbatim (search for it).
@@ -98,7 +101,9 @@ For each issue, before setting any source to `verifiedBy: 'human'`:
 - Coverage is limited to the issues in the catalog. Absence of an issue does not mean no protection exists.
 - Rent-control coverage in San Francisco depends on building age, unit type and other facts that tenants often cannot confirm. The app asks rather than assumes and points to the Rent Board and tenant counselors.
 - The app does not calculate deposit interest. The Rent Board publishes the rate each year; landlords may deduct part of the Rent Board fee, and historical rates vary.
-- Some primary-source sites block automated access. Where an agency summary was used instead of the statute text, the citation says so, and the entry stays hidden until a human has verified it.
+- No lawyer or other person has reviewed the content. AI checks catch quotes that don't match the page; they are weaker at catching a quote that matches but is read wrongly. The guides say this, and send tenants to free counselors before they act.
+- Some primary-source sites block automated access, so the checks use a real browser. Where an agency summary was used instead of the statute text, the citation says so.
+- Law that has been passed but hasn't started yet (for example SF's fee disclosures from January 1, 2027) is labelled with its start date. Pending proposals are left out until they are enacted.
 - San Francisco code text comes from American Legal Publishing (codelibrary.amlegal.com), which notes that its online code is not the official copy. Citations give the section; check the version label on the page when verifying.
 
 ## 6. Notes on quoting
