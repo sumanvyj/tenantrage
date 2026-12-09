@@ -115,6 +115,14 @@ describe('feedback worker', () => {
     expect(calls).toEqual([]);
   });
 
+  it('says which method /api/feedback takes', async () => {
+    const response = await worker.fetch(new Request(API), env());
+    expect(response.status).toBe(405);
+    expect(response.headers.get('allow')).toBe('POST');
+    expect(await response.json()).toEqual({ error: 'wrong-method' });
+    expect(calls).toEqual([]);
+  });
+
   it('refuses reports that fail the Turnstile check', async () => {
     turnstileOk = false;
     const response = await worker.fetch(
