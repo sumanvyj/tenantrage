@@ -84,7 +84,8 @@ it('announces a short summary once typing pauses, not the whole list', () => {
     target: { value: 'There is mold in the bathroom.' },
   });
 
-  const status = screen.getByRole('status');
+  // The complaint box's own summary, not the photo button's status.
+  const status = document.querySelector('[role="status"].visually-hidden')!;
   expect(status).toHaveTextContent(/^$/);
   act(() => vi.advanceTimersByTime(500));
   fireEvent.change(complaintBox(), { target: { value: COMPLAINT } });

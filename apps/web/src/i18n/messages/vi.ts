@@ -155,6 +155,10 @@ export const vi: Messages = {
     readFailed:
       'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử lại với ảnh rõ hơn ở nơi đủ sáng.',
     reading: (percent: number) => `Đang đọc… ${percent}%`,
+    deviceCantRead:
+      'Thiết bị này không đọc được ảnh ở đây. Quý vị có thể tự nhập câu trả lời.',
+    photoTooLarge:
+      'Ảnh này quá lớn để đọc ở đây. Quý vị hãy thử ảnh nhỏ hơn hoặc ảnh chụp màn hình.',
     privacy:
       'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này. Tải lại trang sẽ xóa sạch.',
     unsorted:

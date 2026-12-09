@@ -148,6 +148,8 @@ export const zhHant: Messages = {
     readFailed:
       '我們無法讀取這張照片。請在光線充足的地方重拍一張較清晰的照片再試。',
     reading: (percent: number) => `讀取中… ${percent}%`,
+    deviceCantRead: '這部裝置無法在這裡讀取照片。您可以改為自行輸入答案。',
+    photoTooLarge: '這張照片太大，無法在這裡讀取。請改用較小的照片或螢幕截圖。',
     privacy: '您輸入或加入的任何內容都不會離開這部裝置，重新整理頁面就會清除。',
     unsorted: '我們還未能配對到相關指南。請補充更多細節，或在下方選擇主題。',
     matched: (topics: string[]) => `符合的主題：${topics.join('、')}`,

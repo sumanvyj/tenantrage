@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
+import { PhotoError } from './photoError.ts';
 import { readPhoto } from './readPhoto.ts';
 import './reader.css';
 
@@ -20,31 +21,46 @@ export function PhotoButton({ label, onText }: PhotoButtonProps) {
     setPercent(0);
     try {
       setMessage(onText(await readPhoto(photo, setPercent)));
-    } catch {
-      setMessage(t.reader.readFailed);
+    } catch (error) {
+      const problem = error instanceof PhotoError ? error.problem : undefined;
+      setMessage(
+        problem === 'device'
+          ? t.reader.deviceCantRead
+          : problem === 'tooLarge'
+            ? t.reader.photoTooLarge
+            : t.reader.readFailed,
+      );
     } finally {
       setPercent(undefined);
     }
   };
 
+  const status = reading ? t.reader.reading(percent) : message;
+
   return (
     <>
-      <label className="button reader-button" aria-disabled={reading}>
-        {reading ? t.reader.reading(percent) : label}
+      <label className="button reader-button">
+        {label}
+        {/* Stays enabled while reading so focus isn't lost; it just ignores
+            new photos until this one is done. */}
         <input
           id="letter-photo"
           type="file"
           accept="image/*,.heic,.heif"
-          disabled={reading}
+          aria-disabled={reading || undefined}
+          onClick={(e) => {
+            if (reading) e.preventDefault();
+          }}
           onChange={(e) => {
             const photo = e.target.files?.[0];
             e.target.value = '';
-            if (photo) void read(photo);
+            if (photo && !reading) void read(photo);
           }}
         />
       </label>
-      <p className="reader-message" aria-live="polite" hidden={!message}>
-        {message}
+      {/* Always in the page, so screen readers hear each change. */}
+      <p className={status ? 'reader-message' : undefined} role="status">
+        {status}
       </p>
     </>
   );
