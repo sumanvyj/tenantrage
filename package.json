@@ -10,7 +10,8 @@
     "typecheck": "tsc -p scripts/tsconfig.json && turbo run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",
-    "check:sources": "node scripts/check-sources.ts"
+    "check:sources": "node scripts/check-sources.ts",
+    "translations:snapshot": "node scripts/translation-snapshot.ts"
   },
   "devDependencies": {
     "@types/node": "26.6.11",

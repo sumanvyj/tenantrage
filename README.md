@@ -41,6 +41,7 @@ The app is available in English and San Francisco's required languages under its
 
 - **App text** lives in [`apps/web/src/i18n/messages/`](apps/web/src/i18n/messages). `en.ts` is the source; the other languages are type-checked against it, so a missing string fails `pnpm typecheck`. They are AI translations pending native-speaker review.
 - **Legal content** can carry translations in the catalog (`TenantIssue.translations`), each marked `reviewedBy: 'human' | 'ai-only'`. Unreviewed (machine) translations are shown with a notice; issues without a translation appear in English with a notice. Rules and answers are the same in every language.
+  - Translated lists (rule explanations, action steps, eligibility, exceptions, evidence) line up with the English lists by position. [`english-snapshot.json`](packages/shared/src/catalog/translations/english-snapshot.json) records the English each position was translated from, and a test fails when that English is reordered, inserted, removed or reworded. When it fails, re-check and fix the translations for the issues it lists, then run `pnpm translations:snapshot` to record the new English.
 - **Letters** stay in English, because landlords, courts and the Rent Board work in English. A translated copy is shown so the tenant knows what they're sending.
 
 ## Getting started
