@@ -1,9 +1,11 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  buildTimeline,
   fixtureGuidedIssue,
   fixtureGuidedServicesIssue,
   fixtureIssues,
+  tenantIssues,
   type TenantIssue,
 } from '@ratl/shared';
 import { App } from '../App.tsx';
@@ -78,6 +80,25 @@ describe('localizeIssue', () => {
     expect(issue.eligibilityRules[0]!.conditions).toBe(
       fixtureGuidedIssue.eligibilityRules[0]!.conditions,
     );
+  });
+});
+
+describe('localizeIssue deadlines', () => {
+  it('translates the deadline label shown on the timeline', () => {
+    const issue = tenantIssues.find((i) => i.id === 'deposit-not-returned')!;
+    const es = localizeIssue(issue, 'es').issue;
+    const timeline = buildTimeline(
+      es,
+      {
+        inCalifornia: true,
+        moveOutDate: '2026-12-01',
+        receivedSoFar: 'nothing',
+      },
+      '2026-12-08',
+    );
+    expect(timeline?.events[1]?.label).toBe('Plazo para devolver su depósito');
+    // Rules without a deadline stay without one.
+    expect(es.eligibilityRules[0]).not.toHaveProperty('landlordDeadline');
   });
 });
 

@@ -84,6 +84,14 @@ export const translations: IssueTranslations = {
         'Han pasado más de 21 días y su propietario se quedó con parte de su depósito sin enviarle una lista de cargos (un estado detallado).',
         'Usted recibió una lista de cargos. Revise cada uno con cuidado: su propietario no puede cobrarle por desgaste normal.',
       ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        'Plazo para devolver su depósito',
+        'Plazo para devolver su depósito',
+        'Plazo para devolver su depósito',
+        'Plazo para devolver su depósito',
+      ],
       actionSteps: [
         {
           title: 'Reúna sus documentos',
@@ -216,6 +224,14 @@ export const translations: IssueTranslations = {
         '您搬走已超過 21 天，但仍未收到押金或扣款清單。請詢問房東是否已寄出以及何時寄出——如果房東按時寄出，第 21 天後才收到本身並不能證明逾期。',
         '已超過 21 天，房東扣留了您的部分押金，但沒有提供扣款清單（費用明細表）。',
         '您收到了扣款清單。請仔細核對每一項收費——房東不能就正常損耗向您扣款。',
+      ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        '退還押金的期限',
+        '退還押金的期限',
+        '退還押金的期限',
+        '退還押金的期限',
       ],
       actionSteps: [
         {
@@ -357,6 +373,14 @@ export const translations: IssueTranslations = {
         'Mahigit 21 araw na ang lumipas, at may itinirang bahagi ng deposito ang inyong landlord nang hindi nagpapadala ng detalyadong listahan ng mga singil.',
         'Nakatanggap kayo ng listahan ng mga singil. Suriing mabuti ang bawat isa—hindi kayo maaaring singilin ng landlord para sa normal na pagkasira o pagkaluma.',
       ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        'Deadline para ibalik ang inyong deposito',
+        'Deadline para ibalik ang inyong deposito',
+        'Deadline para ibalik ang inyong deposito',
+        'Deadline para ibalik ang inyong deposito',
+      ],
       actionSteps: [
         {
           title: 'Ipunin ang inyong mga dokumento',
@@ -496,6 +520,14 @@ export const translations: IssueTranslations = {
         'Đã quá 21 ngày kể từ khi quý vị dọn ra và quý vị chưa nhận được tiền đặt cọc hay bảng kê chi tiết. Hãy hỏi chủ nhà xem họ đã gửi chưa và gửi khi nào—nếu họ gửi qua bưu điện đúng hạn, việc thư đến sau ngày thứ 21 tự nó không chứng minh là họ trễ hạn.',
         'Đã quá 21 ngày và chủ nhà giữ lại một phần tiền đặt cọc của quý vị mà không gửi bảng kê chi tiết các khoản khấu trừ.',
         'Quý vị đã nhận được bảng kê các khoản khấu trừ. Hãy kiểm tra kỹ từng khoản—chủ nhà không được tính phí hao mòn tự nhiên.',
+      ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        'Hạn chót để hoàn lại tiền đặt cọc',
+        'Hạn chót để hoàn lại tiền đặt cọc',
+        'Hạn chót để hoàn lại tiền đặt cọc',
+        'Hạn chót để hoàn lại tiền đặt cọc',
       ],
       actionSteps: [
         {

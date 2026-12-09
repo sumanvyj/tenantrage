@@ -71,6 +71,9 @@ export function localizeIssue(
     eligibilityRules: issue.eligibilityRules.map((rule, i) => ({
       ...rule,
       explanation: tr.ruleExplanations?.[i] ?? rule.explanation,
+      ...(rule.landlordDeadline !== undefined && {
+        landlordDeadline: tr.ruleDeadlines?.[i] ?? rule.landlordDeadline,
+      }),
     })),
     actionSteps: issue.actionSteps.map((step, i) => ({
       ...step,

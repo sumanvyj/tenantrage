@@ -46,4 +46,14 @@ describe('tenantIssues', () => {
       'es: letterTemplate placeholders differ from the English',
     );
   });
+
+  it('requires a translated deadline label for each rule that has one', () => {
+    const deadlines = fixtureGuidedIssue.eligibilityRules
+      .map((r, i) => (r.landlordDeadline ? i : -1))
+      .filter((i) => i >= 0);
+    expect(deadlines.length).toBeGreaterThan(0);
+    const missing = missingTranslations(fixtureGuidedIssue);
+    for (const i of deadlines)
+      expect(missing).toContain(`es: ruleDeadlines[${i}]`);
+  });
 });

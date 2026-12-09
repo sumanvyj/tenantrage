@@ -37,6 +37,10 @@ export function missingTranslations(issue: TenantIssue): string[] {
       tr.ruleExplanations,
       issue.eligibilityRules.length,
     );
+    issue.eligibilityRules.forEach((rule, i) => {
+      if (rule.landlordDeadline && !tr.ruleDeadlines?.[i])
+        at(`ruleDeadlines[${i}]`);
+    });
     issue.actionSteps.forEach((_, i) => {
       const step = tr.actionSteps?.[i];
       if (!step?.title) at(`actionSteps[${i}].title`);
