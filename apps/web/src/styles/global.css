@@ -286,3 +286,19 @@ section {
   background: var(--color-ink);
   color: var(--color-paper);
 }
+
+.sources details {
+  margin-top: var(--space-1);
+}
+
+.sources summary {
+  cursor: pointer;
+  font-size: 0.9rem;
+}
+
+.sources blockquote {
+  margin: var(--space-2) 0 0;
+  padding-left: var(--space-3);
+  border-left: var(--border-width) solid var(--color-muted);
+  font-size: 0.95rem;
+}

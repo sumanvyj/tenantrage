@@ -79,6 +79,7 @@ export const vi: Messages = {
     relatedTitle: 'Hướng dẫn liên quan',
     lawTitle: 'Luật liên quan',
     checked: (date: string) => `đã kiểm tra ngày ${date}`,
+    quotes: (n: number) => `Văn bản nói gì (${n} trích dẫn)`,
   },
   intake: {
     back: '← Quay lại vấn đề',

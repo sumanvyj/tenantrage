@@ -80,6 +80,7 @@ export const es: Messages = {
     relatedTitle: 'Guías relacionadas',
     lawTitle: 'La ley',
     checked: (date: string) => `revisado el ${date}`,
+    quotes: (n: number) => `Qué dice (${n === 1 ? '1 cita' : `${n} citas`})`,
   },
   intake: {
     back: '← Volver al problema',

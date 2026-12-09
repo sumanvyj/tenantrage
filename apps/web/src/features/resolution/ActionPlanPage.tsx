@@ -4,6 +4,7 @@ import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import type { Messages } from '../../i18n/messages/en.ts';
 import { disclaimerText, oldestCheckedOn } from '../../lib/disclaimer.ts';
+import { groupSources } from '../../lib/sources.ts';
 import {
   contentLang,
   ResourceList,
@@ -232,7 +233,7 @@ export function planAsText(
     ...plan.escalationResources.map((r) => `- ${r.title}: ${r.url}`),
     '',
     t.plan.textSources,
-    ...plan.sources.map((s) => `- ${s.citation}: ${s.url}`),
+    ...groupSources(plan.sources).map((s) => `- ${s.citation}: ${s.url}`),
   ];
   if (plan.letter !== undefined) lines.push('', t.plan.textLetter, letter);
   lines.push('', disclaimerText(t, oldestCheckedOn(plan.sources)));

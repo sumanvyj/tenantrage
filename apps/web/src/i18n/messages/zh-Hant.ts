@@ -75,6 +75,7 @@ export const zhHant: Messages = {
     relatedTitle: '相關指南',
     lawTitle: '相關法律',
     checked: (date: string) => `已於 ${date} 核對`,
+    quotes: (n: number) => `原文內容（${n} 段引文）`,
   },
   intake: {
     back: '← 返回此問題',

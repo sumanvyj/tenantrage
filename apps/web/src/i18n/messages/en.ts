@@ -78,6 +78,8 @@ export const en = {
     relatedTitle: 'Related guides',
     lawTitle: 'The law',
     checked: (date: string) => `checked ${date}`,
+    quotes: (n: number) =>
+      `What it says (${n === 1 ? '1 quote' : `${n} quotes`})`,
   },
   intake: {
     back: '← Back to the issue',

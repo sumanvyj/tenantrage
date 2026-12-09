@@ -80,6 +80,7 @@ export const fil: Messages = {
     relatedTitle: 'Mga kaugnay na gabay',
     lawTitle: 'Ang batas',
     checked: (date: string) => `sinuri noong ${date}`,
+    quotes: (n: number) => `Ano ang sinasabi nito (${n} sipi)`,
   },
   intake: {
     back: '← Bumalik sa isyu',

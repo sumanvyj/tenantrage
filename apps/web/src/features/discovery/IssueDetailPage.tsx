@@ -2,6 +2,7 @@ import type { LegalSource, Resource, TenantIssue } from '@ratl/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import { hrefFor } from '../../lib/routing.ts';
+import { groupSources } from '../../lib/sources.ts';
 import { ContentNotice, CheckedNotice } from './Layout.tsx';
 
 export interface IssueDetailPageProps {
@@ -169,13 +170,21 @@ export function SourceList({ sources }: { sources: LegalSource[] }) {
   const { t } = useI18n();
   return (
     <ul className="sources">
-      {sources.map((s) => (
-        <li key={s.id}>
-          <a href={s.url} target="_blank" rel="noreferrer" lang="en">
-            {s.citation}
+      {groupSources(sources).map((page) => (
+        <li key={`${page.url} ${page.citation}`}>
+          <a href={page.url} target="_blank" rel="noreferrer" lang="en">
+            {page.citation}
           </a>{' '}
-          — <span lang="en">{s.title}</span>{' '}
-          <span className="muted">({t.detail.checked(s.checkedOn)})</span>
+          — <span lang="en">{page.title}</span>{' '}
+          <span className="muted">({t.detail.checked(page.checkedOn)})</span>
+          <details>
+            <summary>{t.detail.quotes(page.quotes.length)}</summary>
+            {page.quotes.map((q) => (
+              <blockquote key={q} lang="en">
+                {q}
+              </blockquote>
+            ))}
+          </details>
         </li>
       ))}
     </ul>
