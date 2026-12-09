@@ -22,7 +22,7 @@ export const zhHant: Messages = {
       `本指南可能已經過時。AI 最後一次核對資料來源是在 ${date}（已超過三個月），而且未經律師審閱。法律會改變，採取行動前請查閱所附的資料來源或向租客輔導員查詢。`,
     englishOnly: '本指南目前只有英文版本。',
     unreviewed:
-      '本指南由 AI 翻譯，尚未經人手審閱。如有任何不清楚的地方，請查看英文原文。',
+      '本指南由 AI 翻譯，未經人手審閱。如有任何不清楚的地方，請查看英文原文。',
   },
   jurisdiction: {
     SF: '三藩市法律',
@@ -143,7 +143,7 @@ export const zhHant: Messages = {
     privacy: '您輸入或加入的任何內容都不會離開這部裝置，重新整理頁面就會清除。',
     unsorted: '我們還未能配對到相關指南。請補充更多細節，或在下方選擇主題。',
     noGuide: '我們目前還沒有這方面的指南。',
-    counselorLink: '聯絡租務委員會輔導員',
+    counselorLink: '聯絡租務委員會 (Rent Board) 輔導員',
     orSearch: '或搜尋所有問題',
     photoTitle: '收到房東的信件嗎？',
     photoText:

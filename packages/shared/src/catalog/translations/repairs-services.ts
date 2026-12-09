@@ -12,7 +12,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Es posible que pueda pedirle a la Junta de Rentas (Rent Board) que le baje la renta si su propietario elimina o reduce un servicio que venía con su vivienda.',
       summary:
-        'Si su propietario reduce o quita un servicio sin bajarle la renta, es posible que pueda presentar una petición gratuita (una solicitud formal) ante la Junta de Rentas de San Francisco (San Francisco Rent Board) para pedir una reducción de renta. Según la Ordenanza de Rentas de San Francisco (San Francisco Rent Ordinance), los «servicios de vivienda» son servicios relacionados con su unidad, como el estacionamiento, la lavandería, la calefacción, el ascensor, las reparaciones o los muebles. Cuando un propietario reduce sustancialmente o elimina un servicio de vivienda, la ley generalmente exige una reducción de renta equivalente. Hay reglas especiales si la pérdida es temporal durante trabajos sísmicos obligatorios (obras contra terremotos). Solo los inquilinos de unidades con control de rentas pueden presentar esta petición. La Junta de Rentas no puede obligar a su propietario a devolver el servicio; solo puede ordenar una reducción de renta. Por lo general, las reducciones cubren únicamente el año anterior a la fecha en que presenta la petición. Que usted califique depende de su unidad y de los hechos, por lo que esta guía no da por hecho que califica.',
+        'Si su propietario reduce o quita un servicio sin bajarle la renta, es posible que pueda presentar una petición gratuita (una solicitud formal) ante la Junta de Rentas (Rent Board) para pedir una reducción de renta. Según la Ordenanza de Rentas de San Francisco (San Francisco Rent Ordinance), los «servicios de vivienda» son servicios relacionados con su unidad, como el estacionamiento, la lavandería, la calefacción, el ascensor, las reparaciones o los muebles. Cuando un propietario reduce sustancialmente o elimina un servicio de vivienda, la ley generalmente exige una reducción de renta equivalente. Hay reglas especiales si la pérdida es temporal durante trabajos sísmicos obligatorios (obras contra terremotos). Solo los inquilinos de unidades con control de rentas pueden presentar esta petición. La Junta de Rentas no puede obligar a su propietario a devolver el servicio; solo puede ordenar una reducción de renta. Por lo general, las reducciones cubren únicamente el año anterior a la fecha en que presenta la petición. Que usted califique depende de su unidad y de los hechos, por lo que esta guía no da por hecho que califica.',
       keywords: [
         'servicios de vivienda',
         'reducción de servicios',
@@ -83,7 +83,7 @@ export const translations: IssueTranslations = {
           },
         },
         includedAtStart: {
-          label: '¿Cómo pasó este servicio a ser parte de su alquiler?',
+          label: '¿Cómo pasó este servicio a ser parte de su renta?',
           helpText:
             'Un servicio cuenta si venía con su unidad, se lo prometieron antes de mudarse de una manera que puede comprobar, es razonablemente esperado (como calefacción o agua), o se agregó después y usted pagó extra por él.',
           options: {
@@ -115,7 +115,7 @@ export const translations: IssueTranslations = {
         'Solo los inquilinos de unidades con control de rentas pueden presentar esta petición ante la Junta de Rentas.',
         'Su propietario le bajó la renta. Antes de decidir si presenta una petición, pregunte a un consejero de inquilinos si la rebaja corresponde al valor del servicio perdido.',
         'La Regla 10.10 de la Junta de Rentas incluye específicamente los servicios agregados después por los que usted pagó extra. Si no pagó extra, pida a un consejero de inquilinos que revise si el servicio fue prometido o si era razonablemente esperado.',
-        'Su unidad tiene control de rentas, el servicio formaba parte de su alquiler y su propietario no le bajó la renta. La Junta de Rentas toma la decisión final sobre si la pérdida es sustancial.',
+        'Su unidad tiene control de rentas, el servicio formaba parte de su renta y su propietario no le bajó la renta. La Junta de Rentas toma la decisión final sobre si la pérdida es sustancial.',
       ],
       actionSteps: [
         {
@@ -157,7 +157,7 @@ export const translations: IssueTranslations = {
         '',
         'Estimado/a {{landlordName}}:',
         '',
-        'Le escribo sobre un servicio de vivienda en {{unitAddress}} que entiendo formaba parte de mi alquiler y que ha sido eliminado o reducido: {{serviceDescription}}. Este cambio comenzó aproximadamente el {{lossDate}}. Me gustaría hablar sobre cómo restablecer el servicio o ajustar la renta para reflejar este cambio.',
+        'Le escribo sobre un servicio de vivienda en {{unitAddress}} que entiendo formaba parte de mi renta y que ha sido eliminado o reducido: {{serviceDescription}}. Este cambio comenzó aproximadamente el {{lossDate}}. Me gustaría hablar sobre cómo restablecer el servicio o ajustar la renta para reflejar este cambio.',
         '',
         'Por favor, restablezca este servicio. Si no planea restablecerlo, le pido que me informe por escrito qué reducción de renta propone.',
         '',
@@ -175,7 +175,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '如果房東取消或縮減原本隨房屋提供的服務，您或許可以向租務委員會 (Rent Board) 申請減租。',
       summary:
-        '如果房東縮減或取消一項服務，卻沒有相應降低您的租金，您或許可以向三藩市租務委員會 (San Francisco Rent Board) 免費提交請願書（正式申請），要求減租。根據三藩市《租務條例》(San Francisco Rent Ordinance)，「住房服務」指與您的租住單位有關的服務，例如停車位、洗衣房、暖氣、電梯、維修或傢俱。當房東大幅縮減或取消某項住房服務時，法律通常要求給予相應的租金減免。如果服務是因強制性防震工程而暫時中斷，則適用特別規定。只有受租金管制單位的租客才能提交此類請願書。租務委員會無法強迫房東恢復服務，只能下令減租。減租通常只追溯至您提交請願書前的一年。您是否符合資格取決於您的單位及具體事實，因此本指南不會假設您一定符合資格。',
+        '如果房東縮減或取消一項服務，卻沒有相應降低您的租金，您或許可以向租務委員會 (Rent Board) 免費提交請願書（正式申請），要求減租。根據三藩市《租務條例》(San Francisco Rent Ordinance)，「住房服務」指與您的租住單位有關的服務，例如停車位、洗衣房、暖氣、電梯、維修或傢俱。當房東大幅縮減或取消某項住房服務時，法律通常要求給予相應的租金減免。如果服務是因強制性防震工程而暫時中斷，則適用特別規定。只有受租金管制單位的租客才能提交此類請願書。租務委員會無法強迫房東恢復服務，只能下令減租。減租通常只追溯至您提交請願書前的一年。您是否符合資格取決於您的單位及具體事實，因此本指南不會假設您一定符合資格。',
       keywords: [
         '住房服務',
         '服務減少',
@@ -333,7 +333,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Maaaring makahiling kayo sa Rent Board ng bawas sa upa kung inalis o binawasan ng landlord ninyo ang isang serbisyong kasama sa inyong unit.',
       summary:
-        'Kung binawasan o inalis ng landlord ninyo ang isang serbisyo nang hindi binabawasan ang inyong upa, maaari kayong maghain ng libreng petisyon (pormal na kahilingan) sa San Francisco Rent Board (Lupon sa Upa) para humiling ng bawas sa upa. Sa ilalim ng San Francisco Rent Ordinance, kabilang sa “mga serbisyo sa pabahay” ang mga serbisyong konektado sa inyong unit—tulad ng parking, laundry, init (heat), elevator, pagkukumpuni, o muwebles. Kapag malaki ang pagbawas o pag-alis ng landlord sa isang serbisyo sa pabahay, karaniwang iniaatas ng batas ang katumbas na bawas sa upa. May hiwalay na patakaran kung pansamantala lang ang pagkawala dahil sa mandatory seismic work (sapilitang pagpapatibay laban sa lindol). Ang mga tenant lamang sa mga unit na sakop ng rent control ang maaaring maghain ng petisyong ito. Hindi maaaring pilitin ng Rent Board ang landlord ninyo na ibalik ang serbisyo; bawas sa upa lamang ang maaari nitong iutos. Karaniwang hanggang isang taon lang bago kayo maghain ang sakop ng bawas sa upa. Nakadepende sa inyong unit at sa mga pangyayari kung kwalipikado kayo, kaya hindi ipinapalagay ng gabay na ito na kwalipikado kayo.',
+        'Kung binawasan o inalis ng landlord ninyo ang isang serbisyo nang hindi binabawasan ang inyong upa, maaari kayong maghain ng libreng petisyon (pormal na kahilingan) sa Rent Board para humiling ng bawas sa upa. Sa ilalim ng San Francisco Rent Ordinance, kabilang sa “mga serbisyo sa pabahay” ang mga serbisyong konektado sa inyong unit—tulad ng parking, laundry, init (heat), elevator, pagkukumpuni, o muwebles. Kapag malaki ang pagbawas o pag-alis ng landlord sa isang serbisyo sa pabahay, karaniwang iniaatas ng batas ang katumbas na bawas sa upa. May hiwalay na patakaran kung pansamantala lang ang pagkawala dahil sa mandatory seismic work (sapilitang pagpapatibay laban sa lindol). Ang mga tenant lamang sa mga unit na sakop ng rent control ang maaaring maghain ng petisyong ito. Hindi maaaring pilitin ng Rent Board ang landlord ninyo na ibalik ang serbisyo; bawas sa upa lamang ang maaari nitong iutos. Karaniwang hanggang isang taon lang bago kayo maghain ang sakop ng bawas sa upa. Nakadepende sa inyong unit at sa mga pangyayari kung kwalipikado kayo, kaya hindi ipinapalagay ng gabay na ito na kwalipikado kayo.',
       keywords: [
         'mga serbisyo sa pabahay',
         'housing services',
@@ -364,7 +364,7 @@ export const translations: IssueTranslations = {
         'Maaaring mag-utos ang Rent Board ng bawas sa upa, pero hindi nito mapipilit ang landlord ninyo na ibalik ang serbisyo.',
       ],
       evidenceChecklist: [
-        'Ang inyong lease, o anumang nagpapakitang kasama o ipinangako ang serbisyo nang lumipat kayo (tulad ng mga ad, email, o house rules)',
+        'Ang inyong kontrata ng upa (lease), o anumang nagpapakitang kasama o ipinangako ang serbisyo nang lumipat kayo (tulad ng mga ad, email, o house rules)',
         'Mga litrato o video na nagpapakita ng serbisyo bago at pagkatapos ng pagbabago',
         'Anumang abiso o mensahe mula sa landlord ninyo tungkol sa pagbabago',
         'Mga kopyang may petsa ng inyong mga nakasulat na kahilingan sa landlord ninyo',
@@ -405,7 +405,7 @@ export const translations: IssueTranslations = {
           helpText:
             'Kasali ang isang serbisyo kung kasama ito sa inyong unit, ipinangako ito bago kayo lumipat sa paraang mapapatunayan, makatuwirang inaasahan (tulad ng heat o tubig), o idinagdag kalaunan at nagbayad kayo nang dagdag para dito.',
           options: {
-            'in-lease': 'Nasa lease ko ito',
+            'in-lease': 'Nasa kontrata ng upa ko ito',
             provided: 'Ibinigay o ipinangako ito bago ako lumipat',
             expected:
               'Makatuwirang inaasahan ito (tulad ng heat, tubig, o elevator)',
@@ -496,7 +496,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Quý vị có thể yêu cầu Ủy ban Thuê nhà (Rent Board) giảm tiền thuê nhà nếu chủ nhà cắt bỏ hoặc giảm bớt một dịch vụ đi kèm với căn hộ của quý vị.',
       summary:
-        'Nếu chủ nhà cắt giảm hoặc bỏ một dịch vụ mà không giảm tiền thuê nhà cho quý vị, quý vị có thể nộp đơn kiến nghị miễn phí (một yêu cầu chính thức) lên Ủy ban Thuê nhà San Francisco (San Francisco Rent Board) để xin giảm tiền thuê nhà. Theo Sắc lệnh Thuê nhà San Francisco (San Francisco Rent Ordinance), “dịch vụ nhà ở” là các dịch vụ gắn liền với căn hộ của quý vị—chẳng hạn như chỗ đậu xe, phòng giặt, hệ thống sưởi, thang máy, sửa chữa hoặc đồ nội thất. Khi chủ nhà cắt giảm đáng kể hoặc bỏ một dịch vụ nhà ở, luật thường yêu cầu phải giảm tiền thuê nhà tương ứng. Các quy định riêng được áp dụng nếu việc mất dịch vụ chỉ là tạm thời trong thời gian thi công chống động đất bắt buộc. Chỉ những người thuê nhà ở các căn hộ thuộc diện kiểm soát tiền thuê nhà mới có thể nộp đơn kiến nghị này. Ủy ban Thuê nhà không thể buộc chủ nhà khôi phục dịch vụ; cơ quan này chỉ có thể ra lệnh giảm tiền thuê nhà. Mức giảm thường chỉ áp dụng cho khoảng thời gian một năm trước ngày quý vị nộp đơn. Quý vị có đủ điều kiện hay không tùy thuộc vào căn hộ và tình huống cụ thể, nên hướng dẫn này không tự mặc định rằng quý vị đủ điều kiện.',
+        'Nếu chủ nhà cắt giảm hoặc bỏ một dịch vụ mà không giảm tiền thuê nhà cho quý vị, quý vị có thể nộp đơn kiến nghị miễn phí (một yêu cầu chính thức) lên Ủy ban Thuê nhà (Rent Board) để xin giảm tiền thuê nhà. Theo Sắc lệnh Thuê nhà San Francisco (San Francisco Rent Ordinance), “dịch vụ nhà ở” là các dịch vụ gắn liền với căn hộ của quý vị—chẳng hạn như chỗ đậu xe, phòng giặt, hệ thống sưởi, thang máy, sửa chữa hoặc đồ nội thất. Khi chủ nhà cắt giảm đáng kể hoặc bỏ một dịch vụ nhà ở, luật thường yêu cầu phải giảm tiền thuê nhà tương ứng. Các quy định riêng được áp dụng nếu việc mất dịch vụ chỉ là tạm thời trong thời gian thi công chống động đất bắt buộc. Chỉ những người thuê nhà ở các căn hộ thuộc diện kiểm soát tiền thuê nhà mới có thể nộp đơn kiến nghị này. Ủy ban Thuê nhà không thể buộc chủ nhà khôi phục dịch vụ; cơ quan này chỉ có thể ra lệnh giảm tiền thuê nhà. Mức giảm thường chỉ áp dụng cho khoảng thời gian một năm trước ngày quý vị nộp đơn. Quý vị có đủ điều kiện hay không tùy thuộc vào căn hộ và tình huống cụ thể, nên hướng dẫn này không tự mặc định rằng quý vị đủ điều kiện.',
       keywords: [
         'dịch vụ nhà ở',
         'giảm dịch vụ',
@@ -659,7 +659,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Su propietario en San Francisco debe proveer un sistema de calefacción permanente que mantenga las habitaciones lo suficientemente calientes (70°F en la mayoría de los apartamentos). Los calentadores portátiles no cuentan.',
       summary:
-        'Si el frío peligroso pone en riesgo inmediato su salud o seguridad, busque ayuda médica o de emergencia de inmediato. En San Francisco, su propietario debe proveer calefacción: es un servicio de vivienda obligatorio. La mayoría de las unidades de alquiler deben tener un sistema de calefacción permanente que pueda mantener las habitaciones habitables (espacios de vivienda) a por lo menos 70°F. Para unidades que no sean cuartos de hotel residencial, la Junta de Rentas de San Francisco (SF Rent Board) indica que si usted no controla la calefacción, su propietario debe proveerla las 24 horas del día. Los cuartos de hotel residencial tienen una regla diferente: al menos 68°F de 5 AM a 11 AM y de 3 PM a 10 PM (13 horas al día), medidos a tres pies del suelo, a mitad de camino entre el calentador y la pared más lejana. Los calentadores portátiles (space heaters) no cumplen con la ley. Si su vivienda no está lo suficientemente caliente, puede reportarlo al Departamento de Inspección de Edificios (Department of Building Inspection, DBI). También puede preguntarle a un consejero de inquilinos si su unidad está cubierta por la Ordenanza de Rentas (Rent Ordinance) antes de pedir una reducción de renta ante la Junta de Rentas.',
+        'Si el frío peligroso pone en riesgo inmediato su salud o seguridad, busque ayuda médica o de emergencia de inmediato. En San Francisco, su propietario debe proveer calefacción: es un servicio de vivienda obligatorio. La mayoría de las unidades de renta deben tener un sistema de calefacción permanente que pueda mantener las habitaciones habitables (espacios de vivienda) a por lo menos 70°F. Para unidades que no sean cuartos de hotel residencial, la Junta de Rentas (Rent Board) indica que si usted no controla la calefacción, su propietario debe proveerla las 24 horas del día. Los cuartos de hotel residencial tienen una regla diferente: al menos 68°F de 5 AM a 11 AM y de 3 PM a 10 PM (13 horas al día), medidos a tres pies del suelo, a mitad de camino entre el calentador y la pared más lejana. Los calentadores portátiles (space heaters) no cumplen con la ley. Si su vivienda no está lo suficientemente caliente, puede reportarlo al Departamento de Inspección de Edificios (Department of Building Inspection, DBI). También puede preguntarle a un consejero de inquilinos si su unidad está cubierta por la Ordenanza de Rentas (Rent Ordinance) antes de pedir una reducción de renta ante la Junta de Rentas.',
       keywords: [
         'calefacción',
         'calentador',
@@ -682,7 +682,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Copias de sus solicitudes por escrito pidiendo calefacción y cualquier respuesta de su propietario',
         'Un registro de lecturas de temperatura con fecha y hora',
-        'Cualquier Aviso de Infracción (Notice of Violation) del Departamento de Inspección de Edificios',
+        'Cualquier Aviso de Infracción del Departamento de Inspección de Edificios',
       ],
       actionSteps: [
         {
@@ -693,7 +693,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida calefacción a su propietario por escrito',
           description:
-            'Escríbale a su propietario describiendo el problema de calefacción y guarde una copia. La Junta de Rentas de San Francisco dice que si usted no controla la calefacción, su propietario debe proveerla las 24 horas del día (los cuartos de hotel residencial siguen el horario aparte descrito abajo). Un calentador portátil no cumple con la ley.',
+            'Escríbale a su propietario describiendo el problema de calefacción y guarde una copia. La Junta de Rentas dice que si usted no controla la calefacción, su propietario debe proveerla las 24 horas del día (los cuartos de hotel residencial siguen el horario aparte descrito abajo). Un calentador portátil no cumple con la ley.',
         },
         {
           title: 'Registre la temperatura de su vivienda',
@@ -704,7 +704,7 @@ export const translations: IssueTranslations = {
           title:
             'Reporte el problema al Departamento de Inspección de Edificios',
           description:
-            'Comuníquese con un inspector de edificios del Departamento de Inspección de Edificios (Department of Building Inspection, DBI). Un inspector puede emitir un Aviso de Infracción (Notice of Violation) ordenándole a su propietario proveer calefacción adecuada.',
+            'Comuníquese con un inspector de edificios del Departamento de Inspección de Edificios. Un inspector puede emitir un Aviso de Infracción (Notice of Violation) ordenándole a su propietario proveer calefacción adecuada.',
         },
         {
           title: 'Pregunte a la Junta de Rentas sobre una reducción de renta',
@@ -719,7 +719,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '三藩市房東必須提供固定式暖氣設備，使房間保持足夠溫暖（大多數公寓為 70°F）。手提式電暖爐不合規格。',
       summary:
-        '如果嚴寒直接威脅您的健康或安全，請立即尋求醫療或緊急協助。在三藩市，房東必須提供暖氣——這是法定的住房服務。大多數租住單位必須裝有固定式暖氣設備，能將可居住房間（起居空間）保持在至少 70°F。對於非住宅旅館房間（residential hotel rooms）的單位，三藩市租務委員會 (SF Rent Board) 表示，如果您無法自行控制暖氣，房東必須全天候 24 小時供暖。住宅旅館房間則適用另一套標準：在上午 5 時至 11 時及下午 3 時至 10 時（每日共 13 小時），暖氣溫度須達至少 68°F，測量點位於暖氣機與最遠牆壁之間的中點、離地三呎處。提供手提式電暖爐並不符合法律要求。如果您的住所不夠溫暖，您可以向樓宇檢驗局 (Department of Building Inspection，簡稱 DBI) 舉報。在向租務委員會申請減租前，您也可以先請租客輔導員確認您的單位是否受《租務條例》(Rent Ordinance) 保障。',
+        '如果嚴寒直接威脅您的健康或安全，請立即尋求醫療或緊急協助。在三藩市，房東必須提供暖氣——這是法定的住房服務。大多數租住單位必須裝有固定式暖氣設備，能將可居住房間（起居空間）保持在至少 70°F。對於非住宅旅館房間（residential hotel rooms）的單位，租務委員會 (Rent Board) 表示，如果您無法自行控制暖氣，房東必須全天候 24 小時供暖。住宅旅館房間則適用另一套標準：在上午 5 時至 11 時及下午 3 時至 10 時（每日共 13 小時），暖氣溫度須達至少 68°F，測量點位於暖氣機與最遠牆壁之間的中點、離地三呎處。提供手提式電暖爐並不符合法律要求。如果您的住所不夠溫暖，您可以向樓宇檢驗局 (Department of Building Inspection, DBI) 舉報。在向租務委員會申請減租前，您也可以先請租客輔導員確認您的單位是否受《租務條例》(Rent Ordinance) 保障。',
       keywords: [
         '暖氣',
         '沒暖氣',
@@ -743,7 +743,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         '您要求提供暖氣的書面請求副本，以及房東的任何回覆',
         '註明日期和時間的室溫測量紀錄',
-        '樓宇檢驗局發出的任何違規通知書 (Notice of Violation)',
+        '樓宇檢驗局發出的任何違規通知書',
       ],
       actionSteps: [
         {
@@ -754,7 +754,7 @@ export const translations: IssueTranslations = {
         {
           title: '以書面向房東要求供暖',
           description:
-            '寫信給房東說明暖氣問題並保留副本。三藩市租務委員會表示，如果您無法自行控制暖氣，房東必須 24 小時供暖（住宅旅館房間適用下方另列的時間表）。手提式電暖爐不符合法律規定。',
+            '寫信給房東說明暖氣問題並保留副本。租務委員會表示，如果您無法自行控制暖氣，房東必須 24 小時供暖（住宅旅館房間適用下方另列的時間表）。手提式電暖爐不符合法律規定。',
         },
         {
           title: '記錄室溫讀數',
@@ -764,7 +764,7 @@ export const translations: IssueTranslations = {
         {
           title: '向樓宇檢驗局舉報問題',
           description:
-            '聯絡樓宇檢驗局 (Department of Building Inspection，簡稱 DBI) 的樓宇檢驗員。檢驗員可以發出違規通知書 (Notice of Violation)，命令您的房東提供合適的暖氣。',
+            '聯絡樓宇檢驗局的樓宇檢驗員。檢驗員可以發出違規通知書 (Notice of Violation)，命令您的房東提供合適的暖氣。',
         },
         {
           title: '向租務委員會查詢減租事宜',
@@ -779,7 +779,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Dapat magbigay ang landlord ninyo sa San Francisco ng permanenteng heater na kayang magpanatili ng sapat na init sa mga kuwarto (70°F sa karamihan ng apartment). Hindi sapat ang portable space heater.',
       summary:
-        'Kung ang delikadong lamig ay nagdudulot ng agarang panganib sa inyong kalusugan o kaligtasan, humingi agad ng tulong medikal o pang-emergency. Sa San Francisco, kailangang magbigay ng init (heat) ang landlord ninyo—isa itong kinakailangang serbisyo sa pabahay. Karamihan sa mga inuupahang unit ay dapat may permanenteng heater na kayang magpanatili ng hindi bababa sa 70°F sa mga habitable room (mga tinitirhang silid). Para sa mga unit na hindi residential hotel room, sinasabi ng SF Rent Board (Lupon sa Upa) na kung hindi ninyo kontrolado ang heater, dapat itong ibigay ng landlord 24 na oras bawat araw. Iba ang patakaran sa mga residential hotel room: hindi bababa sa 68°F mula 5 AM hanggang 11 AM at 3 PM hanggang 10 PM (13 oras bawat araw), sinusukat tatlong talampakan mula sa sahig sa gitna ng heater at ng pinakamalayong dingding. Hindi nakakatugon sa batas ang mga portable space heater. Kung hindi sapat ang init sa inyong tirahan, maaari ninyo itong i-report sa Department of Building Inspection (Kagawaran ng Inspeksyon ng mga Gusali, DBI). Maaari rin kayong magtanong sa isang tenant counselor kung sakop ng Rent Ordinance ang inyong unit bago humiling sa Rent Board ng bawas sa upa.',
+        'Kung ang delikadong lamig ay nagdudulot ng agarang panganib sa inyong kalusugan o kaligtasan, humingi agad ng tulong medikal o pang-emergency. Sa San Francisco, kailangang magbigay ng init (heat) ang landlord ninyo—isa itong kinakailangang serbisyo sa pabahay. Karamihan sa mga inuupahang unit ay dapat may permanenteng heater na kayang magpanatili ng hindi bababa sa 70°F sa mga habitable room (mga tinitirhang silid). Para sa mga unit na hindi residential hotel room, sinasabi ng Rent Board na kung hindi ninyo kontrolado ang heater, dapat itong ibigay ng landlord 24 na oras bawat araw. Iba ang patakaran sa mga residential hotel room: hindi bababa sa 68°F mula 5 AM hanggang 11 AM at 3 PM hanggang 10 PM (13 oras bawat araw), sinusukat tatlong talampakan mula sa sahig sa gitna ng heater at ng pinakamalayong dingding. Hindi nakakatugon sa batas ang mga portable space heater. Kung hindi sapat ang init sa inyong tirahan, maaari ninyo itong i-report sa Department of Building Inspection (DBI). Maaari rin kayong magtanong sa isang tenant counselor kung sakop ng Rent Ordinance ang inyong unit bago humiling sa Rent Board ng bawas sa upa.',
       keywords: [
         'heat',
         'heater',
@@ -813,7 +813,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi ng heat sa landlord ninyo nang nakasulat',
           description:
-            'Sumulat sa landlord ninyo na naglalarawan ng problema sa heater at magtago ng kopya. Sinasabi ng SF Rent Board na kung hindi ninyo kontrolado ang heater, dapat itong ibigay ng landlord 24 na oras sa isang araw (may hiwalay na iskedyul sa ibaba ang mga residential hotel room). Hindi nakakatugon sa batas ang portable space heater.',
+            'Sumulat sa landlord ninyo na naglalarawan ng problema sa heater at magtago ng kopya. Sinasabi ng Rent Board na kung hindi ninyo kontrolado ang heater, dapat itong ibigay ng landlord 24 na oras sa isang araw (may hiwalay na iskedyul sa ibaba ang mga residential hotel room). Hindi nakakatugon sa batas ang portable space heater.',
         },
         {
           title: 'Subaybayan ang temperatura sa inyong tirahan',
@@ -823,7 +823,7 @@ export const translations: IssueTranslations = {
         {
           title: 'I-report ang problema sa Department of Building Inspection',
           description:
-            'Makipag-ugnayan sa isang building inspector sa Department of Building Inspection (DBI). Maaaring maglabas ang inspector ng Notice of Violation na nag-uutos sa landlord ninyo na magbigay ng tamang init.',
+            'Makipag-ugnayan sa isang building inspector sa Department of Building Inspection. Maaaring maglabas ang inspector ng Notice of Violation na nag-uutos sa landlord ninyo na magbigay ng tamang init.',
         },
         {
           title: 'Magtanong sa Rent Board tungkol sa bawas sa upa',
@@ -838,7 +838,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Chủ nhà tại San Francisco phải cung cấp thiết bị sưởi cố định có thể giữ ấm đủ cho các phòng (70°F đối với hầu hết căn hộ). Máy sưởi di động không được tính.',
       summary:
-        'Nếu cái lạnh nguy hiểm đe dọa trực tiếp đến sức khỏe hoặc sự an toàn của quý vị, hãy tìm trợ giúp y tế hoặc khẩn cấp ngay lập tức. Tại San Francisco, chủ nhà phải cung cấp hệ thống sưởi—đây là một dịch vụ nhà ở bắt buộc. Hầu hết các căn hộ cho thuê phải có thiết bị sưởi cố định có khả năng giữ các phòng ở (không gian sinh hoạt) ở mức tối thiểu 70°F. Đối với các căn hộ không phải phòng khách sạn cư trú (residential hotel rooms), Ủy ban Thuê nhà San Francisco (SF Rent Board) cho biết nếu quý vị không tự điều khiển được hệ thống sưởi, chủ nhà phải cung cấp sưởi 24 giờ mỗi ngày. Phòng khách sạn cư trú có quy định riêng: tối thiểu 68°F từ 5 AM đến 11 AM và từ 3 PM đến 10 PM (13 giờ mỗi ngày), đo ở độ cao ba feet tính từ sàn nhà tại điểm chính giữa máy sưởi và bức tường xa nhất. Máy sưởi di động (space heaters) không đáp ứng yêu cầu pháp luật. Nếu nhà của quý vị không đủ ấm, quý vị có thể báo cáo cho Sở Thanh tra Xây dựng (Department of Building Inspection, DBI). Quý vị cũng có thể hỏi chuyên viên tư vấn cho người thuê nhà xem căn hộ của mình có thuộc phạm vi Sắc lệnh Thuê nhà (Rent Ordinance) hay không trước khi yêu cầu Ủy ban Thuê nhà giảm tiền thuê nhà.',
+        'Nếu cái lạnh nguy hiểm đe dọa trực tiếp đến sức khỏe hoặc sự an toàn của quý vị, hãy tìm trợ giúp y tế hoặc khẩn cấp ngay lập tức. Tại San Francisco, chủ nhà phải cung cấp hệ thống sưởi—đây là một dịch vụ nhà ở bắt buộc. Hầu hết các căn hộ cho thuê phải có thiết bị sưởi cố định có khả năng giữ các phòng ở (không gian sinh hoạt) ở mức tối thiểu 70°F. Đối với các căn hộ không phải phòng khách sạn cư trú (residential hotel rooms), Ủy ban Thuê nhà (Rent Board) cho biết nếu quý vị không tự điều khiển được hệ thống sưởi, chủ nhà phải cung cấp sưởi 24 giờ mỗi ngày. Phòng khách sạn cư trú có quy định riêng: tối thiểu 68°F từ 5 AM đến 11 AM và từ 3 PM đến 10 PM (13 giờ mỗi ngày), đo ở độ cao ba feet tính từ sàn nhà tại điểm chính giữa máy sưởi và bức tường xa nhất. Máy sưởi di động (space heaters) không đáp ứng yêu cầu pháp luật. Nếu nhà của quý vị không đủ ấm, quý vị có thể báo cáo cho Sở Thanh tra Xây dựng (Department of Building Inspection, DBI). Quý vị cũng có thể hỏi chuyên viên tư vấn cho người thuê nhà xem căn hộ của mình có thuộc phạm vi Sắc lệnh Thuê nhà (Rent Ordinance) hay không trước khi yêu cầu Ủy ban Thuê nhà giảm tiền thuê nhà.',
       keywords: [
         'sưởi',
         'hệ thống sưởi',
@@ -860,7 +860,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Bản sao các yêu cầu bằng văn bản về việc sưởi ấm và mọi phản hồi từ chủ nhà',
         'Sổ ghi nhiệt độ có kèm ngày và giờ',
-        'Bất kỳ Thông báo Vi phạm (Notice of Violation) nào từ Sở Thanh tra Xây dựng',
+        'Bất kỳ Thông báo Vi phạm nào từ Sở Thanh tra Xây dựng',
       ],
       actionSteps: [
         {
@@ -871,7 +871,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu chủ nhà cung cấp sưởi bằng văn bản',
           description:
-            'Viết thư cho chủ nhà mô tả vấn đề sưởi ấm và giữ lại một bản sao. Ủy ban Thuê nhà San Francisco cho biết nếu quý vị không tự điều khiển hệ thống sưởi, chủ nhà phải cung cấp sưởi 24 giờ mỗi ngày (phòng khách sạn cư trú theo lịch riêng ở dưới). Máy sưởi di động không đáp ứng quy định của pháp luật.',
+            'Viết thư cho chủ nhà mô tả vấn đề sưởi ấm và giữ lại một bản sao. Ủy ban Thuê nhà cho biết nếu quý vị không tự điều khiển hệ thống sưởi, chủ nhà phải cung cấp sưởi 24 giờ mỗi ngày (phòng khách sạn cư trú theo lịch riêng ở dưới). Máy sưởi di động không đáp ứng quy định của pháp luật.',
         },
         {
           title: 'Theo dõi nhiệt độ trong nhà',
@@ -881,7 +881,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Báo cáo vấn đề cho Sở Thanh tra Xây dựng',
           description:
-            'Liên hệ thanh tra viên tại Sở Thanh tra Xây dựng (Department of Building Inspection, DBI). Thanh tra viên có thể ban hành Thông báo Vi phạm (Notice of Violation) yêu cầu chủ nhà cung cấp hệ thống sưởi đạt chuẩn.',
+            'Liên hệ thanh tra viên tại Sở Thanh tra Xây dựng. Thanh tra viên có thể ban hành Thông báo Vi phạm (Notice of Violation) yêu cầu chủ nhà cung cấp hệ thống sưởi đạt chuẩn.',
         },
         {
           title: 'Hỏi Ủy ban Thuê nhà về việc giảm tiền thuê nhà',
@@ -922,7 +922,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Fotos con fecha del moho visible, la humedad y los daños por agua',
         'Copias de sus solicitudes de reparación por escrito, las respuestas de su propietario y notas sobre filtraciones anteriores',
-        'Cualquier informe de inspección de la ciudad o aviso de infracción',
+        'Cualquier informe de inspección de la ciudad o Aviso de Infracción (Notice of Violation)',
       ],
       actionSteps: [
         {
@@ -938,7 +938,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Solicite una inspección de la ciudad',
           description:
-            'Reporte el problema al Departamento de Inspección de Edificios de San Francisco (Department of Building Inspection, DBI) en línea o llamando al 311. Un inspector de cumplimiento de códigos o un oficial de salud puede inspeccionar y decidir si existe una infracción; una foto por sí sola no establece el estándar legal del moho.',
+            'Reporte el problema al Departamento de Inspección de Edificios en línea o llamando al 311. Un inspector de cumplimiento de códigos o un oficial de salud puede inspeccionar y decidir si existe una infracción; una foto por sí sola no establece el estándar legal del moho.',
         },
       ],
     },
@@ -948,7 +948,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '記錄發霉、漏水或潮濕情況，以書面要求房東維修，並申請市府派員檢驗。',
       summary:
-        '您可以以書面要求房東處理發霉、漏水或潮濕問題，並要求市府檢驗您的住所。根據 California Health and Safety Code § 17920.3，當可居住房間內的潮濕及特定肉眼可見的霉菌危及住戶或公眾的健康、安全或福祉時，便屬於不合標準（不安全或不適合居住）的樓宇狀況。肉眼可見的霉菌是否達到法定標準，須由衛生官員或執法檢驗官員判定。在正常且正確使用下原本就會積聚水氣的表面上出現輕微霉斑，不屬於違規。在三藩市，您可以向樓宇檢驗局 (Department of Building Inspection，簡稱 DBI) 舉報問題並要求檢驗。如果發霉或潮濕構成危險或導致有人不適，請立即尋求醫療或緊急協助，並聯絡租客輔導員。',
+        '您可以以書面要求房東處理發霉、漏水或潮濕問題，並要求市府檢驗您的住所。根據 California Health and Safety Code § 17920.3，當可居住房間內的潮濕及特定肉眼可見的霉菌危及住戶或公眾的健康、安全或福祉時，便屬於不合標準（不安全或不適合居住）的樓宇狀況。肉眼可見的霉菌是否達到法定標準，須由衛生官員或執法檢驗官員判定。在正常且正確使用下原本就會積聚水氣的表面上出現輕微霉斑，不屬於違規。在三藩市，您可以向樓宇檢驗局 (Department of Building Inspection, DBI) 舉報問題並要求檢驗。如果發霉或潮濕構成危險或導致有人不適，請立即尋求醫療或緊急協助，並聯絡租客輔導員。',
       keywords: [
         '發霉',
         '霉菌',
@@ -969,7 +969,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         '註明日期的明顯霉菌、潮濕和水漬損毀照片',
         '您的書面維修要求副本、房東的回覆以及過往漏水紀錄',
-        '任何市府檢驗報告或違規通知書',
+        '任何市府檢驗報告或違規通知書 (Notice of Violation)',
       ],
       actionSteps: [
         {
@@ -985,7 +985,7 @@ export const translations: IssueTranslations = {
         {
           title: '申請市府檢驗',
           description:
-            '透過網上或致電 311 向三藩市樓宇檢驗局 (Department of Building Inspection，簡稱 DBI) 舉報問題。執法檢驗官員或衛生官員可以到場檢驗並判定是否違反法規——單靠照片本身無法確立法律上的霉菌違規標準。',
+            '透過網上或致電 311 向樓宇檢驗局舉報問題。執法檢驗官員或衛生官員可以到場檢驗並判定是否違反法規——單靠照片本身無法確立法律上的霉菌違規標準。',
         },
       ],
     },
@@ -993,9 +993,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: 'May amag (mold) o pamamasa sa tirahan ko',
       shortDescription:
-        'Idokumento ang amag, tagas, o pamamasa, sumulat sa landlord para ipagawa ang mga ito, at humiling ng inspeksyon mula sa lungsod.',
+        'Idokumento ang amag, tagas, o pamamasa, sumulat sa landlord para ipagawa ang mga ito, at humiling ng inspeksiyon mula sa lungsod.',
       summary:
-        'Maaari kayong sumulat sa landlord ninyo para ipagawa ang amag (mold), tagas, o pamamasa, at humiling sa lungsod na inspeksyunin ang inyong tirahan. Sa ilalim ng California Health and Safety Code § 17920.3, ang pamamasa sa mga tinitirhang silid at ang ilang nakikitang pagtubo ng amag ay itinuturing na substandard (hindi ligtas o hindi maayos tirahan) na kondisyon ng gusali kapag naglalagay ito sa panganib sa kalusugan, kaligtasan, o kapakanan ng mga nakatira o ng publiko. Isang health officer o code enforcement officer ang nagpapasya kung natutugunan ng nakikitang amag ang legal na pamantayang ito. Hindi itinuturing na paglabag ang kaunting amag sa mga ibabaw na karaniwang nag-iipon ng halumigmig habang maayos at tamang ginagamit. Sa San Francisco, maaari ninyong i-report ang problema sa Department of Building Inspection (Kagawaran ng Inspeksyon ng mga Gusali, DBI) at humiling ng inspeksyon. Kung delikado ang amag o pamamasa o may nagkakasakit na, humingi agad ng tulong medikal o pang-emergency at makipag-usap sa isang tenant counselor.',
+        'Maaari kayong sumulat sa landlord ninyo para ipagawa ang amag (mold), tagas, o pamamasa, at humiling sa lungsod na inspeksiyunin ang inyong tirahan. Sa ilalim ng California Health and Safety Code § 17920.3, ang pamamasa sa mga tinitirhang silid at ang ilang nakikitang pagtubo ng amag ay itinuturing na substandard (hindi ligtas o hindi maayos tirahan) na kondisyon ng gusali kapag naglalagay ito sa panganib sa kalusugan, kaligtasan, o kapakanan ng mga nakatira o ng publiko. Isang health officer o code enforcement officer ang nagpapasya kung natutugunan ng nakikitang amag ang legal na pamantayang ito. Hindi itinuturing na paglabag ang kaunting amag sa mga ibabaw na karaniwang nag-iipon ng halumigmig habang maayos at tamang ginagamit. Sa San Francisco, maaari ninyong i-report ang problema sa Department of Building Inspection (DBI) at humiling ng inspeksiyon. Kung delikado ang amag o pamamasa o may nagkakasakit na, humingi agad ng tulong medikal o pang-emergency at makipag-usap sa isang tenant counselor.',
       keywords: [
         'amag',
         'mold',
@@ -1017,7 +1017,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Mga litratong may petsa ng nakikitang amag, pamamasa, at sira dahil sa tubig',
         'Mga kopya ng nakasulat ninyong kahilingan sa pagkukumpuni, mga sagot ng landlord, at tala ng mga nakaraang tagas',
-        'Anumang ulat ng inspeksyon mula sa lungsod o notice of violation',
+        'Anumang ulat ng inspeksiyon mula sa lungsod o Notice of Violation',
       ],
       actionSteps: [
         {
@@ -1032,9 +1032,9 @@ export const translations: IssueTranslations = {
             'Kumuha ng mga litratong may petsa at magtala tungkol sa mga tagas at tuloy-tuloy na pamamasa. Sumulat sa landlord ninyo na naglilista ng mga problemang kailangang ayusin, at hilingin na ayusin kapwa ang pinagmumulan ng tubig o halumigmig at ang nakikitang amag o pamamasa. Magtago ng kopya ng inyong mga mensahe at anumang sagot.',
         },
         {
-          title: 'Humiling ng inspeksyon mula sa lungsod',
+          title: 'Humiling ng inspeksiyon mula sa lungsod',
           description:
-            'I-report ang problema sa San Francisco Department of Building Inspection (DBI) online o sa pagtawag sa 311. Maaaring mag-inspeksyon ang isang code enforcement officer o health officer at magpasya kung may paglabag sa code—hindi sapat ang litrato lamang para matukoy ang legal na pamantayan para sa amag.',
+            'I-report ang problema sa Department of Building Inspection online o sa pagtawag sa 311. Maaaring mag-inspeksiyon ang isang code enforcement officer o health officer at magpasya kung may paglabag sa code—hindi sapat ang litrato lamang para matukoy ang legal na pamantayan para sa amag.',
         },
       ],
     },
@@ -1067,7 +1067,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Ảnh chụp có ghi ngày về nấm mốc nhìn thấy được, tình trạng ẩm ướt và hư hại do nước',
         'Bản sao các yêu cầu sửa chữa bằng văn bản, phản hồi từ chủ nhà và ghi chép về các lần rò rỉ trước đây',
-        'Mọi báo cáo thanh tra của thành phố hoặc thông báo vi phạm',
+        'Mọi báo cáo thanh tra của thành phố hoặc Thông báo Vi phạm (Notice of Violation)',
       ],
       actionSteps: [
         {
@@ -1083,7 +1083,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu thành phố đến thanh tra',
           description:
-            'Báo cáo vấn đề cho Sở Thanh tra Xây dựng San Francisco (Department of Building Inspection, DBI) trực tuyến hoặc gọi 311. Thanh tra quy chuẩn xây dựng hoặc thanh tra y tế có thể đến kiểm tra và xác định có vi phạm hay không—chỉ riêng ảnh chụp không đủ để xác lập tiêu chuẩn pháp lý về nấm mốc.',
+            'Báo cáo vấn đề cho Sở Thanh tra Xây dựng trực tuyến hoặc gọi 311. Thanh tra quy chuẩn xây dựng hoặc thanh tra y tế có thể đến kiểm tra và xác định có vi phạm hay không—chỉ riêng ảnh chụp không đủ để xác lập tiêu chuẩn pháp lý về nấm mốc.',
         },
       ],
     },
@@ -1156,7 +1156,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida una inspección a su agencia local',
           description:
-            'Comuníquese con su agencia local de vivienda o de cumplimiento de códigos y solicite una inspección. En San Francisco, puede presentar una queja ante el Departamento de Inspección de Edificios (Department of Building Inspection, DBI) en línea o llamando al 311. En San Francisco puede presentar una queja de forma anónima, aunque los registros de quejas son públicos.',
+            'Comuníquese con su agencia local de vivienda o de cumplimiento de códigos y solicite una inspección. En San Francisco, puede presentar una queja ante el Departamento de Inspección de Edificios en línea o llamando al 311. En San Francisco puede presentar una queja de forma anónima, aunque los registros de quejas son públicos.',
         },
         {
           title:
@@ -1177,7 +1177,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '如果您的住所有發霉、漏水、沒暖氣或其他嚴重維修問題，您可以以書面要求維修，並請市府派員檢驗。',
       summary:
-        '如果維修問題威脅到您的健康或安全，請立即尋求醫療或緊急協助，並聯絡當地的樓宇檢驗員。根據 California Civil Code § 1941.1，您的房東必須符合基本的適居標準（安全且適合居住的住房要求），包括防風雨保護、正常運作的喉管設備及正常運作的暖氣。對於在 2026 年 1 月 1 日或之後簽訂、修訂或續期的租約，加州法律 (AB 628) 亦要求提供安全且運作正常的爐具和雪櫃（冰箱），但部分房屋類型除外，且您在符合法定條件下可選擇自備雪櫃。遇到嚴重問題時，請聯絡當地的房屋或執法部門安排檢驗；在三藩市，請聯絡樓宇檢驗局 (Department of Building Inspection，簡稱 DBI)。當特定嚴重問題經檢驗員開出違規通知後仍未獲修復時，California Civil Code § 1942.4 提供額外保障，您可以請律師評估有關條件是否適用於您的個案。',
+        '如果維修問題威脅到您的健康或安全，請立即尋求醫療或緊急協助，並聯絡當地的樓宇檢驗員。根據 California Civil Code § 1941.1，您的房東必須符合基本的適居標準（安全且適合居住的住房要求），包括防風雨保護、正常運作的喉管設備及正常運作的暖氣。對於在 2026 年 1 月 1 日或之後簽訂、修訂或續期的租約，加州法律 (AB 628) 亦要求提供安全且運作正常的爐具和雪櫃（冰箱），但部分房屋類型除外，且您在符合法定條件下可選擇自備雪櫃。遇到嚴重問題時，請聯絡當地的房屋或執法部門安排檢驗；在三藩市，請聯絡樓宇檢驗局 (Department of Building Inspection, DBI)。當特定嚴重問題經檢驗員開出違規通知書 (Notice of Violation) 後仍未獲修復時，California Civil Code § 1942.4 提供額外保障，您可以請律師評估有關條件是否適用於您的個案。',
       keywords: [
         '維修',
         '不維修',
@@ -1212,7 +1212,7 @@ export const translations: IssueTranslations = {
         '註明日期的維修問題照片或影片',
         '您的書面維修要求副本及房東的任何回覆',
         '通話紀錄，包括日期和談話內容',
-        '任何市府檢驗報告或違規通知書 (Notice of Violation)',
+        '任何市府檢驗報告或違規通知書',
       ],
       actionSteps: [
         {
@@ -1238,7 +1238,7 @@ export const translations: IssueTranslations = {
         {
           title: '請當地部門派員檢驗',
           description:
-            '聯絡您當地的房屋或執法部門並要求檢驗。在三藩市，您可以透過網上或致電 311 向樓宇檢驗局 (Department of Building Inspection，簡稱 DBI) 提交投訴。三藩市的投訴可以匿名提交，但投訴紀錄屬於公開資料。',
+            '聯絡您當地的房屋或執法部門並要求檢驗。在三藩市，您可以透過網上或致電 311 向樓宇檢驗局提交投訴。三藩市的投訴可以匿名提交，但投訴紀錄屬於公開資料。',
         },
         {
           title: '請律師審視已獲發通知但仍未修復的問題',
@@ -1256,9 +1256,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: 'Ayaw magpaayos ng landlord ko',
       shortDescription:
-        'Kung may amag, tagas, walang heat, o ibang seryosong sira ang inyong tirahan, maaari kayong humiling ng pagkukumpuni nang nakasulat at humingi ng inspeksyon mula sa lungsod.',
+        'Kung may amag, tagas, walang heat, o ibang seryosong sira ang inyong tirahan, maaari kayong humiling ng pagkukumpuni nang nakasulat at humingi ng inspeksiyon mula sa lungsod.',
       summary:
-        'Kung ang problema sa pagkukumpuni ay nagbabanta sa inyong kalusugan o kaligtasan, humingi agad ng tulong medikal o pang-emergency at makipag-ugnayan sa lokal na building inspector. Sa ilalim ng California Civil Code § 1941.1, kailangang tuparin ng landlord ninyo ang mga pangunahing pamantayan ng habitability (ligtas at maayos na tirahan)—kabilang ang proteksyon laban sa panahon, maayos na tubo (plumbing), at gumaganang heater. Para sa mga lease na pinasok, binago (amended), o pinalawig noong o pagkatapos ng January 1, 2026, iniaatas din ng batas ng California (AB 628) ang ligtas at gumaganang kalan (stove) at refrigerator, bagama’t may ilang uri ng pabahay na hindi sakop at may opsyon kayo sa ilalim ng mga kondisyon ng batas na magdala ng sarili ninyong refrigerator. Para sa mga seryosong problema, hilingin sa inyong lokal na ahensya sa pabahay o code enforcement na mag-inspeksyon—sa San Francisco, makipag-ugnayan sa Department of Building Inspection (Kagawaran ng Inspeksyon ng mga Gusali, DBI). Nagbibigay ang California Civil Code § 1942.4 ng karagdagang proteksyon kapag ang ilang seryosong kondisyon ay binigyan na ng citation ng inspector at hindi pa rin inaayos, at maaaring suriin ng isang abogado kung naaangkop sa inyo ang lahat ng kinakailangan nito.',
+        'Kung ang problema sa pagkukumpuni ay nagbabanta sa inyong kalusugan o kaligtasan, humingi agad ng tulong medikal o pang-emergency at makipag-ugnayan sa lokal na building inspector. Sa ilalim ng California Civil Code § 1941.1, kailangang tuparin ng landlord ninyo ang mga pangunahing pamantayan ng habitability (ligtas at maayos na tirahan)—kabilang ang proteksyon laban sa panahon, maayos na tubo (plumbing), at gumaganang heater. Para sa mga kontrata ng upa (lease) na pinasok, binago (amended), o pinalawig noong o pagkatapos ng January 1, 2026, iniaatas din ng batas ng California (AB 628) ang ligtas at gumaganang kalan (stove) at refrigerator, bagama’t may ilang uri ng pabahay na hindi sakop at may opsyon kayo sa ilalim ng mga kondisyon ng batas na magdala ng sarili ninyong refrigerator. Para sa mga seryosong problema, hilingin sa inyong lokal na ahensya sa pabahay o code enforcement na mag-inspeksiyon—sa San Francisco, makipag-ugnayan sa Department of Building Inspection (DBI). Nagbibigay ang California Civil Code § 1942.4 ng karagdagang proteksyon kapag ang ilang seryosong kondisyon ay binigyan na ng citation ng inspector at hindi pa rin inaayos, at maaaring suriin ng isang abogado kung naaangkop sa inyo ang lahat ng kinakailangan nito.',
       keywords: [
         'pagkukumpuni',
         'paayos',
@@ -1289,13 +1289,13 @@ export const translations: IssueTranslations = {
       exceptions: [
         'Kung kayo ang naging sanhi ng sira, maaaring kayo ang magbayad ng pagkukumpuni.',
         'Hindi naaangkop ang mga patakaran sa kalan at refrigerator sa permanent supportive housing, mga kwalipikadong single-room occupancy (SRO) unit, mga residential hotel unit, o mga unit sa mga gusaling may pinagsasaluhang kusina (kabilang ang mga assisted living facility).',
-        'Sa pagpirma ng lease, maaari kayong magkasundo ng landlord ninyo na kayo ang magbibigay at magmamantini ng sarili ninyong refrigerator, ngunit kung natutugunan lamang ng lease ang mga kondisyong itinakda ng batas. Hindi maaaring gawing kondisyon ng landlord sa pag-upa ang pagdadala ninyo ng sariling refrigerator.',
+        'Sa pagpirma ng kontrata ng upa, maaari kayong magkasundo ng landlord ninyo na kayo ang magbibigay at magmamantini ng sarili ninyong refrigerator, ngunit kung natutugunan lamang ng kontrata ng upa ang mga kondisyong itinakda ng batas. Hindi maaaring gawing kondisyon ng landlord sa pag-upa ang pagdadala ninyo ng sariling refrigerator.',
       ],
       evidenceChecklist: [
         'Mga litrato o video na may petsa ng sirang kailangang kumpunihin',
         'Mga kopya ng inyong mga nakasulat na kahilingan sa pagkukumpuni at anumang sagot ng landlord ninyo',
         'Talaan ng mga tawag sa telepono, kasama ang petsa at kung ano ang napag-usapan',
-        'Anumang ulat ng inspeksyon mula sa lungsod o Notice of Violation',
+        'Anumang ulat ng inspeksiyon mula sa lungsod o Notice of Violation',
       ],
       actionSteps: [
         {
@@ -1311,29 +1311,29 @@ export const translations: IssueTranslations = {
         {
           title: 'Mag-follow up kung hindi naayos ang problema',
           description:
-            'Mag-follow up sa landlord ninyo nang nakasulat at humiling ng inspeksyon mula sa lungsod kung hindi ginagawa ang pagkukumpuni. Nakadepende sa problema kung gaano katagal makatuwirang maghintay—huwag maghintay ng karaniwang iskedyul ng pagkukumpuni kung may panganib sa kalusugan o kaligtasan.',
+            'Mag-follow up sa landlord ninyo nang nakasulat at humiling ng inspeksiyon mula sa lungsod kung hindi ginagawa ang pagkukumpuni. Nakadepende sa problema kung gaano katagal makatuwirang maghintay—huwag maghintay ng karaniwang iskedyul ng pagkukumpuni kung may panganib sa kalusugan o kaligtasan.',
         },
         {
           title: 'Tingnan ang mga patakaran sa kalan at refrigerator',
           description:
-            'Kung ang inyong lease ay pinasok, binago (amended), o pinalawig noong o pagkatapos ng January 1, 2026, magtanong tungkol sa ligtas at gumaganang kalan (stove) at refrigerator. Hindi naaangkop ang mga patakarang ito sa permanent supportive housing, mga kwalipikadong single-room occupancy (SRO) unit, mga residential hotel unit, o mga unit sa mga gusaling may pinagsasaluhang kusina (kabilang ang assisted living). Kapag pumipirma ng lease, maaari kayong magkasundo ng landlord ninyo na kayo ang magbibigay at magmamantini ng sarili ninyong refrigerator kung nakalagay lamang sa lease ang kinakailangang nakasulat na pahayag at binibigyan kayo ng karapatang humiling ng refrigerator mula sa landlord na may 30 araw na nakasulat na abiso. Kung magbibigay kayo ng 30 araw na abisong iyon, kailangang magkabit ang landlord ninyo ng gumaganang refrigerator sa pagtatapos ng 30 araw. Hindi kayo maaaring obligahin ng landlord na magbigay ng sariling refrigerator para lang makaupa sa unit. Magpasuri ng lease sa isang tenant counselor para tingnan kung may naaangkop na eksepsiyon.',
+            'Kung ang inyong kontrata ng upa ay pinasok, binago (amended), o pinalawig noong o pagkatapos ng January 1, 2026, magtanong tungkol sa ligtas at gumaganang kalan (stove) at refrigerator. Hindi naaangkop ang mga patakarang ito sa permanent supportive housing, mga kwalipikadong single-room occupancy (SRO) unit, mga residential hotel unit, o mga unit sa mga gusaling may pinagsasaluhang kusina (kabilang ang assisted living). Kapag pumipirma ng kontrata ng upa, maaari kayong magkasundo ng landlord ninyo na kayo ang magbibigay at magmamantini ng sarili ninyong refrigerator kung nakalagay lamang sa kontrata ng upa ang kinakailangang nakasulat na pahayag at binibigyan kayo ng karapatang humiling ng refrigerator mula sa landlord na may 30 araw na nakasulat na abiso. Kung magbibigay kayo ng 30 araw na abisong iyon, kailangang magkabit ang landlord ninyo ng gumaganang refrigerator sa pagtatapos ng 30 araw. Hindi kayo maaaring obligahin ng landlord na magbigay ng sariling refrigerator para lang makaupa sa unit. Magpasuri ng kontrata ng upa sa isang tenant counselor para tingnan kung may naaangkop na eksepsiyon.',
         },
         {
-          title: 'Humingi ng inspeksyon sa inyong lokal na ahensya',
+          title: 'Humingi ng inspeksiyon sa inyong lokal na ahensya',
           description:
-            'Makipag-ugnayan sa inyong lokal na ahensya sa pabahay o code enforcement at humiling ng inspeksyon. Sa San Francisco, maaari kayong maghain ng reklamo sa Department of Building Inspection (DBI) online o sa pagtawag sa 311. Maaari kayong maghain ng reklamo sa San Francisco nang hindi nagpapakilala (anonymous), bagama’t pampubliko ang mga rekord ng reklamo.',
+            'Makipag-ugnayan sa inyong lokal na ahensya sa pabahay o code enforcement at humiling ng inspeksiyon. Sa San Francisco, maaari kayong maghain ng reklamo sa Department of Building Inspection online o sa pagtawag sa 311. Maaari kayong maghain ng reklamo sa San Francisco nang hindi nagpapakilala (anonymous), bagama’t pampubliko ang mga rekord ng reklamo.',
         },
         {
           title:
             'Magpasuri sa abogado ng mga binigyan na ng citation na hindi pa rin naaayos',
           description:
-            'Naaangkop lamang ang California Civil Code § 1942.4 kapag sabay-sabay na natutugunan ang ilang mahigpit na kondisyon: may kwalipikadong seryosong kondisyon, nag-inspeksyon ang isang housing o code enforcement officer at nagpadala ng nakasulat na abiso sa landlord ninyo, hindi pa rin naaayos ang problema 35 araw pagkatapos maihatid ang abisong iyon nang walang sapat na dahilan para sa pagkaantala, at hindi kayo ang naging sanhi ng problema dahil sa paglabag sa inyong mga tungkulin bilang tenant sa ilalim ng batas. Tanungin ang isang abogado kung naaangkop ang lahat ng kinakailangan sa inyong kaso. Ang 35-araw na patakarang ito ay hindi pangkalahatang deadline sa pagkukumpuni at hindi pahintulot na tumigil sa pagbabayad ng upa.',
+            'Naaangkop lamang ang California Civil Code § 1942.4 kapag sabay-sabay na natutugunan ang ilang mahigpit na kondisyon: may kwalipikadong seryosong kondisyon, nag-inspeksiyon ang isang housing o code enforcement officer at nagpadala ng nakasulat na abiso sa landlord ninyo, hindi pa rin naaayos ang problema 35 araw pagkatapos maihatid ang abisong iyon nang walang sapat na dahilan para sa pagkaantala, at hindi kayo ang naging sanhi ng problema dahil sa paglabag sa inyong mga tungkulin bilang tenant sa ilalim ng batas. Tanungin ang isang abogado kung naaangkop ang lahat ng kinakailangan sa inyong kaso. Ang 35-araw na patakarang ito ay hindi pangkalahatang deadline sa pagkukumpuni at hindi pahintulot na tumigil sa pagbabayad ng upa.',
         },
         {
           title:
             'Magtanong sa isang tenant counselor tungkol sa inyong mga opsyon',
           description:
-            'Kausapin ang isang lokal na tenant counselor o abogado tungkol sa mga opsyon ninyo sa pagkukumpuni. Sa San Francisco, maaari rin kayong magtanong sa isang counselor ng Rent Board (Lupon sa Upa) kung sakop ng Rent Ordinance ang inyong unit at kung maaari kayong maghain ng decrease-in-services petition. May mahihigpit na patakaran sa batas ng estado ang repair-and-deduct (sa ilalim ng Civil Code § 1942) at ang hindi muna pagbabayad ng upa (withholding rent)—hindi inirerekomenda ng gabay na ito ang alinman sa dalawa, at hindi rin nito sinasabing ilegal ang mga ito. Humingi ng payo para sa partikular ninyong sitwasyon bago baguhin ang halagang ibinabayad ninyo sa upa.',
+            'Kausapin ang isang lokal na tenant counselor o abogado tungkol sa mga opsyon ninyo sa pagkukumpuni. Sa San Francisco, maaari rin kayong magtanong sa isang counselor ng Rent Board kung sakop ng Rent Ordinance ang inyong unit at kung maaari kayong maghain ng decrease-in-services petition. May mahihigpit na patakaran sa batas ng estado ang repair-and-deduct (sa ilalim ng Civil Code § 1942) at ang hindi muna pagbabayad ng upa (withholding rent)—hindi inirerekomenda ng gabay na ito ang alinman sa dalawa, at hindi rin nito sinasabing ilegal ang mga ito. Humingi ng payo para sa partikular ninyong sitwasyon bago baguhin ang halagang ibinabayad ninyo sa upa.',
         },
       ],
     },
@@ -1402,7 +1402,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu cơ quan địa phương đến thanh tra',
           description:
-            'Liên hệ cơ quan nhà ở hoặc cơ quan thực thi quy chuẩn địa phương để yêu cầu kiểm tra. Tại San Francisco, quý vị có thể nộp đơn khiếu nại với Sở Thanh tra Xây dựng (Department of Building Inspection, DBI) trực tuyến hoặc gọi 311. Quý vị có thể nộp khiếu nại ẩn danh tại San Francisco, tuy nhiên hồ sơ khiếu nại là thông tin công khai.',
+            'Liên hệ cơ quan nhà ở hoặc cơ quan thực thi quy chuẩn địa phương để yêu cầu kiểm tra. Tại San Francisco, quý vị có thể nộp đơn khiếu nại với Sở Thanh tra Xây dựng trực tuyến hoặc gọi 311. Quý vị có thể nộp khiếu nại ẩn danh tại San Francisco, tuy nhiên hồ sơ khiếu nại là thông tin công khai.',
         },
         {
           title:
@@ -1451,7 +1451,7 @@ export const translations: IssueTranslations = {
         'En algunos casos puede permitirse un aumento superior al límite anual; por ejemplo, si su propietario agrega aumentos guardados de años anteriores (aumentos acumulados o «banked») o traspasa ciertos costos.',
       ],
       evidenceChecklist: [
-        'Su contrato de arrendamiento o acuerdo de alquiler',
+        'Su contrato de arrendamiento o acuerdo de renta',
         'El aviso de aumento de renta, más el sobre si llegó por correo',
         'Cualquier aviso anterior de aumento de renta que haya recibido',
         'Comprobantes de la renta que ha pagado (como recibos o estados de cuenta bancarios)',
@@ -1476,7 +1476,7 @@ export const translations: IssueTranslations = {
           title:
             'Verifique el reporte en el Inventario de Viviendas y la licencia del propietario',
           description:
-            'Antes de aplicar un aumento anual o acumulado en San Francisco, su propietario debe reportar los datos requeridos de la unidad al Inventario de Viviendas de la Junta de Rentas (Rent Board Housing Inventory) y tener una licencia de aumento de renta. Pida a la Junta de Rentas que verifique si su propietario tiene licencia y revise su aviso. Si hay un problema de reporte o de licencia, busque asesoría individualizada de un consejero de inquilinos o un abogado.',
+            'Antes de aplicar un aumento anual o acumulado en San Francisco, su propietario debe reportar los datos requeridos de la unidad al Inventario de Viviendas de la Junta de Rentas y tener una licencia de aumento de renta. Pida a la Junta de Rentas que verifique si su propietario tiene licencia y revise su aviso. Si hay un problema de reporte o de licencia, busque asesoría individualizada de un consejero de inquilinos o un abogado.',
         },
         {
           title: 'Pida a la Junta de Rentas que revise el aumento',
@@ -1491,7 +1491,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '查看您的三藩市加租是否符合當地幅度和通知規定，並了解如何要求租務委員會 (Rent Board) 審核。',
       summary:
-        '如果您在三藩市的租金即將調升，您可以查核您的住所是否受當地加租上限保障，並要求租務委員會 (Rent Board) 審核看似有問題的加租。三藩市租金管制與加州《租客保護法》(Tenant Protection Act，AB 1482) 是兩項獨立法律——有關 AB 1482，請參閱我們的相關「加州租金上限」指南。對於受三藩市年度加租上限保障的單位，2026 年 3 月 1 日至 2027 年 2 月 28 日期間的年度允許加幅為 1.6%，2027 年 3 月 1 日至 2028 年 2 月 29 日期間為 2.3%。房東在徵收年度加租或累積加租（以往年度未使用並保留下來的加幅，即 banked increases）前，必須先向租務委員會房屋清冊 (Rent Board Housing Inventory) 申報單位資料，並持有加租許可證。累積加租及資本改善轉嫁費（capital-improvement passthroughs）另有獨立且可能變動的規定，請查看租務委員會的加租專頁或諮詢租客輔導員。',
+        '如果您在三藩市的租金即將調升，您可以查核您的住所是否受當地加租上限保障，並要求租務委員會 (Rent Board) 審核看似有問題的加租。三藩市租金管制與加州《租客保護法》(Tenant Protection Act, AB 1482) 是兩項獨立法律——有關 AB 1482，請參閱我們的相關「加州租金上限」指南。對於受三藩市年度加租上限保障的單位，2026 年 3 月 1 日至 2027 年 2 月 28 日期間的年度允許加幅為 1.6%，2027 年 3 月 1 日至 2028 年 2 月 29 日期間為 2.3%。房東在徵收年度加租或累積加租（以往年度未使用並保留下來的加幅，即 banked increases）前，必須先向租務委員會房屋清冊 (Rent Board Housing Inventory) 申報單位資料，並持有加租許可證。累積加租及資本改善轉嫁費（capital-improvement passthroughs）另有獨立且可能變動的規定，請查看租務委員會的加租專頁或諮詢租客輔導員。',
       keywords: [
         '加租',
         '加租金',
@@ -1538,7 +1538,7 @@ export const translations: IssueTranslations = {
         {
           title: '查核房屋清冊申報紀錄及房東的加租許可證',
           description:
-            '在徵收三藩市年度加租或累積加租前，房東必須先向租務委員會房屋清冊 (Rent Board Housing Inventory) 申報所需的單位資料，並持有加租許可證。請要求租務委員會查核您的房東是否持有許可證並審閱您的通知書。如發現申報或許可證問題，請向租客輔導員或律師尋求針對您個案的意見。',
+            '在徵收三藩市年度加租或累積加租前，房東必須先向租務委員會房屋清冊申報所需的單位資料，並持有加租許可證。請要求租務委員會查核您的房東是否持有許可證並審閱您的通知書。如發現申報或許可證問題，請向租客輔導員或律師尋求針對您個案的意見。',
         },
         {
           title: '要求租務委員會審核該次加租',
@@ -1549,11 +1549,11 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
-      title: 'Parang masyadong mataas ang taas-upa ko',
+      title: 'Parang masyadong mataas ang pagtaas ng upa ko',
       shortDescription:
-        'Tingnan kung sumusunod sa lokal na limitasyon at patakaran sa abiso ang taas-upa ninyo sa San Francisco, at alamin kung paano magpasuri sa Rent Board.',
+        'Tingnan kung sumusunod sa lokal na limitasyon at patakaran sa abiso ang pagtaas ng upa ninyo sa San Francisco, at alamin kung paano magpasuri sa Rent Board.',
       summary:
-        'Kung tumataas ang upa ninyo sa San Francisco, maaari ninyong tingnan kung sakop ng lokal na limitasyon sa upa ang inyong tirahan at humiling sa Rent Board (Lupon sa Upa) na suriin ang taas-upa na mukhang mali. Magkaibang batas ang San Francisco rent control at ang Tenant Protection Act ng California (AB 1482)—tingnan ang kaugnay naming gabay sa California rent cap para sa AB 1482. Para sa mga tirahang sakop ng taunang limitasyon sa upa ng San Francisco, ang pinapayagang taunang taas-upa ay 1.6% mula March 1, 2026 hanggang February 28, 2027, at 2.3% mula March 1, 2027 hanggang February 29, 2028. Bago magpataw ng taunang taas-upa o banked increase (mga taas-upang naipon mula sa mga nakaraang taon), kailangang i-report ng landlord ninyo ang detalye ng unit sa Rent Board Housing Inventory at magkaroon ng rent increase license. May hiwalay na patakaran na maaaring magbago ang mga banked increase at capital-improvement passthrough, kaya tingnan ang pahina ng Rent Board tungkol sa taas-upa o magtanong sa isang tenant counselor.',
+        'Kung tumataas ang upa ninyo sa San Francisco, maaari ninyong tingnan kung sakop ng lokal na limitasyon sa upa ang inyong tirahan at humiling sa Rent Board na suriin ang pagtaas ng upa na mukhang mali. Magkaibang batas ang San Francisco rent control at ang Tenant Protection Act ng California (AB 1482)—tingnan ang kaugnay naming gabay sa California rent cap para sa AB 1482. Para sa mga tirahang sakop ng taunang limitasyon sa upa ng San Francisco, ang pinapayagang taunang pagtaas ng upa ay 1.6% mula March 1, 2026 hanggang February 28, 2027, at 2.3% mula March 1, 2027 hanggang February 29, 2028. Bago magpataw ng taunang pagtaas ng upa o banked increase (mga pagtaas ng upa na naipon mula sa mga nakaraang taon), kailangang i-report ng landlord ninyo ang detalye ng unit sa Rent Board Housing Inventory at magkaroon ng rent increase license. May hiwalay na patakaran na maaaring magbago ang mga banked increase at capital-improvement passthrough, kaya tingnan ang pahina ng Rent Board tungkol sa pagtaas ng upa o magtanong sa isang tenant counselor.',
       keywords: [
         'taas-upa',
         'pagtaas ng upa',
@@ -1573,19 +1573,19 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         'Hindi lahat ng tirahan sa San Francisco ay sakop ng lokal na rent control. Kung hindi sakop ang sa inyo, maaaring may hiwalay pa ring limitasyon sa upa sa ilalim ng batas ng California.',
-        'May mga pagkakataong pinapayagan ang taas-upang mas mataas sa taunang limitasyon—halimbawa, kung nagdagdag ang landlord ng mga taas-upang naipon mula sa mga nakaraang taon (“banked” increases) o nagpasa ng ilang partikular na gastos.',
+        'May mga pagkakataong pinapayagan ang pagtaas ng upa na mas mataas sa taunang limitasyon—halimbawa, kung nagdagdag ang landlord ng mga pagtaas ng upa na naipon mula sa mga nakaraang taon (“banked” increases) o nagpasa ng ilang partikular na gastos.',
       ],
       evidenceChecklist: [
-        'Ang inyong lease o kasunduan sa pag-upa',
-        'Ang abiso ng taas-upa, pati na ang sobre kung ipinadala ito sa koreo',
-        'Anumang naunang abiso ng taas-upa na natanggap ninyo',
+        'Ang inyong kontrata ng upa (lease) o kasunduan sa upa',
+        'Ang abiso ng pagtaas ng upa, pati na ang sobre kung ipinadala ito sa koreo',
+        'Anumang naunang abiso ng pagtaas ng upa na natanggap ninyo',
         'Patunay ng upa na nabayaran na ninyo (tulad ng mga resibo o bank statement)',
       ],
       actionSteps: [
         {
-          title: 'Suriin ang inyong abiso ng taas-upa',
+          title: 'Suriin ang inyong abiso ng pagtaas ng upa',
           description:
-            'Itago ang nakasulat na abiso at ang sobreng pinaglagyan nito. Magpasuri sa isang tenant counselor kung tama ang bilang ng araw ng abiso, paano ito inihatid, at kung malinaw nitong pinaghihiwalay ang taunang taas-upa, banked increases, at iba pang singilin. Tingnan ang kaugnay naming gabay sa rent increase notice para sa karagdagang detalye.',
+            'Itago ang nakasulat na abiso at ang sobreng pinaglagyan nito. Magpasuri sa isang tenant counselor kung tama ang bilang ng araw ng abiso, paano ito inihatid, at kung malinaw nitong pinaghihiwalay ang taunang pagtaas ng upa, banked increases, at iba pang singilin. Tingnan ang kaugnay naming gabay sa rent increase notice para sa karagdagang detalye.',
         },
         {
           title:
@@ -1594,20 +1594,20 @@ export const translations: IssueTranslations = {
             'Magtanong sa isang counselor ng Rent Board kung sakop ng taunang limitasyon sa upa ng San Francisco ang inyong unit. Kung gusto ninyong tingnan ang hiwalay na proteksyon ng estado, basahin ang kaugnay naming gabay sa California rent cap—hindi pareho ang taunang porsyento ng San Francisco at ang limitasyon ng estado sa ilalim ng AB 1482.',
         },
         {
-          title: 'Ikumpara ang taas-upa ninyo sa taunang limitasyon',
+          title: 'Ikumpara ang pagtaas ng upa ninyo sa taunang limitasyon',
           description:
-            'Tingnan ang taunang porsyento ng San Francisco na may bisa sa petsa kung kailan magsisimula ang taas-upa ninyo (1.6% mula March 1, 2026 hanggang February 28, 2027, o 2.3% mula March 1, 2027 hanggang February 29, 2028). May hiwalay na patakaran na maaaring magbago ang mga banked increase at capital-improvement passthrough, kaya tingnan ang pahina ng Rent Board tungkol sa taas-upa o magtanong sa isang tenant counselor.',
+            'Tingnan ang taunang porsyento ng San Francisco na may bisa sa petsa kung kailan magsisimula ang pagtaas ng upa ninyo (1.6% mula March 1, 2026 hanggang February 28, 2027, o 2.3% mula March 1, 2027 hanggang February 29, 2028). May hiwalay na patakaran na maaaring magbago ang mga banked increase at capital-improvement passthrough, kaya tingnan ang pahina ng Rent Board tungkol sa pagtaas ng upa o magtanong sa isang tenant counselor.',
         },
         {
           title:
             'Tiyakin ang ulat sa Housing Inventory at ang lisensya ng landlord',
           description:
-            'Bago magpataw ng taunang taas-upa o banked increase sa San Francisco, kailangang i-report ng landlord ninyo ang kinakailangang detalye ng unit sa Rent Board Housing Inventory at magkaroon ng rent increase license. Hilingin sa Rent Board na tingnan kung may lisensya ang landlord ninyo at suriin ang inyong abiso. Kung may problema sa pag-uulat o lisensya, humingi ng payo para sa partikular ninyong kaso mula sa isang tenant counselor o abogado.',
+            'Bago magpataw ng taunang pagtaas ng upa o banked increase sa San Francisco, kailangang i-report ng landlord ninyo ang kinakailangang detalye ng unit sa Rent Board Housing Inventory at magkaroon ng rent increase license. Hilingin sa Rent Board na tingnan kung may lisensya ang landlord ninyo at suriin ang inyong abiso. Kung may problema sa pag-uulat o lisensya, humingi ng payo para sa partikular ninyong kaso mula sa isang tenant counselor o abogado.',
         },
         {
-          title: 'Hilingin sa Rent Board na suriin ang taas-upa',
+          title: 'Hilingin sa Rent Board na suriin ang pagtaas ng upa',
           description:
-            'Kung sakop ng San Francisco rent control ang inyong unit at mukhang mali ang taas-upa, maaari kayong maghain ng libreng petisyon sa Rent Board upang ipasuri ito.',
+            'Kung sakop ng San Francisco rent control ang inyong unit at mukhang mali ang pagtaas ng upa, maaari kayong maghain ng libreng petisyon sa Rent Board upang ipasuri ito.',
         },
       ],
     },
@@ -1637,7 +1637,7 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         'Không phải căn nhà nào ở San Francisco cũng thuộc diện kiểm soát tiền thuê nhà của địa phương. Nếu nhà quý vị không thuộc diện này, một giới hạn tiền thuê nhà riêng của tiểu bang California vẫn có thể áp dụng.',
-        'Mức tăng cao hơn giới hạn hằng năm đôi khi vẫn có thể được phép—ví dụ như khi chủ nhà cộng thêm các mức tăng được giữ lại từ các năm trước (tăng tích lũy hay “banked” increases) hoặc chuyển một số chi phí nhất định sang người thuê.',
+        'Mức tăng cao hơn giới hạn hằng năm đôi khi vẫn có thể được phép—ví dụ như khi chủ nhà cộng thêm các mức tăng được giữ lại từ các năm trước (tăng tích lũy hay “banked” increases) hoặc chuyển một số chi phí nhất định sang người thuê nhà.',
       ],
       evidenceChecklist: [
         'Hợp đồng thuê nhà hoặc thỏa thuận thuê nhà của quý vị',
@@ -1665,7 +1665,7 @@ export const translations: IssueTranslations = {
           title:
             'Kiểm tra việc khai báo Danh mục Nhà ở và giấy phép của chủ nhà',
           description:
-            'Trước khi áp dụng mức tăng hằng năm hoặc tăng tích lũy tại San Francisco, chủ nhà phải khai báo thông tin căn hộ theo yêu cầu vào Danh mục Nhà ở của Ủy ban Thuê nhà (Rent Board Housing Inventory) và phải có giấy phép tăng tiền thuê nhà. Hãy nhờ Ủy ban Thuê nhà kiểm tra xem chủ nhà có giấy phép hay không và xem xét thông báo của quý vị. Nếu có vấn đề về khai báo hoặc giấy phép, hãy tìm tư vấn riêng cho trường hợp của quý vị từ chuyên viên tư vấn cho người thuê nhà hoặc luật sư.',
+            'Trước khi áp dụng mức tăng hằng năm hoặc tăng tích lũy tại San Francisco, chủ nhà phải khai báo thông tin căn hộ theo yêu cầu vào Danh mục Nhà ở của Ủy ban Thuê nhà và phải có giấy phép tăng tiền thuê nhà. Hãy nhờ Ủy ban Thuê nhà kiểm tra xem chủ nhà có giấy phép hay không và xem xét thông báo của quý vị. Nếu có vấn đề về khai báo hoặc giấy phép, hãy tìm tư vấn riêng cho trường hợp của quý vị từ chuyên viên tư vấn cho người thuê nhà hoặc luật sư.',
         },
         {
           title: 'Yêu cầu Ủy ban Thuê nhà xem xét mức tăng',

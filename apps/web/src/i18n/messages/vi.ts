@@ -23,7 +23,7 @@ export const vi: Messages = {
       `Hướng dẫn này có thể đã cũ. Lần gần nhất AI kiểm tra nguồn là ngày ${date}, cách đây hơn ba tháng, và chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
     englishOnly: 'Hiện tại hướng dẫn này chỉ có bằng tiếng Anh.',
     unreviewed:
-      'Hướng dẫn này do AI dịch và chưa có người kiểm tra lại. Nếu có chỗ nào chưa rõ, quý vị hãy xem bản tiếng Anh.',
+      'Hướng dẫn này do AI dịch và không có người kiểm tra lại. Nếu có chỗ nào chưa rõ, quý vị hãy xem bản tiếng Anh.',
   },
   jurisdiction: {
     SF: 'Luật San Francisco',
@@ -150,7 +150,8 @@ export const vi: Messages = {
     unsorted:
       'Chúng tôi chưa tìm thấy hướng dẫn phù hợp. Quý vị hãy thêm vài chi tiết nữa, hoặc chọn chủ đề bên dưới.',
     noGuide: 'Chúng tôi chưa có hướng dẫn cho vấn đề này.',
-    counselorLink: 'Nói chuyện với chuyên viên tư vấn của Ủy ban Thuê nhà',
+    counselorLink:
+      'Nói chuyện với chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board)',
     orSearch: 'Hoặc tìm trong tất cả vấn đề',
     photoTitle: 'Quý vị có nhận được thư từ chủ nhà không?',
     photoText:

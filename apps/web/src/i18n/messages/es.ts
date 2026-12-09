@@ -22,7 +22,7 @@ export const es: Messages = {
       `Esta guía puede estar desactualizada. La IA revisó sus fuentes por última vez el ${date}, hace más de tres meses, y ningún abogado la ha revisado. Las leyes cambian, así que consulte las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
     englishOnly: 'Por ahora, esta guía solo está en inglés.',
     unreviewed:
-      'Esta guía fue traducida con IA y todavía ninguna persona la ha revisado. Si algo no le parece claro, consulte la versión en inglés.',
+      'Esta guía fue traducida con IA y ninguna persona la ha revisado. Si algo no le parece claro, consulte la versión en inglés.',
   },
   jurisdiction: {
     SF: 'Ley de San Francisco',
@@ -152,7 +152,7 @@ export const es: Messages = {
     unsorted:
       'Todavía no pudimos relacionar esto con una guía. Agregue más detalles o elija un tema abajo.',
     noGuide: 'Todavía no tenemos una guía para esto.',
-    counselorLink: 'Hable con un consejero de la Junta de Rentas',
+    counselorLink: 'Hable con un consejero de la Junta de Rentas (Rent Board)',
     orSearch: 'O busque entre todos los problemas',
     photoTitle: '¿Recibió una carta de su propietario?',
     photoText:

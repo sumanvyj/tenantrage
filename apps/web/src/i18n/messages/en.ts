@@ -22,7 +22,7 @@ export const en = {
       `This guide may be out of date. AI last checked its sources on ${date}, more than three months ago, and no lawyer has reviewed it. Laws change, so check the linked sources or talk to a tenant counselor before you act.`,
     englishOnly: 'This guide is only in English for now.',
     unreviewed:
-      'AI translated this guide, and no one has reviewed it yet. If anything seems unclear, check the English version.',
+      'AI translated this guide, and no one has reviewed it. If anything seems unclear, check the English version.',
   },
   jurisdiction: {
     SF: 'San Francisco law',

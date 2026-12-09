@@ -11,7 +11,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Su propietario le dio un aviso para pagar o desocupar, o usted recibió documentos judiciales de desalojo.',
       summary:
-        'Busque ayuda legal local hoy mismo y no ignore ningún aviso ni documento judicial. Si alguien le entregó en mano documentos judiciales de desalojo (una Citación y Demanda, o Summons and Complaint, por retención ilícita / unlawful detainer), por lo general tiene 10 días hábiles judiciales para responder. Los días hábiles judiciales no incluyen fines de semana ni días festivos de los tribunales. Pídale a un abogado que confirme su plazo exacto y qué defensas puede tener.',
+        'Busque ayuda legal local hoy mismo y no ignore ningún aviso ni documento judicial. Si alguien le entregó en mano documentos judiciales de una demanda de desalojo (unlawful detainer) —una Citación y Demanda (Summons and Complaint)—, por lo general tiene 10 días hábiles judiciales para responder. Los días hábiles judiciales no incluyen fines de semana ni días festivos de los tribunales. Pídale a un abogado que confirme su plazo exacto y qué defensas puede tener.',
       keywords: [
         'desalojo',
         'desalojar',
@@ -35,18 +35,18 @@ export const translations: IssueTranslations = {
         'Recibió un aviso por escrito para pagar, corregir algo o desocupar, o recibió documentos judiciales de desalojo.',
       ],
       exceptions: [
-        'No todas las viviendas tienen las mismas protecciones contra el desalojo. En San Francisco, S.F. Admin. Code § 37.9(b) establece una excepción al requisito de causa justa de § 37.9(a) cuando el propietario vive en la misma unidad de alquiler con el inquilino. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades, y no se aplica si una ley local de causa justa ya cubre su vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
+        'No todas las viviendas tienen las mismas protecciones contra el desalojo. En San Francisco, S.F. Admin. Code § 37.9(b) establece una excepción al requisito de causa justa de § 37.9(a) cuando el propietario vive en la misma unidad de renta con el inquilino. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades, y no se aplica si una ley local de causa justa ya cubre su vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
       ],
       actionSteps: [
         {
           title: 'Obtenga ayuda calificada hoy mismo',
           description:
-            'Llame a Eviction Defense Collaborative (Colaborativo de Defensa contra Desalojos) al 415-659-9184. Dígales la fecha en que recibió el aviso o los documentos judiciales.',
+            'Llame a Colaborativo de Defensa contra Desalojos (Eviction Defense Collaborative) al 415-659-9184. Dígales la fecha en que recibió el aviso o los documentos judiciales.',
         },
         {
           title: 'Responda a tiempo si recibió documentos judiciales',
           description:
-            'Si alguien le entregó en mano documentos judiciales de desalojo (una Citación y Demanda / Summons and Complaint), por lo general tiene 10 días hábiles judiciales para presentar sus documentos de respuesta. No cuentan los sábados, los domingos ni los días festivos de los tribunales. Si recibió los documentos de otra manera, su plazo puede ser diferente. Comuníquese de inmediato con un servicio de ayuda legal local para confirmar su plazo. Negociar con su propietario no reemplaza presentar su respuesta a tiempo.',
+            'Si alguien le entregó en mano documentos judiciales de desalojo (una Citación y Demanda), por lo general tiene 10 días hábiles judiciales para presentar sus documentos de respuesta. No cuentan los sábados, los domingos ni los días festivos de los tribunales. Si recibió los documentos de otra manera, su plazo puede ser diferente. Comuníquese de inmediato con un servicio de ayuda legal local para confirmar su plazo. Negociar con su propietario no reemplaza presentar su respuesta a tiempo.',
         },
         {
           title:
@@ -70,11 +70,11 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
-      title: '我收到驅逐通知或法院文件',
+      title: '我收到迫遷通知或法院文件',
       shortDescription:
-        '您的房東給了您一份付款或搬走的通知，或者您收到了驅逐案的法院文件。',
+        '您的房東給了您一份付款或搬走的通知，或者您收到了迫遷案的法院文件。',
       summary:
-        '請今天就尋求當地法律協助，切勿忽略任何通知或法院文件。如果有人親手交給您驅逐法院文件（非法佔有訴訟的傳票及訴狀，即 Summons and Complaint / unlawful detainer），您通常有 10 個法院工作日作出回應。法院工作日不包括週末或法院假期。請諮詢律師，確認您的準確期限及您可能擁有的抗辯理由。',
+        '請今天就尋求當地法律協助，切勿忽略任何通知或法院文件。如果有人親手交給您迫遷法院文件（傳票及訴狀 (Summons and Complaint)，即迫遷訴訟／非法佔用訴訟 (unlawful detainer)），您通常有 10 個法院工作日作出回應。法院工作日不包括週末或法院假期。請諮詢律師，確認您的準確期限及您可能擁有的抗辯理由。',
       keywords: [
         '驅逐',
         '迫遷',
@@ -95,31 +95,31 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         '您在三藩市租住住所。',
-        '您收到一份書面通知，要求您付款、改正問題或搬走，或者您收到了驅逐法院文件。',
+        '您收到一份書面通知，要求您付款、改正問題或搬走，或者您收到了迫遷法院文件。',
       ],
       exceptions: [
-        '並非所有住所都享有相同的驅逐保障。在三藩市，S.F. Admin. Code § 37.9(b) 對 § 37.9(a) 的正當理由要求設有例外，適用於房東與租客同住一個出租單位的情況。加州全州的正當理由驅逐法設有居住條件規定，並豁免部分物業，而且如果當地正當理由法例已涵蓋您的住所，州法便不適用。請諮詢律師哪項法律適用於您。',
+        '並非所有住所都享有相同的迫遷保障。在三藩市，S.F. Admin. Code § 37.9(b) 對 § 37.9(a) 的正當理由要求設有例外，適用於房東與租客同住一個出租單位的情況。加州全州的正當理由迫遷法設有居住條件規定，並豁免部分物業，而且如果當地正當理由法例已涵蓋您的住所，州法便不適用。請諮詢律師哪項法律適用於您。',
       ],
       actionSteps: [
         {
           title: '今天就尋求合資格的協助',
           description:
-            '請致電 Eviction Defense Collaborative（反驅逐辯護協作組織），電話 415-659-9184。告訴他們您收到通知或法院文件的日期。',
+            '請致電反迫遷辯護協作組織 (Eviction Defense Collaborative)，電話 415-659-9184。告訴他們您收到通知或法院文件的日期。',
         },
         {
           title: '如收到法院文件，請準時回應',
           description:
-            '如果有人親手交給您驅逐法院文件（傳票及訴狀，Summons and Complaint），您通常有 10 個法院工作日提交回應文件。星期六、星期日及法院假期不計算在內。如果您是以其他方式收到文件，您的期限可能會不同。請立即聯絡當地法律協助以確認期限。與房東商討或談判並不能替代準時提交回應。',
+            '如果有人親手交給您迫遷法院文件（傳票及訴狀），您通常有 10 個法院工作日提交回應文件。星期六、星期日及法院假期不計算在內。如果您是以其他方式收到文件，您的期限可能會不同。請立即聯絡當地法律協助以確認期限。與房東商討或談判並不能替代準時提交回應。',
         },
         {
-          title: '諮詢律師該驅逐理由是否合法',
+          title: '諮詢律師該迫遷理由是否合法',
           description:
-            '請諮詢律師，了解三藩市租務條例 (San Francisco Rent Ordinance) § 37.9 還是 California Civil Code § 1946.2 涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。三藩市和州的正當理由法律不會同時適用於同一物業。',
+            '請諮詢律師，了解三藩市《租務條例》(San Francisco Rent Ordinance) § 37.9 還是 California Civil Code § 1946.2 涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。三藩市和州的正當理由法律不會同時適用於同一物業。',
         },
         {
           title: '請律師檢查欠租金額及相關費用',
           description:
-            '自 2026 年 11 月 29 日起，三藩市法律（S.F. Admin. Code § 37.9(a)(1)(D)）將欠租驅逐限制於欠款超過三藩市都會區同類大小單位一個月公平市場租金的情況，該租金標準由美國住房及城市發展部 (U.S. Department of Housing and Urban Development, HUD) 每年訂定。根據 § 37.9(c) 規定發出的書面通知必須列明您單位的睡房數目。請向律師查詢這項規定如何適用，以及若缺少該資料應如何處理。此規定不會取消您所欠的租金，也不會阻止房東追討應付租金。S.F. Admin. Code § 37.9(a)(1)(A) 亦不容許房東因未繳付違反 § 37.9G(d) 或其他法律所收取的費用而驅逐租客；新的 § 37.9G(d) 費用披露規定適用於日期為 2027 年 1 月 1 日或之後的租約。請務必遵守所有回應期限。',
+            '自 2026 年 11 月 29 日起，三藩市法律（S.F. Admin. Code § 37.9(a)(1)(D)）將欠租迫遷限制於欠款超過三藩市都會區同類大小單位一個月公平市場租金的情況，該租金標準由美國住房及城市發展部 (U.S. Department of Housing and Urban Development, HUD) 每年訂定。根據 § 37.9(c) 規定發出的書面通知必須列明您單位的睡房數目。請向律師查詢這項規定如何適用，以及若缺少該資料應如何處理。此規定不會取消您所欠的租金，也不會阻止房東追討應付租金。S.F. Admin. Code § 37.9(a)(1)(A) 亦不容許房東因未繳付違反 § 37.9G(d) 或其他法律所收取的費用而迫遷租客；新的 § 37.9G(d) 費用披露規定適用於日期為 2027 年 1 月 1 日或之後的租約。請務必遵守所有回應期限。',
         },
       ],
       evidenceChecklist: [
@@ -131,11 +131,11 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
-      title: 'Nakatanggap ako ng abiso ng pagpapaalis o mga papeles ng korte',
+      title: 'Nakatanggap ako ng abiso ng eviction o mga papeles ng korte',
       shortDescription:
-        'Binigyan kayo ng inyong landlord ng abiso na magbayad o umalis, o nakatanggap kayo ng mga papeles ng korte para sa pagpapaalis (eviction).',
+        'Binigyan kayo ng inyong landlord ng abiso na magbayad o umalis, o nakatanggap kayo ng mga papeles ng korte para sa eviction.',
       summary:
-        'Humingi ng lokal na legal na tulong ngayong araw, at huwag balewalain ang anumang abiso o papeles ng korte. Kung may nag-abot sa inyo nang personal ng mga papeles ng korte para sa pagpapaalis (Summons and Complaint para sa unlawful detainer), karaniwan ay mayroon kayong 10 araw ng korte para sumagot. Hindi kasama sa mga araw ng korte ang mga weekend o pista opisyal ng korte. Magtanong sa isang abogado para matiyak ang inyong eksaktong deadline at kung anong mga depensa ang maaaring mayroon kayo.',
+        'Humingi ng lokal na legal na tulong ngayong araw, at huwag balewalain ang anumang abiso o papeles ng korte. Kung may nag-abot sa inyo nang personal ng mga papeles ng korte para sa eviction (Summons and Complaint para sa kaso ng eviction / unlawful detainer), karaniwan ay mayroon kayong 10 araw ng korte para sumagot. Hindi kasama sa mga araw ng korte ang mga weekend o pista opisyal ng korte. Magtanong sa isang abogado para matiyak ang inyong eksaktong deadline at kung anong mga depensa ang maaaring mayroon kayo.',
       keywords: [
         'eviction',
         'pagpapaalis',
@@ -154,34 +154,34 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Nangungupahan kayo ng tirahan sa San Francisco.',
-        'Nakatanggap kayo ng nakasulat na abiso na magbayad, ayusin ang isang bagay o umalis, o nakatanggap kayo ng mga papeles ng korte para sa pagpapaalis.',
+        'Nakatanggap kayo ng nakasulat na abiso na magbayad, ayusin ang isang bagay o umalis, o nakatanggap kayo ng mga papeles ng korte para sa eviction.',
       ],
       exceptions: [
-        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa pagpapaalis. Sa San Francisco, may eksepsiyon ang S.F. Admin. Code § 37.9(b) sa just-cause requirement ng § 37.9(a) kapag nakatira ang landlord sa parehong inuupahang unit kasama ng tenant. Ang batas ng estado ng California tungkol sa just cause ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito, at hindi ito naaangkop kung may lokal na batas sa just cause na nakakasakop na sa inyong tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
+        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa eviction. Sa San Francisco, may eksepsiyon ang S.F. Admin. Code § 37.9(b) sa kinakailangang makatwirang dahilan (just cause) ng § 37.9(a) kapag nakatira ang landlord sa parehong inuupahang unit kasama ng tenant. Ang batas ng estado ng California tungkol sa makatwirang dahilan ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito, at hindi ito naaangkop kung may lokal na batas sa makatwirang dahilan na nakakasakop na sa inyong tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
       ],
       actionSteps: [
         {
           title: 'Humingi ng kwalipikadong tulong ngayong araw',
           description:
-            'Tawagan ang Eviction Defense Collaborative (organisasyon para sa depensa laban sa pagpapaalis) sa 415-659-9184. Sabihin sa kanila ang petsa kung kailan ninyo natanggap ang abiso o mga papeles ng korte.',
+            'Tawagan ang Eviction Defense Collaborative sa 415-659-9184. Sabihin sa kanila ang petsa kung kailan ninyo natanggap ang abiso o mga papeles ng korte.',
         },
         {
           title:
             'Sumagot sa tamang oras kung nakatanggap kayo ng mga papeles ng korte',
           description:
-            'Kung may nag-abot sa inyo nang personal ng mga papeles ng korte para sa pagpapaalis (Summons and Complaint), karaniwan ay mayroon kayong 10 araw ng korte para maghain ng inyong mga papeles ng sagot. Hindi kasama ang mga Sabado, Linggo at pista opisyal ng korte. Kung natanggap ninyo ang mga papeles sa ibang paraan, maaaring iba ang inyong deadline. Makipag-ugnayan kaagad sa lokal na legal na tulong para kumpirmahin ang inyong deadline. Ang pakikipag-usap o pakikipagkasundo sa inyong landlord ay hindi pumapalit sa paghahain ng inyong sagot sa tamang oras.',
+            'Kung may nag-abot sa inyo nang personal ng mga papeles ng korte para sa eviction (Summons and Complaint), karaniwan ay mayroon kayong 10 araw ng korte para maghain ng inyong mga papeles ng sagot. Hindi kasama ang mga Sabado, Linggo at pista opisyal ng korte. Kung natanggap ninyo ang mga papeles sa ibang paraan, maaaring iba ang inyong deadline. Makipag-ugnayan kaagad sa lokal na legal na tulong para kumpirmahin ang inyong deadline. Ang pakikipag-usap o pakikipagkasundo sa inyong landlord ay hindi pumapalit sa paghahain ng inyong sagot sa tamang oras.',
         },
         {
           title:
-            'Magtanong sa abogado kung pinapayagan ang dahilan ng pagpapaalis',
+            'Magtanong sa abogado kung pinapayagan ang dahilan ng eviction',
           description:
-            'Magtanong sa abogado kung ang San Francisco Rent Ordinance (Ordinansa sa Upa ng San Francisco) § 37.9 o ang California Civil Code § 1946.2 ang sumasakop sa inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang mga batas sa just cause ng San Francisco at ng estado.',
+            'Magtanong sa abogado kung ang San Francisco Rent Ordinance § 37.9 o ang California Civil Code § 1946.2 ang sumasakop sa inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang mga batas sa makatwirang dahilan ng San Francisco at ng estado.',
         },
         {
           title:
             'Magpatingin sa abogado tungkol sa halaga ng hindi nabayarang upa at mga singil',
           description:
-            'Simula Nobyembre 29, 2026, nililimitahan ng batas ng San Francisco (S.F. Admin. Code § 37.9(a)(1)(D)) ang pagpapaalis dahil sa hindi pagbabayad ng upa sa mga hindi nabayarang halaga na lampas sa isang buwang fair market rent para sa isang unit na kasinglaki ng sa inyo sa San Francisco metropolitan area, na itinatakda taon-taon ng U.S. Department of Housing and Urban Development (HUD, Kagawaran ng Pabahay at Pagpapaunlad ng Lungsod ng U.S.). Ang nakasulat na abiso na kailangan sa ilalim ng § 37.9(c) ay dapat magsaad kung ilang silid-tulugan (bedrooms) mayroon ang inyong unit. Magtanong sa abogado kung paano naaangkop ang patakarang ito at kung ano ang gagawin kung kulang ang impormasyong iyon. Hindi binubura ng patakarang ito ang upa na utang ninyo at hindi nito pinipigilan ang inyong landlord na singilin ang dapat bayarang upa. Hindi rin pinapayagan ng Section 37.9(a)(1)(A) ang pagpapaalis dahil sa hindi nabayarang mga singil na ipinataw nang labag sa § 37.9G(d) o iba pang batas; ang mga bagong pagbubunyag ng singil sa § 37.9G(d) ay naaangkop sa mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago. Huwag palampasin ang anumang deadline ng pagsagot.',
+            'Simula Nobyembre 29, 2026, nililimitahan ng batas ng San Francisco (S.F. Admin. Code § 37.9(a)(1)(D)) ang eviction dahil sa hindi pagbabayad ng upa sa mga hindi nabayarang halaga na lampas sa isang buwang fair market rent para sa isang unit na kasinglaki ng sa inyo sa San Francisco metropolitan area, na itinatakda taon-taon ng U.S. Department of Housing and Urban Development (HUD). Ang nakasulat na abiso na kailangan sa ilalim ng § 37.9(c) ay dapat magsaad kung ilang silid-tulugan (bedrooms) mayroon ang inyong unit. Magtanong sa abogado kung paano naaangkop ang patakarang ito at kung ano ang gagawin kung kulang ang impormasyong iyon. Hindi binubura ng patakarang ito ang upa na utang ninyo at hindi nito pinipigilan ang inyong landlord na singilin ang dapat bayarang upa. Hindi rin pinapayagan ng Section 37.9(a)(1)(A) ang eviction dahil sa hindi nabayarang mga singil na ipinataw nang labag sa § 37.9G(d) o iba pang batas; ang mga bagong pagbubunyag ng singil sa § 37.9G(d) ay naaangkop sa mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago. Huwag palampasin ang anumang deadline ng pagsagot.',
         },
       ],
       evidenceChecklist: [
@@ -197,7 +197,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Chủ nhà đã đưa cho quý vị thông báo yêu cầu trả tiền hoặc dọn ra ngoài, hoặc quý vị đã nhận được giấy tờ tòa án về vụ kiện trục xuất.',
       summary:
-        'Hãy tìm trợ giúp pháp lý tại địa phương ngay hôm nay và đừng bỏ qua bất kỳ thông báo hay giấy tờ tòa án nào. Nếu có người trao tận tay cho quý vị giấy tờ tòa án về việc trục xuất (Giấy Triệu Tập và Đơn Kiện — Summons and Complaint — về vụ kiện chiếm giữ bất hợp pháp / unlawful detainer), quý vị thường có 10 ngày làm việc của tòa án để phản hồi. Ngày làm việc của tòa án không tính cuối tuần hoặc ngày lễ của tòa án. Hãy hỏi luật sư để xác nhận chính xác hạn chót và những lý lẽ bào chữa mà quý vị có thể có.',
+        'Hãy tìm trợ giúp pháp lý tại địa phương ngay hôm nay và đừng bỏ qua bất kỳ thông báo hay giấy tờ tòa án nào. Nếu có người trao tận tay cho quý vị giấy tờ tòa án về việc trục xuất (Giấy Triệu tập và Đơn Kiện — Summons and Complaint — về vụ kiện trục xuất / unlawful detainer), quý vị thường có 10 ngày làm việc của tòa án để phản hồi. Ngày làm việc của tòa án không tính cuối tuần hoặc ngày lễ của tòa án. Hãy hỏi luật sư để xác nhận chính xác hạn chót và những lý lẽ bào chữa mà quý vị có thể có.',
       keywords: [
         'trục xuất',
         'đuổi nhà',
@@ -219,18 +219,18 @@ export const translations: IssueTranslations = {
         'Quý vị đã nhận được thông báo bằng văn bản yêu cầu trả tiền, khắc phục một vấn đề hoặc dọn ra ngoài, hoặc quý vị đã nhận được giấy tờ tòa án về việc trục xuất.',
       ],
       exceptions: [
-        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Tại San Francisco, S.F. Admin. Code § 37.9(b) quy định ngoại lệ đối với yêu cầu về lý do chính đáng của § 37.9(a) khi chủ nhà sống chung trong cùng căn hộ cho thuê với người thuê. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản, đồng thời không áp dụng nếu luật lý do chính đáng của địa phương đã áp dụng cho căn nhà của quý vị. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
+        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Tại San Francisco, S.F. Admin. Code § 37.9(b) quy định ngoại lệ đối với yêu cầu về lý do chính đáng của § 37.9(a) khi chủ nhà sống chung trong cùng căn hộ cho thuê với người thuê nhà. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản, đồng thời không áp dụng nếu luật lý do chính đáng của địa phương đã áp dụng cho căn nhà của quý vị. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
       ],
       actionSteps: [
         {
           title: 'Tìm trợ giúp có chuyên môn ngay hôm nay',
           description:
-            'Hãy gọi cho Eviction Defense Collaborative (Tổ chức Bào chữa Chống Trục xuất) theo số 415-659-9184. Cho họ biết ngày quý vị nhận được thông báo hoặc giấy tờ tòa án.',
+            'Hãy gọi cho Tổ chức Bảo vệ Chống Trục xuất (Eviction Defense Collaborative) theo số 415-659-9184. Cho họ biết ngày quý vị nhận được thông báo hoặc giấy tờ tòa án.',
         },
         {
           title: 'Phản hồi đúng hạn nếu quý vị nhận được giấy tờ tòa án',
           description:
-            'Nếu có người trao tận tay cho quý vị giấy tờ tòa án về việc trục xuất (Summons and Complaint), quý vị thường có 10 ngày làm việc của tòa án để nộp giấy tờ phản hồi. Thứ Bảy, Chủ Nhật và các ngày lễ của tòa án không được tính. Nếu quý vị nhận được giấy tờ theo cách khác, hạn chót của quý vị có thể khác. Hãy liên hệ với nơi trợ giúp pháp lý tại địa phương ngay lập tức để xác nhận hạn chót của quý vị. Việc thương lượng với chủ nhà không thay thế cho việc nộp phản hồi đúng hạn.',
+            'Nếu có người trao tận tay cho quý vị giấy tờ tòa án về việc trục xuất (Giấy Triệu tập và Đơn Kiện), quý vị thường có 10 ngày làm việc của tòa án để nộp giấy tờ phản hồi. Thứ Bảy, Chủ Nhật và các ngày lễ của tòa án không được tính. Nếu quý vị nhận được giấy tờ theo cách khác, hạn chót của quý vị có thể khác. Hãy liên hệ với nơi trợ giúp pháp lý tại địa phương ngay lập tức để xác nhận hạn chót của quý vị. Việc thương lượng với chủ nhà không thay thế cho việc nộp phản hồi đúng hạn.',
         },
         {
           title: 'Hỏi luật sư xem lý do trục xuất có được phép không',
@@ -303,9 +303,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: '房東因為我發聲而懲罰我',
       shortDescription:
-        '您要求維修或行使自身權利後，房東現在試圖驅逐您或取消您的服務。',
+        '您要求維修或行使自身權利後，房東現在試圖迫遷您或取消您的服務。',
       summary:
-        '您的房東不得因為您合法行使租客權利（例如要求維修、質疑加租或加入租客組織）而對您進行報復（懲罰您或秋後算帳）。報復行為可能包括加租、削減服務、試圖驅逐您，或威脅採取任何這些行動。請記下發生的事情，並諮詢租客輔導員或律師。',
+        '您的房東不得因為您合法行使租客權利（例如要求維修、質疑加租或加入租客組織）而對您進行報復（懲罰您或秋後算帳）。報復行為可能包括加租、削減服務、試圖迫遷您，或威脅採取任何這些行動。請記下發生的事情，並諮詢租客輔導員或律師。',
       keywords: [
         '報復',
         '懲罰',
@@ -323,7 +323,7 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         '房東在您發聲之後採取的行動並不自動構成報復。房東仍然可以基於合法理由採取行動，因此您需要證據證明房東是為了懲罰您。針對不宜居住狀況（適居性）投訴的額外保障另有附加條件。請諮詢律師審視您的情況。',
-        '如果您收到了驅逐通知或法院文件，請今天就尋求法律協助。期限很短。',
+        '如果您收到了迫遷通知或法院文件，請今天就尋求法律協助。期限很短。',
       ],
       actionSteps: [
         {
@@ -348,7 +348,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Humingi kayo ng pagkukumpuni o ginamit ninyo ang inyong mga karapatan, at ngayon ay sinusubukan kayong paalisin ng inyong landlord o binabawasan ang mga serbisyo ninyo.',
       summary:
-        'Hindi maaaring gumanti ang inyong landlord (parusahan kayo o bawian kayo) dahil sa legal na paggamit ninyo ng inyong mga karapatan bilang nangungupahan, tulad ng paghingi ng pagkukumpuni, pagtatanong tungkol sa pagtaas ng upa o pagsali sa samahan ng mga nangungupahan. Maaaring kabilang sa pagganti ang pagtataas ng upa, pagbabawas ng mga serbisyo, pagtatangkang paalisin kayo o pagbabanta na gagawin ang alinman sa mga ito. Isulat ang nangyari at makipag-usap sa isang tenant counselor o abogado.',
+        'Hindi maaaring gumawa ng paghihiganti (retaliation) ang inyong landlord (parusahan kayo o bawian kayo) dahil sa legal na paggamit ninyo ng inyong mga karapatan bilang tenant, tulad ng paghingi ng pagkukumpuni, pagtatanong tungkol sa pagtaas ng upa o pagsali sa samahan ng mga tenant. Maaaring kabilang sa paghihiganti ang pagtaas ng upa, pagbabawas ng mga serbisyo, pagtatangkang paalisin kayo o pagbabanta na gagawin ang alinman sa mga ito. Isulat ang nangyari at makipag-usap sa isang tenant counselor o abogado.',
       keywords: [
         'pagganti',
         'ganti',
@@ -363,11 +363,11 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Nangungupahan kayo ng tirahan sa California.',
-        'Kumilos laban sa inyo ang inyong landlord matapos ninyong gamitin ang inyong mga karapatan bilang nangungupahan.',
+        'Kumilos laban sa inyo ang inyong landlord matapos ninyong gamitin ang inyong mga karapatan bilang tenant.',
       ],
       exceptions: [
-        'Hindi awtomatikong pagganti ang aksyon na ginawa ng inyong landlord pagkatapos ninyong magsalita. Maaari pa ring kumilos ang inyong landlord kung may legal na dahilan, kaya kailangan ninyo ng ebidensiyang nagpapakitang kumilos siya para parusahan kayo. May mga karagdagang kondisyon ang dagdag na proteksyon para sa mga reklamo tungkol sa hindi matitirahang kondisyon (habitability). Magpatingin sa abogado upang masuri ang mga detalye ng inyong sitwasyon.',
-        'Kung nakatanggap kayo ng abiso ng pagpapaalis o mga papeles ng korte, humingi ng legal na tulong ngayong araw. Maikli lang ang mga deadline.',
+        'Hindi awtomatikong paghihiganti ang aksyon na ginawa ng inyong landlord pagkatapos ninyong magsalita. Maaari pa ring kumilos ang inyong landlord kung may legal na dahilan, kaya kailangan ninyo ng ebidensiyang nagpapakitang kumilos siya para parusahan kayo. May mga karagdagang kondisyon ang dagdag na proteksyon para sa mga reklamo tungkol sa hindi matitirahang kondisyon (habitability). Magpatingin sa abogado upang masuri ang mga detalye ng inyong sitwasyon.',
+        'Kung nakatanggap kayo ng abiso ng eviction o mga papeles ng korte, humingi ng legal na tulong ngayong araw. Maikli lang ang mga deadline.',
       ],
       actionSteps: [
         {
@@ -384,7 +384,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Mga hiling ninyo sa pagkukumpuni o reklamo, na may mga petsa',
         'Mga abiso at mensaheng ipinadala ng inyong landlord pagkatapos noon',
-        'Anumang ulat ng inspeksyon mula sa lungsod',
+        'Anumang ulat ng inspeksiyon mula sa lungsod',
       ],
     },
     vi: {
@@ -476,7 +476,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Hable con un abogado o presente una queja',
           description:
-            'Hable con un abogado o presente una queja ante el Departamento de Derechos Civiles de California (California Civil Rights Department). Actúe pronto, porque pueden aplicarse plazos para presentarla.',
+            'Hable con un abogado o presente una queja ante el Departamento de Derechos Civiles de California. Actúe pronto, porque pueden aplicarse plazos para presentarla.',
         },
       ],
       evidenceChecklist: [
@@ -523,7 +523,7 @@ export const translations: IssueTranslations = {
         {
           title: '諮詢律師或提出投訴',
           description:
-            '請諮詢律師，或向加州民權局 (California Civil Rights Department) 提出投訴。請盡快行動，因為可能有提交期限。',
+            '請諮詢律師，或向加州民權局提出投訴。請盡快行動，因為可能有提交期限。',
         },
       ],
       evidenceChecklist: [
@@ -538,7 +538,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Tinanggihan kayong paupahan o mas masama ang naging trato sa inyo dahil sa kung sino kayo, dahil sa kapansanan, o dahil sa Section 8 voucher.',
       summary:
-        'Hindi pinapayagan ng batas ng California ang diskriminasyon sa pabahay batay sa mga protektadong katangian, tulad ng lahi, relihiyon, kasarian, kapansanan, kalagayan ng pamilya o pinagkukunan ng kita (kabilang ang mga Section 8 housing voucher). Maaari ninyong isulat ang nangyari at makipag-usap sa abogado o maghain ng reklamo sa California Civil Rights Department (Kagawaran ng mga Karapatang Sibil ng California).',
+        'Hindi pinapayagan ng batas ng California ang diskriminasyon sa pabahay batay sa mga protektadong katangian, tulad ng lahi, relihiyon, kasarian, kapansanan, kalagayan ng pamilya o pinagkukunan ng kita (kabilang ang mga Section 8 housing voucher). Maaari ninyong isulat ang nangyari at makipag-usap sa abogado o maghain ng reklamo sa California Civil Rights Department.',
       keywords: [
         'diskriminasyon',
         'discrimination',
@@ -570,7 +570,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Makipag-usap sa abogado o maghain ng reklamo',
           description:
-            'Makipag-usap sa isang abogado, o maghain ng reklamo sa California Civil Rights Department (Kagawaran ng mga Karapatang Sibil ng California). Kumilos agad, dahil maaaring may mga deadline sa paghahain.',
+            'Makipag-usap sa isang abogado, o maghain ng reklamo sa California Civil Rights Department. Kumilos agad, dahil maaaring may mga deadline sa paghahain.',
         },
       ],
       evidenceChecklist: [
@@ -616,7 +616,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Trao đổi với luật sư hoặc nộp đơn khiếu nại',
           description:
-            'Hãy trao đổi với luật sư, hoặc nộp đơn khiếu nại lên Sở Dân quyền California (California Civil Rights Department). Hãy hành động sớm vì có thể có thời hạn nộp đơn.',
+            'Hãy trao đổi với luật sư, hoặc nộp đơn khiếu nại lên Sở Dân quyền California. Hãy hành động sớm vì có thể có thời hạn nộp đơn.',
         },
       ],
       evidenceChecklist: [
@@ -753,7 +753,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi muna ng kwalipikadong lokal na tulong',
           description:
-            'Makipag-ugnayan kaagad sa isang tenant counselor o abogado, lalo na kung nagbabanta sa inyong kalusugan o kaligtasan ang mga peste. Magtanong kung paano humiling ng inspeksyon at ligtas na paggamot laban sa peste.',
+            'Makipag-ugnayan kaagad sa isang tenant counselor o abogado, lalo na kung nagbabanta sa inyong kalusugan o kaligtasan ang mga peste. Magtanong kung paano humiling ng inspeksiyon at ligtas na paggamot laban sa peste.',
         },
         {
           title: 'Ipaalam sa inyong landlord nang nakasulat',
@@ -763,7 +763,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi ng tulong sa lungsod',
           description:
-            'Kung hindi kumikilos ang inyong landlord, makipag-ugnayan sa inyong lokal na health department o code enforcement office at magtanong kung paano humiling ng inspeksyon.',
+            'Kung hindi kumikilos ang inyong landlord, makipag-ugnayan sa inyong lokal na health department o code enforcement office at magtanong kung paano humiling ng inspeksiyon.',
         },
       ],
       evidenceChecklist: [
@@ -870,10 +870,10 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
-      title: '我被收取了入住費或申請審核費',
-      shortDescription: '房東向您收取入住費、寵物費、清潔費或申請審核費。',
+      title: '我被收取了入住費或申請審查費',
+      shortDescription: '房東向您收取入住費、寵物費、清潔費或申請審查費。',
       summary:
-        '請詢問每項入住費用的用途。即使房東將某項收費稱為入住費、寵物費或清潔費，視乎其用途，該收費仍可能算作押金（加州法律所稱的「security」）。請參閱我們關於押金過高的相關指南，了解押金上限。租約不能將押金標示為「不可退還」（nonrefundable）。申請審核費 (application screening fees) 不算作押金，而是受 California Civil Code § 1950.6 的獨立規定管轄。',
+        '請詢問每項入住費用的用途。即使房東將某項收費稱為入住費、寵物費或清潔費，視乎其用途，該收費仍可能算作押金（加州法律所稱的「security」）。請參閱我們關於押金過高的相關指南，了解押金上限。租約不能將押金標示為「不可退還」（nonrefundable）。申請審查費 (application screening fees) 不算作押金，而是受 California Civil Code § 1950.6 的獨立規定管轄。',
       keywords: [
         '入住費',
         '搬入費',
@@ -888,21 +888,21 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         '您在加州租住或即將租住住所。',
-        '房東要求您支付入住費、寵物費或清潔費，或申請審核費。',
+        '房東要求您支付入住費、寵物費或清潔費，或申請審查費。',
       ],
       exceptions: [
-        '一項費用是否算作押金取決於其用途，而不僅僅是房東給它的名稱。請查看我們關於押金過高的相關指南，了解押金上限及例外情況。請諮詢租客輔導員，審核每項收費如何分類以及檢查申請審核程序。',
+        '一項費用是否算作押金取決於其用途，而不僅僅是房東給它的名稱。請查看我們關於押金過高的相關指南，了解押金上限及例外情況。請諮詢租客輔導員，審核每項收費如何分類以及檢查申請審查程序。',
       ],
       actionSteps: [
         {
           title: '列出您被收取的每一項費用',
           description:
-            '記下每項入住費、寵物費或清潔費，連同日期和用途。向租客輔導員查詢哪些收費算作押金，然後查看我們關於押金過高的相關指南以了解法定上限。將申請審核費分開列出，因為它們受 California Civil Code § 1950.6 規管。',
+            '記下每項入住費、寵物費或清潔費，連同日期和用途。向租客輔導員查詢哪些收費算作押金，然後查看我們關於押金過高的相關指南以了解法定上限。將申請審查費分開列出，因為它們受 California Civil Code § 1950.6 規管。',
         },
         {
           title: '要求書面解釋及收據',
           description:
-            '以書面向房東查詢每項費用的用途。如果您支付了申請審核費，請索取列明房東實際開支及所花時間的明細收據。保留回覆，並請租客輔導員檢查相關收費及審核程序。',
+            '以書面向房東查詢每項費用的用途。如果您支付了申請審查費，請索取列明房東實際開支及所花時間的明細收據。保留回覆，並請租客輔導員檢查相關收費及審查程序。',
         },
       ],
       evidenceChecklist: [
@@ -915,9 +915,9 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: 'Siningil ako ng mga move-in fee o application screening fee',
       shortDescription:
-        'Sinisingil kayo ng isang landlord ng mga bayarin sa paglipat (move-in), alagang hayop, paglilinis o pagsusuri ng aplikasyon.',
+        'Sinisingil kayo ng isang landlord ng mga move-in fee, pet fee, cleaning fee o application screening fee.',
       summary:
-        'Itanong kung para saan ang bawat move-in fee. Kahit na tawagin ng landlord ang isang singil na move-in fee, pet fee o cleaning fee, maaari pa rin itong ituring na security deposit ("security" sa ilalim ng batas ng California) depende sa layunin nito. Tingnan ang aming kaugnay na gabay tungkol sa sobrang security deposit para sa mga limitasyon sa deposito. Hindi maaaring tawagin sa kontrata ng upa na "nonrefundable" ang isang security deposit. Ang mga application screening fee ay hindi itinuturing na security deposit; sumusunod ang mga ito sa hiwalay na mga patakaran sa ilalim ng California Civil Code § 1950.6.',
+        'Itanong kung para saan ang bawat move-in fee. Kahit na tawagin ng landlord ang isang singil na move-in fee, pet fee o cleaning fee, maaari pa rin itong ituring na deposito (security deposit; "security" sa ilalim ng batas ng California) depende sa layunin nito. Tingnan ang aming kaugnay na gabay tungkol sa sobrang deposito para sa mga limitasyon sa deposito. Hindi maaaring tawagin sa kontrata ng upa na "nonrefundable" ang isang deposito. Ang mga application screening fee ay hindi itinuturing na deposito; sumusunod ang mga ito sa hiwalay na mga patakaran sa ilalim ng California Civil Code § 1950.6.',
       keywords: [
         'move-in fee',
         'bayad sa paglipat',
@@ -935,13 +935,13 @@ export const translations: IssueTranslations = {
         'Hiningan kayo ng landlord na magbayad ng move-in, pet o cleaning fee, o ng application screening fee.',
       ],
       exceptions: [
-        'Kung itinuturing na security deposit ang isang singil ay nakadepende sa kung ano ang binabayaran nito, hindi lang sa kung ano ang tawag dito ng landlord. Tingnan ang aming kaugnay na gabay tungkol sa sobrang security deposit para sa mga limitasyon sa deposito at mga eksepsiyon nito. Magtanong sa isang tenant counselor upang masuri kung paano inuuri ang bawat singil at masuri ang proseso ng application screening.',
+        'Kung itinuturing na deposito ang isang singil ay nakadepende sa kung ano ang binabayaran nito, hindi lang sa kung ano ang tawag dito ng landlord. Tingnan ang aming kaugnay na gabay tungkol sa sobrang deposito para sa mga limitasyon sa deposito at mga eksepsiyon nito. Magtanong sa isang tenant counselor upang masuri kung paano inuuri ang bawat singil at masuri ang proseso ng application screening.',
       ],
       actionSteps: [
         {
           title: 'Ilista ang bawat bayarin na siningil sa inyo',
           description:
-            'Isulat ang bawat singil para sa paglipat (move-in), alagang hayop o paglilinis, kasama ang petsa at kung ano ang binabayaran nito. Magtanong sa isang tenant counselor kung aling mga singil ang itinuturing na security deposit, at pagkatapos ay tingnan ang aming kaugnay na gabay tungkol sa sobrang security deposit para sa legal na limitasyon. Ihiwalay sa listahan ang mga application screening fee dahil sumusunod ang mga ito sa California Civil Code § 1950.6.',
+            'Isulat ang bawat move-in fee, pet fee o cleaning fee, kasama ang petsa at kung ano ang binabayaran nito. Magtanong sa isang tenant counselor kung aling mga singil ang itinuturing na deposito, at pagkatapos ay tingnan ang aming kaugnay na gabay tungkol sa sobrang deposito para sa legal na limitasyon. Ihiwalay sa listahan ang mga application screening fee dahil sumusunod ang mga ito sa California Civil Code § 1950.6.',
         },
         {
           title: 'Humingi ng nakasulat na paliwanag at resibo',
@@ -950,18 +950,18 @@ export const translations: IssueTranslations = {
         },
       ],
       evidenceChecklist: [
-        'Ang inyong kontrata ng upa at ang listahan ng mga move-in charge',
+        'Ang inyong kontrata ng upa at ang listahan ng mga move-in fee',
         'Mga resibo o bank statement na nagpapakita ng inyong ibinayad',
         'Mga mensahe tungkol sa mga bayarin',
       ],
     },
     vi: {
       reviewedBy: 'ai-only',
-      title: 'Tôi bị thu phí chuyển vào nhà hoặc phí xét duyệt đơn xin thuê',
+      title: 'Tôi bị thu phí dọn vào hoặc phí xét duyệt đơn xin thuê',
       shortDescription:
-        'Chủ nhà đang thu quý vị các khoản phí chuyển vào nhà, phí nuôi thú cưng, phí vệ sinh hoặc phí xét duyệt đơn xin thuê.',
+        'Chủ nhà đang thu quý vị các khoản phí dọn vào, phí nuôi thú cưng, phí vệ sinh hoặc phí xét duyệt đơn xin thuê.',
       summary:
-        'Hãy hỏi xem mỗi khoản phí chuyển vào nhà được dùng để trả cho việc gì. Ngay cả khi chủ nhà gọi một khoản thu là phí chuyển vào nhà, phí thú cưng hay phí vệ sinh, khoản đó vẫn có thể được tính là tiền đặt cọc ("security" theo luật California) tùy vào mục đích của nó. Hãy xem hướng dẫn liên quan của chúng tôi về tiền đặt cọc quá mức để biết giới hạn đặt cọc. Hợp đồng thuê nhà không được ghi tiền đặt cọc là "không hoàn lại" ("nonrefundable"). Phí xét duyệt đơn xin thuê (application screening fees) không được coi là tiền đặt cọc; khoản phí này tuân theo quy định riêng tại California Civil Code § 1950.6.',
+        'Hãy hỏi xem mỗi khoản phí dọn vào được dùng để trả cho việc gì. Ngay cả khi chủ nhà gọi một khoản thu là phí dọn vào, phí thú cưng hay phí vệ sinh, khoản đó vẫn có thể được tính là tiền đặt cọc ("security" theo luật California) tùy vào mục đích của nó. Hãy xem hướng dẫn liên quan của chúng tôi về tiền đặt cọc quá mức để biết giới hạn đặt cọc. Hợp đồng thuê nhà không được ghi tiền đặt cọc là "không hoàn lại" ("nonrefundable"). Phí xét duyệt đơn xin thuê (application screening fees) không được coi là tiền đặt cọc; khoản phí này tuân theo quy định riêng tại California Civil Code § 1950.6.',
       keywords: [
         'phí chuyển vào',
         'phí dọn vào',
@@ -977,7 +977,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Quý vị đang thuê, hoặc sắp thuê, một chỗ ở tại California.',
-        'Chủ nhà yêu cầu quý vị đóng phí chuyển vào nhà, phí thú cưng hoặc phí vệ sinh, hoặc phí xét duyệt đơn xin thuê.',
+        'Chủ nhà yêu cầu quý vị đóng phí dọn vào, phí thú cưng hoặc phí vệ sinh, hoặc phí xét duyệt đơn xin thuê.',
       ],
       exceptions: [
         'Một khoản phí có được tính là tiền đặt cọc hay không tùy thuộc vào mục đích chi trả của khoản phí đó, chứ không chỉ tùy vào tên gọi mà chủ nhà đặt. Hãy xem hướng dẫn liên quan của chúng tôi về tiền đặt cọc quá mức để biết mức trần và các trường hợp ngoại lệ. Hãy nhờ chuyên viên tư vấn cho người thuê nhà xem xét cách phân loại từng khoản thu và kiểm tra quy trình xét duyệt đơn.',
@@ -986,7 +986,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Liệt kê mọi khoản phí quý vị bị thu',
           description:
-            'Ghi lại từng khoản phí chuyển vào nhà, phí thú cưng hoặc phí vệ sinh, kèm ngày đóng và mục đích của khoản phí. Hỏi chuyên viên tư vấn cho người thuê nhà xem những khoản nào được tính là tiền đặt cọc, rồi xem hướng dẫn liên quan của chúng tôi về tiền đặt cọc quá mức để biết giới hạn theo luật. Ghi riêng các khoản phí xét duyệt đơn xin thuê thành một danh sách khác, vì chúng tuân theo California Civil Code § 1950.6.',
+            'Ghi lại từng khoản phí dọn vào, phí thú cưng hoặc phí vệ sinh, kèm ngày đóng và mục đích của khoản phí. Hỏi chuyên viên tư vấn cho người thuê nhà xem những khoản nào được tính là tiền đặt cọc, rồi xem hướng dẫn liên quan của chúng tôi về tiền đặt cọc quá mức để biết giới hạn theo luật. Ghi riêng các khoản phí xét duyệt đơn xin thuê thành một danh sách khác, vì chúng tuân theo California Civil Code § 1950.6.',
         },
         {
           title: 'Yêu cầu giải thích bằng văn bản và biên nhận',
@@ -995,7 +995,7 @@ export const translations: IssueTranslations = {
         },
       ],
       evidenceChecklist: [
-        'Hợp đồng thuê nhà và danh sách các khoản phí chuyển vào nhà',
+        'Hợp đồng thuê nhà và danh sách các khoản phí dọn vào',
         'Biên nhận hoặc sao kê ngân hàng thể hiện số tiền quý vị đã trả',
         'Các tin nhắn trao đổi về những khoản phí này',
       ],
@@ -1030,7 +1030,7 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         'Hasta nuestra verificación con IA del 8 de diciembre de 2026, estas reglas de divulgación de cargos aún no han entrado en vigor.',
-        'Incluir un cargo en la lista no autoriza a un propietario a cobrar un cargo ni a subir la renta si la Ordenanza de Rentas de San Francisco (Capítulo 37) no lo permite para un inquilino con renta controlada.',
+        'Incluir un cargo en la lista no autoriza a un propietario a cobrar un cargo ni a subir la renta si la Ordenanza de Rentas de San Francisco (Capítulo 37) no lo permite para un inquilino con control de rentas.',
         'Para un cargo exigido por un contrato cubierto sin divulgación sustancialmente conforme, la sección 37.9G(d) prohíbe el desalojo por no pagar ese cargo y los recargos por mora debidos a ese cargo impago, pero no cancela un cargo que usted haya aceptado legalmente en su contrato ni impide que su propietario cobre los montos adeudados.',
         'Determinar si la divulgación de un propietario cumple sustancialmente con la ley depende de los detalles de su caso. Si recibe un aviso de desalojo o documentos judiciales, busque ayuda legal de inmediato y no pierda ningún plazo de respuesta.',
       ],
@@ -1073,7 +1073,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須預先列出費用；日期為該日或之後的租約必須顯示每月總費用。',
       summary:
-        '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須清楚列出任何申請費、審核費或類似費用。如果廣告顯示租金，亦必須在租金旁邊以相同字體大小顯示預計每月總費用 (Total Estimated Monthly Cost)。日期為 2027 年 1 月 1 日或之後的租約，必須在第一頁及租約中每次出現租金的旁邊顯示該總額，並分項列出各項費用。如果廣告的總費用披露未實質遵守這些規定，或租約要求支付某項費用而未實質遵守披露規定，您可能有權提前終止租約。如果受涵蓋的租約要求支付某項費用而未實質遵守披露規定，您的房東亦不能因未繳付該費用而驅逐您或收取逾期罰款。採取行動前，請先諮詢租客輔導員或律師。',
+        '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須清楚列出任何申請費、審查費或類似費用。如果廣告顯示租金，亦必須在租金旁邊以相同字體大小顯示預計每月總費用 (Total Estimated Monthly Cost)。日期為 2027 年 1 月 1 日或之後的租約，必須在第一頁及租約中每次出現租金的旁邊顯示該總額，並分項列出各項費用。如果廣告的總費用披露未實質遵守這些規定，或租約要求支付某項費用而未實質遵守披露規定，您可能有權提前終止租約。如果受涵蓋的租約要求支付某項費用而未實質遵守披露規定，您的房東亦不能因未繳付該費用而迫遷您或收取逾期罰款。採取行動前，請先諮詢租客輔導員或律師。',
       keywords: [
         '隱藏費用',
         '雜費',
@@ -1087,20 +1087,20 @@ export const translations: IssueTranslations = {
         '2027年1月',
       ],
       eligibility: [
-        '您正在三藩市尋找或租住單位。請向租客輔導員查詢三藩市租務條例 (San Francisco Rent Ordinance, Chapter 37) 是否涵蓋該單位。',
+        '您正在三藩市尋找或租住單位。請向租客輔導員查詢三藩市《租務條例》(San Francisco Rent Ordinance, Chapter 37) 是否涵蓋該單位。',
         '網上租屋廣告規定於 2027 年 1 月 1 日生效。租約規定適用於日期為 2027 年 1 月 1 日或之後的租約。',
       ],
       exceptions: [
         '截至我們於 2026 年 12 月 8 日進行的 AI 核對，這些費用披露規定尚未生效。',
-        '列出某項費用並不代表房東可以向受租金管制保障的租客收取三藩市租務條例（第 37 章）所禁止的費用或加租。',
-        '對於受涵蓋租約要求支付而未有實質合規披露的費用，S.F. Admin. Code § 37.9G(d) 禁止因未繳付該費用而驅逐租客及收取逾期罰款，但不會取消您在租約中以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。',
-        '房東的披露是否實質符合法律規定，取決於您個案的具體細節。如果您收到任何驅逐通知或法院文件，請立即尋求法律協助，切勿錯過任何回應期限。',
+        '列出某項費用並不代表房東可以向受租金管制保障的租客收取三藩市《租務條例》（第 37 章）所禁止的費用或加租。',
+        '對於受涵蓋租約要求支付而未有實質合規披露的費用，S.F. Admin. Code § 37.9G(d) 禁止因未繳付該費用而迫遷租客及收取逾期罰款，但不會取消您在租約中以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。',
+        '房東的披露是否實質符合法律規定，取決於您個案的具體細節。如果您收到任何迫遷通知或法院文件，請立即尋求法律協助，切勿錯過任何回應期限。',
       ],
       actionSteps: [
         {
           title: '2027 年 1 月 1 日起：保存並核對網上租屋廣告',
           description:
-            '保存顯示日期的廣告副本。檢查是否清楚顯示任何申請費、審核費或類似費用。如果廣告列出租金，請檢查租金旁邊是否以相同字體大小列出預計每月總費用 (Total Estimated Monthly Cost)，並附有清單列明每項所含費用的用途及金額。該總額包括基本租金，以及作為租住條件您必須向房東或代房東支付的其他合法持續性費用。',
+            '保存顯示日期的廣告副本。檢查是否清楚顯示任何申請費、審查費或類似費用。如果廣告列出租金，請檢查租金旁邊是否以相同字體大小列出預計每月總費用 (Total Estimated Monthly Cost)，並附有清單列明每項所含費用的用途及金額。該總額包括基本租金，以及作為租住條件您必須向房東或代房東支付的其他合法持續性費用。',
         },
         {
           title: '核對日期為 2027 年 1 月 1 日或之後的租約',
@@ -1115,14 +1115,14 @@ export const translations: IssueTranslations = {
         {
           title: '就租約中未披露的費用尋求法律意見',
           description:
-            '如果受涵蓋的租約要求收取某項費用而未實質遵守披露規定，S.F. Admin. Code § 37.9G(d) 禁止房東因您未繳付該費用而驅逐您。該條文亦禁止就該未繳費用收取滯納金、罰款、利息、預定違約金或類似費用。但是，該條文不會取消您以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。請諮詢律師此規定如何適用於您，切勿忽略任何通知或法院文件。',
+            '如果受涵蓋的租約要求收取某項費用而未實質遵守披露規定，S.F. Admin. Code § 37.9G(d) 禁止房東因您未繳付該費用而迫遷您。該條文亦禁止就該未繳費用收取滯納金、罰款、利息、預定違約金或類似費用。但是，該條文不會取消您以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。請諮詢律師此規定如何適用於您，切勿忽略任何通知或法院文件。',
         },
       ],
       evidenceChecklist: [
         '附有日期的整個網上租屋廣告截圖，包括租金及各項費用',
         '附有日期的整份租約每一頁，以及所有費用表或附加頁（增補條款 / addenda）',
         '費用帳單或催款通知、付款紀錄及有關費用披露的訊息',
-        '任何終止租約通知、驅逐通知或法院文件，連同日期及送達方式',
+        '任何終止租約通知、迫遷通知或法院文件，連同日期及送達方式',
       ],
     },
     fil: {
@@ -1132,7 +1132,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Simula Enero 1, 2027, dapat ilista agad ng mga online rental listing sa San Francisco ang mga bayarin, at ang mga kontrata ng upa na may petsang sa araw na iyon o mas bago ay dapat magpakita ng kabuuang buwanang gastos.',
       summary:
-        'Simula Enero 1, 2027, dapat malinaw na ipakita ng mga online rental listing sa San Francisco ang anumang bayarin sa aplikasyon, screening o katulad na singil. Kung ipinapakita ng listing ang upa, dapat din nitong ipakita ang Total Estimated Monthly Cost (Kabuuang Tinatayang Buwanang Gastos) katabi mismo ng upa sa parehong laki ng font. Ang mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago ay dapat magpakita ng kabuuang iyon sa unang pahina at katabi ng upa saanman nakalista ang upa, at dapat ilista nang hiwalay ang bawat bayarin. Kung hindi substantially compliant ang pagbubunyag ng kabuuang gastos sa listing, o humihingi ang kontrata ng bayarin nang walang substantially compliant na pagbubunyag, maaaring may karapatan kayong tapusin nang maaga ang inyong kontrata ng upa. Kung humihingi ang isang sakop na kontrata ng bayarin nang walang substantially compliant na pagbubunyag, hindi rin kayo maaaring paalisin ng inyong landlord o singilin ng multa sa pagkahuli dahil sa hindi nabayarang singil na iyon. Makipag-usap muna sa isang tenant counselor o abogado bago kumilos.',
+        'Simula Enero 1, 2027, dapat malinaw na ipakita ng mga online rental listing sa San Francisco ang anumang bayad sa aplikasyon, screening fee o katulad na singil. Kung ipinapakita ng listing ang upa, dapat din nitong ipakita ang Total Estimated Monthly Cost (Kabuuang Tinatayang Buwanang Gastos) katabi mismo ng upa sa parehong laki ng font. Ang mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago ay dapat magpakita ng kabuuang iyon sa unang pahina at katabi ng upa saanman nakalista ang upa, at dapat ilista nang hiwalay ang bawat bayarin. Kung hindi substantially compliant ang pagbubunyag ng kabuuang gastos sa listing, o humihingi ang kontrata ng bayarin nang walang substantially compliant na pagbubunyag, maaaring may karapatan kayong tapusin nang maaga ang inyong kontrata ng upa. Kung humihingi ang isang sakop na kontrata ng bayarin nang walang substantially compliant na pagbubunyag, hindi rin kayo maaaring paalisin ng inyong landlord o singilin ng multa sa pagkahuli dahil sa hindi nabayarang singil na iyon. Makipag-usap muna sa isang tenant counselor o abogado bago kumilos.',
       keywords: [
         'hidden fees',
         'nakatagong bayarin',
@@ -1147,20 +1147,20 @@ export const translations: IssueTranslations = {
         'dagdag na singil',
       ],
       eligibility: [
-        'Naghahanap o nangungupahan kayo ng tirahan sa San Francisco. Magtanong sa isang tenant counselor kung sakop ng San Francisco Rent Ordinance (Ordinansa sa Upa ng San Francisco, Chapter 37) ang unit.',
+        'Naghahanap o nangungupahan kayo ng tirahan sa San Francisco. Magtanong sa isang tenant counselor kung sakop ng San Francisco Rent Ordinance (Chapter 37) ang unit.',
         'Magsisimula sa Enero 1, 2027 ang mga patakaran para sa online listing. Naaangkop ang mga patakaran para sa kontrata sa mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago.',
       ],
       exceptions: [
         'Sa petsa ng aming pagsusuri ng AI noong Disyembre 8, 2026, hindi pa nagsisimula ang mga patakarang ito sa pagbubunyag ng bayarin.',
-        'Ang paglilista ng bayarin ay hindi nagbibigay ng pahintulot sa landlord na maningil ng bayarin o magtaas ng upa kung hindi ito pinapayagan ng San Francisco Rent Ordinance (Chapter 37) para sa nangungupahang sakop ng rent control.',
-        'Para sa bayaring hinihingi ng isang sakop na kontrata nang walang substantially compliant na pagbubunyag, ipinagbabawal ng Section 37.9G(d) ang pagpapaalis dahil sa hindi pagbabayad nito at mga singil sa pagkahuli dahil sa hindi nabayarang bayaring iyon, ngunit hindi nito binubura ang bayarin na legal ninyong sinang-ayunan sa inyong kontrata o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran.',
-        'Nakadepende sa mga detalye ng inyong kaso kung halos sumusunod sa batas ang pagbubunyag ng landlord. Kung makatanggap kayo ng abiso ng pagpapaalis o mga papeles ng korte, humingi agad ng legal na tulong at huwag palampasin ang anumang deadline ng pagsagot.',
+        'Ang paglilista ng bayarin ay hindi nagbibigay ng pahintulot sa landlord na maningil ng bayarin o magtaas ng upa kung hindi ito pinapayagan ng San Francisco Rent Ordinance (Chapter 37) para sa tenant na sakop ng rent control.',
+        'Para sa bayaring hinihingi ng isang sakop na kontrata nang walang substantially compliant na pagbubunyag, ipinagbabawal ng Section 37.9G(d) ang eviction dahil sa hindi pagbabayad nito at mga singil sa pagkahuli dahil sa hindi nabayarang bayaring iyon, ngunit hindi nito binubura ang bayarin na legal ninyong sinang-ayunan sa inyong kontrata o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran.',
+        'Nakadepende sa mga detalye ng inyong kaso kung halos sumusunod sa batas ang pagbubunyag ng landlord. Kung makatanggap kayo ng abiso ng eviction o mga papeles ng korte, humingi agad ng legal na tulong at huwag palampasin ang anumang deadline ng pagsagot.',
       ],
       actionSteps: [
         {
           title: 'Simula Enero 1, 2027: i-save at suriin ang online listing',
           description:
-            'Mag-save ng kopya ng listing na kita ang petsa. Suriin kung malinaw na ipinapakita ang anumang bayarin sa aplikasyon, screening o katulad na singil. Kung ipinapakita ng listing ang upa, tingnan kung ang Total Estimated Monthly Cost ay nasa tabi mismo nito sa parehong laki ng font, na may listahan ng layunin at halaga ng bawat kasamang bayarin. Saklaw ng kabuuang iyon ang base rent dagdag pa ang iba pang legal na tuloy-tuloy na bayaring kailangan ninyong bayaran sa landlord, o sa ngalan ng landlord, bilang kondisyon ng pangungupahan.',
+            'Mag-save ng kopya ng listing na kita ang petsa. Suriin kung malinaw na ipinapakita ang anumang bayad sa aplikasyon, screening fee o katulad na singil. Kung ipinapakita ng listing ang upa, tingnan kung ang Total Estimated Monthly Cost ay nasa tabi mismo nito sa parehong laki ng font, na may listahan ng layunin at halaga ng bawat kasamang bayarin. Saklaw ng kabuuang iyon ang base rent dagdag pa ang iba pang legal na tuloy-tuloy na bayaring kailangan ninyong bayaran sa landlord, o sa ngalan ng landlord, bilang kondisyon ng pangungupahan.',
         },
         {
           title:
@@ -1172,7 +1172,7 @@ export const translations: IssueTranslations = {
           title:
             'Magtanong sa abogado bago tapusin ang inyong kontrata dahil sa kulang na pagbubunyag',
           description:
-            'Kung ang isang online listing ay hindi halos sumusunod sa mga patakaran sa pagbubunyag ng kabuuang gastos, may opsyon ang nangungupahang umupa ng unit na tapusin ang kontrata anumang oras habang may bisa ito sa pamamagitan ng pagbibigay ng nakasulat na abiso sa landlord. Hindi maaaring maningil ng multa o magbawas sa inyong security deposit ang landlord dahil lamang sa maagang pagtatapos na iyon. Mayroon din kayong ganitong opsyon sa ilalim ng S.F. Admin. Code § 37.9G(c) kung humihingi ang inyong kontrata ng bayarin nang hindi halos sumusunod sa mga patakaran sa pagbubunyag. Magpatingin sa abogado upang suriin ang inyong mga dokumento at abiso bago kayo kumilos.',
+            'Kung ang isang online listing ay hindi halos sumusunod sa mga patakaran sa pagbubunyag ng kabuuang gastos, may opsyon ang tenant na umupa ng unit na tapusin ang kontrata anumang oras habang may bisa ito sa pamamagitan ng pagbibigay ng nakasulat na abiso sa landlord. Hindi maaaring maningil ng multa o magbawas sa inyong deposito ang landlord dahil lamang sa maagang pagtatapos na iyon. Mayroon din kayong ganitong opsyon sa ilalim ng S.F. Admin. Code § 37.9G(c) kung humihingi ang inyong kontrata ng bayarin nang hindi halos sumusunod sa mga patakaran sa pagbubunyag. Magpatingin sa abogado upang suriin ang inyong mga dokumento at abiso bago kayo kumilos.',
         },
         {
           title:
@@ -1185,7 +1185,7 @@ export const translations: IssueTranslations = {
         'Mga screenshot na may petsa ng buong online listing, kabilang ang upa at mga bayarin',
         'Bawat pahina ng kontrata ng upa na may petsa, pati ang anumang listahan ng bayarin o dagdag na pahina ng kontrata (addenda)',
         'Mga bill o singil para sa mga bayarin, rekord ng pagbabayad at mga mensahe tungkol sa pagbubunyag ng bayarin',
-        'Anumang abiso ng pagtatapos ng kontrata, abiso ng pagpapaalis o mga papeles ng korte, kasama ang petsa at kung paano ito inihatid',
+        'Anumang abiso ng pagtatapos ng kontrata, abiso ng eviction o mga papeles ng korte, kasama ang petsa at kung paano ito inihatid',
       ],
     },
     vi: {
@@ -1195,7 +1195,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê trực tuyến tại San Francisco phải liệt kê rõ các khoản phí ngay từ đầu, và hợp đồng thuê nhà ghi từ ngày đó trở đi phải hiển thị tổng chi phí hằng tháng.',
       summary:
-        'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê nhà trực tuyến tại San Francisco phải công khai rõ ràng mọi khoản phí nộp đơn, phí xét duyệt hoặc các khoản phí tương tự. Nếu tin đăng nêu giá thuê, tin đăng cũng phải hiển thị Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) ngay bên cạnh giá thuê với cùng cỡ chữ. Hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau phải hiển thị tổng số tiền đó ở trang đầu tiên và ngay cạnh giá thuê ở mọi nơi giá thuê xuất hiện, đồng thời liệt kê riêng từng khoản phí. Nếu việc công khai tổng chi phí trong tin đăng không tuân thủ cơ bản các quy định này, hoặc hợp đồng yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, quý vị có thể có quyền chấm dứt hợp đồng thuê trước hạn. Nếu hợp đồng thuộc diện điều chỉnh yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, chủ nhà cũng không được trục xuất quý vị hay thu phí phạt chậm trả đối với khoản phí chưa đóng đó. Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư trước khi hành động.',
+        'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê nhà trực tuyến tại San Francisco phải công khai rõ ràng mọi khoản phí nộp đơn, phí xét duyệt hoặc các khoản phí tương tự. Nếu tin đăng nêu giá thuê, tin đăng cũng phải hiển thị Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) ngay bên cạnh giá thuê với cùng cỡ chữ. Hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau phải hiển thị tổng số tiền đó ở trang đầu tiên và ngay cạnh giá thuê ở mọi nơi giá thuê xuất hiện, đồng thời liệt kê riêng từng khoản phí. Nếu việc công khai tổng chi phí trong tin đăng không tuân thủ cơ bản các quy định này, hoặc hợp đồng yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, quý vị có thể có quyền chấm dứt hợp đồng thuê nhà trước hạn. Nếu hợp đồng thuộc diện điều chỉnh yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, chủ nhà cũng không được trục xuất quý vị hay thu phí phạt chậm trả đối với khoản phí chưa đóng đó. Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư trước khi hành động.',
       keywords: [
         'phí ẩn',
         'phí thuê nhà',
@@ -1214,7 +1214,7 @@ export const translations: IssueTranslations = {
       ],
       exceptions: [
         'Tính đến lần kiểm tra bằng AI của chúng tôi vào ngày 8 tháng 12 năm 2026, các quy định công khai phí này vẫn chưa bắt đầu có hiệu lực.',
-        'Việc liệt kê một khoản phí không cho phép chủ nhà thu phí hoặc tăng tiền thuê nhà nếu Sắc lệnh Thuê nhà San Francisco (Chương 37) không cho phép điều đó đối với người thuê nhà thuộc diện kiểm soát tiền thuê.',
+        'Việc liệt kê một khoản phí không cho phép chủ nhà thu phí hoặc tăng tiền thuê nhà nếu Sắc lệnh Thuê nhà San Francisco (Chương 37) không cho phép điều đó đối với người thuê nhà thuộc diện kiểm soát tiền thuê nhà.',
         'Đối với khoản phí được yêu cầu trong hợp đồng thuộc diện điều chỉnh mà không được công khai tuân thủ cơ bản quy định, Mục 37.9G(d) cấm trục xuất vì không trả khoản phí đó và phạt chậm trả do khoản phí chưa đóng đó, nhưng không xóa bỏ khoản phí mà quý vị đã thỏa thuận hợp pháp trong hợp đồng hay ngăn chủ nhà thu hồi số tiền còn nợ.',
         'Việc công khai của chủ nhà có tuân thủ cơ bản theo luật hay không tùy thuộc vào chi tiết cụ thể trong trường hợp của quý vị. Nếu quý vị nhận được thông báo trục xuất hoặc giấy tờ tòa án, hãy tìm trợ giúp pháp lý ngay lập tức và đừng bỏ lỡ bất kỳ hạn chót phản hồi nào.',
       ],
@@ -1235,7 +1235,7 @@ export const translations: IssueTranslations = {
           title:
             'Hỏi luật sư trước khi chấm dứt hợp đồng vì thiếu công khai phí',
           description:
-            'Nếu một tin đăng trực tuyến không tuân thủ cơ bản quy định công khai tổng chi phí, người thuê căn hộ đó có quyền chọn chấm dứt hợp đồng vào bất kỳ thời điểm nào trong thời hạn hợp đồng bằng cách gửi thông báo bằng văn bản cho chủ nhà. Chủ nhà không được phạt tiền hoặc khấu trừ tiền đặt cọc của quý vị chỉ vì việc chấm dứt sớm đó. Quý vị cũng có quyền chọn này theo S.F. Admin. Code § 37.9G(c) nếu hợp đồng của quý vị yêu cầu đóng một khoản phí mà không tuân thủ cơ bản các quy định công khai. Hãy nhờ luật sư xem xét giấy tờ và thông báo của quý vị trước khi hành động.',
+            'Nếu một tin đăng trực tuyến không tuân thủ cơ bản quy định công khai tổng chi phí, người thuê nhà tại căn hộ đó có quyền chọn chấm dứt hợp đồng vào bất kỳ thời điểm nào trong thời hạn hợp đồng bằng cách gửi thông báo bằng văn bản cho chủ nhà. Chủ nhà không được phạt tiền hoặc khấu trừ tiền đặt cọc của quý vị chỉ vì việc chấm dứt sớm đó. Quý vị cũng có quyền chọn này theo S.F. Admin. Code § 37.9G(c) nếu hợp đồng của quý vị yêu cầu đóng một khoản phí mà không tuân thủ cơ bản các quy định công khai. Hãy nhờ luật sư xem xét giấy tờ và thông báo của quý vị trước khi hành động.',
         },
         {
           title:
