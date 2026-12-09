@@ -236,9 +236,9 @@ const depositNotReturned: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My landlord kept my security deposit',
   shortDescription:
-    'You moved out and haven’t received your deposit back or an itemized statement.',
+    'You moved out, and your landlord has not sent back your deposit or a list of charges.',
   summary:
-    'In California, no later than 21 calendar days after you vacate the premises, your landlord must furnish an itemized statement and return any remaining deposit by an authorized method. A refund check may be mailed by first-class mail, postage prepaid, within that period; not receiving it by day 21 alone does not establish lateness. Electronic-payment and multiple-tenant rules can affect the return method. Deductions are limited: a landlord can charge for damage beyond ordinary wear and tear, unpaid rent and necessary cleaning, but not for ordinary wear and tear itself. For repair and cleaning deductions totaling more than $125, supporting documents and required photos generally accompany the statement. A permitted waiver or a good-faith estimate while work or documents remain pending can affect documentation. If the deadline passes and you have received nothing, you can ask in writing for your deposit, and if that fails you can bring a claim in small claims court. If a court finds the deposit was kept in bad faith, it may award up to twice the deposit in addition to actual damages.',
+    'You can ask for your security deposit in writing if more than 21 days have passed since you moved out. In California, your landlord has 21 calendar days after you move out to send you a list of any charges (an itemized statement) and return the rest of your deposit using an allowed method. Your landlord may mail a check by first-class mail with postage paid within those 21 days, so getting it after day 21 does not by itself prove it was late. Rules for electronic payments and multiple tenants can also affect how the refund is sent. Your landlord can only deduct unpaid rent, damage beyond normal wear and tear, and needed cleaning—never normal wear and tear itself. If repair and cleaning charges total more than $125, your landlord generally must include receipts or other documents and required photos with the statement. A valid waiver, or a good-faith estimate while repairs or documents are still pending, can affect what must be sent at first. If you still do not get your deposit after writing to your landlord, you can file a claim in small claims court. If a court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to actual damages (the money you are owed).',
   keywords: [
     'security deposit',
     'deposit',
@@ -253,14 +253,14 @@ const depositNotReturned: TenantIssue = {
   ],
   workflow: 'guided',
   eligibility: [
-    'You paid a security deposit for a residential rental in California.',
+    'You paid a security deposit for a home you rented in California.',
     'You have moved out.',
-    'More than 21 calendar days have passed since you moved out, and you have not received your deposit or an itemized statement of deductions.',
+    'More than 21 calendar days have passed since you moved out, and you have not received your deposit or a list of charges (an itemized statement).',
   ],
   exceptions: [
-    'If 21 calendar days or fewer have passed since you moved out, your landlord may still be within the deadline.',
-    'A landlord may deduct unpaid rent, damage beyond ordinary wear and tear, and cleaning needed to return the unit to its move-in condition, as long as the deductions are itemized.',
-    'The initial documentation requirement has exceptions for repair and cleaning deductions totaling $125 or less and a permitted signed waiver. Request documentation within 14 calendar days after receiving the statement. Permitted estimates for unfinished repairs or unavailable documents require follow-up within 14 calendar days after completion or receipt.',
+    'If 21 calendar days or fewer have passed since you moved out, your landlord may still have time to send your deposit.',
+    'Your landlord can deduct unpaid rent, damage beyond normal wear and tear, and cleaning needed to make the home as clean as when you moved in, as long as they list each charge.',
+    'Your landlord does not have to send receipts or photos at first if repair and cleaning charges total $125 or less, or if you signed an allowed waiver. You can still ask for those documents within 14 calendar days after you get the statement. If your landlord sends an allowed good-faith estimate because repairs are not finished or bills are not ready yet, they must follow up with final documents within 14 calendar days after the work is done or they get the bills.',
   ],
   sources: [
     civDeadline,
@@ -316,7 +316,7 @@ const depositNotReturned: TenantIssue = {
       id: 'moveOutDate',
       label: 'Date you moved out and returned the keys',
       helpText:
-        'The statute counts from when you vacated the premises, rather than from the lease end date. If key return and move-out differ, ask a counselor which date applies.',
+        'The law counts from the day you moved out, not the date your lease ended. If you moved out and returned the keys on different days, ask a tenant counselor which date counts.',
       type: 'date',
       required: true,
       allowUnsure: true,
@@ -325,7 +325,7 @@ const depositNotReturned: TenantIssue = {
     {
       id: 'depositAmount',
       label: 'Security deposit amount',
-      helpText: 'The total deposit you paid at move-in, in dollars.',
+      helpText: 'The total deposit you paid when you moved in, in dollars.',
       type: 'number',
     },
     {
@@ -333,13 +333,16 @@ const depositNotReturned: TenantIssue = {
       label: 'What have you received from your landlord since moving out?',
       type: 'select',
       options: [
-        { label: 'Nothing: no refund and no statement', value: 'nothing' },
         {
-          label: 'A partial refund with no itemized statement',
+          label: 'Nothing — no refund and no list of charges',
+          value: 'nothing',
+        },
+        {
+          label: 'Part of my deposit, with no list of charges',
           value: 'partial-no-statement',
         },
         {
-          label: 'An itemized statement of deductions (with or without money)',
+          label: 'A list of charges (with or without a refund)',
           value: 'itemized-statement',
         },
         { label: 'My full deposit', value: 'full-refund' },
@@ -355,7 +358,8 @@ const depositNotReturned: TenantIssue = {
     {
       id: 'forwardingAddress',
       label: 'Your current mailing address',
-      helpText: 'Where you want the deposit or statement sent.',
+      helpText:
+        'Where you want your landlord to send your deposit or list of charges.',
       type: 'text',
     },
   ],
@@ -365,7 +369,7 @@ const depositNotReturned: TenantIssue = {
         { questionId: 'inCalifornia', operator: 'eq', value: false },
       ],
       outcome: 'exception',
-      explanation: 'This workflow covers California residential rentals.',
+      explanation: 'This guide only covers homes rented in California.',
     },
     {
       conditions: [
@@ -373,7 +377,7 @@ const depositNotReturned: TenantIssue = {
       ],
       outcome: 'exception',
       explanation:
-        'You said you received your full deposit back, so there is nothing left to request.',
+        'You said you got your full deposit back, so there is nothing left to ask for.',
     },
     {
       conditions: [
@@ -381,7 +385,7 @@ const depositNotReturned: TenantIssue = {
       ],
       outcome: 'uncertain',
       explanation:
-        'It has been 21 days or fewer since you moved out, so your landlord may still be within the deadline.',
+        'It has been 21 days or fewer since you moved out, so your landlord may still be within the legal deadline.',
       landlordDeadline: 'Deadline to return your deposit',
     },
     {
@@ -392,7 +396,7 @@ const depositNotReturned: TenantIssue = {
       ],
       outcome: 'possible',
       explanation:
-        'More than 21 days have passed since you vacated and you have received neither your deposit nor an itemized statement. Ask whether and when a permitted refund and statement were mailed; arrival after day 21 alone does not show a missed deadline.',
+        'More than 21 days have passed since you moved out, and you have not received your deposit or a list of charges. Ask your landlord if and when they sent them—if they mailed them on time, getting them after day 21 does not by itself prove they missed the deadline.',
       landlordDeadline: 'Deadline to return your deposit',
     },
     {
@@ -407,7 +411,7 @@ const depositNotReturned: TenantIssue = {
       ],
       outcome: 'possible',
       explanation:
-        'More than 21 days have passed and part of your deposit was kept without an itemized statement.',
+        'More than 21 days have passed, and your landlord kept part of your deposit without sending you a list of charges (an itemized statement).',
       landlordDeadline: 'Deadline to return your deposit',
     },
     {
@@ -420,20 +424,20 @@ const depositNotReturned: TenantIssue = {
       ],
       outcome: 'uncertain',
       explanation:
-        'You received an itemized statement. Review each deduction: a landlord cannot charge for ordinary wear and tear.',
+        'You received a list of charges. Check each one carefully—your landlord cannot charge you for normal wear and tear.',
     },
   ],
   actionSteps: [
     {
       title: 'Gather your records',
       description:
-        'Collect your lease, proof of the deposit you paid, move-in and move-out photos, and any messages with your landlord about moving out. A lease, receipt, canceled check or other credible evidence can prove the deposit.',
+        'Collect your lease, proof that you paid the deposit, move-in and move-out photos, and any messages with your landlord about moving out. You can prove your deposit with a lease, receipt, canceled check, or other reliable proof.',
       sourceIds: ['civ-1950.5-p'],
     },
     {
       title: 'Wait for the 21-day deadline',
       description:
-        'Your landlord has until 21 calendar days after you vacated to furnish the statement and return any balance by an authorized method. A permitted first-class mailed check need not arrive by day 21. If you paid rent or the deposit electronically, designate a bank account in writing or agree in writing to another return method. Give them your current mailing address in writing: mailings go to the address you provide, or to the unit you left if you provide none.',
+        'Your landlord has 21 calendar days after you move out to send a list of charges and return any remaining deposit using an allowed method. If they mail a check by first-class mail on time, it does not have to arrive by day 21. If you paid rent or your deposit electronically, give your landlord a bank account in writing or agree in writing on another way to get your refund. Give them your current mailing address in writing; if you do not, mailings go to the home you just left.',
       sourceIds: [
         'civ-1950.5-h1',
         'civ-1950.5-h6',
@@ -449,7 +453,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Send a written request',
       description:
-        'Ask whether and when the refund and statement were sent, and keep the envelope or postmark if they arrive. Send the letter below asking for any remaining deposit or an itemized statement. Keep a copy and note the date you sent it. The 14-day response date in the letter is a suggestion, not a legal deadline.',
+        'Ask your landlord if and when they sent your refund and list of charges, and save the envelope and postmark if they arrive. Send the letter below to ask for your remaining deposit or an itemized statement. Keep a copy and write down the date you sent it. The 14-day reply time in the letter is a polite request, not a legal deadline.',
       sourceIds: [
         'civ-1950.5-h1',
         'civ-1950.5-h6',
@@ -469,9 +473,9 @@ const depositNotReturned: TenantIssue = {
       ],
     },
     {
-      title: 'Check each deduction',
+      title: 'Check each charge',
       description:
-        'Compare each deduction with your move-in and move-out photos. Ordinary wear and tear, and damage that existed before you moved in, cannot be deducted.',
+        'Compare every charge on the statement with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in.',
       sourceIds: ['civ-1950.5-e2'],
       when: [
         {
@@ -484,7 +488,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Ask for receipts and photos',
       description:
-        'If you request documentation within 14 calendar days after receiving the itemized statement, the landlord must send copies of the required documentation for repairs and cleaning, including applicable bills, invoices, receipts or the landlord’s work and hourly-rate statement, and required photos. The response is due within 14 calendar days after the landlord receives your request; permitted estimates have a separate follow-up period.',
+        'If you ask in writing within 14 calendar days after you get the list of charges, your landlord must send copies of the required proof for repairs and cleaning. This includes applicable bills, invoices, receipts, or a statement of the landlord’s own work and hourly rate, plus required photos. Your landlord must send these within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.',
       sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
       when: [
         {
@@ -497,7 +501,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Consider small claims court',
       description:
-        'If your landlord does not respond, a deposit claim may be brought in small claims court. Individuals can generally sue for up to $12,500 there. If the court finds the landlord kept the deposit in bad faith, it may award up to twice the deposit in addition to actual damages.',
+        'If your landlord does not respond, you can file a claim in small claims court. Individuals can generally sue for up to $12,500 there. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages.',
       sourceIds: ['civ-1950.5-o', 'courts-small-claims', 'civ-1950.5-m'],
       when: [
         { questionId: 'moveOutDate', operator: 'daysSinceGt', value: 21 },
@@ -508,13 +512,13 @@ const depositNotReturned: TenantIssue = {
   ],
   evidenceChecklist: [
     'Your lease or rental agreement',
-    'Proof of the deposit you paid (canceled check, receipt, bank record, or lease clause)',
-    'Your own photos or video of the unit at move-in and move-out',
-    'Proof of your move-out date (key return, messages, moving receipts)',
-    'Proof you gave the landlord your new mailing address',
-    'Any itemized statement, receipts, partial refund, and envelopes or postmarks showing when they were mailed',
-    'Landlord photos: for tenancies beginning on or after July 1, 2025, at move-in; beginning April 1, 2025, before and after repairs or cleaning claimed against the deposit (§1950.5(g), (h)(2)(D))',
-    'Copies of every letter or message you send your landlord, with dates',
+    'Proof of the deposit you paid (a canceled check, receipt, bank record, or lease term)',
+    'Your own photos or video of the home at move-in and move-out',
+    'Proof of the day you moved out (key return, messages, or moving receipts)',
+    'Proof you gave your landlord your new mailing address',
+    'Any list of charges (itemized statement), receipts, partial refund, and envelopes or postmarks showing when they were mailed',
+    'Photos from your landlord: for tenancies starting on or after July 1, 2025, move-in photos; starting April 1, 2025, photos taken before and after any repairs or cleaning charged to your deposit (Civil Code § 1950.5(g), (h)(2)(D))',
+    'Copies of every letter or message you send your landlord, with the dates',
   ],
   letterTemplate: [
     '{{today}}',
@@ -526,13 +530,13 @@ const depositNotReturned: TenantIssue = {
     '',
     'I moved out of {{unitAddress}} and returned the keys on {{moveOutDate}}. I paid a security deposit of {{depositAmount}}.',
     '',
-    'Please account for my security deposit under California Civil Code section 1950.5(h), including any deductions, any remaining balance, and the date and method of any refund or statement already sent.',
+    'Under California Civil Code section 1950.5(h), please send me an update on my security deposit. Please include any deductions, any remaining balance, and the date and method of any refund or itemized statement you have already sent.',
     '',
-    'Please provide the itemized statement and any required supporting documents and photographs. Please contact me to confirm the authorized refund method; my mailing address is:',
+    'Please send the itemized statement along with any required supporting documents and photographs. Please also contact me to confirm how you will send the refund. My current mailing address is:',
     '',
     '{{forwardingAddress}}',
     '',
-    'I would appreciate a response within 14 days of this letter. If I do not hear from you, I may pursue the matter in small claims court.',
+    'I would appreciate a reply within 14 days of this letter. If I do not hear back, I may bring a claim in small claims court.',
     '',
     'Sincerely,',
     '{{tenantName}}',
@@ -666,7 +670,7 @@ const depositInterestUnpaid: TenantIssue = {
   shortDescription:
     'San Francisco landlords must pay yearly interest on deposits held for at least a year.',
   summary:
-    'In San Francisco, landlords must pay simple interest on security deposits they have held for at least one year, every year on the annual due date (generally the anniversary of receipt for deposits received after September 1, 1983), either as a payment or as a credit against rent. This applies to almost every rental unit in the city, including units that are not rent-controlled. The exception is housing where the rent is assisted or subsidized by a government agency. The Rent Board determines the interest rate annually, effective March 1. A landlord seeking the authorized Rent Board fee reimbursement may deduct it from the next interest payment. After the deposit has been held at least one year, unpaid accrued interest is due within two weeks after you vacate, subject to permitted deductions if the deposit alone is insufficient. A lease clause giving up these rights is void. Disputes generally go to small claims court, not the Rent Board.',
+    'You can ask your landlord in writing for an accounting and payment of any unpaid interest on your security deposit. In San Francisco, landlords must pay simple interest (interest on the deposit itself) on any security deposit they hold for at least one year. They must pay it every year on the annual due date—usually the anniversary of when they received your deposit, for deposits paid after September 1, 1983—either as a direct payment or as a credit toward your rent. This covers almost every rental home in the city, including homes that are not rent-controlled. The exception is housing where a government agency assists or subsidizes your rent. The San Francisco Rent Board sets the interest rate each year, starting March 1. A landlord who collects the allowed Rent Board fee reimbursement may deduct that fee from your next interest payment. Once your deposit has been held for at least one year, any unpaid interest you earned is due within two weeks after you move out, though your landlord may keep part of it for allowed deductions if the deposit alone is not enough. Any lease term that gives up these rights is not valid (void). Disputes over deposit interest generally go to small claims court, not the Rent Board.',
   keywords: [
     'deposit interest',
     'security deposit interest',
@@ -678,14 +682,14 @@ const depositInterestUnpaid: TenantIssue = {
   ],
   workflow: 'guided',
   eligibility: [
-    'You rent in San Francisco.',
+    'You rent a home in San Francisco.',
     'Your landlord has held your security deposit for at least one year.',
     'Your rent is not assisted or subsidized by a government agency.',
   ],
   exceptions: [
-    'Units where the rent is assisted or subsidized by a government agency (for example, Section 8) are exempt.',
-    'No interest is due if the deposit has been held for less than one year.',
-    'A landlord seeking the authorized annual Rent Board fee reimbursement may deduct it from the next interest payment. Ask for an accounting of the fee and the unpaid interest.',
+    'Homes where a government agency assists or subsidizes your rent (such as Section 8) are not covered.',
+    'No interest is owed if your landlord has held your deposit for less than one year.',
+    'If your landlord collects the allowed annual Rent Board fee reimbursement, they may deduct it from your next interest payment. You can ask for a breakdown showing both the fee and the unpaid interest.',
   ],
   sources: [
     ch49Statute,
@@ -719,7 +723,7 @@ const depositInterestUnpaid: TenantIssue = {
       id: 'depositDate',
       label: 'Date your landlord received your security deposit',
       helpText:
-        'Usually your move-in or lease signing date. For deposits received after September 1, 1983, this generally determines the annual due date. Earlier deposits use September 1.',
+        'Usually the day you moved in or signed your lease. For deposits paid after September 1, 1983, this usually sets the yearly due date. Earlier deposits use September 1.',
       type: 'date',
       required: true,
     },
@@ -730,7 +734,7 @@ const depositInterestUnpaid: TenantIssue = {
     },
     {
       id: 'inSanFrancisco',
-      label: 'Is the rental unit in San Francisco?',
+      label: 'Is the rental home in San Francisco?',
       type: 'boolean',
       allowUnsure: true,
       affectsEligibility: true,
@@ -738,9 +742,9 @@ const depositInterestUnpaid: TenantIssue = {
     {
       id: 'heldOneYear',
       label:
-        'Has your landlord held the deposit for at least one full calendar year?',
+        'Has your landlord held your deposit for at least one full calendar year?',
       helpText:
-        'Use the calendar anniversary, not a fixed number of days. If you moved out earlier, answer no.',
+        'Count to the same date the next year, not a fixed number of days. If you moved out before a full year passed, answer no.',
       type: 'boolean',
       allowUnsure: true,
       affectsEligibility: true,
@@ -748,7 +752,7 @@ const depositInterestUnpaid: TenantIssue = {
     {
       id: 'subsidized',
       label:
-        'Is your rent assisted or subsidized by a government agency (for example, Section 8)?',
+        'Does a government agency help pay or subsidize your rent (for example, Section 8)?',
       type: 'boolean',
       allowUnsure: true,
       affectsEligibility: true,
@@ -756,7 +760,7 @@ const depositInterestUnpaid: TenantIssue = {
     {
       id: 'interestReceived',
       label:
-        'Have you received deposit interest (as a payment or rent credit)?',
+        'Have you received deposit interest (as a payment or a rent credit)?',
       type: 'select',
       options: [
         { label: 'Never', value: 'never' },
@@ -772,7 +776,7 @@ const depositInterestUnpaid: TenantIssue = {
       type: 'select',
       options: [
         { label: 'Yes, I still live there', value: 'current' },
-        { label: 'No, I have moved out', value: 'moved-out' },
+        { label: 'No, I moved out', value: 'moved-out' },
       ],
     },
   ],
@@ -782,19 +786,20 @@ const depositInterestUnpaid: TenantIssue = {
         { questionId: 'inSanFrancisco', operator: 'eq', value: false },
       ],
       outcome: 'exception',
-      explanation: 'Chapter 49 applies to San Francisco rentals.',
+      explanation:
+        'This rule (S.F. Administrative Code Chapter 49) only applies to rentals in San Francisco.',
     },
     {
       conditions: [{ questionId: 'subsidized', operator: 'eq', value: true }],
       outcome: 'exception',
       explanation:
-        'Deposit interest rules do not apply where the rent is assisted or subsidized by a government agency.',
+        'San Francisco deposit interest rules do not apply when a government agency assists or subsidizes your rent.',
     },
     {
       conditions: [{ questionId: 'heldOneYear', operator: 'eq', value: false }],
       outcome: 'exception',
       explanation:
-        'Your landlord has held the deposit for less than one year, so no interest is due yet.',
+        'Your landlord has held your deposit for less than one year, so no interest is due yet.',
     },
     {
       conditions: [
@@ -802,7 +807,7 @@ const depositInterestUnpaid: TenantIssue = {
       ],
       outcome: 'uncertain',
       explanation:
-        'You said you have received interest every year. You can still ask for an accounting to check the amounts.',
+        'You said you have received interest every year. You can still ask for a written breakdown (an accounting) to check the amounts.',
     },
     {
       conditions: [
@@ -817,20 +822,20 @@ const depositInterestUnpaid: TenantIssue = {
       ],
       outcome: 'possible',
       explanation:
-        'Your landlord has held your deposit for at least a year, your rent is not government-subsidized, and you have not received interest every year.',
+        'Your landlord has held your deposit for at least one year, your rent is not government-subsidized, and you have not received interest every year.',
     },
   ],
   actionSteps: [
     {
       title: 'Find your deposit records',
       description:
-        'Find your lease and proof of the deposit amount and the date your landlord received it. Check your rent records for any interest payments or rent credits.',
+        'Gather your lease and proof of how much your deposit was and when your landlord received it. Check your rent records for any interest payments or rent credits.',
       sourceIds: ['sf-admin-49.2a', 'sf-admin-49.2b'],
     },
     {
-      title: 'Ask for an accounting',
+      title: 'Ask for a written breakdown',
       description:
-        'Send the letter below asking your landlord for an accounting of the interest owed on your deposit and payment of any unpaid interest. The Rent Board publishes each year’s rate; the letter does not name a dollar amount.',
+        'Send the letter below asking your landlord for a written breakdown (an accounting) of the interest owed on your deposit and payment of any unpaid interest. Because the Rent Board changes the rate each year, the letter does not name a dollar amount.',
       sourceIds: ['sf-admin-49.2a', 'sf-admin-49.2e'],
       when: [
         { questionId: 'subsidized', operator: 'eq', value: false },
@@ -846,7 +851,7 @@ const depositInterestUnpaid: TenantIssue = {
     {
       title: 'If you have moved out',
       description:
-        'If the deposit was held for at least one year, unpaid accrued interest, including a pro-rated final partial year, is due within two weeks after you vacate. Permitted deductions may apply if the deposit alone is insufficient.',
+        'If your landlord held your deposit for at least one year, any unpaid interest you earned—including a partial amount (pro-rated) for your final part-year—is due within two weeks after you move out. Your landlord may keep part of it for allowed deductions if the deposit alone is not enough.',
       sourceIds: ['sf-admin-49.2c', 'sf-admin-49.2c-retain'],
       when: [
         { questionId: 'tenancyStatus', operator: 'eq', value: 'moved-out' },
@@ -858,7 +863,7 @@ const depositInterestUnpaid: TenantIssue = {
     {
       title: 'Consider small claims court',
       description:
-        'If your landlord does not pay, deposit interest disputes are generally decided in small claims court. The Rent Board does not decide these disputes.',
+        'If your landlord does not pay, deposit interest disputes generally go to small claims court. The Rent Board does not decide these disputes.',
       sourceIds: ['sf-rentboard-deposit-interest-disputes'],
       when: [
         { questionId: 'subsidized', operator: 'eq', value: false },
@@ -869,9 +874,9 @@ const depositInterestUnpaid: TenantIssue = {
   ],
   evidenceChecklist: [
     'Your lease showing the deposit amount',
-    'Proof of the date your landlord received the deposit',
+    'Proof of the date your landlord received your deposit',
     'Rent receipts or bank records showing any interest payments or rent credits',
-    'Copies of any letters you send your landlord, with dates',
+    'Copies of any letters you send your landlord, with the dates',
   ],
   letterTemplate: [
     '{{today}}',
@@ -883,11 +888,11 @@ const depositInterestUnpaid: TenantIssue = {
     '',
     'I paid a security deposit of {{depositAmount}} for {{unitAddress}}, which you received on {{depositDate}}.',
     '',
-    'Please review my deposit under San Francisco Administrative Code section 49.2, including the one-year holding requirement and the exception for government-assisted or subsidized rent. If interest is payable, please account for payments or rent credits at the applicable annual rates.',
+    'Please review my deposit under San Francisco Administrative Code section 49.2, including the one-year holding rule and the exception for government-assisted or subsidized rent. If interest is owed, please check the payments or rent credits against the annual Rent Board rates.',
     '',
-    'Please send me a written accounting of the interest owed on my deposit for each year you have held it, the payments or rent credits you have already made, and any deduction you have taken, and pay any unpaid interest.',
+    'Please send me a written accounting showing the interest owed for each year you have held my deposit, any payments or rent credits already applied, and any deductions taken. Please also pay any unpaid interest.',
     '',
-    'I would appreciate a response within 14 days of this letter.',
+    'I would appreciate a reply within 14 days of this letter.',
     '',
     'Sincerely,',
     '{{tenantName}}',
@@ -966,9 +971,9 @@ const nonrefundableDeposit: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My lease says part of my deposit is “nonrefundable”',
   shortDescription:
-    'California leases can’t label security “nonrefundable,” whatever the deposit is called.',
+    'In California, a lease cannot call any security deposit “nonrefundable,” no matter what the fee is called.',
   summary:
-    'In California, a lease or rental agreement cannot call any part of a security deposit “nonrefundable.” Security includes any payment, fee or charge collected at the start of the tenancy to cover things like unpaid rent, damage or cleaning, no matter what it is called. After you move out, those amounts can only be kept for allowed purposes, with an itemized statement.',
+    'You can still expect a list of charges and any leftover refund when you move out, even if your lease says a deposit or fee is “nonrefundable.” In California, a lease or rental agreement cannot label any part of a security deposit as “nonrefundable.” Security includes any payment, fee, or charge collected at the start of your tenancy to cover things like unpaid rent, damage, or cleaning—even if your landlord calls it a “cleaning fee,” “pet deposit,” or “move-in fee.” After you move out, your landlord can only keep that money for reasons allowed by law, and must give you a list of charges (an itemized statement).',
   keywords: [
     'nonrefundable',
     'non-refundable',
@@ -979,10 +984,10 @@ const nonrefundableDeposit: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent a home in California and paid a deposit or fee at the start of your tenancy.',
+    'You rent a home in California and paid a deposit or fee when your tenancy started.',
   ],
   exceptions: [
-    'A landlord can still keep amounts reasonably necessary for unpaid rent, damage beyond ordinary wear and tear, or cleaning, as long as they are itemized.',
+    'Your landlord can still keep amounts reasonably needed for unpaid rent, damage beyond normal wear and tear, or cleaning, as long as they list each charge (an itemized statement).',
   ],
   sources: [
     civNonrefundable,
@@ -1001,15 +1006,15 @@ const nonrefundableDeposit: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Know that the clause doesn’t hold',
+      title: 'Know that a “nonrefundable” clause does not apply',
       description:
-        'A lease cannot label any security as nonrefundable. That includes fees collected at move-in that work as security, such as cleaning fees or pet deposits.',
+        'A lease cannot make any security deposit nonrefundable. This includes upfront fees that work as security, such as cleaning fees, pet deposits, or move-in fees.',
       sourceIds: ['civ-1950.5-n', 'oag-deposit-names'],
     },
     {
-      title: 'Expect an itemized statement when you move out',
+      title: 'Expect a list of charges when you move out',
       description:
-        'No later than 21 calendar days after you vacate, your landlord must return any balance by an authorized method and furnish an itemized statement. A permitted first-class mailed refund check need not arrive by day 21.',
+        'Your landlord has 21 calendar days after you move out to return any remaining money using an allowed method and send you a list of charges (an itemized statement). If they mail a check by first-class mail on time, it does not have to arrive by day 21.',
       sourceIds: [
         'civ-1950.5-h1',
         'civ-1950.5-h1-statement',
@@ -1018,8 +1023,8 @@ const nonrefundableDeposit: TenantIssue = {
     },
   ],
   evidenceChecklist: [
-    'Your lease showing the “nonrefundable” clause',
-    'Receipts for every fee and deposit you paid at move-in',
+    'Your lease showing the “nonrefundable” term',
+    'Receipts for every deposit and fee you paid when you moved in',
   ],
   escalationResources: [agTenantsResource, smallClaimsResource],
 };
@@ -1031,9 +1036,9 @@ const deductionsWearAndTear: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My landlord took money from my deposit for normal wear and tear',
   shortDescription:
-    'Landlords can’t charge your deposit for ordinary wear and tear or problems that were there before you moved in.',
+    'Your landlord cannot charge your deposit for normal wear and tear or for damage that was already there before you moved in.',
   summary:
-    'A landlord may use a security deposit only for unpaid rent, damage beyond ordinary wear and tear, cleaning needed to return the unit to how clean it was when you moved in, and certain items covered by your lease. They cannot charge for ordinary wear and tear, for damage that existed before your tenancy, or for professional carpet or other cleaning unless it is reasonably necessary. Deductions must be itemized, and you can ask for receipts and photos within 14 days of getting the statement. If a court finds a deposit was kept in bad faith, it may award up to twice the deposit in addition to actual damages.',
+    'You can challenge unfair charges in writing, ask for receipts and photos within 14 calendar days, and take your case to small claims court if needed. In California, your landlord can only use your security deposit for unpaid rent, damage beyond normal wear and tear, cleaning needed to leave the home as clean as when you moved in, and certain personal property items covered by your lease. They cannot charge you for normal wear and tear, for damage that was already there before you moved in, or for professional carpet or other cleaning unless it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear. Your landlord must list every charge (an itemized statement). If a court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to actual damages (the money you are owed).',
   keywords: [
     'wear and tear',
     'deductions',
@@ -1045,11 +1050,11 @@ const deductionsWearAndTear: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You moved out of a California rental and received an itemized statement of deductions.',
+    'You moved out of a home you rented in California and got a list of charges (an itemized statement) taken from your deposit.',
   ],
   exceptions: [
-    'Landlords can deduct for damage beyond ordinary wear and tear caused by you or your guests, and for cleaning needed to return the unit to its move-in level of cleanliness.',
-    'The initial documentation requirement has exceptions for repair and cleaning deductions totaling $125 or less and a permitted signed waiver. A written request within 14 calendar days after receipt of the statement restores the documentation duty. Permitted estimates for unfinished repairs or unavailable documents require follow-up within 14 calendar days after completion or receipt.',
+    'Your landlord can charge for damage beyond normal wear and tear caused by you or your guests, and for cleaning needed to leave the home as clean as when you moved in.',
+    'Your landlord does not have to send receipts or photos at first if repair and cleaning charges total $125 or less, or if you signed an allowed waiver. Asking in writing within 14 calendar days after you get the statement brings back your landlord’s duty to send them. If your landlord sends an allowed good-faith estimate because repairs are not finished or bills are not ready yet, they must follow up with final documents within 14 calendar days after the work is done or they get the bills.',
   ],
   sources: [
     civWearAndTear,
@@ -1073,36 +1078,36 @@ const deductionsWearAndTear: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Go through each deduction',
+      title: 'Check every charge on the list',
       description:
-        'Mark any charge for ordinary wear and tear (for example, light scuffs or worn carpet from normal use) or for problems that existed when you moved in. Those can’t be deducted.',
+        'Mark any charge for normal wear and tear (such as light scuffs or worn carpet from everyday use) or for damage that was already there when you moved in. Your landlord cannot charge you for those.',
       sourceIds: ['civ-1950.5-e2'],
     },
     {
       title: 'Question professional cleaning charges',
       description:
-        'Professional carpet or other cleaning can only be charged if it’s reasonably necessary to return the unit to its move-in condition, not counting ordinary wear and tear.',
+        'Your landlord can only charge for professional carpet or other cleaning if it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear.',
       sourceIds: ['civ-1950.5-e2c'],
     },
     {
       title: 'Ask for receipts and photos within 14 days',
       description:
-        'Within 14 calendar days after receiving the statement, ask in writing for the required repair and cleaning documentation and photos. The landlord must comply within 14 calendar days after receiving your request; permitted estimates have a separate follow-up period.',
+        'Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. Your landlord must send them within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.',
       sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
     },
     {
-      title: 'Dispute in writing, then consider small claims',
+      title: 'Dispute the charges in writing, then consider small claims court',
       description:
-        'Write to your landlord listing the deductions you dispute and why. If you can’t resolve it, a deposit claim may be brought in small claims court, where a court may award up to twice the deposit for bad-faith retention.',
+        'Write to your landlord listing each charge you disagree with and why. If you cannot work it out, you can file a claim in small claims court. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages.',
       sourceIds: ['civ-1950.5-o', 'civ-1950.5-m'],
     },
   ],
   evidenceChecklist: [
-    'The itemized statement and any refund check',
+    'The list of charges (itemized statement) and any refund check',
     'Your move-in and move-out photos or video',
     'Any move-in checklist or inspection report',
-    'Receipts and photos the landlord sends',
-    'Copies of your written dispute, with dates',
+    'Receipts and photos your landlord sends you',
+    'Copies of your written dispute, with the dates',
   ],
   escalationResources: [smallClaimsResource, agTenantsResource],
 };
@@ -1116,7 +1121,7 @@ const preMoveOutInspection: TenantIssue = {
   shortDescription:
     'You can ask for an inspection before you move out, so you have a chance to fix problems first.',
   summary:
-    'When you or your landlord give notice to end the tenancy, your landlord must tell you in writing that you can ask for an initial inspection and be present for it. If you ask, the inspection happens no earlier than two weeks before the termination or end-of-lease date. The landlord then gives you an itemized list of proposed repairs or cleaning, and you can fix those items before you leave. Generally, the landlord can’t later deduct for repairs or cleaning that weren’t on that list, unless they were hidden by your belongings or happened after the inspection.',
+    'You can ask for an early walkthrough (an initial inspection) before you move out so you have a chance to fix issues and protect your deposit. Once you or your landlord give notice to end the tenancy, your landlord must tell you in writing that you have the right to request this inspection and be there for it. If you ask for one, it takes place no earlier than two weeks before the tenancy or lease ends. After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge you for (an itemized statement), and you can take care of those items before you leave. In general, your landlord cannot later charge your deposit for repairs or cleaning that were not on that list—unless your belongings hid them during the inspection or the damage happened afterward.',
   keywords: [
     'move out',
     'moving out',
@@ -1128,11 +1133,11 @@ const preMoveOutInspection: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent a home in California and you or your landlord have given notice to end the tenancy (or your lease is ending).',
+    'You rent a home in California, and you or your landlord have given notice to end the tenancy (or your lease is ending).',
   ],
   exceptions: [
-    'The landlord can still deduct for items that were hidden by your belongings during the inspection, or for damage that happens after it.',
-    'These inspection rules don’t apply to certain evictions for unpaid rent or lease violations.',
+    'Your landlord can still charge for problems that were hidden by your belongings during the inspection, or for damage that happens after it.',
+    'These inspection rules do not apply to certain evictions for unpaid rent or lease violations.',
   ],
   sources: [
     civInspection,
@@ -1154,27 +1159,27 @@ const preMoveOutInspection: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Request an initial inspection in writing',
+      title: 'Ask for an initial inspection in writing',
       description:
-        'Ask your landlord for an initial inspection and say you want to be present. It can happen no earlier than two weeks before the termination or end-of-lease date.',
+        'Write to your landlord to ask for an initial inspection and say you want to be there. It can happen no earlier than two weeks before your tenancy or lease ends.',
       sourceIds: ['civ-1950.5-f1', 'civ-1950.5-f1-timing'],
     },
     {
-      title: 'Get the itemized list and fix what you can',
+      title: 'Get the written list and fix what you can',
       description:
-        'After the inspection the landlord must give you an itemized statement of proposed repairs or cleaning. You can fix those items before you move out to avoid deductions.',
+        'After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge for (an itemized statement). You can fix or clean those items before you move out to avoid charges.',
       sourceIds: ['civ-1950.5-f2', 'civ-1950.5-f3'],
     },
     {
-      title: 'Keep the list',
+      title: 'Save the list',
       description:
-        'Generally, the landlord can’t later deduct for repairs or cleaning that weren’t on that list.',
+        'In general, your landlord cannot later charge your deposit for repairs or cleaning that were not on that list.',
       sourceIds: ['civ-1950.5-f4'],
     },
     {
-      title: 'Take your own photos',
+      title: 'Take your own move-out photos',
       description:
-        'Photograph or video every room when you return the keys. For tenancies beginning on or after July 1, 2025, landlords must take move-in photos. Beginning April 1, 2025, they must photograph the unit after possession is returned, before repairs or cleaning claimed against the deposit, and after that work; required photos accompany the deduction documentation, subject to statutory documentation exceptions.',
+        'Take photos or video of every room when you return the keys. For tenancies starting on or after July 1, 2025, landlords must take move-in photos. Starting April 1, 2025, they must take photos after you return the home, before any repairs or cleaning charged to your deposit, and after that work is done. Unless a legal documentation exception applies, your landlord must send the required photos with their list of charges.',
       sourceIds: [
         'civ-1950.5-h2d',
         'civ-1950.5-g1',
@@ -1188,11 +1193,11 @@ const preMoveOutInspection: TenantIssue = {
   ],
   evidenceChecklist: [
     'Your written request for an initial inspection',
-    'The landlord’s itemized list from the inspection',
-    'Receipts for any repairs or cleaning you did',
-    'Dated photos or video of every room at move-out',
-    'Landlord move-in photos for tenancies beginning on or after July 1, 2025, and before-and-after deduction photos beginning April 1, 2025 (§1950.5(g), (h)(2)(D))',
-    'Your forwarding address, given in writing',
+    'Your landlord’s list of proposed repairs or cleaning from the inspection',
+    'Receipts for any repairs or cleaning you did yourself',
+    'Dated photos or video of every room when you moved out',
+    'Photos from your landlord: move-in photos for tenancies starting on or after July 1, 2025, and before-and-after photos for deductions starting April 1, 2025 (Civil Code § 1950.5(g), (h)(2)(D))',
+    'Proof you gave your new mailing address in writing',
   ],
   escalationResources: [agTenantsResource, smallClaimsResource],
 };
@@ -1250,11 +1255,11 @@ const depositTooHigh: TenantIssue = {
   relatedIssueIds: ['deposit-nonrefundable', 'move-in-fees'],
   category: 'deposits',
   jurisdiction: 'CA',
-  title: 'My landlord wants an excessive security deposit',
+  title: 'My landlord is asking for too much for a security deposit',
   shortDescription:
-    'California generally limits newer security deposits to one month’s rent, with a small-landlord exception.',
+    'In California, most security deposits requested on or after July 1, 2024 are capped at one month’s rent, with an exception for small landlords.',
   summary:
-    'For security demanded or collected on or after July 1, 2024, Civil Code section 1950.5(c), as amended by AB 12, generally caps the total security at one month’s rent, in addition to the first month’s rent. This applies to furnished and unfurnished homes. A qualifying small landlord may demand up to two months’ rent as security: the landlord must be a natural person or an LLC whose members are all natural persons, and own no more than two residential rental properties with no more than four dwelling units offered for rent in total. Certain family trusts count under the natural-person definition. The small-landlord exception does not apply to a prospective tenant who is a service member. A tenant may not know the landlord’s full ownership structure or rental holdings; ask for clarification and have a counselor review the demand.',
+    'You can ask your landlord in writing to explain or lower a deposit request, and have a tenant counselor review it. Under California Civil Code section 1950.5(c) (amended by AB 12), if a landlord asks for or collects a security deposit on or after July 1, 2024, the total deposit generally cannot be more than one month’s rent—on top of the first month’s rent. This limit applies to both furnished and unfurnished homes. A qualifying small landlord can ask for up to two months’ rent only if they meet both rules: they are an individual person (a “natural person”) or an LLC made up only of individual people, and they own no more than two residential rental properties with no more than four rental units offered for rent in total. Certain family trusts count as individual people under this rule. The small-landlord exception does not apply if a prospective tenant is a service member. Because you may not know how your landlord holds ownership or how many units they own, ask them to clarify and have a tenant counselor review the request.',
   keywords: [
     'deposit too high',
     'excessive deposit',
@@ -1265,12 +1270,12 @@ const depositTooHigh: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent or are applying to rent a California home, and security was demanded or collected on or after July 1, 2024.',
+    'You rent or are applying to rent a home in California, and your landlord asked for or collected a security deposit on or after July 1, 2024.',
   ],
   exceptions: [
-    'The current subdivision does not apply to security demanded or collected before July 1, 2024; an older deposit is not automatically refundable just because it exceeds the newer cap.',
-    'The two-month small-landlord cap requires both the ownership-form and total-property/unit conditions, and is unavailable for prospective service-member tenants.',
-    'The statute separately permits advance payment of at least six months’ rent on a lease of at least six months, and certain mutually agreed tenant-requested alterations other than cleaning or repairs chargeable to the previous tenant. Get advice about these arrangements.',
+    'This rule does not apply to deposits asked for or collected before July 1, 2024. An older deposit does not automatically have to be refunded just because it is higher than the newer limit.',
+    'To charge up to two months’ rent under the small-landlord exception, your landlord must meet both the ownership rule and the property/unit limits—and this exception does not apply if a prospective tenant is a service member.',
+    'The law separately allows paying at least six months’ rent in advance on a lease of six months or longer, and certain fees you and your landlord agree on for changes you request (other than cleaning or repairs that should be charged to the prior tenant). Talk to a tenant counselor before agreeing to these.',
   ],
   sources: [
     civCap,
@@ -1289,15 +1294,15 @@ const depositTooHigh: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Collect the demand and payment dates',
+      title: 'Save the request and payment dates',
       description:
-        'Keep the listing, lease, demand for security and receipts. Identify when the deposit was demanded as well as when it was paid; the current cap excludes security demanded or collected before July 1, 2024.',
+        'Keep the rental listing, lease, deposit request, and receipts. Note both the date your landlord asked for the deposit and the date you paid it—the current limit does not apply to deposits asked for or collected before July 1, 2024.',
       sourceIds: ['civ-1950.5-c6'],
     },
     {
-      title: 'Check the total security and any claimed exception',
+      title: 'Add up the total deposit and check any exception',
       description:
-        'Compare all amounts functioning as security with the rent. The usual cap is one month’s rent in addition to the first month’s rent. If the landlord claims the two-month exception, ask for the ownership form and total rental-property and unit counts. A service-member applicant should have that exception reviewed separately.',
+        'Add together every upfront fee or deposit that works as security and compare it to your monthly rent. The usual limit is one month’s rent on top of the first month’s rent. If your landlord says the two-month small-landlord exception applies, ask how the property is owned and how many rental properties and units they own in total. If a prospective tenant is a service member, ask a counselor to review any claimed exception.',
       sourceIds: [
         'civ-1950.5-b',
         'civ-1950.5-c1',
@@ -1308,17 +1313,17 @@ const depositTooHigh: TenantIssue = {
       ],
     },
     {
-      title: 'Ask for a corrected demand or an explanation',
+      title: 'Ask in writing for an explanation or a lower deposit',
       description:
-        'Write to the landlord identifying the amount and dates and asking how the requested security fits section 1950.5(c). Bring any claimed exception or unusual advance-rent arrangement to a tenant counselor before deciding how to respond.',
+        'Write to your landlord with the amounts and dates, and ask how the deposit fits Civil Code section 1950.5(c). Bring any claimed exception or unusual advance-rent request to a tenant counselor before deciding what to do.',
       sourceIds: ['civ-1950.5-c1', 'civ-1950.5-c2', 'civ-1950.5-c3'],
     },
   ],
   evidenceChecklist: [
-    'Listing and lease showing rent and every deposit or fee',
-    'Dated deposit demands and payment receipts',
-    'Any written explanation of the landlord’s claimed exception or ownership',
-    'Any agreement for advance rent or tenant-requested alterations',
+    'The rental listing and lease showing the rent and every deposit or fee',
+    'Dated deposit requests and payment receipts',
+    'Any written explanation from your landlord about their ownership or claimed exception',
+    'Any agreement for advance rent or changes you requested to the home',
   ],
   escalationResources: [agTenantsResource, smallClaimsResource],
 };
