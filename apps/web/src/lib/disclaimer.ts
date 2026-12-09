@@ -12,6 +12,11 @@ export function latestCheckedOn(sources: LegalSource[]): string | undefined {
     .at(-1);
 }
 
+/** Oldest checkedOn date across the given sources: every source is at least this fresh. */
+export function oldestCheckedOn(sources: LegalSource[]): string | undefined {
+  return sources.map((s) => s.checkedOn).sort()[0];
+}
+
 export function disclaimerText(t: Messages, checkedOn?: string): string {
   return checkedOn
     ? `${t.layout.disclaimer} ${t.layout.disclaimerChecked(checkedOn)}`

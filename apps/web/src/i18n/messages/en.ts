@@ -16,12 +16,11 @@ export const en = {
     disclaimerChecked: (date: string) => `Sources checked on ${date}.`,
   },
   content: {
-    draft:
-      "Draft: a person hasn't checked this guide's sources yet. Verify with the linked sources before relying on it.",
-    englishOnly:
-      'This legal information is only available in English for now. We show translations only after a person has reviewed them.',
+    aiChecked: (date: string) =>
+      `AI-checked guide. We matched every quote on this page against the official source on ${date}. No lawyer has reviewed it, and laws change, so read the linked sources or talk to a tenant counselor before you act.`,
+    englishOnly: 'This legal information is only available in English for now.',
     unreviewed:
-      'Machine translation, not yet reviewed. Check the English version.',
+      'Machine translation. If anything is unclear, check the English version.',
   },
   jurisdiction: {
     SF: 'San Francisco law',
@@ -36,7 +35,6 @@ export const en = {
     harassment: 'Harassment & lockouts',
   },
   discovery: {
-    draftBadge: 'Draft',
     comingSoonTitle: 'Coming soon',
     comingSoon:
       "We're checking our first guides against the law. Check back soon.",
@@ -69,6 +67,7 @@ export const en = {
     stepsTitle: 'What you can do',
     evidenceTitle: 'Evidence to keep',
     helpTitle: 'Where to get help',
+    relatedTitle: 'Related guides',
     lawTitle: 'The law',
     checked: (date: string) => `checked ${date}`,
   },

@@ -34,18 +34,16 @@ const pick = (
 /**
  * Lays a translation over an issue's tenant-facing text. Ids, rules and
  * structure are unchanged, so answers work in every language.
- * Unreviewed translations are used only when `allowUnreviewed` is true.
+ * Unreviewed (machine) translations are shown with a notice.
  */
 export function localizeIssue(
   issue: TenantIssue,
   locale: Locale,
-  allowUnreviewed: boolean,
 ): LocalizedIssue {
   if (locale === 'en') return { issue, status: 'source' };
 
   const tr = issue.translations?.[locale];
-  if (!tr || (tr.reviewedBy !== 'human' && !allowUnreviewed))
-    return { issue, status: 'english-fallback' };
+  if (!tr) return { issue, status: 'english-fallback' };
 
   const localized: TenantIssue = {
     ...issue,

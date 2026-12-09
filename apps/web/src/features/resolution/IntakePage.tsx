@@ -11,7 +11,7 @@ import { formatAnswer } from '../reader/format.ts';
 import { PhotoReader } from '../reader/PhotoReader.tsx';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
-import { ContentNotice, DraftNotice } from '../discovery/Layout.tsx';
+import { ContentNotice, CheckedNotice } from '../discovery/Layout.tsx';
 import { contentLang } from '../discovery/IssueDetailPage.tsx';
 import './resolution.css';
 
@@ -93,7 +93,7 @@ export function IntakePage({
       </p>
       <p className="notice">{t.intake.privacy}</p>
       <ContentNotice status={contentStatus} />
-      <DraftNotice issue={issue} />
+      <CheckedNotice issue={issue} />
 
       {letterQuestions.length === 0 ? (
         <PhotoReader

@@ -17,12 +17,10 @@ export const vi: Messages = {
       `Các nguồn đã được kiểm tra vào ngày ${date}.`,
   },
   content: {
-    draft:
-      'Bản nháp: nguồn tham khảo của hướng dẫn này chưa được người kiểm tra. Hãy đối chiếu với các nguồn được liên kết trước khi dựa vào hướng dẫn này.',
-    englishOnly:
-      'Hiện tại, thông tin pháp lý này chỉ có bằng tiếng Anh. Chúng tôi chỉ hiển thị bản dịch sau khi đã có người xem xét.',
-    unreviewed:
-      'Bản dịch máy, chưa được xem xét. Hãy đối chiếu với bản tiếng Anh.',
+    aiChecked: (date: string) =>
+      `Hướng dẫn được AI kiểm tra. Ngày ${date}, chúng tôi đã đối chiếu từng trích dẫn trên trang này với nguồn chính thức. Chưa có luật sư nào xem xét, và luật pháp có thể thay đổi, vì vậy hãy đọc các nguồn được liên kết hoặc hỏi một chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
+    englishOnly: 'Hiện tại, thông tin pháp lý này chỉ có bằng tiếng Anh.',
+    unreviewed: 'Bản dịch máy. Nếu có điều gì chưa rõ, hãy xem bản tiếng Anh.',
   },
   jurisdiction: {
     SF: 'Luật San Francisco',
@@ -37,7 +35,6 @@ export const vi: Messages = {
     harassment: 'Quấy rối & khóa cửa không cho vào nhà',
   },
   discovery: {
-    draftBadge: 'Bản nháp',
     comingSoonTitle: 'Sắp ra mắt',
     comingSoon:
       'Chúng tôi đang đối chiếu các hướng dẫn đầu tiên với luật. Quý vị vui lòng quay lại sau.',
@@ -69,6 +66,7 @@ export const vi: Messages = {
     stepsTitle: 'Những việc quý vị có thể làm',
     evidenceTitle: 'Bằng chứng cần giữ lại',
     helpTitle: 'Nơi tìm trợ giúp',
+    relatedTitle: 'Hướng dẫn liên quan',
     lawTitle: 'Luật',
     checked: (date: string) => `đã kiểm tra ngày ${date}`,
   },

@@ -16,12 +16,12 @@ export const es: Messages = {
     disclaimerChecked: (date: string) => `Fuentes verificadas el ${date}.`,
   },
   content: {
-    draft:
-      'Borrador: una persona todavía no ha verificado las fuentes de esta guía. Confírmelo con las fuentes enlazadas antes de confiar en ella.',
+    aiChecked: (date: string) =>
+      `Guía revisada con IA. El ${date} comparamos cada cita de esta página con la fuente oficial. Ningún abogado la ha revisado y las leyes cambian, así que lea las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
     englishOnly:
-      'Por ahora, esta información legal solo está disponible en inglés. Solo mostramos traducciones después de que una persona las haya revisado.',
+      'Por ahora, esta información legal solo está disponible en inglés.',
     unreviewed:
-      'Traducción automática, todavía sin revisar. Consulte la versión en inglés.',
+      'Traducción automática. Si algo no está claro, consulte la versión en inglés.',
   },
   jurisdiction: {
     SF: 'Ley de San Francisco',
@@ -36,7 +36,6 @@ export const es: Messages = {
     harassment: 'Acoso y cierres de acceso',
   },
   discovery: {
-    draftBadge: 'Borrador',
     comingSoonTitle: 'Próximamente',
     comingSoon:
       'Estamos verificando nuestras primeras guías con la ley. Vuelva pronto.',
@@ -70,6 +69,7 @@ export const es: Messages = {
     stepsTitle: 'Lo que puede hacer',
     evidenceTitle: 'Pruebas que debe guardar',
     helpTitle: 'Dónde obtener ayuda',
+    relatedTitle: 'Guías relacionadas',
     lawTitle: 'La ley',
     checked: (date: string) => `verificado el ${date}`,
   },

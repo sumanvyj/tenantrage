@@ -16,11 +16,10 @@ export const zhHant: Messages = {
     disclaimerChecked: (date: string) => `資料來源已於 ${date} 核對。`,
   },
   content: {
-    draft:
-      '草稿：此指南的資料來源尚未經人工核實。依據本指南前，請先查看所附的資料來源。',
-    englishOnly:
-      '此法律資訊目前只有英文版本。翻譯必須先經過真人審閱，我們才會顯示。',
-    unreviewed: '機器翻譯，尚未經過審閱。請查看英文原文。',
+    aiChecked: (date: string) =>
+      `由 AI 核對的指南。我們已於 ${date} 將本頁每段引文與官方資料來源逐字比對。本指南未經律師審閱，而且法律會改變，採取行動前請閱讀所附的資料來源或諮詢租客輔導員。`,
+    englishOnly: '此法律資訊目前只有英文版本。',
+    unreviewed: '機器翻譯。如有不清楚之處，請查看英文原文。',
   },
   jurisdiction: {
     SF: '三藩市法律',
@@ -35,7 +34,6 @@ export const zhHant: Messages = {
     harassment: '騷擾與被鎖在門外',
   },
   discovery: {
-    draftBadge: '草稿',
     comingSoonTitle: '即將推出',
     comingSoon: '我們正在根據法律核實首批指南，請稍後再來查看。',
     heroLine1: '認識您的權利。',
@@ -65,6 +63,7 @@ export const zhHant: Messages = {
     stepsTitle: '您可以怎樣做',
     evidenceTitle: '需要保留的證據',
     helpTitle: '在哪裡尋求協助',
+    relatedTitle: '相關指南',
     lawTitle: '相關法律',
     checked: (date: string) => `已於 ${date} 核對`,
   },

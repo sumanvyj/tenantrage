@@ -9,7 +9,7 @@ import {
   ResourceList,
   SourceList,
 } from '../discovery/IssueDetailPage.tsx';
-import { ContentNotice, DraftNotice } from '../discovery/Layout.tsx';
+import { ContentNotice, CheckedNotice } from '../discovery/Layout.tsx';
 import { copyText } from './copy.ts';
 import './resolution.css';
 
@@ -81,7 +81,7 @@ export function ActionPlanPage({
         {issue.title}
       </p>
       <ContentNotice status={contentStatus} />
-      <DraftNotice issue={issue} />
+      <CheckedNotice issue={issue} />
 
       {timeline}
 

@@ -17,12 +17,12 @@ export const fil: Messages = {
       `Sinuri ang mga sanggunian noong ${date}.`,
   },
   content: {
-    draft:
-      'Draft: Hindi pa nasusuri ng isang tao ang mga sanggunian ng gabay na ito. Tingnan muna ang mga naka-link na sanggunian bago umasa rito.',
+    aiChecked: (date: string) =>
+      `Gabay na sinuri ng AI. Noong ${date}, itinugma namin ang bawat sipi sa pahinang ito sa opisyal na sanggunian. Walang abogadong sumuri nito, at nagbabago ang mga batas, kaya basahin ang mga naka-link na sanggunian o kausapin ang isang tenant counselor bago kumilos.`,
     englishOnly:
-      'Sa ngayon, available lamang sa Ingles ang legal na impormasyong ito. Nagpapakita lamang kami ng mga pagsasalin pagkatapos itong suriin ng isang tao.',
+      'Sa ngayon, available lamang sa Ingles ang legal na impormasyong ito.',
     unreviewed:
-      'Awtomatikong pagsasalin, hindi pa nasusuri. Tingnan ang bersyong Ingles.',
+      'Awtomatikong pagsasalin. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
   },
   jurisdiction: {
     SF: 'Batas ng San Francisco',
@@ -37,7 +37,6 @@ export const fil: Messages = {
     harassment: 'Panliligalig at lockout',
   },
   discovery: {
-    draftBadge: 'Draft',
     comingSoonTitle: 'Malapit na',
     comingSoon:
       'Sinusuri pa namin ang aming mga unang gabay batay sa batas. Bumalik kayo sa lalong madaling panahon.',
@@ -70,6 +69,7 @@ export const fil: Messages = {
     stepsTitle: 'Ang maaari ninyong gawin',
     evidenceTitle: 'Ebidensiyang dapat itago',
     helpTitle: 'Saan hihingi ng tulong',
+    relatedTitle: 'Mga kaugnay na gabay',
     lawTitle: 'Ang batas',
     checked: (date: string) => `sinuri noong ${date}`,
   },

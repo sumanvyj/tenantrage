@@ -1,7 +1,8 @@
 import type { LegalSource, Resource, TenantIssue } from '@ratl/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
-import { ContentNotice, DraftNotice } from './Layout.tsx';
+import { hrefFor } from '../../lib/routing.ts';
+import { ContentNotice, CheckedNotice } from './Layout.tsx';
 
 export interface IssueDetailPageProps {
   issue: TenantIssue;
@@ -9,6 +10,8 @@ export interface IssueDetailPageProps {
   onStart: () => void;
   /** Whether the issue text is translated; defaults to the English source. */
   contentStatus?: ContentStatus;
+  /** Other published issues this one links to, already localized. */
+  related?: TenantIssue[];
 }
 
 /** lang attribute for catalog text shown in English inside another language. */
@@ -20,6 +23,7 @@ export function IssueDetailPage({
   onBack,
   onStart,
   contentStatus = 'source',
+  related = [],
 }: IssueDetailPageProps) {
   const { t } = useI18n();
   const urgent = issue.workflow === 'urgent';
@@ -33,7 +37,7 @@ export function IssueDetailPage({
       </button>
 
       <ContentNotice status={contentStatus} />
-      <DraftNotice issue={issue} />
+      <CheckedNotice issue={issue} />
 
       <header className="detail-header">
         <span className={`badge badge-${issue.jurisdiction}`}>
@@ -122,6 +126,19 @@ export function IssueDetailPage({
             </section>
           )}
         </>
+      )}
+
+      {related.length > 0 && (
+        <section>
+          <h2 className="section-title">{t.detail.relatedTitle}</h2>
+          <ul className="bullets">
+            {related.map((r) => (
+              <li key={r.id}>
+                <a href={hrefFor({ name: 'issue', id: r.id })}>{r.title}</a>
+              </li>
+            ))}
+          </ul>
+        </section>
       )}
 
       <section>

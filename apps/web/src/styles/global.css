@@ -258,7 +258,3 @@ section {
   background: var(--color-ink);
   color: var(--color-paper);
 }
-
-.badge-draft {
-  background: var(--color-highlight);
-}

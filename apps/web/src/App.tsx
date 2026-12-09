@@ -15,7 +15,6 @@ import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { IntakePage } from './features/resolution/IntakePage.tsx';
 import { useI18n } from './i18n/I18nProvider.tsx';
 import { localizeExplanation, localizeIssue } from './i18n/localizeIssue.ts';
-import { SHOW_DRAFTS, visibleIssues } from './lib/catalog.ts';
 import {
   hrefFor,
   navigate,
@@ -24,13 +23,7 @@ import {
   type Route,
 } from './lib/routing.ts';
 
-// Drafts (unverified sources) are shown, labelled, in development and while
-// SHOW_DRAFTS is on; otherwise only issues a person has verified.
-const INCLUDE_DRAFTS = import.meta.env.DEV || SHOW_DRAFTS;
-const ISSUES: TenantIssue[] = visibleIssues(tenantIssues, INCLUDE_DRAFTS);
-
-// Unreviewed (AI-only) translations follow the same rule, with a warning.
-const SHOW_UNREVIEWED = INCLUDE_DRAFTS;
+const ISSUES: TenantIssue[] = tenantIssues;
 
 export interface AppProps {
   issues?: TenantIssue[];
@@ -40,10 +33,7 @@ export function App({ issues = ISSUES }: AppProps) {
   const route = useRoute();
   const { t, locale } = useI18n();
   const localized = useMemo(
-    () =>
-      new Map(
-        issues.map((i) => [i.id, localizeIssue(i, locale, SHOW_UNREVIEWED)]),
-      ),
+    () => new Map(issues.map((i) => [i.id, localizeIssue(i, locale)])),
     [issues, locale],
   );
   // Answers live only in memory, keyed by issue id. Never persisted.
@@ -118,6 +108,10 @@ export function App({ issues = ISSUES }: AppProps) {
       <IssueDetailPage
         issue={view.issue}
         contentStatus={view.status}
+        related={(issue.relatedIssueIds ?? []).flatMap((id) => {
+          const related = localized.get(id)?.issue;
+          return related ? [related] : [];
+        })}
         onBack={() => navigate({ name: 'home' })}
         onStart={() => navigate({ name: 'intake', id: issue.id })}
       />

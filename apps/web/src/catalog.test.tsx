@@ -2,7 +2,6 @@ import { act, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fixtureIssues, tenantIssues, type TenantIssue } from '@ratl/shared';
 import { App } from './App.tsx';
-import { isVerified, visibleIssues } from './lib/catalog.ts';
 
 const go = (hash: string) =>
   act(() => {
@@ -10,25 +9,9 @@ const go = (hash: string) =>
     window.dispatchEvent(new HashChangeEvent('hashchange'));
   });
 
-const verified = (issue: TenantIssue): TenantIssue => ({
-  ...issue,
-  sources: issue.sources.map((s) => ({ ...s, verifiedBy: 'human' })),
-});
-
 beforeEach(() => {
   window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
-});
-
-describe('visibleIssues', () => {
-  it('hides drafts unless asked', () => {
-    const issues = [fixtureIssues[0]!, verified(fixtureIssues[1]!)];
-    expect(visibleIssues(issues, true)).toHaveLength(2);
-    expect(visibleIssues(issues, false).map((i) => i.id)).toEqual([
-      fixtureIssues[1]!.id,
-    ]);
-    expect(isVerified({ ...fixtureIssues[0]!, sources: [] })).toBe(false);
-  });
 });
 
 describe('App with no visible issues', () => {
@@ -39,19 +22,39 @@ describe('App with no visible issues', () => {
   });
 });
 
-describe('drafts', () => {
-  it('are labelled on cards and pages', async () => {
+describe('checked notice', () => {
+  it('says when the AI check happened and that no lawyer reviewed it', async () => {
     render(<App issues={fixtureIssues} />);
-    expect(screen.getAllByText('Draft').length).toBeGreaterThan(0);
+    expect(screen.queryByText('Draft')).not.toBeInTheDocument();
     await go(`#/issues/${fixtureIssues[0]!.id}`);
-    expect(
-      screen.getByText(/hasn't checked this guide's sources/),
-    ).toBeInTheDocument();
+    expect(screen.getByText(/AI-checked guide/)).toHaveTextContent(
+      fixtureIssues[0]!.sources[0]!.checkedOn,
+    );
+    expect(screen.getByText(/No lawyer has reviewed it/)).toBeInTheDocument();
+  });
+});
+
+describe('related guides', () => {
+  it('links to related issues inside the app', async () => {
+    const [a, b] = fixtureIssues;
+    render(<App issues={[{ ...a!, relatedIssueIds: [b!.id] }, b!]} />);
+    await go(`#/issues/${a!.id}`);
+    const link = screen.getByRole('link', { name: b!.title });
+    expect(link).toHaveAttribute('href', `#/issues/${b!.id}`);
+    expect(link).not.toHaveAttribute('target');
   });
 
-  it('are not labelled once verified', async () => {
-    render(<App issues={[verified(fixtureIssues[0]!)]} />);
-    expect(screen.queryByText('Draft')).not.toBeInTheDocument();
+  it('skips related issues that are not published', async () => {
+    const [a] = fixtureIssues;
+    render(<App issues={[{ ...a!, relatedIssueIds: ['missing'] }]} />);
+    await go(`#/issues/${a!.id}`);
+    expect(screen.queryByText('Related guides')).not.toBeInTheDocument();
+  });
+
+  it('every catalog link resolves to a catalog issue', () => {
+    const ids = new Set(tenantIssues.map((i) => i.id));
+    for (const issue of tenantIssues)
+      for (const id of issue.relatedIssueIds ?? []) expect(ids).toContain(id);
   });
 });
 

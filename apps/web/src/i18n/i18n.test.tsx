@@ -49,20 +49,17 @@ describe('messages', () => {
 
 describe('localizeIssue', () => {
   it('uses English for English', () => {
-    expect(localizeIssue(fixtureGuidedIssue, 'en', true).status).toBe('source');
+    expect(localizeIssue(fixtureGuidedIssue, 'en').status).toBe('source');
   });
 
   it('falls back to English when there is no translation', () => {
-    const result = localizeIssue(fixtureGuidedServicesIssue, 'es', true);
+    const result = localizeIssue(fixtureGuidedServicesIssue, 'es');
     expect(result.status).toBe('english-fallback');
     expect(result.issue).toBe(fixtureGuidedServicesIssue);
   });
 
-  it('hides unreviewed translations unless allowed', () => {
-    expect(localizeIssue(fixtureGuidedIssue, 'es', false).status).toBe(
-      'english-fallback',
-    );
-    const shown = localizeIssue(fixtureGuidedIssue, 'es', true);
+  it('shows unreviewed translations, marked as such', () => {
+    const shown = localizeIssue(fixtureGuidedIssue, 'es');
     expect(shown.status).toBe('unreviewed');
     expect(shown.issue.title).toContain('depósito');
   });
@@ -74,7 +71,7 @@ describe('localizeIssue', () => {
         'zh-Hant': { reviewedBy: 'human', title: '標題' },
       },
     };
-    const { issue, status } = localizeIssue(reviewed, 'zh-Hant', false);
+    const { issue, status } = localizeIssue(reviewed, 'zh-Hant');
     expect(status).toBe('translated');
     expect(issue.title).toBe('標題');
     expect(issue.summary).toBe(fixtureGuidedIssue.summary);
@@ -87,10 +84,10 @@ describe('localizeIssue', () => {
 describe('search', () => {
   it('ignores accents and matches both languages', () => {
     expect(normalize('Tiền đặt cọc')).toBe('tien dat coc');
-    const es = localizeIssue(fixtureGuidedIssue, 'es', true).issue;
+    const es = localizeIssue(fixtureGuidedIssue, 'es').issue;
     expect(searchIssues([es], 'deposito')).toHaveLength(1);
     expect(searchIssues([es], 'deposit')).toHaveLength(1);
-    const zh = localizeIssue(fixtureGuidedIssue, 'zh-Hant', true).issue;
+    const zh = localizeIssue(fixtureGuidedIssue, 'zh-Hant').issue;
     expect(searchIssues([zh], '押金')).toHaveLength(1);
   });
 });

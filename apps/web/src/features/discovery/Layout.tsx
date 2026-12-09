@@ -1,8 +1,11 @@
 import type { ReactNode } from 'react';
 import { LOCALES, type Locale, type TenantIssue } from '@ratl/shared';
-import { isVerified } from '../../lib/catalog.ts';
 import { LOCALE_NAMES, useI18n } from '../../i18n/I18nProvider.tsx';
-import { disclaimerText, METHODOLOGY_URL } from '../../lib/disclaimer.ts';
+import {
+  disclaimerText,
+  METHODOLOGY_URL,
+  oldestCheckedOn,
+} from '../../lib/disclaimer.ts';
 import './discovery.css';
 
 export interface LayoutProps {
@@ -66,9 +69,10 @@ export function ContentNotice({
   return null;
 }
 
-/** Shown on draft issues (sources not yet human-verified). */
-export function DraftNotice({ issue }: { issue: TenantIssue }) {
+/** Says how and when an issue's sources were checked. */
+export function CheckedNotice({ issue }: { issue: TenantIssue }) {
   const { t } = useI18n();
-  if (isVerified(issue)) return null;
-  return <p className="notice notice-warning">{t.content.draft}</p>;
+  const checkedOn = oldestCheckedOn(issue.sources);
+  if (!checkedOn) return null;
+  return <p className="notice">{t.content.aiChecked(checkedOn)}</p>;
 }
