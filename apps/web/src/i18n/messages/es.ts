@@ -157,6 +157,10 @@ export const es: Messages = {
     readFailed:
       'No pudimos leer esa foto. Inténtelo de nuevo con una foto más clara y con buena luz.',
     reading: (percent: number) => `Leyendo… ${percent}%`,
+    deviceCantRead:
+      'Este dispositivo no puede leer fotos aquí. Puede escribir las respuestas.',
+    photoTooLarge:
+      'Esta foto es demasiado grande para leerla aquí. Pruebe con una foto más pequeña o una captura de pantalla.',
     privacy:
       'Nada de lo que escriba o agregue sale de este dispositivo. Si actualiza la página, se borra.',
     unsorted:

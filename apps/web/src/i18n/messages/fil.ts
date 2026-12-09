@@ -157,6 +157,10 @@ export const fil: Messages = {
     readFailed:
       'Hindi namin mabasa ang litratong iyon. Subukan ulit gamit ang mas malinaw na litrato sa maliwanag na lugar.',
     reading: (percent: number) => `Binabasa… ${percent}%`,
+    deviceCantRead:
+      'Hindi makabasa ng litrato ang device na ito dito. Puwede ninyong i-type na lang ang mga sagot.',
+    photoTooLarge:
+      'Masyadong malaki ang litratong ito para mabasa dito. Subukan ang mas maliit na litrato o isang screenshot.',
     privacy:
       'Walang anumang itina-type o idinaragdag ninyo ang lumalabas sa device na ito. Mabubura ito kapag ni-refresh ang page.',
     unsorted:

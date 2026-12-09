@@ -152,6 +152,11 @@ export const en = {
     readFailed:
       "We couldn't read that photo. Try again with a clearer photo in bright light.",
     reading: (percent: number) => `Reading… ${percent}%`,
+    /** The reader couldn't start on this device; retaking the photo won't help. */
+    deviceCantRead:
+      "This device can't read photos here. You can type the answers instead.",
+    photoTooLarge:
+      'This photo is too large to read here. Try a smaller photo or a screenshot.',
     privacy:
       'Nothing you type or add leaves this device. Refreshing the page clears it.',
     unsorted:
