@@ -170,3 +170,91 @@ Leave every source `ai-only` until these checks are completed by a person. Check
 - `pnpm test`: passed. `pnpm test --force` then passed with fresh execution of both packages: 36 shared tests and 49 web tests (85 total), including the newly added mold entry in catalog rendering. Existing React `act(...)` environment warnings remain, with no test failures.
 - `pnpm exec prettier --check .`: passed for the entire repository.
 - Nine additional engine scenarios passed, with complete and missing-answer letters inspected. No files outside the assigned slice were edited.
+
+## Follow-up 2026-12-08
+
+This follow-up supersedes the earlier recommendations to track File No. 261020, defer appliance coverage, and check the omitted hotel measurement location. All content remains AI-checked on December 8, 2026, not reviewed by a lawyer; the earlier human-sign-off checklists are historical, not a publication gate.
+
+Every source page for the four issues in these two catalog files was fetched again, including unchanged mold sources. SF pages and the AG page/PDF loaded through HTTP; LegInfo and American Legal required Orca's browser after HTTP bot checks. No source remained inaccessible. All retained quotes match rendered text with non-breaking spaces normalized to ordinary spaces and display whitespace accounted for; every quote is under 40 words and every source remains ai-only with checkedOn 2026-12-08. Resource pages were also fetched, including the Rent Board counselor and decreased-services pages; the statewide repair resource added here is the fetched California AG page.
+
+| Issue id         | Source id                         | URL                                                                                                 | Status  | Note                                                                |
+| ---------------- | --------------------------------- | --------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------- |
+| sf-no-heat       | sf-heat-required                  | https://www.sf.gov/information--minimum-heat-requirements                                           | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-70                        | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-494                    | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-24-hours                  | https://www.sf.gov/information--minimum-heat-requirements                                           | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-hotel                     | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-494                    | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-hotel-location            | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-494                    | matched | New primary-law excerpt; verbatim match.                            |
+| sf-no-heat       | sf-heat-hotel-hours               | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-494                    | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-permanent                 | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_building/0-0-0-494                    | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-space-heaters             | https://www.sf.gov/information--minimum-heat-requirements                                           | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-dbi                       | https://www.sf.gov/information--minimum-heat-requirements                                           | matched | Re-fetched and quote confirmed.                                     |
+| sf-no-heat       | sf-heat-petition                  | https://www.sf.gov/information--minimum-heat-requirements                                           | matched | Re-fetched and quote confirmed.                                     |
+| mold             | hsc-mold-standard                 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17920.3. | matched | Re-fetched and quote confirmed.                                     |
+| mold             | hsc-mold-exception                | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17920.3. | matched | Re-fetched and quote confirmed.                                     |
+| mold             | hsc-substandard-danger            | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17920.3. | matched | Re-fetched and quote confirmed.                                     |
+| mold             | hsc-dampness                      | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=HSC&sectionNum=17920.3. | matched | Re-fetched and quote confirmed.                                     |
+| mold             | mold-dbi-complaint                | https://www.sf.gov/report-building-problem                                                          | matched | Re-fetched and quote confirmed.                                     |
+| mold             | mold-written-request              | https://www.sf.gov/information--handling-repair-problems                                            | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1941.1-stove                  | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-refrigerator           | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-appliance-date         | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-supportive-exception   | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-sro-exception          | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-hotel-exception        | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-kitchen-exception      | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-own-refrigerator       | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-refrigerator-statement | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-refrigerator-notice    | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-refrigerator-return    | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1941.1-refrigerator-choice    | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | New primary-law excerpt; verbatim match.                            |
+| repairs-not-made | civ-1942.4-danger                 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1941.1-weather                | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1941.1-heat                   | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1941.1-plumbing               | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1942.4-notice                 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1942.4-delay                  | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | civ-1942.4-tenant                 | https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1942.4.  | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | oag-habitability                  | https://oag.ca.gov/tenants                                                                          | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | oag-mold                          | https://oag.ca.gov/system/files/media/Know-Your-Rights-Habitability-English.pdf                     | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | sf-repair-steps                   | https://www.sf.gov/information--handling-repair-problems                                            | matched | Re-fetched and quote confirmed.                                     |
+| repairs-not-made | sf-building-complaint             | https://www.sf.gov/report-building-problem                                                          | matched | Re-fetched and quote confirmed.                                     |
+| rent-increase    | sf-allowed-increase               | https://www.sf.gov/learn-about-rent-increases-san-francisco                                         | matched | Re-fetched and quote confirmed.                                     |
+| rent-increase    | sf-increase-notice                | https://www.sf.gov/learn-about-rent-increases-san-francisco                                         | matched | Re-fetched and quote confirmed.                                     |
+| rent-increase    | sf-rent-ordinance                 | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-70881                     | matched | Re-fetched and quote confirmed.                                     |
+| rent-increase    | sf-allowed-increase-2027          | https://www.sf.gov/learn-about-rent-increases-san-francisco                                         | matched | Re-fetched and quote confirmed.                                     |
+| rent-increase    | sf-increase-license               | https://www.sf.gov/learn-about-rent-increases-san-francisco                                         | matched | New agency excerpt confirms annual/banked licensing requirement.    |
+| rent-increase    | sf-inventory-reporting            | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16540                     | matched | New primary-law excerpt; verbatim match.                            |
+| rent-increase    | sf-inventory-license              | https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16540                     | matched | New primary-law excerpt; verbatim match.                            |
+| rent-increase    | sf-rent-petition                  | https://www.sf.gov/report-unlawful-rent-increase-or-request-review-your-rent-history                | matched | Re-fetched and quote confirmed.                                     |
+| rent-increase    | sf-increase-proposal              | https://www.sf.gov/learn-about-rent-increases-san-francisco                                         | removed | Fetched and matched, then removed with pending-proposal discussion. |
+
+Source totals: 47 matched (including 16 new excerpts), 0 fixed quotes, 0 replaced sources, 1 removed, 0 could not fetch. No new issues were added. None of the changed issues has embedded translations, so none must be marked stale.
+
+Claims removed or softened and reasons:
+
+- Removed the pending File No. 261020 discussion and its source. Pending legislation is unstable; the summary and comparison step now say banked increases and capital-improvement passthroughs have separate rules that can change and direct readers to the current Rent Board page or a counselor. No proposed cap or retroactive date is encoded.
+- Replaced the flat 24-hour heat assertion with explicit attribution to the SF Rent Board and distinguished the residential hotel schedule. The writing step now cites the agency's 24-hour excerpt. Section 701(d) was read; it governs system controls and does not itself say “24 hours,” so no new 24-hour statutory quote was manufactured.
+- Replaced apartment-only measurement instructions with separate apartment and hotel instructions. Section 701(c) supplies the hotel's midway-between-heater-and-furthest-wall location, three-foot height, 68°F minimum, and 5–11 AM / 3–10 PM schedule.
+- Removed San Francisco-only eligibility from the California repair issue. Local inspection and counseling instructions now identify San Francisco as a local option and give statewide readers a local-agency/counselor route and the AG resource.
+- Added AB 628's stove/refrigerator standards with the lease-date limitation, all four housing exceptions, and the conditional tenant-supplied refrigerator option, including the required lease statement, return-to-landlord-supply notice, and prohibition on making tenant supply a tenancy condition. The exceptions affect these appliance standards, not the rest of the repair guide. The issue remains urgent.
+
+Primary text and current-law observations:
+
+- Fetched Civ. Code § 1941.1 records Stats. 2025, chapter 342, § 1 (AB 628), effective January 1, 2026. Paragraphs (a)(10) and (a)(11)(C) expressly apply only to leases entered into, amended or extended on or after that date. No later or future-operative appliance version was identified on the fetched page.
+- Fetched Admin. Code § 37.15(a), (d), and (e) establish reporting, the Housing Inventory, and licensing under § 37.3(a)(1)–(2); the Rent Board rent-increase page expressly identifies annual allowable and banked increases. Section 37.15's history lists an operative date of July 1, 2022, already past. No claim is added about a tenant withholding rent during a licensing dispute.
+- Fetched Housing Code § 701(c) gives the hotel location and schedule. The agency's 24-hour statement is retained as attributed agency guidance, with the hotel exception clearly distinguished.
+
+Open legal questions for a person to check:
+
+- In a disputed appliance case, does the actual lease qualify as entered into, amended or extended after the statutory date, and does the unit meet a statutory housing exception? Does a tenant-supplied refrigerator agreement contain the required statement and all conditions?
+- In a disputed increase, confirm the unit's rent-limit coverage, the current license and reporting record, and any licensing suspension/reinstatement period under § 37.15(e). The guide does not calculate the rent owed or advise self-help.
+- Confirm current banking and capital-improvement rules at the time of a particular notice; this guide intentionally no longer tracks an individual pending legislative file.
+- An inspector should assess actual heating compliance and the appropriate measurement protocol for the building. The 24-hour wording remains agency guidance rather than a literal quotation of § 701(d).
+
+Validation:
+
+- Programmatic quote audit: all 47 retained excerpts match freshly fetched text, all are under 40 words, all remain ai-only, and all carry the required check date.
+- `pnpm typecheck`: passed for shared and web (fresh execution).
+- `pnpm test`: passed, 37 shared tests freshly executed and 51 web tests replayed from the shared worktree cache (88 total); existing React act-environment warnings remain in cached web output.
+- `pnpm exec prettier --check .`: passed repository-wide.
+- `git diff --check`: passed; only the three assigned files changed.

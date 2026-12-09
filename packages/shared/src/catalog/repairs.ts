@@ -49,7 +49,7 @@ const noHeat: TenantIssue = {
   shortDescription:
     'San Francisco landlords must provide a permanent heat source that can keep rooms at 70°F. Space heaters don’t count.',
   summary:
-    'Heat is a required housing service in San Francisco. Most rental units must have a permanent heating source that can keep habitable rooms at 70°F, and if you don’t control the heat, the landlord must provide it 24 hours a day. Residential hotel rooms have a lower standard: 68°F from 5 AM to 11 AM and 3 PM to 10 PM. Providing portable space heaters doesn’t meet the requirement. If you don’t get enough heat, contact the Department of Building Inspection. Ask a tenant counselor to check Rent Ordinance coverage before seeking a Rent Board rent reduction. If the cold creates an immediate health or safety danger, seek qualified help promptly.',
+    'Heat is a required housing service in San Francisco. Most rental units must have a permanent heating source that can keep habitable rooms at 70°F. For units other than residential hotel rooms, the SF Rent Board says that if you don’t control the heat, the landlord must provide it 24 hours a day. Residential hotel rooms have a different standard: 68°F from 5 AM to 11 AM and 3 PM to 10 PM, measured three feet above the floor midway between the heater and the furthest wall. Providing portable space heaters doesn’t meet the requirement. If you don’t get enough heat, contact the Department of Building Inspection. Ask a tenant counselor to check Rent Ordinance coverage before seeking a Rent Board rent reduction. If the cold creates an immediate health or safety danger, seek qualified help promptly.',
   keywords: [
     'heat',
     'heating',
@@ -87,6 +87,11 @@ const noHeat: TenantIssue = {
       'heating facilities capable of maintaining a room temperature of 68 degrees Fahrenheit (20 degrees Centigrade)',
     ),
     heatCode(
+      'sf-heat-hotel-location',
+      'S.F. Housing Code § 701(c)',
+      'at a point midway between the heating unit and the furthest wall and which point is three feet above the floor',
+    ),
+    heatCode(
       'sf-heat-hotel-hours',
       'S.F. Housing Code § 701(c)',
       'shall be made available to each occupied habitable room for a total of 13 hours, between the hours of 5:00 a.m. and 11:00 a.m. and 3:00 p.m. and 10:00 p.m.',
@@ -121,14 +126,25 @@ const noHeat: TenantIssue = {
     {
       title: 'Ask your landlord for heat in writing',
       description:
-        'Describe the problem and keep a copy. A portable space heater doesn’t meet the requirement.',
-      sourceIds: ['sf-heat-70', 'sf-heat-space-heaters', 'sf-heat-permanent'],
+        'Describe the problem and keep a copy. The SF Rent Board says that if you don’t control the heat, the landlord must provide it 24 hours a day; residential hotel rooms have the separate schedule described below. A portable space heater doesn’t meet the requirement.',
+      sourceIds: [
+        'sf-heat-70',
+        'sf-heat-24-hours',
+        'sf-heat-hotel-hours',
+        'sf-heat-space-heaters',
+        'sf-heat-permanent',
+      ],
     },
     {
       title: 'Measure the temperature',
       description:
-        'Write down readings with the date and time, about three feet above the floor in living rooms and bedrooms.',
-      sourceIds: ['sf-heat-70'],
+        'Write down readings with the date and time. For apartments, measure three feet above the floor in habitable rooms; the standard is 70°F. For residential hotel rooms, measure three feet above the floor midway between the heater and the furthest wall; the standard is 68°F from 5 AM to 11 AM and 3 PM to 10 PM.',
+      sourceIds: [
+        'sf-heat-70',
+        'sf-heat-hotel',
+        'sf-heat-hotel-location',
+        'sf-heat-hotel-hours',
+      ],
     },
     {
       title: 'Contact the Department of Building Inspection',
