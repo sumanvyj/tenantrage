@@ -166,7 +166,7 @@ const rentIncreaseNotice: TenantIssue = {
     {
       title: 'Count the notice days carefully',
       description:
-        'For periodic tenancies, add up all rent increases in the 12 months before the new rent takes effect. A total increase of 10% or less generally needs at least 30 days’ notice, and more than 10% generally needs at least 90 days. Ask a tenant counselor how to count days for mailed notices, required recertifications, or longer notice periods in your lease or another agreement.',
+        'For periodic tenancies, check the proposed increase together with all other increases in the 12 months before it takes effect. A total increase of 10% or less generally needs at least 30 days’ notice, and more than 10% generally needs at least 90 days. Ask a tenant counselor how to count days for mailed notices, required recertifications, or longer notice periods in your lease or another agreement.',
       sourceIds: [
         'oag-rent-increase-timing',
         'civ-827-ten-percent',
@@ -220,7 +220,7 @@ const statewideRentCap: TenantIssue = {
   shortDescription:
     'California’s Tenant Protection Act limits yearly rent increases for many homes that are not covered by local rent control.',
   summary:
-    'Check first whether San Francisco rent control covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current law took effect April 1, 2024, and is scheduled to end on January 1, 2030.',
+    'Check first whether San Francisco rent control covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current section became operative on April 1, 2024, and is scheduled to be repealed on January 1, 2030.',
   keywords: [
     'AB 1482',
     'tenant protection act',
@@ -240,7 +240,7 @@ const statewideRentCap: TenantIssue = {
     'Affordable housing restricted by a deed, government regulatory agreement, other recorded document, or housing subsidy agreement under Civil Code § 1947.12(d)(1). Having a Section 8 voucher does not by itself make market-rate housing exempt.',
     'Dormitories owned and run by a college, university, or K–12 school.',
     'Housing already covered by a local rent or price control law that limits yearly increases to less than the state cap.',
-    'Newer buildings that received their certificate of occupancy (official approval to live in the building) within the past 15 years, unless the home is a mobilehome.',
+    'Housing issued a certificate of occupancy within the past 15 years, unless it is a mobilehome.',
     'Homes that can be sold separately from any other unit (such as single-family houses, condos, or some mobilehomes), but only if both rules are met: (1) the owner is not a real estate investment trust (REIT), a corporation, an LLC with at least one corporate member, or mobilehome park management (Civil Code § 1947.12(d)(5)(A)); and (2) you received the required written exemption notice. For leases started or renewed on or after July 1, 2020 (July 1, 2022 for mobilehomes), that notice must be in the rental agreement.',
     'A duplex (two units in one building) where the owner lived in one unit as their main home when your tenancy started and still lives there, as long as neither unit is an accessory dwelling unit (ADU, like an in-law unit) or junior ADU.',
     'People who own their mobilehome (Civil Code § 1947.12 does not cover mobilehome owners, though renting a mobilehome is different).',
@@ -490,7 +490,7 @@ const statewideRentCap: TenantIssue = {
     {
       title: 'Check whether an exemption really applies',
       description:
-        'A house or condo is not automatically exempt. Ask a tenant counselor to check who owns the property, whether you got the required written exemption notice, when the building got its certificate of occupancy, and whether any affordable housing rules apply.',
+        'A house or condo is not automatically exempt. Ask a tenant counselor to check who owns the property, whether you got the required written exemption notice, when the housing was issued a certificate of occupancy, and whether any affordable housing rules apply.',
       sourceIds: [
         'oag-rent-cap-single-family',
         'oag-rent-cap-15-years',

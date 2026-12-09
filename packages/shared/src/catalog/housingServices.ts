@@ -181,7 +181,7 @@ const decreasedHousingServices: TenantIssue = {
   workflow: 'guided',
   eligibility: [
     'You live in a rent-controlled unit in San Francisco.',
-    'The service came with your home when you moved in, was promised in a way you can prove before you moved in, is reasonably expected (like heat or water), or was added later and you paid extra for it.',
+    'The service was provided when your tenancy began, was verifiably promised before your tenancy began, is reasonably expected (like heat or water), or was added later and you paid extra for it.',
     'Your landlord substantially cut back or removed the service without lowering your rent.',
   ],
   exceptions: [

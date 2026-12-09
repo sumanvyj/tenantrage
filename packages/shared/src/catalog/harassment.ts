@@ -11,7 +11,7 @@ const harassment: TenantIssue = {
   shortDescription:
     'San Francisco law bans landlords from harassing tenants in bad faith—including making threats, abusing entry rights, or cutting off services.',
   summary:
-    'Keep a dated log of what happens, and talk to a tenant counselor or lawyer about your options. Under San Francisco’s Rent Ordinance (S.F. Admin. Code § 37.10B), your landlord—and anyone working for them—may not harass you by doing certain listed acts in bad faith. These include cutting off required housing services, failing to make required repairs, abusing the right to enter your home, threatening physical harm, refusing to accept a lawful rent payment, or asking for private information like your citizenship status or Social Security number. You can report harassment to the SF Rent Board. If the harassment involves cut services or missed repairs, you may also be able to ask the Rent Board for a rent reduction. A court may award damages for violations.',
+    'Keep a dated log of what happens, and talk to a tenant counselor or lawyer about your options. Under San Francisco’s Rent Ordinance (S.F. Admin. Code § 37.10B), your landlord—and anyone working for them—may not harass you by doing certain listed acts in bad faith. These include cutting off required housing services, failing to make required repairs, abusing the right to enter your home, threatening physical harm, refusing to accept a lawful rent payment, or requesting information that violates your right to privacy, including your citizenship status or Social Security number. You can report harassment to the SF Rent Board. If the harassment involves cut services or missed repairs, you may also be able to ask the Rent Board for a rent reduction. A court may award damages for violations.',
   keywords: [
     'harassment',
     'harass',
@@ -285,7 +285,7 @@ const buyout: TenantIssue = {
   jurisdiction: 'SF',
   title: 'My landlord is offering me money to move out (San Francisco)',
   shortDescription:
-    'You do not have to accept a buyout. In San Francisco, your landlord must give you a disclosure form before talks begin, and you generally have 45 days after signing to cancel.',
+    'You do not have to accept a buyout. In San Francisco, your landlord must give you a disclosure form before talks begin, and you generally have through the 45th day after all parties sign to cancel.',
   summary:
     'You can say no to a buyout offer, and you should talk to a lawyer or tenant counselor before you sign anything or move out. Under S.F. Admin. Code § 37.9E, before buyout talks begin, your landlord must give each tenant in the unit a written disclosure form from the SF Rent Board. You have the right to refuse talks or any agreement, and you may consult a lawyer first. Any buyout agreement must be in writing and cannot be signed until at least 30 days after talks start. After everyone signs, you generally have up to and including 45 days to cancel (rescind) the agreement. If you do not cancel, your landlord must file the agreement with the Rent Board between days 46 and 59 after everyone signs. If required terms or tenant initials are missing, the agreement may not be valid and you may have extra rights to cancel.',
   keywords: [
@@ -304,7 +304,7 @@ const buyout: TenantIssue = {
   exceptions: [
     'An agreement to settle an active eviction lawsuit (called an unlawful detainer case) is not a buyout agreement under this law.',
     'Certain agreements to move into a substitute unit under Planning Code § 317.2(d)(2)(D)(ii), subparagraph a., are also not covered by this law.',
-    'The 45-day deadline does not always end your right to cancel. Under S.F. Admin. Code § 37.9E(f), an agreement that misses required items is not effective and may be canceled at any time. Ask a lawyer before assuming your time has run out.',
+    'The 45-day deadline does not always end your right to cancel. Under S.F. Admin. Code § 37.9E(f), an agreement that fails the specified requirements in subsections (f)(1)–(5) is not effective and may be canceled at any time. Ask a lawyer before assuming your time has run out.',
   ],
   sources: [
     rechecked(
@@ -507,7 +507,7 @@ const buyout: TenantIssue = {
     {
       title: 'Act fast if you want to cancel',
       description:
-        'You normally have up to and including 45 days after everyone signs to cancel (rescind). Hand-deliver, email, or mail a statement to your landlord saying you have canceled (rescinded) the buyout agreement, and keep proof. If you think the agreement is missing required terms or initials, ask a lawyer right away about your right to cancel.',
+        'You normally have up to and including 45 days after everyone signs to cancel (rescind). Within that period, hand-deliver, email, or mail a statement to your landlord saying you have canceled (rescinded) the buyout agreement, and keep proof. Ask a lawyer promptly about defective agreements and any additional rights.',
       sourceIds: [
         'sf-buyout-rescission-rule',
         'sf-buyout-rescission-method',

@@ -28,11 +28,11 @@ const entryWithoutNotice: TenantIssue = {
   workflow: 'information',
   eligibility: [
     'You rent your home in California.',
-    'Your landlord, or someone acting for them, came into your home without proper notice or a permitted reason.',
+    'Your landlord, or someone acting for them, came into your home without proper notice.',
   ],
   exceptions: [
     'No notice is required in an emergency, after you abandon or move out and turn over (surrender) the unit, or when you are home and agree to let them in at the time.',
-    'If the landlord is showing the home to buyers, spoken notice (in person or by phone) is allowed if the landlord gave you written notice within 120 days before the spoken notice that the property is for sale. Twenty-four hours is presumed reasonable, and the landlord or agent must leave written proof of the visit inside your unit at the time of entry.',
+    'If the landlord is showing the home to buyers, spoken notice (in person or by phone) is allowed if the landlord gave you written notice within 120 days before the spoken notice that the property is for sale and that the landlord or agent may contact you orally to arrange showings. Twenty-four hours is presumed reasonable, and the landlord or agent must leave written proof of the visit inside your unit at the time of entry.',
     'You and your landlord can agree out loud (orally) to an entry for agreed repairs or services, as long as you agree on the date and approximate time and the visit is within one week of your agreement.',
     'If the landlord mails the notice, mailing it at least 6 days before the visit is presumed reasonable unless evidence shows otherwise; it is not an absolute rule for every mailed notice.',
     'To enter outside normal business hours, your landlord needs your consent at the time of entry, except in an emergency or after you abandon or surrender the unit.',
@@ -273,7 +273,7 @@ export const lockoutOrThreats: TenantIssue = {
   shortDescription:
     'Your landlord changed the locks, shut off your utilities, took your belongings, or is threatening you. Get legal help today.',
   summary:
-    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, remove outside doors or windows, or take your belongings without your prior written consent in order to make you move out. San Francisco law also bans landlords from threatening you with physical harm in bad faith. A court may award damages (money to cover your losses) if your landlord breaks these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
+    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, or remove outside doors or windows in order to make you move out. The law also addresses taking your belongings without your prior written consent for that purpose, subject to the personal-property procedure exception below. San Francisco law also bans landlords from threatening you with physical harm in bad faith. A court may award damages if your landlord breaks these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
   keywords: [
     'locked out',
     'lockout',
@@ -296,7 +296,7 @@ export const lockoutOrThreats: TenantIssue = {
     'Your landlord locked you out, shut off your utilities, removed your belongings, or is threatening you.',
   ],
   exceptions: [
-    'A sheriff or other legal authority can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.',
+    'A sheriff can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.',
     'Ask a tenant counselor or lawyer whether San Francisco’s tenant harassment law covers your home.',
     'Civil Code § 789.3 has specific rules about the landlord’s intent to end your tenancy, an exception for legal personal-property procedures, and exclusions for certain occupancies defined in Civil Code § 1940(b). Ask a lawyer how they apply to you.',
   ],

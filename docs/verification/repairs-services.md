@@ -258,3 +258,37 @@ Validation:
 - `pnpm test`: passed, 37 shared tests freshly executed and 51 web tests replayed from the shared worktree cache (88 total); existing React act-environment warnings remain in cached web output.
 - `pnpm exec prettier --check .`: passed repository-wide.
 - `git diff --check`: passed; only the three assigned files changed.
+
+## Plain-English rewrite review 2026-12-08
+
+Compared every tenant-facing text field in the assigned issues with commit `021c900`, including question labels/help/options, rule explanations, action steps, evidence, letter text and resource descriptions. Sources, identifiers, rule conditions, and workflow metadata were left unchanged. All corrected fields were also corrected at the same index in Spanish, Traditional Chinese, Filipino, and Vietnamese; translation terminology and AI-only review labels are retained.
+
+| Issue                      | Text fields checked | Fields corrected | Fields found fine |
+| -------------------------- | ------------------: | ---------------: | ----------------: |
+| decreased-housing-services |                  67 |                1 |                66 |
+| sf-no-heat                 |                  24 |                0 |                24 |
+| mold                       |                  18 |                0 |                18 |
+| repairs-not-made           |                  32 |                0 |                32 |
+| rent-increase              |                  27 |                1 |                26 |
+
+Counts are individual string fields, including unchanged fields. Multiple defects in one field count once: the lockout summary restores both consent scope and damages scope, and the buyout cancellation step restores both timely delivery and the additional-rights advice caveat.
+
+### decreased-housing-services: `eligibility.1`
+
+- **Before rewrite:** The service was provided or verifiably promised when your tenancy began, was reasonably expected (like heat or water), or was added later and you paid extra for it.
+- **After rewrite:** The service came with your home when you moved in, was promised in a way you can prove before you moved in, is reasonably expected (like heat or water), or was added later and you paid extra for it.
+- **Now:** The service was provided when your tenancy began, was verifiably promised before your tenancy began, is reasonably expected (like heat or water), or was added later and you paid extra for it.
+- **Reason:** The legal reference point is commencement of the tenancy, which can differ from the physical move-in date.
+
+### rent-increase: `summary`
+
+- **Before rewrite:** San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Landlords must report to the Rent Board Housing Inventory and have a rent increase license before imposing annual or banked increases. Banked increases and capital-improvement passthroughs have separate rules that can change; check the Rent Board’s rent-increase page or ask a counselor. See the related California rent cap guide for AB 1482.
+- **After rewrite:** If your San Francisco rent is going up, you can check whether your home is covered by local rent limits and ask the Rent Board to review an increase that looks wrong. San Francisco rent control and California’s Tenant Protection Act (AB 1482) are separate laws—see our related California rent cap guide for AB 1482. For homes covered by San Francisco’s yearly rent limits, the allowed annual increase is 1.6% from March 1, 2026 through February 28, 2027, and 2.3% from March 1, 2027 through February 29, 2028. Before raising rent with an annual or banked (saved from earlier years) increase, your landlord must report unit details to the Rent Board Housing Inventory and hold a rent increase license. Banked increases and capital-improvement passthroughs (charges for major building work) have separate rules that can change, so check the Rent Board’s rent-increase page or ask a tenant counselor.
+- **Now:** If your San Francisco rent is going up, you can check whether your home is covered by local rent limits and ask the Rent Board to review an increase that looks wrong. San Francisco rent control and California’s Tenant Protection Act (AB 1482) are separate laws—see our related California rent cap guide for AB 1482. For homes covered by San Francisco’s yearly rent limits, the allowed annual increase is 1.6% from March 1, 2026 through February 28, 2027, and 2.3% from March 1, 2027 through February 29, 2028. Before raising rent with an annual or banked (saved from earlier years) increase, your landlord must report unit details to the Rent Board Housing Inventory and hold a rent increase license. Banked increases and capital-improvement passthroughs have separate rules that can change, so check the Rent Board’s rent-increase page or ask a tenant counselor.
+- **Reason:** The added gloss equates a regulated capital-improvement passthrough with charges for major building work generally; the cited sources do not support that definition.
+
+The flagged explanations “petition (a formal request),” “seismic (earthquake) work,” “habitable rooms (living spaces),” and the constructive-notice explanation preserve the underlying concepts in context and were left alone. The heat standards still use the legal term habitable rooms and preserve the residential-hotel exception and measurement location. Repair guidance preserves AB 628 dates and exceptions, the 30-day refrigerator notice, all § 1942.4 qualifications, and individualized advice before changing rent payments; no withholding or repair-and-deduct recommendation was introduced.
+
+No unresolved interpretation is needed for these corrections; the existing individual-case legal questions above remain. This review does not mark any content as human-verified.
+
+Validation passed: `pnpm typecheck`; `pnpm test` (7 source-check script tests, 43 shared tests including translation completeness, and 54 web tests); `pnpm exec prettier --check .`; and `pnpm check:sources` (303/303 quotes across 47 URLs, no missing quotes, fetch failures or version alerts). Source objects, identifiers, questions, eligibility rules, workflows, action source references and conditions were also compared with the pre-review snapshot and are unchanged.
