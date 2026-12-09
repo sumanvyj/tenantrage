@@ -15,7 +15,7 @@
   cursor: pointer;
 }
 
-.reader-button[aria-disabled='true'] {
+.reader-button:has(input[aria-disabled='true']) {
   cursor: progress;
 }
 
