@@ -8,10 +8,11 @@ import { entryLockoutIssues } from './entry-lockout.ts';
 import { harassmentIssues } from './harassment.ts';
 import { housingServicesIssues } from './housingServices.ts';
 import { rentIssues } from './rent.ts';
+import { withTranslations } from './translations/index.ts';
 import { repairsIssues } from './repairs.ts';
 import { repairsRentIssues } from './repairs-rent.ts';
 
-export const tenantIssues: TenantIssue[] = [
+export const tenantIssues: TenantIssue[] = withTranslations([
   ...depositIssues,
   ...housingServicesIssues,
   ...repairsRentIssues,
@@ -20,4 +21,4 @@ export const tenantIssues: TenantIssue[] = [
   ...entryLockoutIssues,
   ...harassmentIssues,
   ...commonProblemIssues,
-];
+]);
