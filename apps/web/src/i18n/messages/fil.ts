@@ -165,7 +165,8 @@ export const fil: Messages = {
     questionsLeft: (n: number) => `${n} tanong na lang ang natitira`,
   },
   timeline: {
-    late: (n: number) => `${n} araw nang huli ang landlord ninyo.`,
+    late: (n: number) =>
+      `${n} araw na mula nang lumipas ang deadline ng landlord ninyo.`,
     passed: (n: number) =>
       `Lumipas na ang deadline ${n} araw na ang nakalipas.`,
     dueToday: 'Ngayon ang deadline ng landlord ninyo.',

@@ -9,6 +9,7 @@ import {
 } from '../fixtures.ts';
 import type { Answers, TenantIssue } from '../types.ts';
 import { UNSURE } from '../types.ts';
+import { tenantIssues } from '../catalog/index.ts';
 import { generateActionPlan } from './index.ts';
 
 const TODAY = '2026-02-01';
@@ -136,6 +137,33 @@ describe('generateActionPlan', () => {
     );
     expect(plan.applicability).toBe('needs-more-information');
     expect(plan.explanation.length).toBeGreaterThan(0);
+  });
+
+  it('drafts no letter when the answers point away from the protection', () => {
+    const real = tenantIssues.find((i) => i.id === 'deposit-not-returned')!;
+    const answers: Answers = {
+      tenantName: 'A',
+      landlordName: 'B',
+      unitAddress: 'C',
+      inCalifornia: true,
+      moveOutDate: '2026-01-20',
+      receivedSoFar: 'nothing',
+    };
+    const early = generateActionPlan(real, answers, TODAY);
+    expect(early.applicability).toBe('needs-more-information');
+    expect(early.letter).toBeUndefined();
+    const late = generateActionPlan(
+      real,
+      { ...answers, moveOutDate: '2025-12-01' },
+      TODAY,
+    );
+    expect(late.letter).toBeDefined();
+  });
+
+  it('still drafts a letter with placeholders while answers are missing', () => {
+    const plan = generateActionPlan(fixtureGuidedIssue, {}, TODAY);
+    expect(plan.applicability).toBe('needs-more-information');
+    expect(plan.letter).toBeDefined();
   });
 
   it('issue with no rules is not treated as applicable', () => {

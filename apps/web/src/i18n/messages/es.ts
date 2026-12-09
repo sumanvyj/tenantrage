@@ -165,7 +165,7 @@ export const es: Messages = {
   },
   timeline: {
     late: (n: number) =>
-      `Su propietario lleva ${n === 1 ? '1 día' : `${n} días`} de retraso.`,
+      `Han pasado ${n === 1 ? '1 día' : `${n} días`} desde el plazo de su propietario.`,
     passed: (n: number) =>
       `El plazo venció hace ${n === 1 ? '1 día' : `${n} días`}.`,
     dueToday: 'Hoy vence el plazo de su propietario.',

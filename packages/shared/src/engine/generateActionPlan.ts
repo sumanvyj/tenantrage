@@ -17,10 +17,23 @@ export function missingInfoExplanation(labels: string[]): string {
   return `We need more information to tell whether this protection applies. Please answer: ${labels.join('; ')}.`;
 }
 
-const LETTER_STATES: ReadonlySet<Applicability> = new Set([
-  'potentially-applicable',
-  'needs-more-information',
-]);
+/**
+ * A letter is drafted when the protection may apply, or when answers are
+ * still missing (its placeholders show what to fill in). It is not drafted
+ * when the answers point the other way, e.g. a deadline that hasn't passed.
+ */
+function wantsLetter(
+  applicability: Applicability,
+  matched: EligibilityRule[],
+  missingLabels: string[],
+): boolean {
+  if (applicability === 'potentially-applicable') return true;
+  return (
+    applicability === 'needs-more-information' &&
+    missingLabels.length > 0 &&
+    !matched.some((r) => r.outcome === 'uncertain')
+  );
+}
 
 function decide(
   issue: TenantIssue,
@@ -92,7 +105,10 @@ export const generateActionPlan: GenerateActionPlan = (
     escalationResources: issue.escalationResources,
     sources: issue.sources,
   };
-  if (issue.letterTemplate !== undefined && LETTER_STATES.has(applicability)) {
+  if (
+    issue.letterTemplate !== undefined &&
+    wantsLetter(applicability, matched, missingLabels)
+  ) {
     plan.letter = renderTemplate(
       issue.letterTemplate,
       answers,

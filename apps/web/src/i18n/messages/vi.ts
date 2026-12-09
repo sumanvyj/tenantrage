@@ -161,7 +161,7 @@ export const vi: Messages = {
     questionsLeft: (n: number) => `Chỉ còn ${n} câu hỏi`,
   },
   timeline: {
-    late: (n: number) => `Chủ nhà của quý vị đã trễ hạn ${n} ngày.`,
+    late: (n: number) => `Đã ${n} ngày kể từ hạn chót của chủ nhà.`,
     passed: (n: number) => `Thời hạn đã qua ${n} ngày.`,
     dueToday: 'Hôm nay là hạn chót của chủ nhà.',
     left: (n: number) => `Chủ nhà của quý vị còn ${n} ngày.`,

@@ -161,7 +161,7 @@ export const en = {
   },
   timeline: {
     late: (n: number) =>
-      `Your landlord is ${n === 1 ? '1 day' : `${n} days`} late.`,
+      `${n === 1 ? '1 day' : `${n} days`} since your landlord's deadline.`,
     passed: (n: number) =>
       `The deadline passed ${n === 1 ? '1 day' : `${n} days`} ago.`,
     dueToday: "Today is your landlord's deadline.",

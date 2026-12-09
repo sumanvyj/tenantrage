@@ -152,7 +152,7 @@ export const zhHant: Messages = {
     questionsLeft: (n: number) => `只剩 ${n} 個問題`,
   },
   timeline: {
-    late: (n: number) => `您的房東已逾期 ${n} 天。`,
+    late: (n: number) => `距離房東的期限已過了 ${n} 天。`,
     passed: (n: number) => `期限已過了 ${n} 天。`,
     dueToday: '今天是房東的期限。',
     left: (n: number) => `您的房東還有 ${n} 天。`,
