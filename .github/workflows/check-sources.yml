@@ -77,8 +77,11 @@ jobs:
             const issues = await github.paginate(github.rest.issues.listForRepo, {
               owner, repo, state: 'open', labels: 'source-check', per_page: 100,
             });
-            const existing = issues.find(issue => !issue.pull_request && issue.body?.includes(marker))
-              ?? issues.find(issue => !issue.pull_request);
+            // Only ever overwrite an issue this workflow created: anyone can add the
+            // label or paste the marker, so require both the marker and bot authorship.
+            const existing = issues.find(issue => !issue.pull_request
+              && issue.user?.login === 'github-actions[bot]'
+              && issue.body?.startsWith(marker));
             const fields = { owner, repo, title: 'Legal source check needs review', body: prefix + chunks[0] };
             let issueNumber;
             if (existing) {

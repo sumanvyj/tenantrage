@@ -6,7 +6,12 @@ type Call = { method: string; args: Record<string, unknown> };
 
 async function runReporter(options: {
   report: string;
-  existing?: { number: number; body: string }[];
+  existing?: {
+    number: number;
+    body: string;
+    user?: { login: string };
+    pull_request?: unknown;
+  }[];
   comments?: { id: number; user: { login: string }; body: string }[];
   missingLabel?: boolean;
 }) {
@@ -89,10 +94,16 @@ test('workflow creates a labelled issue and preserves a long report in continuat
   }
 });
 
-test('workflow reuses an open labelled issue and removes only obsolete bot continuation comments', async () => {
+const marker = '<!-- automated-legal-source-check -->';
+const bot = { login: 'github-actions[bot]' };
+
+test('workflow reuses its own open labelled issue and removes only obsolete bot continuation comments', async () => {
   const calls = await runReporter({
     report: 'A short report',
-    existing: [{ number: 7, body: 'Existing source-check issue' }],
+    existing: [
+      { number: 5, body: 'A person filed this', user: { login: 'reviewer' } },
+      { number: 7, body: `${marker}\nOld report`, user: bot },
+    ],
     comments: [
       {
         id: 8,
@@ -120,4 +131,26 @@ test('workflow reuses an open labelled issue and removes only obsolete bot conti
       .map((call) => call.args.comment_id),
     [8],
   );
+});
+
+test('workflow never overwrites a labelled issue a person wrote', async () => {
+  const calls = await runReporter({
+    report: 'A short report',
+    existing: [
+      // A person's issue, even one quoting the automation marker.
+      { number: 5, body: 'Please look at the sources', user: { login: 'a' } },
+      { number: 6, body: `Copied: ${marker}`, user: { login: 'reviewer' } },
+      // A bot-authored pull request is not an issue to update.
+      { number: 7, body: marker, user: bot, pull_request: {} },
+      // A bot issue without the marker is not ours to overwrite either.
+      { number: 8, body: 'Another automation', user: bot },
+    ],
+  });
+  assert.equal(
+    calls.some((call) => call.method === 'update'),
+    false,
+  );
+  const created = calls.find((call) => call.method === 'create');
+  assert.deepEqual(created?.args.labels, ['source-check']);
+  assert.ok(String(created?.args.body).startsWith(marker));
 });
