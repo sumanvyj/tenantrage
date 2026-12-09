@@ -13,8 +13,7 @@
     },
     "dev": {
       "cache": false,
-      "persistent": true,
-      "passThroughEnv": ["SESH_SESSION_PORT"]
+      "persistent": true
     }
   }
 }

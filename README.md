@@ -53,7 +53,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server runs on `$SESH_SESSION_PORT` when set (see [Sesh](#working-with-sesh)), otherwise on port 5173. Open http://localhost:5173/.
+Then open http://localhost:5173/.
 
 ### Commands
 
@@ -107,7 +107,6 @@ docs/methodology.md            How guides are researched, checked and kept curre
 docs/verification/             Per-area source check reports
 docs/translation-glossary.md   Key terms in all five languages
 .github/workflows/             ci.yml (PRs), deploy.yml (main), check-sources.yml (weekly)
-.sesh/config.json              Worktree setup for Sesh
 ```
 
 ## Tech stack
@@ -164,7 +163,3 @@ Case pages share one empty file. Which guide and which case stay after the `#`, 
 The pages carry schema.org data: the home page describes the app and lists the "Rights you might not know you have" guides as an `ItemList`, and each guide page is a `WebPage`. Case pages and the 404 page are marked `noindex`. The build also writes `sitemap.xml` with the home page and every guide, without `lastmod`, because the site doesn't track when each guide's content changed.
 
 [`robots.txt`](apps/web/public/robots.txt) allows everything and points crawlers to the sitemap. The site's address is in `vite.config.ts` (`base`), `src/lib/head.ts` (`SITE_ORIGIN`), `index.html` and `public/robots.txt`; change all of them if the site moves.
-
-## Working with Sesh
-
-[`.sesh/config.json`](.sesh/config.json) lets Sesh run each coding session in its own git worktree. A new worktree installs dependencies with a frozen lockfile and copies in `.env` files if they exist. Each session gets its own dev server port.
