@@ -10,6 +10,7 @@ import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { DiscoveryPage } from './features/discovery/DiscoveryPage.tsx';
 import { IssueDetailPage } from './features/discovery/IssueDetailPage.tsx';
 import { contentLang } from './features/discovery/IssueDetailPage.tsx';
+import { Feedback } from './features/feedback/Feedback.tsx';
 import { ContentNotice, Layout } from './features/discovery/Layout.tsx';
 import { CaseTimeline } from './features/reader/CaseTimeline.tsx';
 import { ComplaintBox } from './features/reader/ComplaintBox.tsx';
@@ -54,9 +55,13 @@ export interface AppProps {
 
 export function App(props: AppProps) {
   return (
-    <ErrorBoundary>
-      <AppRoutes {...props} />
-    </ErrorBoundary>
+    <>
+      <ErrorBoundary>
+        <AppRoutes {...props} />
+      </ErrorBoundary>
+      {/* Outside the boundary, so it is still there when a page crashes. */}
+      <Feedback />
+    </>
   );
 }
 

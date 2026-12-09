@@ -231,4 +231,28 @@ export const vi: Messages = {
     text: 'Trang này đã ngừng hoạt động. Câu trả lời của quý vị chưa bao giờ rời khỏi thiết bị này. Hãy quay lại trang chủ để tiếp tục.',
     link: 'Về trang chủ',
   },
+  feedback: {
+    button: 'Gửi góp ý',
+    title: 'Gửi góp ý',
+    label: 'Có gì không ổn, hoặc có thể cải thiện điều gì?',
+    placeholder: 'Một lỗi, điều gì khó hiểu, một trang không hoạt động…',
+    privacyGitHub:
+      'Thao tác này sẽ mở một báo cáo công khai trên GitHub mà ai cũng có thể đọc, và quý vị cần có tài khoản GitHub miễn phí. Đừng ghi tên, địa chỉ hoặc chi tiết về vụ việc của quý vị.',
+    includeInfo:
+      'Kèm thông tin trang (địa chỉ, ngôn ngữ, trình duyệt) để giúp chúng tôi sửa lỗi',
+    showInfo: 'Xem những gì được kèm theo',
+    submit: 'Tiếp tục trên GitHub',
+    privacy:
+      'Chúng tôi sẽ đăng công khai nội dung này trên GitHub, nơi ai cũng có thể đọc. Quý vị không cần tài khoản. Đừng ghi tên, địa chỉ hoặc chi tiết về vụ việc của quý vị.',
+    send: 'Gửi',
+    sending: 'Đang gửi…',
+    checking: 'Đang kiểm tra…',
+    thanks: 'Cảm ơn quý vị! Chúng tôi đã nhận được góp ý.',
+    seeIssue: 'Xem trên GitHub',
+    failed: 'Chúng tôi không gửi được. Vui lòng thử lại sau một phút.',
+    tooMany:
+      'Quý vị đã gửi quá nhiều tin nhắn cùng lúc. Vui lòng đợi một phút rồi thử lại.',
+    useGitHub: 'Hoặc tự đăng lên GitHub (cần tài khoản GitHub)',
+    close: 'Đóng',
+  },
 };

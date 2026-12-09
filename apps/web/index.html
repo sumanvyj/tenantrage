@@ -4,7 +4,10 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--
-      Everything loads from this site; nothing goes to a third party.
+      Everything loads from this site; nothing goes to a third party. The
+      one exception is added at build time when the feedback service is
+      configured (feedbackCsp in vite.config.ts): sending reports to it, and
+      Cloudflare's Turnstile spam check, loaded when the form is opened.
       'wasm-unsafe-eval' lets the photo reader compile its WebAssembly
       (libheif runs on this page). style-src allows 'unsafe-inline' only
       because the Vite dev server injects CSS as <style> tags; the build

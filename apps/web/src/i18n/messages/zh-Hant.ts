@@ -212,4 +212,26 @@ export const zhHant: Messages = {
     text: '此頁面無法正常運作。您的答案從未離開這部裝置。請返回首頁繼續。',
     link: '前往首頁',
   },
+  feedback: {
+    button: '提供意見',
+    title: '提供意見',
+    label: '哪裡出了問題，或有甚麼可以改善？',
+    placeholder: '錯誤、令人困惑的內容、無法使用的頁面……',
+    privacyGitHub:
+      '這會在 GitHub 上建立一則任何人都可以閱讀的公開問題，您需要一個免費的 GitHub 帳戶。請勿填寫您的姓名、地址或個案詳情。',
+    includeInfo: '附上頁面資料（網址、語言、瀏覽器），幫助我們修正問題',
+    showInfo: '查看附上的內容',
+    submit: '前往 GitHub 繼續',
+    privacy:
+      '我們會將此內容公開發佈在 GitHub 上，任何人都可以閱讀。您不需要帳戶。請勿填寫您的姓名、地址或個案詳情。',
+    send: '傳送',
+    sending: '傳送中……',
+    checking: '檢查中……',
+    thanks: '謝謝！我們已收到您的意見。',
+    seeIssue: '在 GitHub 上查看',
+    failed: '無法傳送，請過一分鐘再試。',
+    tooMany: '短時間內傳送了太多訊息，請等一分鐘再試。',
+    useGitHub: '或自行在 GitHub 上發佈（需要 GitHub 帳戶）',
+    close: '關閉',
+  },
 };

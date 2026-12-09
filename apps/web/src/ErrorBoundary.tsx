@@ -1,4 +1,5 @@
 import { Component, useEffect, useRef, type ReactNode } from 'react';
+import { recordError } from './features/feedback/feedback.ts';
 import { useI18n } from './i18n/I18nProvider.tsx';
 import { hrefFor, onRouteChange } from './lib/routing.ts';
 
@@ -36,8 +37,10 @@ export class ErrorBoundary extends Component<
   }
 
   componentDidCatch(error: unknown) {
-    // Logged locally only: nothing is ever sent anywhere.
+    // Logged locally only. The feedback form can include it, but only if
+    // the reader chooses to send a report.
     console.error(error);
+    recordError(error);
   }
 
   reset = () => {

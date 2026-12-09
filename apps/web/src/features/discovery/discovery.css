@@ -69,7 +69,8 @@
 
 .site-footer {
   border-top: var(--border);
-  padding: var(--space-4) var(--space-3);
+  /* Bottom room so the feedback button never covers the last line. */
+  padding: var(--space-4) var(--space-3) calc(var(--space-4) + 52px);
   font-size: 0.9rem;
 }
 

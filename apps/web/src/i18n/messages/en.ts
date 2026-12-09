@@ -230,6 +230,29 @@ export const en = {
     text: 'This page stopped working. Your answers never left this device. Go back to the home page to continue.',
     link: 'Go to the home page',
   },
+  feedback: {
+    button: 'Send feedback',
+    title: 'Send feedback',
+    label: 'What went wrong, or what could be better?',
+    placeholder: 'A mistake, something confusing, a broken page…',
+    privacyGitHub:
+      "This opens a public issue on GitHub that anyone can read, and you need a free GitHub account. Don't include your name, address or details about your case.",
+    includeInfo:
+      'Include page info (address, language, browser) to help us fix problems',
+    showInfo: "See what's included",
+    submit: 'Continue on GitHub',
+    privacy:
+      "We'll post this publicly on GitHub, where anyone can read it. You don't need an account. Don't include your name, address or details about your case.",
+    send: 'Send',
+    sending: 'Sending…',
+    checking: 'Checking…',
+    thanks: 'Thanks! We got your feedback.',
+    seeIssue: 'See it on GitHub',
+    failed: "We couldn't send that. Try again in a minute.",
+    tooMany: "That's a lot of messages at once. Wait a minute and try again.",
+    useGitHub: 'Or post it on GitHub yourself (needs a GitHub account)',
+    close: 'Close',
+  },
 };
 
 export type Messages = typeof en;

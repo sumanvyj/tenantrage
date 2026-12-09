@@ -235,4 +235,29 @@ export const es: Messages = {
     text: 'Esta página dejó de funcionar. Sus respuestas nunca salieron de este dispositivo. Vuelva a la página de inicio para continuar.',
     link: 'Ir a la página principal',
   },
+  feedback: {
+    button: 'Enviar comentarios',
+    title: 'Enviar comentarios',
+    label: '¿Qué salió mal o qué podríamos mejorar?',
+    placeholder: 'Un error, algo confuso, una página que no funciona…',
+    privacyGitHub:
+      'Esto abre un reporte público en GitHub que cualquiera puede leer, y necesita una cuenta gratuita de GitHub. No incluya su nombre, su dirección ni detalles de su caso.',
+    includeInfo:
+      'Incluir información de la página (dirección, idioma, navegador) para ayudarnos a corregir problemas',
+    showInfo: 'Ver qué se incluye',
+    submit: 'Continuar en GitHub',
+    privacy:
+      'Lo publicaremos en GitHub, donde cualquiera puede leerlo. No necesita una cuenta. No incluya su nombre, su dirección ni detalles de su caso.',
+    send: 'Enviar',
+    sending: 'Enviando…',
+    checking: 'Verificando…',
+    thanks: '¡Gracias! Recibimos sus comentarios.',
+    seeIssue: 'Verlo en GitHub',
+    failed: 'No pudimos enviarlo. Vuelva a intentarlo en un minuto.',
+    tooMany:
+      'Son muchos mensajes seguidos. Espere un minuto y vuelva a intentarlo.',
+    useGitHub:
+      'O publíquelo usted mismo en GitHub (necesita una cuenta de GitHub)',
+    close: 'Cerrar',
+  },
 };

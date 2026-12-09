@@ -1,4 +1,4 @@
-name: Deploy to GitHub Pages
+name: Deploy to Cloudflare
 
 on:
   push:
@@ -6,12 +6,12 @@ on:
   workflow_dispatch:
 
 # Read-only by default. Only the deploy job, which runs no repository code,
-# gets the Pages and OIDC token permissions that actions/deploy-pages needs.
+# sees the Cloudflare token.
 permissions:
   contents: read
 
 concurrency:
-  group: pages
+  group: deploy
   cancel-in-progress: true
 
 jobs:
@@ -36,21 +36,49 @@ jobs:
       - run: pnpm typecheck
       - run: pnpm test
       - run: pnpm exec prettier --check .
-      - run: pnpm build
 
-      - uses: actions/upload-pages-artifact@v5
+      # The Turnstile site key turns on the feedback form (apps/worker).
+      # Without it, the form links to a prefilled GitHub issue instead.
+      - run: pnpm build
+        env:
+          VITE_TURNSTILE_SITE_KEY: ${{ vars.TURNSTILE_SITE_KEY }}
+
+      # Bundles the Worker here, so the deploy job has nothing to build.
+      - run: pnpm --filter @tenantrage/worker run bundle
+
+      # Keeps the apps/ layout, which wrangler.toml's paths rely on.
+      - uses: actions/upload-artifact@v6
         with:
-          path: apps/web/dist
+          name: site
+          path: |
+            apps/web/dist
+            apps/worker/dist
+            apps/worker/wrangler.toml
+          if-no-files-found: error
 
   deploy:
     needs: build
     runs-on: ubuntu-latest
-    permissions:
-      pages: write
-      id-token: write
+    # Holds the CLOUDFLARE_API_TOKEN and CLOUDFLARE_ACCOUNT_ID secrets.
     environment:
-      name: github-pages
-      url: ${{ steps.deployment.outputs.page_url }}
+      name: production
+      url: https://tenantrage.org
     steps:
-      - id: deployment
-        uses: actions/deploy-pages@v5
+      - uses: actions/download-artifact@v7
+        with:
+          name: site
+          path: apps
+
+      # Keep in step with .node-version.
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 26
+
+      # The site's files and the Worker bundled by the build job. Secrets set
+      # with `wrangler secret put` stay as they are.
+      - name: Deploy
+        working-directory: apps/worker
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --yes wrangler@4.171.1 deploy dist/index.js --no-bundle

@@ -19,7 +19,9 @@ A tenant rights portal for San Francisco. It turns local and California tenant l
 3. **Build your case.** For guided issues (unreturned deposit, unpaid deposit interest, lost housing services), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
-It's a fully static site with no backend, accounts or analytics. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site.
+It's a static site with no accounts or analytics, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with one exception: the feedback form (below).
+
+The **feedback button** in the corner is the one thing that can send anything, and only when someone fills it in and presses Send. It posts the message, and page info if they leave that box ticked (the page address without the `#` part, language, browser, screen size, the build and the last error), to `/api/feedback` on this site, which files it as a public GitHub issue, so no GitHub account is needed. It never sends answers, complaint text or anything saved on the device, and nothing keeps a log of messages or addresses. Opening the form loads Cloudflare's Turnstile spam check. Builds without Turnstile set up link to a prefilled GitHub issue instead. See [`apps/worker`](apps/worker/README.md).
 
 Under the hood, legal knowledge is **data, not code**:
 
@@ -94,6 +96,8 @@ apps/web/                      Vite + React app (@tenantrage/web)
   src/prerender.tsx            The build-time pages and sitemap
   src/styles/                  Design tokens and global styles
 
+apps/worker/                   Cloudflare Worker: serves the site, files feedback as issues
+
 packages/shared/               Shared TypeScript (@tenantrage/shared), no build step
   src/types.ts                 The contract: issues, questions, rules, plans
   src/validate.ts              validateIssues(): catches broken catalog references
@@ -101,6 +105,7 @@ packages/shared/               Shared TypeScript (@tenantrage/shared), no build 
   src/catalog/                 The legal catalog
   src/catalog/translations/    Catalog translations, one file per area
   src/engine/                  generateActionPlan(), timeline and renderTemplate()
+  src/feedback.ts              How a feedback report becomes an issue (site and worker)
 
 scripts/                       Source checker, bundle check, translation snapshot
 docs/methodology.md            How guides are researched, checked and kept current
@@ -118,7 +123,7 @@ docs/translation-glossary.md   Key terms in all five languages
 - **Prettier** with single quotes
 - **Tesseract** and **libheif** (WebAssembly, bundled) for reading photos on the device
 - **Playwright** and **PDF.js** for the weekly source checks (development only)
-- **GitHub Pages**, deployed by GitHub Actions
+- **Cloudflare Workers** (static assets plus one API route), deployed by GitHub Actions
 
 ## Adding or changing a guide
 
@@ -143,18 +148,24 @@ The independent [source-check workflow](.github/workflows/check-sources.yml) run
 
 ## Deployment
 
-Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, check formatting, build, then publish `apps/web/dist` to GitHub Pages. Pull requests and other branches run the same checks in [`ci.yml`](.github/workflows/ci.yml) without deploying. The site is served at the root of its custom domain, `tenantrage.org`, so Vite uses `base: '/'`. The domain is set in the repository's Pages settings, not with a `CNAME` file, which Actions-based deploys ignore.
+Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, check formatting, build, bundle the Worker, then a separate job that runs no repository code deploys both to Cloudflare. Pull requests and other branches run the same checks in [`ci.yml`](.github/workflows/ci.yml) without deploying. The site is served at the root of its custom domain, `tenantrage.org`, so Vite uses `base: '/'`.
+
+The Worker ([`apps/worker`](apps/worker/README.md), which also has the setup steps) serves `apps/web/dist` as static assets: pages never run code and cost nothing. Only `/api/*` runs the Worker. HTTP headers (such as `frame-ancestors` and long caching for `/assets/`) are in [`public/_headers`](apps/web/public/_headers).
 
 The build writes a real HTML file for each public page, so they load directly and work without JavaScript:
 
-| Address                                   | Page                                                 |
-| ----------------------------------------- | ---------------------------------------------------- |
-| `/`                                       | Home                                                 |
-| `/issues/<id>/`                           | One guide, with its own title, description and text  |
-| `/case/#/issues/<case>/intake` or `/plan` | A tenant's questions and action plan                 |
-| anything else                             | `404.html`, served by GitHub Pages with a 404 status |
+| Address                                   | Page                                                |
+| ----------------------------------------- | --------------------------------------------------- |
+| `/`                                       | Home                                                |
+| `/issues/<id>/`                           | One guide, with its own title, description and text |
+| `/case/#/issues/<case>/intake` or `/plan` | A tenant's questions and action plan                |
+| anything else                             | `404.html`, served with a 404 status                |
 
-Case pages share one empty file. Which guide and which case stay after the `#`, so they never reach the server, GitHub's logs or a referrer. Answers are never in any address. GitHub Pages does see which guide pages are opened, like any web host.
+Case pages share one empty file. Which guide and which case stay after the `#`, so they never reach the server, Cloudflare's logs or a referrer. Answers are never in any address. Cloudflare does see which guide pages are opened, like any web host.
+
+### Feedback form
+
+The form sends reports to `/api/feedback` on the site's Worker. The build turns it on when the repository has the Actions **variable** `TURNSTILE_SITE_KEY` (Settings → Secrets and variables → Actions → Variables), the Turnstile widget's public key, and then also adds Turnstile to the page's Content Security Policy. Without it, the form links to a prefilled GitHub issue instead.
 
 ### Search and link previews
 

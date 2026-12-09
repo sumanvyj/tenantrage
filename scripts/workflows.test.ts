@@ -37,6 +37,7 @@ const checks = [
   'pnpm test',
   'pnpm exec prettier --check .',
   'pnpm build',
+  'pnpm --filter @tenantrage/worker run bundle',
 ];
 
 test('deploy runs every root check, and CI runs the same ones', () => {
@@ -57,18 +58,25 @@ test('CI checks pull requests read-only and cancels superseded runs', () => {
   assert.doesNotMatch(ci, /pages|id-token|deploy-pages/);
 });
 
-test('only the deploy job can write Pages or mint an OIDC token', () => {
+test('only the deploy job sees the Cloudflare token, and it runs no repository code', () => {
   const deploy = read('deploy.yml');
   assert.deepEqual(block(deploy, 'permissions:'), ['contents: read']);
+  assert.doesNotMatch(deploy, /: write/);
+  const build = block(deploy, '  build:');
   assert.equal(
-    block(read('deploy.yml'), '  build:').some((l) =>
-      /pages: write|id-token/.test(l),
-    ),
+    build.some((l) => /\$\{\{ secrets\./.test(l)),
     false,
   );
   const job = block(deploy, '  deploy:');
-  assert.ok(job.includes('pages: write'));
-  assert.ok(job.includes('id-token: write'));
-  assert.equal(deploy.match(/pages: write/g)?.length, 1);
-  assert.equal(deploy.match(/id-token: write/g)?.length, 1);
+  assert.ok(job.some((l) => l.includes('secrets.CLOUDFLARE_API_TOKEN')));
+  assert.equal(deploy.match(/\$\{\{ secrets\./g)?.length, 2);
+  // Only the built files from the build job: no checkout, install or scripts.
+  assert.equal(
+    job.some((l) => /checkout|pnpm/.test(l)),
+    false,
+  );
+  const commands = job.filter((l) => l.startsWith('run: '));
+  assert.deepEqual(commands, [
+    'run: npx --yes wrangler@4.171.1 deploy dist/index.js --no-bundle',
+  ]);
 });

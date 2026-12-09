@@ -234,4 +234,30 @@ export const fil: Messages = {
     text: 'Huminto sa paggana ang page na ito. Hindi kailanman lumabas sa device na ito ang inyong mga sagot. Bumalik sa home page para magpatuloy.',
     link: 'Pumunta sa home page',
   },
+  feedback: {
+    button: 'Magbigay ng feedback',
+    title: 'Magbigay ng feedback',
+    label: 'Ano ang naging problema, o ano ang puwedeng pagandahin?',
+    placeholder: 'Isang mali, isang nakakalito, isang page na sira…',
+    privacyGitHub:
+      'Magbubukas ito ng pampublikong issue sa GitHub na mababasa ng kahit sino, at kailangan ninyo ng libreng GitHub account. Huwag isama ang inyong pangalan, address, o mga detalye ng inyong kaso.',
+    includeInfo:
+      'Isama ang impormasyon ng page (address, wika, browser) para matulungan kaming ayusin ang mga problema',
+    showInfo: 'Tingnan kung ano ang kasama',
+    submit: 'Magpatuloy sa GitHub',
+    privacy:
+      'Ipo-post namin ito nang pampubliko sa GitHub, kung saan mababasa ito ng kahit sino. Hindi ninyo kailangan ng account. Huwag isama ang inyong pangalan, address, o mga detalye ng inyong kaso.',
+    send: 'Ipadala',
+    sending: 'Ipinapadala…',
+    checking: 'Sinusuri…',
+    thanks: 'Salamat! Natanggap namin ang inyong feedback.',
+    seeIssue: 'Tingnan ito sa GitHub',
+    failed:
+      'Hindi namin ito naipadala. Subukang muli pagkalipas ng isang minuto.',
+    tooMany:
+      'Masyadong maraming mensahe nang sabay-sabay. Maghintay ng isang minuto at subukang muli.',
+    useGitHub:
+      'O kayo mismo ang mag-post nito sa GitHub (kailangan ng GitHub account)',
+    close: 'Isara',
+  },
 };

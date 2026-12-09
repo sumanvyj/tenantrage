@@ -33,6 +33,8 @@
   z-index: 1;
   margin: var(--space-4) calc(-1 * var(--space-3)) 0;
   padding: var(--space-3);
+  /* Room for the feedback button in the corner. */
+  padding-right: calc(var(--space-3) + 52px);
   border-top: var(--border);
   background: var(--color-highlight);
 }

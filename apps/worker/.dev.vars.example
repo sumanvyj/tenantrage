@@ -1,0 +1,5 @@
+# Copy to .dev.vars for `pnpm start`. These are Cloudflare's Turnstile test
+# keys, which always pass. Use a throwaway repo, not the real one.
+GITHUB_REPO="your-name/feedback-test"
+GITHUB_TOKEN="github_pat_..."
+TURNSTILE_SECRET="1x0000000000000000000000000000000AA"
