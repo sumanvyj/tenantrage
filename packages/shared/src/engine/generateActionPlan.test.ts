@@ -171,6 +171,7 @@ describe('generateActionPlan', () => {
         {
           inSanFrancisco: true,
           heldOneYear: true,
+          depositDate: '2023-03-01',
           subsidized: false,
           interestReceived: 'every-year',
         },
