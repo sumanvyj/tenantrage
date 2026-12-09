@@ -1,4 +1,4 @@
-import { tenantIssues } from '@ratl/shared';
+import { tenantIssues } from '@tenantrage/shared';
 import { afterEach, describe, expect, it } from 'vitest';
 import { en } from '../i18n/messages/en.ts';
 import { applyHead, headFor, headHtml } from './head.ts';
@@ -14,13 +14,11 @@ describe('headFor', () => {
   it('indexes home and guides with their own canonical URL', () => {
     const home = headFor(en, { name: 'home' }, undefined);
     expect(home.noindex).toBe(false);
-    expect(home.url).toBe(`https://sumanvyj.github.io${BASE}`);
+    expect(home.url).toBe(`https://tenantrage.org${BASE}`);
 
     const guide = headFor(en, { name: 'issue', id: issue.id }, issue);
     expect(guide.noindex).toBe(false);
-    expect(guide.url).toBe(
-      `https://sumanvyj.github.io${BASE}issues/${issue.id}/`,
-    );
+    expect(guide.url).toBe(`https://tenantrage.org${BASE}issues/${issue.id}/`);
     expect(guide.description).toBe(issue.shortDescription);
   });
 

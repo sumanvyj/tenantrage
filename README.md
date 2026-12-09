@@ -1,16 +1,16 @@
-# Rage Against the Landlord
+# Tenant Rage
 
 **Your landlord has lawyers. You have us.**
 
 A tenant rights portal for San Francisco. It turns local and California tenant law into guided workflows: find the problem you're having, see what the law says and when it applies, answer a few questions, and get a personalized action plan with a letter to your landlord.
 
-**Live site:** https://sumanvyj.github.io/rage-against-the-landlord/
+**Live site:** https://tenantrage.org/
 
 > [!IMPORTANT]
 > The legal guides are researched and checked by AI, not reviewed by a lawyer or any other person. Every quote is matched against the official page, re-checked weekly, and each guide shows when its sources were last checked (with a warning after 90 days). See [docs/methodology.md](docs/methodology.md).
 
 > [!NOTE]
-> Rage Against the Landlord provides AI-assisted legal information, not legal advice or representation. Laws change; verify with the linked sources or a tenant counselor.
+> Tenant Rage provides AI-assisted legal information, not legal advice or representation. Laws change; verify with the linked sources or a tenant counselor.
 
 ## How it works
 
@@ -53,7 +53,7 @@ pnpm install
 pnpm dev
 ```
 
-The dev server runs on `$SESH_SESSION_PORT` when set (see [Sesh](#working-with-sesh)), otherwise on port 5173. The app lives under the same subfolder as on GitHub Pages: http://localhost:5173/rage-against-the-landlord/.
+The dev server runs on `$SESH_SESSION_PORT` when set (see [Sesh](#working-with-sesh)), otherwise on port 5173. Open http://localhost:5173/.
 
 ### Commands
 
@@ -80,7 +80,7 @@ Two more, for the legal catalog:
 ## Project layout
 
 ```
-apps/web/                      Vite + React app (@ratl/web)
+apps/web/                      Vite + React app (@tenantrage/web)
   index.html                   Meta tags, icons, Content Security Policy
   public/                      Favicon, share image, manifest
   scripts/prerender.ts         Writes each page's HTML at build time
@@ -94,7 +94,7 @@ apps/web/                      Vite + React app (@ratl/web)
   src/prerender.tsx            The build-time pages and sitemap
   src/styles/                  Design tokens and global styles
 
-packages/shared/               Shared TypeScript (@ratl/shared), no build step
+packages/shared/               Shared TypeScript (@tenantrage/shared), no build step
   src/types.ts                 The contract: issues, questions, rules, plans
   src/validate.ts              validateIssues(): catches broken catalog references
   src/fixtures.ts              Fake data for tests
@@ -144,16 +144,16 @@ The independent [source-check workflow](.github/workflows/check-sources.yml) run
 
 ## Deployment
 
-Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, check formatting, build, then publish `apps/web/dist` to GitHub Pages. Pull requests and other branches run the same checks in [`ci.yml`](.github/workflows/ci.yml) without deploying. Vite uses `base: '/rage-against-the-landlord/'`.
+Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, check formatting, build, then publish `apps/web/dist` to GitHub Pages. Pull requests and other branches run the same checks in [`ci.yml`](.github/workflows/ci.yml) without deploying. The site is served at the root of its custom domain, `tenantrage.org`, so Vite uses `base: '/'`. The domain is set in the repository's Pages settings, not with a `CNAME` file, which Actions-based deploys ignore.
 
 The build writes a real HTML file for each public page, so they load directly and work without JavaScript:
 
-| Address                                                             | Page                                                 |
-| ------------------------------------------------------------------- | ---------------------------------------------------- |
-| `/rage-against-the-landlord/`                                       | Home                                                 |
-| `/rage-against-the-landlord/issues/<id>/`                           | One guide, with its own title, description and text  |
-| `/rage-against-the-landlord/case/#/issues/<case>/intake` or `/plan` | A tenant's questions and action plan                 |
-| anything else                                                       | `404.html`, served by GitHub Pages with a 404 status |
+| Address                                   | Page                                                 |
+| ----------------------------------------- | ---------------------------------------------------- |
+| `/`                                       | Home                                                 |
+| `/issues/<id>/`                           | One guide, with its own title, description and text  |
+| `/case/#/issues/<case>/intake` or `/plan` | A tenant's questions and action plan                 |
+| anything else                             | `404.html`, served by GitHub Pages with a 404 status |
 
 Case pages share one empty file. Which guide and which case stay after the `#`, so they never reach the server, GitHub's logs or a referrer. Answers are never in any address. GitHub Pages does see which guide pages are opened, like any web host.
 
@@ -163,7 +163,7 @@ Case pages share one empty file. Which guide and which case stay after the `#`, 
 
 The pages carry schema.org data: the home page describes the app and lists the "Rights you might not know you have" guides as an `ItemList`, and each guide page is a `WebPage`. Case pages and the 404 page are marked `noindex`. The build also writes `sitemap.xml` with the home page and every guide, without `lastmod`, because the site doesn't track when each guide's content changed.
 
-There's no `robots.txt`, because crawlers only read one at the domain root (`sumanvyj.github.io`), not under a project site. The site's address is in `vite.config.ts` (`base`), `src/lib/head.ts` (`SITE_ORIGIN`) and `index.html`; change all three if the site moves.
+[`robots.txt`](apps/web/public/robots.txt) allows everything and points crawlers to the sitemap. The site's address is in `vite.config.ts` (`base`), `src/lib/head.ts` (`SITE_ORIGIN`), `index.html` and `public/robots.txt`; change all of them if the site moves.
 
 ## Working with Sesh
 

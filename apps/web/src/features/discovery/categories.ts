@@ -1,4 +1,4 @@
-import type { Category, TenantIssue } from '@ratl/shared';
+import type { Category, TenantIssue } from '@tenantrage/shared';
 
 // Labels come from the UI dictionary (t.categories).
 export const CATEGORY_ICONS: Record<Category, string> = {

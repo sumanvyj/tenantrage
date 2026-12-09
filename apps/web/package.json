@@ -1,5 +1,5 @@
 {
-  "name": "@ratl/web",
+  "name": "@tenantrage/web",
   "private": true,
   "type": "module",
   "scripts": {
@@ -10,7 +10,7 @@
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {
-    "@ratl/shared": "workspace:*",
+    "@tenantrage/shared": "workspace:*",
     "react": "^19.3.1",
     "react-dom": "^19.3.1"
   },

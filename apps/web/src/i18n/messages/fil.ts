@@ -3,11 +3,10 @@ import type { Messages } from './en.ts';
 // AI translation (Filipino), pending review by a native speaker.
 export const fil: Messages = {
   meta: {
-    documentTitle:
-      'Rage Against the Landlord: mga karapatan ng tenant sa San Francisco',
+    documentTitle: 'Tenant Rage: mga karapatan ng tenant sa San Francisco',
     description:
       'Libreng gabay sa mga karapatan ng tenant sa San Francisco, sa limang wika. Sagutin ang ilang tanong para makakuha ng plano ng aksyon at sulat para sa inyong landlord.',
-    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    pageTitle: (page: string) => `${page} – Tenant Rage`,
     intakeTitle: (issue: string) => `Buuin ang inyong kaso: ${issue}`,
     planTitle: (issue: string) => `Ang inyong plano ng aksyon: ${issue}`,
   },
@@ -19,7 +18,7 @@ export const fil: Messages = {
     brandTag: 'San Francisco',
     methodologyLink: 'Paano namin sinasaliksik ang batas',
     disclaimer:
-      'Nagbibigay ang Rage Against the Landlord ng legal na impormasyong sinuri ng AI, hindi legal na payo. Hindi kami ang inyong abogado. Nagbabago ang mga batas, kaya tingnan ang mga opisyal na sanggunian o makipag-usap sa isang tenant counselor.',
+      'Nagbibigay ang Tenant Rage ng legal na impormasyong sinuri ng AI, hindi legal na payo. Hindi kami ang inyong abogado. Nagbabago ang mga batas, kaya tingnan ang mga opisyal na sanggunian o makipag-usap sa isang tenant counselor.',
     disclaimerChecked: (date: string) =>
       `Sinuri ang mga sanggunian noong ${date}.`,
   },

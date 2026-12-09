@@ -1,5 +1,5 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import type { Category, TenantIssue } from '@ratl/shared';
+import type { Category, TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { hrefFor } from '../../lib/routing.ts';
 import { CATEGORIES, CATEGORY_ICONS, searchIssues } from './categories.ts';

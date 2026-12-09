@@ -1,4 +1,4 @@
-import type { Timeline } from '@ratl/shared';
+import type { Timeline } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { Messages } from '../../i18n/messages/en.ts';
 import { formatDate } from './format.ts';

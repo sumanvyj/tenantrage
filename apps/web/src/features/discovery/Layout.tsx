@@ -4,7 +4,7 @@ import {
   LOCALES,
   type Locale,
   type TenantIssue,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import { LOCALE_NAMES, useI18n } from '../../i18n/I18nProvider.tsx';
 import {
   disclaimerText,
@@ -40,7 +40,7 @@ export function Layout({ children }: LayoutProps) {
         <div className="site-header-inner">
           <a className="brand" href={hrefFor({ name: 'home' })}>
             <span className="brand-name" lang="en">
-              Rage Against the Landlord
+              Tenant Rage
             </span>
             <span className="brand-tag">{t.layout.brandTag}</span>
           </a>

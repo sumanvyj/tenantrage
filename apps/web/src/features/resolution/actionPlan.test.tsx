@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { generateActionPlan, tenantIssues } from '@ratl/shared';
+import { generateActionPlan, tenantIssues } from '@tenantrage/shared';
 import { en } from '../../i18n/messages/en.ts';
 import { ActionPlanPage, planAsText } from './ActionPlanPage.tsx';
 

@@ -4,7 +4,7 @@
 // renders the app fresh over this markup.
 
 import { renderToString } from 'react-dom/server';
-import { tenantIssues, type TenantIssue } from '@ratl/shared';
+import { tenantIssues, type TenantIssue } from '@tenantrage/shared';
 import { App } from './App.tsx';
 import { I18nProvider, MESSAGES } from './i18n/I18nProvider.tsx';
 import { absoluteUrl, headFor, headHtml } from './lib/head.ts';
@@ -39,7 +39,7 @@ function homeJsonLd() {
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
-      name: 'Rage Against the Landlord',
+      name: 'Tenant Rage',
       url: SITE,
       description: t.meta.description,
       applicationCategory: 'ReferenceApplication',
@@ -76,7 +76,7 @@ function guideJsonLd(issue: TenantIssue) {
       inLanguage: 'en',
       isPartOf: {
         '@type': 'WebSite',
-        name: 'Rage Against the Landlord',
+        name: 'Tenant Rage',
         url: SITE,
       },
     },

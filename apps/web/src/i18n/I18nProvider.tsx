@@ -7,7 +7,7 @@ import {
   useState,
   type ReactNode,
 } from 'react';
-import { LOCALES, type Locale } from '@ratl/shared';
+import { LOCALES, type Locale } from '@tenantrage/shared';
 import { en, type Messages } from './messages/en.ts';
 import { es } from './messages/es.ts';
 import { fil } from './messages/fil.ts';
@@ -32,7 +32,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
 };
 
 // The language choice. Tenant answers are kept separately: see useSaved.
-const STORAGE_KEY = 'ratl.locale';
+const STORAGE_KEY = 'tenantrage.locale';
 
 const isLocale = (value: unknown): value is Locale =>
   typeof value === 'string' && (LOCALES as readonly string[]).includes(value);

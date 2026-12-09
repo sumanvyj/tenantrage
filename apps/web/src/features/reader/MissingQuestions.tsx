@@ -1,4 +1,9 @@
-import { UNSURE, type Answer, type Answers, type Question } from '@ratl/shared';
+import {
+  UNSURE,
+  type Answer,
+  type Answers,
+  type Question,
+} from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import './reader.css';
 

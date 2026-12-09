@@ -1,4 +1,4 @@
-import type { Category, TenantIssue } from '@ratl/shared';
+import type { Category, TenantIssue } from '@tenantrage/shared';
 
 export interface Sorted {
   category: Category;

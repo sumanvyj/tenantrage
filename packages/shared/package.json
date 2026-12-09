@@ -1,5 +1,5 @@
 {
-  "name": "@ratl/shared",
+  "name": "@tenantrage/shared",
   "private": true,
   "type": "module",
   "sideEffects": false,

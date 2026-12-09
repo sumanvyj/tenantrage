@@ -3,10 +3,10 @@
 
 export const en = {
   meta: {
-    documentTitle: 'Rage Against the Landlord: San Francisco tenant rights',
+    documentTitle: 'Tenant Rage: San Francisco tenant rights',
     description:
       'Free San Francisco tenant rights guides in five languages. Answer a few questions to get an action plan and a letter to your landlord.',
-    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    pageTitle: (page: string) => `${page} – Tenant Rage`,
     intakeTitle: (issue: string) => `Build your case: ${issue}`,
     planTitle: (issue: string) => `Your action plan: ${issue}`,
   },
@@ -18,7 +18,7 @@ export const en = {
     brandTag: 'San Francisco',
     methodologyLink: 'How we research the law',
     disclaimer:
-      'Rage Against the Landlord gives AI-checked legal information, not legal advice. We are not your lawyer. Laws change, so check official sources or talk to a tenant counselor.',
+      'Tenant Rage gives AI-checked legal information, not legal advice. We are not your lawyer. Laws change, so check official sources or talk to a tenant counselor.',
     disclaimerChecked: (date: string) => `Sources checked on ${date}.`,
   },
   content: {

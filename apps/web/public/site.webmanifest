@@ -1,6 +1,6 @@
 {
-  "name": "Rage Against the Landlord",
-  "short_name": "RATL",
+  "name": "Tenant Rage",
+  "short_name": "Tenant Rage",
   "description": "Free San Francisco tenant rights guides in five languages.",
   "start_url": "./",
   "scope": "./",

@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { fixtureGuidedIssue, fixturePlans, LOCALES } from '@ratl/shared';
+import { fixtureGuidedIssue, fixturePlans, LOCALES } from '@tenantrage/shared';
 import { I18nProvider, MESSAGES } from '../../i18n/I18nProvider.tsx';
 import { ActionPlanPage } from './ActionPlanPage.tsx';
 

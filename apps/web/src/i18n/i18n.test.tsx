@@ -7,7 +7,7 @@ import {
   fixtureIssues,
   tenantIssues,
   type TenantIssue,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import { App } from '../App.tsx';
 import { normalize, searchIssues } from '../features/discovery/categories.ts';
 import { detectLocale, I18nProvider, MESSAGES } from './I18nProvider.tsx';
@@ -131,7 +131,7 @@ describe('App in Spanish', () => {
       target: { value: 'vi' },
     });
     expect(document.documentElement.lang).toBe('vi');
-    expect(window.localStorage.getItem('ratl.locale')).toBe('vi');
+    expect(window.localStorage.getItem('tenantrage.locale')).toBe('vi');
   });
 
   it('keeps the letter in English and shows a translated copy', async () => {

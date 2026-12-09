@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { Answers, TenantIssue } from '@ratl/shared';
+import type { Answers, TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { findAnswers } from './findAnswers.ts';
 import { PhotoButton } from './PhotoReader.tsx';

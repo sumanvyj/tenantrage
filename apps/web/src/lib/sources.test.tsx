@@ -1,6 +1,6 @@
 import { render, screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { tenantIssues, type LegalSource } from '@ratl/shared';
+import { tenantIssues, type LegalSource } from '@tenantrage/shared';
 import { SourceList } from '../features/discovery/IssueDetailPage.tsx';
 import { groupSources } from './sources.ts';
 

@@ -4,9 +4,9 @@ export function calendarLink(date: string, label: string): string {
   const lines = [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
-    'PRODID:-//Rage Against the Landlord//EN',
+    'PRODID:-//Tenant Rage//EN',
     'BEGIN:VEVENT',
-    `UID:${day}-deadline@rage-against-the-landlord`,
+    `UID:${day}-deadline@tenantrage.org`,
     `DTSTAMP:${day}T000000Z`,
     `DTSTART;VALUE=DATE:${day}`,
     `SUMMARY:${label.replace(/[\\,;]/g, '\\$&')}`,

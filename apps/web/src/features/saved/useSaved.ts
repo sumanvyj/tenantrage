@@ -1,8 +1,8 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Answers } from '@ratl/shared';
+import type { Answers } from '@tenantrage/shared';
 import { navigate } from '../../lib/routing.ts';
 
-export const KEY = 'ratl-case';
+export const KEY = 'tenantrage-case';
 
 export interface Saved {
   complaint: string;

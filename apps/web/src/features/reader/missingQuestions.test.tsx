@@ -1,4 +1,4 @@
-import { tenantIssues } from '@ratl/shared';
+import { tenantIssues } from '@tenantrage/shared';
 import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';

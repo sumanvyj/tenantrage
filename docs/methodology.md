@@ -1,6 +1,6 @@
 # Methodology: from law to workflow
 
-Rage Against the Landlord turns San Francisco and California tenant law into structured, interactive workflows. AI does the reading, drafting and checking at development time, and the app itself runs a small, deterministic rules engine in the browser. No AI runs when you use the site, and nothing you type leaves your device.
+Tenant Rage turns San Francisco and California tenant law into structured, interactive workflows. AI does the reading, drafting and checking at development time, and the app itself runs a small, deterministic rules engine in the browser. No AI runs when you use the site, and nothing you type leaves your device.
 
 This page explains how a catalog entry is made, how it is checked, and what its limits are.
 

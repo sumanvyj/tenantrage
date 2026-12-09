@@ -1,6 +1,10 @@
 import { act, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { fixtureIssues, tenantIssues, type TenantIssue } from '@ratl/shared';
+import {
+  fixtureIssues,
+  tenantIssues,
+  type TenantIssue,
+} from '@tenantrage/shared';
 import { App } from './App.tsx';
 import { CheckedNotice } from './features/discovery/Layout.tsx';
 import { freshAsOf } from './lib/disclaimer.ts';

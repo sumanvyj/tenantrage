@@ -3,11 +3,11 @@
 // at build time (each guide's own HTML file) and in the browser as the
 // tenant moves between pages.
 
-import type { TenantIssue } from '@ratl/shared';
+import type { TenantIssue } from '@tenantrage/shared';
 import type { Messages } from '../i18n/messages/en.ts';
 import { BASE, hrefFor, type Route } from './routing.ts';
 
-export const SITE_ORIGIN = 'https://sumanvyj.github.io';
+export const SITE_ORIGIN = 'https://tenantrage.org';
 
 /** The full public URL of a path on this site. */
 export const absoluteUrl = (href: string) => `${SITE_ORIGIN}${href}`;

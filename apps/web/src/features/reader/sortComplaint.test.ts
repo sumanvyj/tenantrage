@@ -1,5 +1,5 @@
 import { describe, expect, it, test } from 'vitest';
-import { tenantIssues } from '@ratl/shared';
+import { tenantIssues } from '@tenantrage/shared';
 import { sortComplaint } from './sortComplaint.ts';
 
 const guides = (text: string) =>

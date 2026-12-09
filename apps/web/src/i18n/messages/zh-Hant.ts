@@ -3,10 +3,10 @@ import type { Messages } from './en.ts';
 // AI translation (Traditional Chinese), pending review by a native speaker.
 export const zhHant: Messages = {
   meta: {
-    documentTitle: 'Rage Against the Landlord：三藩市租客權益',
+    documentTitle: 'Tenant Rage：三藩市租客權益',
     description:
       '免費的三藩市租客權益指南，提供五種語言。回答幾個問題，就可以取得行動計劃和寫給房東的信。',
-    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    pageTitle: (page: string) => `${page} – Tenant Rage`,
     intakeTitle: (issue: string) => `建立您的個案：${issue}`,
     planTitle: (issue: string) => `您的行動計劃：${issue}`,
   },
@@ -18,7 +18,7 @@ export const zhHant: Messages = {
     brandTag: '三藩市',
     methodologyLink: '我們如何研究法律',
     disclaimer:
-      'Rage Against the Landlord 提供經 AI 核對的法律資訊，並非法律意見。我們不是您的律師。法律會改變，請查閱官方資料來源或向租客輔導員查詢。',
+      'Tenant Rage 提供經 AI 核對的法律資訊，並非法律意見。我們不是您的律師。法律會改變，請查閱官方資料來源或向租客輔導員查詢。',
     disclaimerChecked: (date: string) => `資料來源已於 ${date} 核對。`,
   },
   content: {

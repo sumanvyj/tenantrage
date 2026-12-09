@@ -5,7 +5,7 @@ import {
   tenantIssues,
   type Answers,
   type TenantIssue,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { DiscoveryPage } from './features/discovery/DiscoveryPage.tsx';
 import { IssueDetailPage } from './features/discovery/IssueDetailPage.tsx';

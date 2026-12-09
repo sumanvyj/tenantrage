@@ -206,7 +206,7 @@ importers:
 
   apps/web:
     dependencies:
-      '@ratl/shared':
+      '@tenantrage/shared':
         specifier: workspace:*
         version: link:../../packages/shared
       react:

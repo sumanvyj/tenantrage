@@ -5,7 +5,7 @@ import {
   fixtureInfoIssue,
   fixtureIssues,
   fixturePlans,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import { App } from './App.tsx';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { BASE, hrefFor, parseLocation } from './lib/routing.ts';

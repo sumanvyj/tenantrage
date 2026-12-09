@@ -1,4 +1,4 @@
-import type { LegalSource } from '@ratl/shared';
+import type { LegalSource } from '@tenantrage/shared';
 
 /** One official page, with every quote a guide takes from it. */
 export interface SourcePage {

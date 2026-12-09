@@ -3,11 +3,10 @@ import type { Messages } from './en.ts';
 // AI translation (Vietnamese), pending review by a native speaker.
 export const vi: Messages = {
   meta: {
-    documentTitle:
-      'Rage Against the Landlord: quyền của người thuê nhà tại San Francisco',
+    documentTitle: 'Tenant Rage: quyền của người thuê nhà tại San Francisco',
     description:
       'Hướng dẫn miễn phí về quyền của người thuê nhà tại San Francisco, bằng năm ngôn ngữ. Trả lời vài câu hỏi để nhận kế hoạch hành động và thư gửi chủ nhà.',
-    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    pageTitle: (page: string) => `${page} – Tenant Rage`,
     intakeTitle: (issue: string) => `Xây dựng hồ sơ của quý vị: ${issue}`,
     planTitle: (issue: string) => `Kế hoạch hành động của quý vị: ${issue}`,
   },
@@ -19,7 +18,7 @@ export const vi: Messages = {
     brandTag: 'San Francisco',
     methodologyLink: 'Cách chúng tôi nghiên cứu luật',
     disclaimer:
-      'Rage Against the Landlord cung cấp thông tin pháp lý được AI kiểm tra, không phải tư vấn pháp lý. Chúng tôi không phải luật sư của quý vị. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn chính thức hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
+      'Tenant Rage cung cấp thông tin pháp lý được AI kiểm tra, không phải tư vấn pháp lý. Chúng tôi không phải luật sư của quý vị. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn chính thức hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
     disclaimerChecked: (date: string) =>
       `Các nguồn được kiểm tra vào ngày ${date}.`,
   },

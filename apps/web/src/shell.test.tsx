@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
-import { tenantIssues, type TenantIssue } from '@ratl/shared';
+import { tenantIssues, type TenantIssue } from '@tenantrage/shared';
 import { App } from './App.tsx';
 import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { I18nProvider } from './i18n/I18nProvider.tsx';
@@ -61,9 +61,7 @@ describe('error boundary', () => {
     expect(
       screen.getByRole('link', { name: 'Go to the home page' }),
     ).toHaveAttribute('href', hrefFor({ name: 'home' }));
-    expect(document.title).toBe(
-      'Something went wrong – Rage Against the Landlord',
-    );
+    expect(document.title).toBe('Something went wrong – Tenant Rage');
   });
 
   it('recovers on the next navigation', async () => {
@@ -134,17 +132,15 @@ describe('page changes', () => {
 
   it('set a title for each page', async () => {
     render(<App />);
-    expect(document.title).toBe(
-      'Rage Against the Landlord: San Francisco tenant rights',
-    );
+    expect(document.title).toBe('Tenant Rage: San Francisco tenant rights');
     await go(`#/issues/${DEPOSIT.id}`);
-    expect(document.title).toBe(`${DEPOSIT.title} – Rage Against the Landlord`);
+    expect(document.title).toBe(`${DEPOSIT.title} – Tenant Rage`);
     await go(`#/issues/${DEPOSIT.id}/intake`);
     expect(document.title).toBe(
-      `Build your case: ${DEPOSIT.title} – Rage Against the Landlord`,
+      `Build your case: ${DEPOSIT.title} – Tenant Rage`,
     );
     await go('#/issues/nope');
-    expect(document.title).toBe('Page not found – Rage Against the Landlord');
+    expect(document.title).toBe('Page not found – Tenant Rage');
   });
 
   it('keep a translated page title when the language changes', async () => {
@@ -157,9 +153,7 @@ describe('page changes', () => {
     fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), {
       target: { value: 'es' },
     });
-    expect(document.title).toMatch(
-      /^Arme su caso: .+ – Rage Against the Landlord$/,
-    );
+    expect(document.title).toMatch(/^Arme su caso: .+ – Tenant Rage$/);
   });
 });
 

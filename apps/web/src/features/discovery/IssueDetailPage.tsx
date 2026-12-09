@@ -1,4 +1,4 @@
-import type { LegalSource, Resource, TenantIssue } from '@ratl/shared';
+import type { LegalSource, Resource, TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import { hrefFor } from '../../lib/routing.ts';

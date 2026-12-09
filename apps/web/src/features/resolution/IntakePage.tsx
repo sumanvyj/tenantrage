@@ -6,7 +6,7 @@ import {
   type Answers,
   type Question,
   type TenantIssue,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import { findAnswers } from '../reader/findAnswers.ts';
 import { formatAnswer } from '../reader/format.ts';
 import { PhotoReader } from '../reader/PhotoReader.tsx';

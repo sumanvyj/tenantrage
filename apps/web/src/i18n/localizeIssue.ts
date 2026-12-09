@@ -7,7 +7,7 @@ import {
   type IssueTranslation,
   type Locale,
   type TenantIssue,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import type { Messages } from './messages/en.ts';
 
 /**

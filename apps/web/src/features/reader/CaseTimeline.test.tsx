@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
-import { LOCALES, type Timeline } from '@ratl/shared';
+import { LOCALES, type Timeline } from '@tenantrage/shared';
 import { I18nProvider, MESSAGES } from '../../i18n/I18nProvider.tsx';
 import { CaseTimeline } from './CaseTimeline.tsx';
 

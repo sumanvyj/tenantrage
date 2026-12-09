@@ -1,9 +1,9 @@
-import type { LegalSource } from '@ratl/shared';
+import type { LegalSource } from '@tenantrage/shared';
 import type { Messages } from '../i18n/messages/en.ts';
 import status from './source-check-status.json' with { type: 'json' };
 
 export const METHODOLOGY_URL =
-  'https://github.com/sumanvyj/rage-against-the-landlord/blob/main/docs/methodology.md';
+  'https://github.com/sumanvyj/tenantrage/blob/main/docs/methodology.md';
 
 /** Sources older than this many days get an "may be out of date" warning. */
 export const STALE_AFTER_DAYS = 90;

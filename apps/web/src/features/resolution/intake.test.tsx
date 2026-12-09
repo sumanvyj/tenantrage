@@ -5,7 +5,7 @@ import {
   tenantIssues,
   UNSURE,
   type Answers,
-} from '@ratl/shared';
+} from '@tenantrage/shared';
 import { I18nProvider } from '../../i18n/I18nProvider.tsx';
 import { en } from '../../i18n/messages/en.ts';
 import { es } from '../../i18n/messages/es.ts';

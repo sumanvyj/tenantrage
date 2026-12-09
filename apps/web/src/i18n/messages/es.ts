@@ -3,11 +3,10 @@ import type { Messages } from './en.ts';
 // AI translation (Spanish), pending review by a native speaker.
 export const es: Messages = {
   meta: {
-    documentTitle:
-      'Rage Against the Landlord: derechos de inquilinos en San Francisco',
+    documentTitle: 'Tenant Rage: derechos de inquilinos en San Francisco',
     description:
       'Guías gratuitas sobre los derechos de los inquilinos en San Francisco, en cinco idiomas. Responda unas preguntas para obtener un plan de acción y una carta para su propietario.',
-    pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
+    pageTitle: (page: string) => `${page} – Tenant Rage`,
     intakeTitle: (issue: string) => `Arme su caso: ${issue}`,
     planTitle: (issue: string) => `Su plan de acción: ${issue}`,
   },
@@ -19,7 +18,7 @@ export const es: Messages = {
     brandTag: 'San Francisco',
     methodologyLink: 'Cómo investigamos la ley',
     disclaimer:
-      'Rage Against the Landlord ofrece información legal revisada con IA, no asesoría legal. No somos su abogado. Las leyes cambian, así que consulte las fuentes oficiales o hable con un consejero de inquilinos.',
+      'Tenant Rage ofrece información legal revisada con IA, no asesoría legal. No somos su abogado. Las leyes cambian, así que consulte las fuentes oficiales o hable con un consejero de inquilinos.',
     disclaimerChecked: (date: string) => `Fuentes revisadas el ${date}.`,
   },
   content: {

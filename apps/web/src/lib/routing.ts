@@ -7,7 +7,7 @@ export type Route =
   | { name: 'plan'; id: string }
   | { name: 'not-found' };
 
-/** Where the site lives, e.g. `/rage-against-the-landlord/`. Ends in `/`. */
+/** Where the site lives, e.g. `/`. Ends in `/`. */
 export const BASE = import.meta.env.BASE_URL;
 
 /**
@@ -70,7 +70,7 @@ export function hrefFor(route: Route): string {
 }
 
 // pushState and replaceState fire no event, so the router listens for this.
-const ROUTE_CHANGE = 'ratl:routechange';
+const ROUTE_CHANGE = 'tenantrage:routechange';
 
 /** Moves to a page without reloading, so answers in memory are kept. */
 export function navigate(route: Route, options: { replace?: boolean } = {}) {

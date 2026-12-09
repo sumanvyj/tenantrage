@@ -20,7 +20,7 @@ test('fixture markers are real strings from the shared fixtures', () => {
 });
 
 test('the bundle check flags fixture text in built assets only', () => {
-  const dir = mkdtempSync(join(tmpdir(), 'ratl-bundle-'));
+  const dir = mkdtempSync(join(tmpdir(), 'tenantrage-bundle-'));
   try {
     mkdirSync(join(dir, 'assets'));
     writeFileSync(join(dir, 'assets', 'clean.js'), 'console.log("ok")');

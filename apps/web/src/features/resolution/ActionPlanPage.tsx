@@ -1,5 +1,9 @@
 import { useRef, useState, type ReactNode } from 'react';
-import type { ActionPlan, Applicability, TenantIssue } from '@ratl/shared';
+import type {
+  ActionPlan,
+  Applicability,
+  TenantIssue,
+} from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import type { Messages } from '../../i18n/messages/en.ts';

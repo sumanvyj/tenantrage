@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { tenantIssues, type Question } from '@ratl/shared';
+import { tenantIssues, type Question } from '@tenantrage/shared';
 import { findAnswers } from './findAnswers.ts';
 
 const LETTER = `Bayview Example Properties

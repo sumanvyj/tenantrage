@@ -1,4 +1,4 @@
-import { buildTimeline, type TenantIssue } from '@ratl/shared';
+import { buildTimeline, type TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { hrefFor, navigate } from '../../lib/routing.ts';
 import { deadlineText } from '../reader/CaseTimeline.tsx';

@@ -1,4 +1,4 @@
-import { tenantIssues } from '@ratl/shared';
+import { tenantIssues } from '@tenantrage/shared';
 import { describe, expect, it } from 'vitest';
 import { pages, sitemap } from './prerender.tsx';
 

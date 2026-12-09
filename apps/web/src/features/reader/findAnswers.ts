@@ -1,4 +1,4 @@
-import { toDayNumber, type Answer, type Question } from '@ratl/shared';
+import { toDayNumber, type Answer, type Question } from '@tenantrage/shared';
 import { todayLocal } from '../../lib/routing.ts';
 
 export interface Found {

@@ -1,4 +1,4 @@
-import { fixtureGuidedIssue, fixtureIssues } from '@ratl/shared';
+import { fixtureGuidedIssue, fixtureIssues } from '@tenantrage/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
