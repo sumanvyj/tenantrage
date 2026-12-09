@@ -16,7 +16,8 @@ const toIso = (dayNumber: number) =>
 
 /**
  * Dates the landlord's deadline, using only rules whose catalog entry names
- * one. Missing answers leave it unconfirmed; contradicting ones hide it.
+ * one. Missing answers leave it unconfirmed; contradicting ones hide it, and
+ * so does a start date after today.
  */
 export function buildTimeline(
   issue: TenantIssue,
@@ -41,6 +42,8 @@ export function buildTimeline(
     const startDay = toDayNumber(start);
     const todayDay = toDayNumber(today);
     if (startDay === undefined || todayDay === undefined) continue;
+    // A start date in the future can't begin a countdown yet.
+    if (startDay > todayDay) return undefined;
 
     const deadline = startDay + limit.value;
     const daysLate = todayDay - deadline;

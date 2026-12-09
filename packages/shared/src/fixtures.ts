@@ -9,6 +9,7 @@ import type {
   Resource,
   TenantIssue,
 } from './types.ts';
+import { NO_MATCH_EXPLANATION } from './engine/generateActionPlan.ts';
 
 const fakeSource = (
   id: string,
@@ -373,6 +374,15 @@ export const fixturePlans: Record<Applicability, ActionPlan> = {
     applicability: 'needs-more-information',
     explanation: [
       'Fixture: we need your move-out date to know whether the deadline has passed.',
+    ],
+    steps: [stepRecords!, stepWait!],
+  },
+  'not-confirmed': {
+    ...basePlan,
+    applicability: 'not-confirmed',
+    explanation: [
+      'Fixture: the deadline has not passed yet.',
+      NO_MATCH_EXPLANATION,
     ],
     steps: [stepRecords!, stepWait!],
   },

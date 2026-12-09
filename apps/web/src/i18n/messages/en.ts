@@ -94,6 +94,7 @@ export const en = {
       'potentially-applicable': 'This protection may apply to you',
       'exception-identified': 'An exception may apply',
       'needs-more-information': 'We need more information',
+      'not-confirmed': "We can't confirm this protection applies right now",
       'seek-legal-help': 'Get legal help now',
     },
     stepsTitle: 'Next steps',
@@ -174,6 +175,9 @@ export const en = {
     left: (n: number) =>
       `Your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
     today: 'Today',
+    ifDueToday: "If this deadline applies, today is your landlord's deadline.",
+    ifLeft: (n: number) =>
+      `If this deadline applies, your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
   },
   notFound: {
     title: 'Page not found',

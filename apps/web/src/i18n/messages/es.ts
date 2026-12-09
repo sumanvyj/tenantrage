@@ -97,6 +97,8 @@ export const es: Messages = {
         'Es posible que esta protección se aplique a usted',
       'exception-identified': 'Es posible que se aplique una excepción',
       'needs-more-information': 'Necesitamos más información',
+      'not-confirmed':
+        'Por ahora no podemos confirmar que esta protección se aplique a usted',
       'seek-legal-help': 'Obtenga ayuda legal ahora',
     },
     stepsTitle: 'Próximos pasos',
@@ -176,6 +178,10 @@ export const es: Messages = {
     left: (n: number) =>
       `A su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
     today: 'Hoy',
+    ifDueToday:
+      'Si este plazo se aplica, hoy vence el plazo de su propietario.',
+    ifLeft: (n: number) =>
+      `Si este plazo se aplica, a su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
   },
   notFound: {
     title: 'Página no encontrada',

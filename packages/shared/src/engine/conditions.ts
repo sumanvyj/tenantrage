@@ -62,7 +62,8 @@ export function evaluateCondition(
     case 'daysSinceLte': {
       if (typeof answer !== 'string' || typeof value !== 'number') return false;
       const days = daysBetween(answer, today);
-      if (days === undefined) return false;
+      // A date after today hasn't happened yet: no time has passed since it.
+      if (days === undefined || days < 0) return false;
       return condition.operator === 'daysSinceGt'
         ? days > value
         : days <= value;

@@ -94,6 +94,8 @@ export const vi: Messages = {
       'potentially-applicable': 'Quyền bảo vệ này có thể áp dụng cho quý vị',
       'exception-identified': 'Có thể có trường hợp ngoại lệ áp dụng',
       'needs-more-information': 'Chúng tôi cần thêm thông tin',
+      'not-confirmed':
+        'Hiện chúng tôi chưa thể xác nhận quyền bảo vệ này áp dụng cho quý vị',
       'seek-legal-help': 'Hãy tìm trợ giúp pháp lý ngay',
     },
     stepsTitle: 'Các bước tiếp theo',
@@ -172,6 +174,9 @@ export const vi: Messages = {
     dueToday: 'Hôm nay là hạn chót của chủ nhà.',
     left: (n: number) => `Chủ nhà của quý vị còn ${n} ngày.`,
     today: 'Hôm nay',
+    ifDueToday: 'Nếu thời hạn này áp dụng, hôm nay là hạn chót của chủ nhà.',
+    ifLeft: (n: number) =>
+      `Nếu thời hạn này áp dụng, chủ nhà của quý vị còn ${n} ngày.`,
   },
   notFound: {
     title: 'Không tìm thấy trang',

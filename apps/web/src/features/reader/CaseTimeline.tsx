@@ -11,17 +11,23 @@ export function CaseTimeline({
   today: string;
 }) {
   const { t, locale } = useI18n();
+  // While answers that could change the result are missing, every case is
+  // worded as "if this deadline applies", never as settled.
+  const heading =
+    daysLate > 0
+      ? confirmed
+        ? t.timeline.late(daysLate)
+        : t.timeline.passed(daysLate)
+      : daysLate === 0
+        ? confirmed
+          ? t.timeline.dueToday
+          : t.timeline.ifDueToday
+        : confirmed
+          ? t.timeline.left(-daysLate)
+          : t.timeline.ifLeft(-daysLate);
   return (
     <section className="timeline">
-      <h2>
-        {daysLate > 0
-          ? confirmed
-            ? t.timeline.late(daysLate)
-            : t.timeline.passed(daysLate)
-          : daysLate === 0
-            ? t.timeline.dueToday
-            : t.timeline.left(-daysLate)}
-      </h2>
+      <h2>{heading}</h2>
       <ol>
         {[...events, { date: today, label: t.timeline.today }]
           .sort((a, b) => a.date.localeCompare(b.date))

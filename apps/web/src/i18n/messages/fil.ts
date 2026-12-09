@@ -95,6 +95,8 @@ export const fil: Messages = {
       'potentially-applicable': 'Maaaring sakop kayo ng proteksyong ito',
       'exception-identified': 'Maaaring may eksepsiyong naaangkop',
       'needs-more-information': 'Kailangan namin ng karagdagang impormasyon',
+      'not-confirmed':
+        'Hindi pa namin matiyak na sakop kayo ng proteksyong ito',
       'seek-legal-help': 'Humingi agad ng legal na tulong',
     },
     stepsTitle: 'Mga susunod na hakbang',
@@ -172,6 +174,10 @@ export const fil: Messages = {
     dueToday: 'Ngayon ang deadline ng landlord ninyo.',
     left: (n: number) => `May ${n} araw pa ang landlord ninyo.`,
     today: 'Ngayon',
+    ifDueToday:
+      'Kung naaangkop ang deadline na ito, ngayon ang deadline ng landlord ninyo.',
+    ifLeft: (n: number) =>
+      `Kung naaangkop ang deadline na ito, may ${n} araw pa ang landlord ninyo.`,
   },
   notFound: {
     title: 'Hindi nakita ang page',

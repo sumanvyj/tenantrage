@@ -10,7 +10,7 @@ import {
 import type { Answers, TenantIssue } from '../types.ts';
 import { UNSURE } from '../types.ts';
 import { tenantIssues } from '../catalog/index.ts';
-import { generateActionPlan } from './index.ts';
+import { generateActionPlan, NO_MATCH_EXPLANATION } from './index.ts';
 
 const TODAY = '2026-02-01';
 const titles = (issue: TenantIssue, answers: Answers, today = TODAY) =>
@@ -129,14 +129,79 @@ describe('generateActionPlan', () => {
     expect(plan.letter).toBe('Rent: $0.00');
   });
 
-  it('nothing matched gives needs-more-information, never applicable', () => {
+  it('nothing matched with everything answered is not-confirmed, never applicable', () => {
     const plan = generateActionPlan(
       fixtureGuidedIssue,
       { ...fixtureAnswers, receivedAnything: true },
       TODAY,
     );
-    expect(plan.applicability).toBe('needs-more-information');
+    expect(plan.applicability).toBe('not-confirmed');
+    expect(plan.explanation).toContain(NO_MATCH_EXPLANATION);
+    expect(plan.letter).toBeUndefined();
     expect(plan.explanation.length).toBeGreaterThan(0);
+  });
+
+  describe('everything answered but no rule says it may apply (real catalog)', () => {
+    const issue = (id: string) => tenantIssues.find((i) => i.id === id)!;
+    const today = '2026-12-08';
+    const deposit = { inCalifornia: true, receivedSoFar: 'nothing' };
+    const cases: [string, string, Answers][] = [
+      [
+        'moved out 21 days ago, nothing received',
+        'deposit-not-returned',
+        { ...deposit, moveOutDate: '2026-11-17' },
+      ],
+      [
+        'moved out today',
+        'deposit-not-returned',
+        { ...deposit, moveOutDate: today },
+      ],
+      [
+        'itemized statement received',
+        'deposit-not-returned',
+        {
+          ...deposit,
+          moveOutDate: '2026-11-01',
+          receivedSoFar: 'itemized-statement',
+        },
+      ],
+      [
+        'interest paid every year',
+        'deposit-interest-unpaid',
+        {
+          inSanFrancisco: true,
+          heldOneYear: true,
+          subsidized: false,
+          interestReceived: 'every-year',
+        },
+      ],
+    ];
+    it.each(cases)('%s: not-confirmed, no letter', (_, id, answers) => {
+      const plan = generateActionPlan(issue(id), answers, today);
+      expect(plan.applicability).toBe('not-confirmed');
+      expect(plan.letter).toBeUndefined();
+      expect(plan.explanation.join(' ')).not.toMatch(/more information/);
+    });
+
+    it('a missing answer still asks for more information', () => {
+      const plan = generateActionPlan(
+        issue('deposit-not-returned'),
+        { receivedSoFar: 'nothing', moveOutDate: '2026-11-17' },
+        today,
+      );
+      expect(plan.applicability).toBe('needs-more-information');
+    });
+
+    it('a move-out date in the future never counts as within the deadline', () => {
+      const plan = generateActionPlan(
+        issue('deposit-not-returned'),
+        { ...deposit, moveOutDate: '2026-12-20' },
+        today,
+      );
+      expect(plan.applicability).toBe('not-confirmed');
+      expect(plan.explanation).toEqual([NO_MATCH_EXPLANATION]);
+      expect(plan.letter).toBeUndefined();
+    });
   });
 
   it('drafts no letter when the answers point away from the protection', () => {
@@ -150,7 +215,7 @@ describe('generateActionPlan', () => {
       receivedSoFar: 'nothing',
     };
     const early = generateActionPlan(real, answers, TODAY);
-    expect(early.applicability).toBe('needs-more-information');
+    expect(early.applicability).toBe('not-confirmed');
     expect(early.letter).toBeUndefined();
     const late = generateActionPlan(
       real,
@@ -168,7 +233,7 @@ describe('generateActionPlan', () => {
 
   it('issue with no rules is not treated as applicable', () => {
     const plan = generateActionPlan(fixtureInfoIssue, {}, TODAY);
-    expect(plan.applicability).toBe('needs-more-information');
+    expect(plan.applicability).toBe('not-confirmed');
     expect(plan.steps).toEqual(fixtureInfoIssue.actionSteps);
     expect(plan.letter).toBeUndefined();
   });
@@ -180,7 +245,7 @@ describe('generateActionPlan', () => {
         fixtureAnswers,
         '2026-01-22',
       );
-      expect(plan.applicability).toBe('needs-more-information');
+      expect(plan.applicability).toBe('not-confirmed');
       expect(plan.explanation).toContain(
         'Fixture: the deadline has not passed yet.',
       );
@@ -209,7 +274,7 @@ describe('generateActionPlan', () => {
       expect(
         generateActionPlan(fixtureGuidedIssue, answers, '2026-03-13')
           .applicability,
-      ).toBe('needs-more-information');
+      ).toBe('not-confirmed');
       expect(
         generateActionPlan(fixtureGuidedIssue, answers, '2026-03-14')
           .applicability,

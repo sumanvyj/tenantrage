@@ -30,6 +30,7 @@ const TONE: Record<Applicability, string> = {
   'potentially-applicable': 'positive',
   'exception-identified': 'caution',
   'needs-more-information': 'neutral',
+  'not-confirmed': 'neutral',
   'seek-legal-help': 'urgent',
 };
 

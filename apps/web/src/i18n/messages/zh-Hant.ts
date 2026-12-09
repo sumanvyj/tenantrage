@@ -91,6 +91,7 @@ export const zhHant: Messages = {
       'potentially-applicable': '此保障可能適用於您',
       'exception-identified': '可能有例外情況適用',
       'needs-more-information': '我們需要更多資料',
+      'not-confirmed': '我們目前無法確認此保障適用於您',
       'seek-legal-help': '立即尋求法律協助',
     },
     stepsTitle: '下一步',
@@ -162,6 +163,8 @@ export const zhHant: Messages = {
     dueToday: '今天是房東的期限。',
     left: (n: number) => `您的房東還有 ${n} 天。`,
     today: '今天',
+    ifDueToday: '如果此期限適用，今天就是房東的期限。',
+    ifLeft: (n: number) => `如果此期限適用，您的房東還有 ${n} 天。`,
   },
   notFound: {
     title: '找不到頁面',
