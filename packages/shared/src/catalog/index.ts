@@ -1,4 +1,4 @@
-// Owned by the legal catalog workstream. Combines every catalog file.
+// Combines every catalog file.
 // Every issue must pass validateIssues() (see catalog.test.ts).
 
 import type { TenantIssue } from '../types.ts';

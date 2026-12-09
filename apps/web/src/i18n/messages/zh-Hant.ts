@@ -3,7 +3,7 @@ import type { Messages } from './en.ts';
 // AI translation (Traditional Chinese), pending review by a native speaker.
 export const zhHant: Messages = {
   meta: {
-    documentTitle: 'Rage Against the Landlord',
+    documentTitle: 'Rage Against the Landlord：三藩市租客權益',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `建立您的個案：${issue}`,
     planTitle: (issue: string) => `您的行動計劃：${issue}`,

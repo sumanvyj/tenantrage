@@ -1,5 +1,5 @@
 // Shared contract between the legal catalog (data) and the app (UI + engine).
-// Change only by agreement between both workstreams; see PLAN.md.
+// Changing it affects the catalog, validator, engine and UI together.
 
 export type Category =
   | 'deposits'

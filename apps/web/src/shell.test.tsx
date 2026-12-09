@@ -132,7 +132,9 @@ describe('page changes', () => {
 
   it('set a title for each page', async () => {
     render(<App />);
-    expect(document.title).toBe('Rage Against the Landlord');
+    expect(document.title).toBe(
+      'Rage Against the Landlord: San Francisco tenant rights',
+    );
     await go(`#/issues/${DEPOSIT.id}`);
     expect(document.title).toBe(`${DEPOSIT.title} – Rage Against the Landlord`);
     await go(`#/issues/${DEPOSIT.id}/intake`);

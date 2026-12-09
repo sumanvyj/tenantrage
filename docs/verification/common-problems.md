@@ -2,7 +2,7 @@
 
 Checked on 2026-12-08 (America/Los_Angeles). All sources remain `ai-only`; this is an AI audit, not human sign-off. No new issues were added. None of the five entries has translations, so no translation is newly stale.
 
-Read `docs/methodology.md` and Task B of `PLAN.md`, including the primary-text review points. Direct web and curl access to LegInfo and Courts was blocked; sf.gov returned a JavaScript challenge. Orca's embedded browser successfully fetched and read every original source, all requested statutes, the primary SF ordinance and all four resources. The browser also loaded the focused Rent Board counseling page. Consequently there are no unresolved fetch failures. Quotes were compared against fetched body text character for character, normalizing only non-breaking spaces. New quotes are short excerpts, without ellipses or altered punctuation.
+Read `docs/methodology.md` and Task B of the original plan (`PLAN.md`, since removed), including the primary-text review points. Direct web and curl access to LegInfo and Courts was blocked; sf.gov returned a JavaScript challenge. Orca's embedded browser successfully fetched and read every original source, all requested statutes, the primary SF ordinance and all four resources. The browser also loaded the focused Rent Board counseling page. Consequently there are no unresolved fetch failures. Quotes were compared against fetched body text character for character, normalizing only non-breaking spaces. New quotes are short excerpts, without ellipses or altered punctuation.
 
 ## Source ledger
 

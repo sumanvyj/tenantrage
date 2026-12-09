@@ -3,7 +3,7 @@
 
 export const en = {
   meta: {
-    documentTitle: 'Rage Against the Landlord',
+    documentTitle: 'Rage Against the Landlord: San Francisco tenant rights',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Build your case: ${issue}`,
     planTitle: (issue: string) => `Your action plan: ${issue}`,

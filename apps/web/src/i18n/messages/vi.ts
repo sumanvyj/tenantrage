@@ -3,7 +3,8 @@ import type { Messages } from './en.ts';
 // AI translation (Vietnamese), pending review by a native speaker.
 export const vi: Messages = {
   meta: {
-    documentTitle: 'Rage Against the Landlord',
+    documentTitle:
+      'Rage Against the Landlord: quyền của người thuê nhà tại San Francisco',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Xây dựng hồ sơ của quý vị: ${issue}`,
     planTitle: (issue: string) => `Kế hoạch hành động của quý vị: ${issue}`,

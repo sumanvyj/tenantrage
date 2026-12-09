@@ -1,6 +1,6 @@
 // Repair and habitability issues. Dangerous cold uses urgent help first. Never
 // recommend rent withholding or repair-and-deduct; point tenants to a
-// counselor instead. Owned by the legal catalog workstream.
+// counselor instead.
 
 import type { TenantIssue } from '../types.ts';
 import {

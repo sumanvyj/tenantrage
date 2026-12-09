@@ -1,5 +1,3 @@
-// Owned by the app workstream (Task E).
-
 export {
   generateActionPlan,
   missingInfoExplanation,

@@ -3,7 +3,8 @@ import type { Messages } from './en.ts';
 // AI translation (Filipino), pending review by a native speaker.
 export const fil: Messages = {
   meta: {
-    documentTitle: 'Rage Against the Landlord',
+    documentTitle:
+      'Rage Against the Landlord: mga karapatan ng tenant sa San Francisco',
     pageTitle: (page: string) => `${page} – Rage Against the Landlord`,
     intakeTitle: (issue: string) => `Buuin ang inyong kaso: ${issue}`,
     planTitle: (issue: string) => `Ang inyong plano ng aksyon: ${issue}`,

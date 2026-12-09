@@ -1,5 +1,5 @@
 // Workflows 1 (Civ. Code §1950.5 deposit return) and 3 (SF Admin. Code
-// Chapter 49 deposit interest). Owned by the legal catalog workstream (B1).
+// Chapter 49 deposit interest).
 //
 // Every source stays 'ai-only' until a human opens the URL and matches the
 // quote. Statute quotes were copied from leginfo / amlegal in a browser on the
