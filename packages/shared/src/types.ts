@@ -170,10 +170,17 @@ export interface IssueTranslation {
   letterTemplate?: string;
 }
 
+/**
+ * - `needs-more-information`: eligibility questions are still unanswered.
+ * - `not-confirmed`: everything is answered, but no rule says the protection
+ *   may apply (for example the deadline hasn't passed yet, or the landlord
+ *   already sent what the law requires).
+ */
 export type Applicability =
   | 'potentially-applicable'
   | 'exception-identified'
   | 'needs-more-information'
+  | 'not-confirmed'
   | 'seek-legal-help';
 
 export interface ActionPlan {

@@ -94,6 +94,7 @@ export const en = {
       'potentially-applicable': 'This protection may apply to you',
       'exception-identified': 'An exception may apply',
       'needs-more-information': 'We need more information',
+      'not-confirmed': "We can't confirm this protection applies right now",
       'seek-legal-help': 'Get legal help now',
     },
     stepsTitle: 'Next steps',

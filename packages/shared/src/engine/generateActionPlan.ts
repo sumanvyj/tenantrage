@@ -72,8 +72,10 @@ function decide(
       explanation: explain(['possible', 'uncertain']),
     };
   }
+  // Nothing is missing, but no rule says the protection may apply. Matched
+  // 'uncertain' rules say why (e.g. the deadline hasn't passed yet).
   return {
-    applicability: 'needs-more-information',
+    applicability: 'not-confirmed',
     explanation: [...explain(['uncertain']), NO_MATCH_EXPLANATION],
   };
 }

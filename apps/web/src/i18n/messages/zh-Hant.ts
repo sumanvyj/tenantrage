@@ -91,6 +91,7 @@ export const zhHant: Messages = {
       'potentially-applicable': '此保障可能適用於您',
       'exception-identified': '可能有例外情況適用',
       'needs-more-information': '我們需要更多資料',
+      'not-confirmed': '我們目前無法確認此保障適用於您',
       'seek-legal-help': '立即尋求法律協助',
     },
     stepsTitle: '下一步',

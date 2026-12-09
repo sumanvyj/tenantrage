@@ -97,6 +97,8 @@ export const es: Messages = {
         'Es posible que esta protección se aplique a usted',
       'exception-identified': 'Es posible que se aplique una excepción',
       'needs-more-information': 'Necesitamos más información',
+      'not-confirmed':
+        'Por ahora no podemos confirmar que esta protección se aplique a usted',
       'seek-legal-help': 'Obtenga ayuda legal ahora',
     },
     stepsTitle: 'Próximos pasos',

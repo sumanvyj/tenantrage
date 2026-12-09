@@ -95,6 +95,8 @@ export const fil: Messages = {
       'potentially-applicable': 'Maaaring sakop kayo ng proteksyong ito',
       'exception-identified': 'Maaaring may eksepsiyong naaangkop',
       'needs-more-information': 'Kailangan namin ng karagdagang impormasyon',
+      'not-confirmed':
+        'Hindi pa namin matiyak na sakop kayo ng proteksyong ito',
       'seek-legal-help': 'Humingi agad ng legal na tulong',
     },
     stepsTitle: 'Mga susunod na hakbang',

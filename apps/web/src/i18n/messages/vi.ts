@@ -94,6 +94,8 @@ export const vi: Messages = {
       'potentially-applicable': 'Quyền bảo vệ này có thể áp dụng cho quý vị',
       'exception-identified': 'Có thể có trường hợp ngoại lệ áp dụng',
       'needs-more-information': 'Chúng tôi cần thêm thông tin',
+      'not-confirmed':
+        'Hiện chúng tôi chưa thể xác nhận quyền bảo vệ này áp dụng cho quý vị',
       'seek-legal-help': 'Hãy tìm trợ giúp pháp lý ngay',
     },
     stepsTitle: 'Các bước tiếp theo',
