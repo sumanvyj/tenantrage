@@ -162,6 +162,8 @@ export interface IssueTranslation {
   >;
   /** Lines up with `eligibilityRules`: translated `explanation`s. */
   ruleExplanations?: (string | undefined)[];
+  /** Lines up with `eligibilityRules`: translated `landlordDeadline`s. */
+  ruleDeadlines?: (string | undefined)[];
   actionSteps?: ({ title?: string; description?: string } | undefined)[];
   /**
    * The letter template translated, using the same {{placeholders}}. Shown to

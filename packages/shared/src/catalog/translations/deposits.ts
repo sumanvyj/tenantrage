@@ -66,7 +66,7 @@ export const translations: IssueTranslations = {
             'full-refund': 'Mi depósito completo',
           },
         },
-        amountReturned: {
+        returnedAmount: {
           label: 'Monto de su depósito devuelto hasta ahora, en dólares',
         },
         forwardingAddress: {
@@ -79,9 +79,18 @@ export const translations: IssueTranslations = {
         'Esta guía solo cubre viviendas rentadas en California.',
         'Usted indicó que recibió su depósito completo, así que no queda nada por pedir.',
         'Han pasado 21 días o menos desde que se mudó, por lo que su propietario todavía puede estar dentro del plazo legal.',
+        'Han pasado 21 días o menos desde que se mudó, por lo que su propietario todavía puede estar dentro del plazo legal.',
         'Han pasado más de 21 días desde que se mudó y no ha recibido ni su depósito ni una lista de cargos. Pregúntele a su propietario si los envió y cuándo; si los mandó por correo a tiempo, recibirlos después del día 21 no demuestra por sí solo que incumplió el plazo.',
         'Han pasado más de 21 días y su propietario se quedó con parte de su depósito sin enviarle una lista de cargos (un estado detallado).',
         'Usted recibió una lista de cargos. Revise cada uno con cuidado: su propietario no puede cobrarle por desgaste normal.',
+      ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        'Plazo para devolver su depósito',
+        'Plazo para devolver su depósito',
+        'Plazo para devolver su depósito',
+        'Plazo para devolver su depósito',
       ],
       actionSteps: [
         {
@@ -133,7 +142,7 @@ export const translations: IssueTranslations = {
         '',
         'Estimado/a {{landlordName}}:',
         '',
-        'Me mudé de {{unitAddress}} y devolví las llaves el {{moveOutDate}}. Pagué un depósito de seguridad de {{depositAmount}}.',
+        'Me mudé de {{unitAddress}} y devolví las llaves el {{moveOutDate}}. Pagué un depósito de seguridad de {{depositAmount}}. Hasta ahora me han devuelto {{returnedAmount}}.',
         '',
         'De acuerdo con la sección 1950.5(h) del Código Civil de California (California Civil Code section 1950.5(h)), le pido que me envíe información sobre mi depósito de seguridad. Por favor incluya cualquier deducción, cualquier saldo pendiente y la fecha y el método de cualquier reembolso o estado detallado que ya haya enviado.',
         '',
@@ -201,7 +210,7 @@ export const translations: IssueTranslations = {
             'full-refund': '全額押金',
           },
         },
-        amountReturned: { label: '目前已退還的押金金額（美元）' },
+        returnedAmount: { label: '目前已退還的押金金額（美元）' },
         forwardingAddress: {
           label: '您目前的郵寄地址',
           helpText: '您希望房東寄送押金或扣款清單的地址。',
@@ -211,9 +220,18 @@ export const translations: IssueTranslations = {
         '本指南僅適用於加州的租住住所。',
         '您表示已收到全額押金，因此沒有剩餘款項需要追討。',
         '您搬走還不到 21 天（含第 21 天），房東可能仍在法定期限內。',
+        '您搬走還不到 21 天（含第 21 天），房東可能仍在法定期限內。',
         '您搬走已超過 21 天，但仍未收到押金或扣款清單。請詢問房東是否已寄出以及何時寄出——如果房東按時寄出，第 21 天後才收到本身並不能證明逾期。',
         '已超過 21 天，房東扣留了您的部分押金，但沒有提供扣款清單（費用明細表）。',
         '您收到了扣款清單。請仔細核對每一項收費——房東不能就正常損耗向您扣款。',
+      ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        '退還押金的期限',
+        '退還押金的期限',
+        '退還押金的期限',
+        '退還押金的期限',
       ],
       actionSteps: [
         {
@@ -265,7 +283,7 @@ export const translations: IssueTranslations = {
         '',
         '敬啟者 {{landlordName}}：',
         '',
-        '我已於 {{moveOutDate}} 搬出 {{unitAddress}} 並交還鑰匙。我當時支付了 {{depositAmount}} 的押金。',
+        '我已於 {{moveOutDate}} 搬出 {{unitAddress}} 並交還鑰匙。我當時支付了 {{depositAmount}} 的押金。目前已退還給我的金額為 {{returnedAmount}}。',
         '',
         '根據加州民法第 1950.5(h) 條（California Civil Code section 1950.5(h)），請就我的押金提供說明，包括任何扣款項目、任何剩餘款項，以及任何已寄出退款或費用明細表的日期與方式。',
         '',
@@ -337,7 +355,7 @@ export const translations: IssueTranslations = {
             'full-refund': 'Ang buong deposito ko',
           },
         },
-        amountReturned: {
+        returnedAmount: {
           label: 'Halaga ng deposito ninyo na naibalik na sa ngayon, sa dolyar',
         },
         forwardingAddress: {
@@ -350,9 +368,18 @@ export const translations: IssueTranslations = {
         'Saklaw lamang ng gabay na ito ang mga inuupahang bahay sa California.',
         'Sinabi ninyong naibalik na ang buong deposito ninyo, kaya wala nang natitirang hihilingin.',
         '21 araw o mas kaunti pa lang mula nang umalis kayo, kaya maaaring nasa loob pa ng legal na palugit ang inyong landlord.',
+        '21 araw o mas kaunti pa lang mula nang umalis kayo, kaya maaaring nasa loob pa ng legal na palugit ang inyong landlord.',
         'Mahigit 21 araw na mula nang umalis kayo at wala pa kayong natatanggap na deposito o listahan ng mga singil. Tanungin ang inyong landlord kung kailan at kung naipadala na nila ito—kung naipadala nila ito nang nasa oras sa koreo, hindi agad patunay ng pagkahuli ang pagdating nito pagkatapos ng ika-21 araw.',
         'Mahigit 21 araw na ang lumipas, at may itinirang bahagi ng deposito ang inyong landlord nang hindi nagpapadala ng detalyadong listahan ng mga singil.',
         'Nakatanggap kayo ng listahan ng mga singil. Suriing mabuti ang bawat isa—hindi kayo maaaring singilin ng landlord para sa normal na pagkasira o pagkaluma.',
+      ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        'Deadline para ibalik ang inyong deposito',
+        'Deadline para ibalik ang inyong deposito',
+        'Deadline para ibalik ang inyong deposito',
+        'Deadline para ibalik ang inyong deposito',
       ],
       actionSteps: [
         {
@@ -404,7 +431,7 @@ export const translations: IssueTranslations = {
         '',
         'Mahal na {{landlordName}},',
         '',
-        'Umalis po ako sa {{unitAddress}} at ibinalik ang mga susi noong {{moveOutDate}}. Nagbayad po ako ng deposito na {{depositAmount}}.',
+        'Umalis po ako sa {{unitAddress}} at ibinalik ang mga susi noong {{moveOutDate}}. Nagbayad po ako ng deposito na {{depositAmount}}. Ang halagang naibalik na po sa akin sa ngayon ay {{returnedAmount}}.',
         '',
         'Sa ilalim ng California Civil Code section 1950.5(h), pakipadala po ang update tungkol sa aking deposito. Pakisama po ang anumang bawas, anumang natitirang balanse, at ang petsa at paraan ng anumang refund o detalyadong listahan na naipadala na ninyo.',
         '',
@@ -475,7 +502,7 @@ export const translations: IssueTranslations = {
             'full-refund': 'Toàn bộ tiền đặt cọc của tôi',
           },
         },
-        amountReturned: {
+        returnedAmount: {
           label:
             'Số tiền đặt cọc đã được hoàn lại cho đến nay, tính bằng đô la',
         },
@@ -489,9 +516,18 @@ export const translations: IssueTranslations = {
         'Hướng dẫn này chỉ áp dụng cho nhà thuê tại California.',
         'Quý vị cho biết đã nhận lại toàn bộ tiền đặt cọc nên không còn khoản nào cần yêu cầu thêm.',
         'Mới qua 21 ngày hoặc ít hơn kể từ khi quý vị dọn ra, nên chủ nhà có thể vẫn đang trong thời hạn luật định.',
+        'Mới qua 21 ngày hoặc ít hơn kể từ khi quý vị dọn ra, nên chủ nhà có thể vẫn đang trong thời hạn luật định.',
         'Đã quá 21 ngày kể từ khi quý vị dọn ra và quý vị chưa nhận được tiền đặt cọc hay bảng kê chi tiết. Hãy hỏi chủ nhà xem họ đã gửi chưa và gửi khi nào—nếu họ gửi qua bưu điện đúng hạn, việc thư đến sau ngày thứ 21 tự nó không chứng minh là họ trễ hạn.',
         'Đã quá 21 ngày và chủ nhà giữ lại một phần tiền đặt cọc của quý vị mà không gửi bảng kê chi tiết các khoản khấu trừ.',
         'Quý vị đã nhận được bảng kê các khoản khấu trừ. Hãy kiểm tra kỹ từng khoản—chủ nhà không được tính phí hao mòn tự nhiên.',
+      ],
+      ruleDeadlines: [
+        undefined,
+        undefined,
+        'Hạn chót để hoàn lại tiền đặt cọc',
+        'Hạn chót để hoàn lại tiền đặt cọc',
+        'Hạn chót để hoàn lại tiền đặt cọc',
+        'Hạn chót để hoàn lại tiền đặt cọc',
       ],
       actionSteps: [
         {
@@ -543,7 +579,7 @@ export const translations: IssueTranslations = {
         '',
         'Kính gửi {{landlordName}},',
         '',
-        'Tôi đã dọn ra khỏi {{unitAddress}} và trả chìa khóa vào ngày {{moveOutDate}}. Tôi đã đóng khoản tiền đặt cọc là {{depositAmount}}.',
+        'Tôi đã dọn ra khỏi {{unitAddress}} và trả chìa khóa vào ngày {{moveOutDate}}. Tôi đã đóng khoản tiền đặt cọc là {{depositAmount}}. Số tiền tôi đã được hoàn lại cho đến nay là {{returnedAmount}}.',
         '',
         'Theo điều 1950.5(h) Bộ luật Dân sự California (California Civil Code section 1950.5(h)), xin vui lòng gửi cho tôi thông tin cập nhật về khoản tiền đặt cọc của tôi. Vui lòng nêu rõ mọi khoản khấu trừ, số dư còn lại, cùng ngày và phương thức của bất kỳ khoản hoàn tiền hoặc bảng kê chi tiết nào đã được gửi.',
         '',
@@ -635,6 +671,7 @@ export const translations: IssueTranslations = {
         'Esta regla (S.F. Administrative Code Chapter 49) solo se aplica a viviendas de renta en San Francisco.',
         'Las reglas de San Francisco sobre intereses de depósitos no se aplican cuando una agencia del gobierno ayuda a pagar o subsidia su renta.',
         'Su propietario ha retenido su depósito durante menos de un año, así que todavía no se deben intereses.',
+        'La fecha que indicó en que su propietario recibió su depósito es de hace menos de un año. Solo se deben intereses sobre depósitos retenidos durante al menos un año, así que todavía no se deben intereses.',
         'Usted indicó que ha recibido intereses todos los años. Aun así, puede pedir un desglose por escrito (un estado de cuentas) para verificar los montos.',
         'Su propietario ha retenido su depósito durante al menos un año, su renta no está subsidiada por el gobierno y usted no ha recibido intereses todos los años.',
       ],
@@ -754,6 +791,7 @@ export const translations: IssueTranslations = {
         '此規定（S.F. Administrative Code Chapter 49）僅適用於三藩市的出租住所。',
         '當租金由政府機構補助或資助時，三藩市押金利息規定並不適用。',
         '您的房東持有押金還不滿一年，因此目前尚未產生應付利息。',
+        '您填寫的房東收到押金日期距今不足一年。押金須由房東持有滿一年才需支付利息，因此目前尚未產生應付利息。',
         '您表示每年都有收到利息。您仍可以要求一份書面明細帳目，以核對金額是否正確。',
         '您的房東已持有押金至少一年、您的租金未受政府補助，而且您並非每年都有收到利息。',
       ],
@@ -878,6 +916,7 @@ export const translations: IssueTranslations = {
         'Ang tuntuning ito (S.F. Administrative Code Chapter 49) ay naaangkop lamang sa mga inuupahan sa San Francisco.',
         'Hindi naaangkop ang mga tuntunin ng San Francisco sa interes ng deposito kapag tinutulungan o sinusustentuhan ng ahensiya ng gobyerno ang inyong upa.',
         'Wala pang isang taong hawak ng landlord ang inyong deposito, kaya wala pang interes na dapat bayaran.',
+        'Wala pang isang taon mula sa petsang ibinigay ninyo kung kailan natanggap ng landlord ang inyong deposito. May interes lamang na dapat bayaran sa mga depositong hawak nang hindi bababa sa isang taon, kaya wala pang interes na dapat bayaran.',
         'Sinabi ninyong nakakatanggap kayo ng interes bawat taon. Maaari pa rin kayong humingi ng nakasulat na kwenta (accounting) upang suriin ang mga halaga.',
         'Hawak na ng landlord ang inyong deposito nang hindi bababa sa isang taon, hindi sinusustentuhan ng gobyerno ang inyong upa, at hindi kayo nakakatanggap ng interes bawat taon.',
       ],
@@ -1002,6 +1041,7 @@ export const translations: IssueTranslations = {
         'Quy định này (S.F. Administrative Code Chapter 49) chỉ áp dụng cho nhà cho thuê tại San Francisco.',
         'Quy định về tiền lãi đặt cọc của San Francisco không áp dụng khi tiền thuê nhà được cơ quan chính phủ hỗ trợ hoặc trợ cấp.',
         'Chủ nhà giữ tiền đặt cọc của quý vị chưa đủ một năm nên chưa đến hạn trả lãi.',
+        'Ngày quý vị cho biết chủ nhà nhận tiền đặt cọc là chưa đầy một năm trước. Chỉ những khoản tiền đặt cọc được giữ ít nhất một năm mới phải trả lãi, nên chưa đến hạn trả lãi.',
         'Quý vị cho biết đã nhận tiền lãi hằng năm. Quý vị vẫn có thể yêu cầu bản sao kê chi tiết bằng văn bản để kiểm tra lại số tiền.',
         'Chủ nhà đã giữ tiền đặt cọc của quý vị ít nhất một năm, tiền thuê nhà không được chính phủ trợ cấp và quý vị chưa nhận được tiền lãi hằng năm.',
       ],

@@ -63,7 +63,7 @@ export const translations: IssueTranslations = {
             parking: 'Estacionamiento',
             laundry: 'Lavandería',
             storage: 'Almacén o bodega',
-            'shared-facility': 'Gimnasio u otro espacio compartido',
+            'shared space': 'Gimnasio u otro espacio compartido',
             other: 'Otra cosa',
           },
         },
@@ -103,16 +103,20 @@ export const translations: IssueTranslations = {
         rentReduced: {
           label: '¿Su propietario le bajó la renta para compensar la pérdida?',
         },
+        seismicWork: {
+          label:
+            '¿El servicio está suspendido solo por un tiempo debido a trabajos sísmicos obligatorios (obras contra terremotos) exigidos por el Building Code Chapter 34B?',
+          helpText:
+            'Hay reglas diferentes para una pérdida temporal durante estos trabajos obligatorios. Si no está seguro/a, un consejero de inquilinos o la Junta de Rentas puede ayudarle a verificarlo.',
+        },
         lossDate: {
           label: '¿Cuándo perdió el servicio (o cuándo se redujo)?',
-        },
-        landlordNotified: {
-          label: '¿Ya le informó a su propietario sobre el problema?',
         },
       },
       ruleExplanations: [
         'Según la Regla 10.10 de la Junta de Rentas (Rent Board Rule 10.10), la pérdida del servicio debe ser sustancial. Un consejero de inquilinos puede ayudarle a evaluar cuánto tiempo duró y cómo le afecta.',
         'Solo los inquilinos de unidades con control de rentas pueden presentar esta petición ante la Junta de Rentas.',
+        'El San Francisco Administrative Code § 37.2(r) dice que los inquilinos no tienen derecho a una reducción de renta por la pérdida temporal de ciertos servicios de vivienda durante trabajos sísmicos obligatorios exigidos por el Building Code Chapter 34B. Pida a un consejero de inquilinos o a la Junta de Rentas que revise si esto se aplica a su servicio y qué otras reglas podrían ayudarle.',
         'Su propietario le bajó la renta. Antes de decidir si presenta una petición, pregunte a un consejero de inquilinos si la rebaja corresponde al valor del servicio perdido.',
         'La Regla 10.10 de la Junta de Rentas incluye específicamente los servicios agregados después por los que usted pagó extra. Si no pagó extra, pida a un consejero de inquilinos que revise si el servicio fue prometido o si era razonablemente esperado.',
         'Su unidad tiene control de rentas, el servicio formaba parte de su renta y su propietario no le bajó la renta. La Junta de Rentas toma la decisión final sobre si la pérdida es sustancial.',
@@ -126,7 +130,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Avísele a su propietario por escrito',
           description:
-            'Envíe la carta de abajo pidiéndole a su propietario que restablezca el servicio o baje su renta, y guarde una copia. La Regla 10.10 de la Junta de Rentas no establece un requisito aparte de que usted personalmente avise al propietario antes de presentar la petición. El aviso puede provenir de usted o de otra fuente confiable (por escrito o de forma verbal), y el aviso implícito (constructive notice, cuando la ley considera que el propietario ya estaba enterado) también puede importar. Guarde prueba del aviso: normalmente las reducciones de renta solo cubren el año anterior a la presentación, y que el propietario haya tenido aviso a largo plazo es una de las excepciones.',
+            'Escríbale a su propietario pidiéndole que restablezca el servicio o baje su renta, y guarde una copia. La Regla 10.10 de la Junta de Rentas no establece un requisito aparte de que usted personalmente avise al propietario antes de presentar la petición. El aviso puede provenir de usted o de otra fuente confiable (por escrito o de forma verbal), y el aviso implícito (constructive notice, cuando la ley considera que el propietario ya estaba enterado) también puede importar. Guarde prueba del aviso: normalmente las reducciones de renta solo cubren el año anterior a la presentación, y que el propietario haya tenido aviso a largo plazo es una de las excepciones.',
         },
         {
           title: 'Presente una petición gratuita por disminución de servicios',
@@ -157,7 +161,12 @@ export const translations: IssueTranslations = {
         '',
         'Estimado/a {{landlordName}}:',
         '',
-        'Le escribo sobre un servicio de vivienda en {{unitAddress}} que entiendo formaba parte de mi renta y que ha sido eliminado o reducido: {{serviceDescription}}. Este cambio comenzó aproximadamente el {{lossDate}}. Me gustaría hablar sobre cómo restablecer el servicio o ajustar la renta para reflejar este cambio.',
+        'Le escribo sobre un servicio de vivienda en {{unitAddress}} que entiendo formaba parte de mi renta y que ha sido eliminado o reducido.',
+        '',
+        'Servicio: {{serviceType}}',
+        'Qué cambió: {{serviceDescription}}',
+        '',
+        'Este cambio comenzó aproximadamente el {{lossDate}}. Me gustaría hablar sobre cómo restablecer el servicio o ajustar la renta para reflejar este cambio.',
         '',
         'Por favor, restablezca este servicio. Si no planea restablecerlo, le pido que me informe por escrito qué reducción de renta propone.',
         '',
@@ -222,7 +231,7 @@ export const translations: IssueTranslations = {
             parking: '停車位',
             laundry: '洗衣房',
             storage: '儲物空間',
-            'shared-facility': '健身室或其他共用空間',
+            'shared space': '健身室或其他共用空間',
             other: '其他服務',
           },
         },
@@ -260,16 +269,20 @@ export const translations: IssueTranslations = {
         rentReduced: {
           label: '您的房東有沒有因為服務減少而降低您的租金？',
         },
+        seismicWork: {
+          label:
+            '該項服務是否只是因為 Building Code Chapter 34B 規定的強制性防震工程而暫時中斷？',
+          helpText:
+            '在這類規定工程期間暫時失去服務，適用不同的規則。如果您不確定，租客輔導員或租務委員會可以協助您確認。',
+        },
         lossDate: {
           label: '您是在何時失去（或被縮減）該項服務的？',
-        },
-        landlordNotified: {
-          label: '您是否已經把這個問題告訴房東？',
         },
       },
       ruleExplanations: [
         '根據租務委員會規則第 10.10 條 (Rent Board Rule 10.10)，服務損失必須屬於大幅減少。租客輔導員可以幫您評估損失的持續時間及影響。',
         '只有受租金管制單位的租客才能提交這項租務委員會請願書。',
+        '根據 San Francisco Administrative Code § 37.2(r)，在 Building Code Chapter 34B 規定的強制性防震工程期間暫時失去某些住房服務，租客無權獲得減租。請向租客輔導員或租務委員會查詢這是否適用於您的服務，以及有哪些其他規則可能幫到您。',
         '您的房東已經降低了您的租金。在決定是否提交請願書前，請先詢問租客輔導員減租金額是否與失去的服務價值相符。',
         '租務委員會規則第 10.10 條明確涵蓋後來新增且您額外付費的服務。如果您沒有額外付費，請租客輔導員協助確認該服務是否曾獲承諾或屬於合理預期。',
         '您的單位受租金管制、該服務原屬您的租賃一部分，且房東沒有為您減租。損失是否屬於大幅減少，最終由租務委員會決定。',
@@ -283,7 +296,7 @@ export const translations: IssueTranslations = {
         {
           title: '以書面通知房東',
           description:
-            '寄出下方的信件，要求房東恢復服務或減租，並保留一份副本。租務委員會規則第 10.10 條並未另行規定您在提交請願書前必須親自通知房東。通知可以來自您本人或其他可靠來源（書面或口頭皆可），而推定通知（constructive notice，即法律上視為房東理應已知悉的情況）也可能產生影響。請保留通知的證據：減租一般只追溯至提交請願書前的一年，而房東長期已知悉問題正是例外情況之一。',
+            '以書面要求房東恢復服務或減租，並保留一份副本。租務委員會規則第 10.10 條並未另行規定您在提交請願書前必須親自通知房東。通知可以來自您本人或其他可靠來源（書面或口頭皆可），而推定通知（constructive notice，即法律上視為房東理應已知悉的情況）也可能產生影響。請保留通知的證據：減租一般只追溯至提交請願書前的一年，而房東長期已知悉問題正是例外情況之一。',
         },
         {
           title: '免費提交「服務減少」請願書',
@@ -314,7 +327,12 @@ export const translations: IssueTranslations = {
         '',
         '親愛的 {{landlordName}}：',
         '',
-        '我寫這封信是關於 {{unitAddress}} 一項我理解原本屬於我租約一部分的住房服務，該服務已被取消或縮減：{{serviceDescription}}。這項改變大約於 {{lossDate}} 開始。我希望與您商討恢復該項服務，或相應調整租金以反映這項改變。',
+        '我寫這封信是關於 {{unitAddress}} 一項我理解原本屬於我租約一部分的住房服務，該服務已被取消或縮減。',
+        '',
+        '服務：{{serviceType}}',
+        '改變情況：{{serviceDescription}}',
+        '',
+        '這項改變大約於 {{lossDate}} 開始。我希望與您商討恢復該項服務，或相應調整租金以反映這項改變。',
         '',
         '請恢復這項服務。如果您不打算恢復，請以書面告知您建議給予的減租金額。',
         '',
@@ -382,7 +400,7 @@ export const translations: IssueTranslations = {
             parking: 'Parking',
             laundry: 'Laundry',
             storage: 'Storage',
-            'shared-facility': 'Gym o iba pang pinagsasaluhang espasyo',
+            'shared space': 'Gym o iba pang pinagsasaluhang espasyo',
             other: 'Iba pa',
           },
         },
@@ -423,16 +441,20 @@ export const translations: IssueTranslations = {
           label:
             'Binawasan ba ng landlord ninyo ang upa para punan ang pagkawala ng serbisyo?',
         },
+        seismicWork: {
+          label:
+            'Pansamantala lang bang naputol ang serbisyo dahil sa mandatory seismic work (sapilitang pagpapatibay laban sa lindol) na iniaatas ng Building Code Chapter 34B?',
+          helpText:
+            'Iba ang patakaran para sa pansamantalang pagkawala ng serbisyo habang ginagawa ang iniaatas na trabahong ito. Kung hindi kayo sigurado, matutulungan kayo ng isang tenant counselor o ng Rent Board na alamin ito.',
+        },
         lossDate: {
           label: 'Kailan nawala (o nabawasan) ang serbisyo?',
-        },
-        landlordNotified: {
-          label: 'Nasabi na ba ninyo sa landlord ninyo ang problema?',
         },
       },
       ruleExplanations: [
         'Sa ilalim ng Rent Board Rule 10.10, dapat malaki (substantial) ang pagkawala ng serbisyo. Matutulungan kayo ng isang tenant counselor na suriin kung gaano ito katagal at ano ang epekto nito sa inyo.',
         'Mga tenant lamang sa mga unit na sakop ng rent control ang maaaring maghain ng petisyong ito sa Rent Board.',
+        'Ayon sa San Francisco Administrative Code § 37.2(r), walang karapatan ang mga tenant sa bawas sa upa para sa pansamantalang pagkawala ng ilang serbisyo sa pabahay habang ginagawa ang mandatory seismic work na iniaatas ng Building Code Chapter 34B. Magpasuri sa isang tenant counselor o sa Rent Board kung naaangkop ito sa inyong serbisyo at kung anong ibang patakaran ang maaaring makatulong.',
         'Binawasan ng landlord ninyo ang inyong upa. Bago magpasyang maghain ng petisyon, tanungin ang isang tenant counselor kung tugma ang bawas sa halaga ng nawalang serbisyo.',
         'Tahasang sinasakop ng Rent Board Rule 10.10 ang mga serbisyong idinagdag kalaunan kung nagbayad kayo nang dagdag para dito. Kung hindi kayo nagbayad nang dagdag, magpasuri sa isang tenant counselor kung ipinangako ito o makatuwirang inaasahan.',
         'Sakop ng rent control ang inyong unit, bahagi ng inyong upa ang serbisyo, at hindi binawasan ng landlord ninyo ang upa. Ang Rent Board ang magpapasya sa huli kung malaki (substantial) ang pagkawala.',
@@ -446,7 +468,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Sumulat sa landlord ninyo',
           description:
-            'Ipadala ang sulat sa ibaba na humihiling sa landlord ninyo na ibalik ang serbisyo o bawasan ang upa, at magtago ng kopya. Walang hiwalay na iniaatas ang Rent Board Rule 10.10 na kailangan ninyong personal na abisuhan ang landlord bago maghain. Maaaring manggaling ang abiso sa inyo o sa ibang mapagkakatiwalaang tao o tanggapan (pasulat man o pasalita), at maaari ring mahalaga ang constructive notice—kung saan itinuturing ng batas na dapat alam na ito ng landlord. Magtago ng patunay ng abiso: karaniwang hanggang isang taon lang bago kayo maghain ang sakop ng bawas sa upa, at ang matagal nang pagkaalam ng landlord ay isa sa mga eksepsiyon.',
+            'Sumulat sa landlord ninyo para hilingin na ibalik ang serbisyo o bawasan ang upa, at magtago ng kopya. Walang hiwalay na iniaatas ang Rent Board Rule 10.10 na kailangan ninyong personal na abisuhan ang landlord bago maghain. Maaaring manggaling ang abiso sa inyo o sa ibang mapagkakatiwalaang tao o tanggapan (pasulat man o pasalita), at maaari ring mahalaga ang constructive notice—kung saan itinuturing ng batas na dapat alam na ito ng landlord. Magtago ng patunay ng abiso: karaniwang hanggang isang taon lang bago kayo maghain ang sakop ng bawas sa upa, at ang matagal nang pagkaalam ng landlord ay isa sa mga eksepsiyon.',
         },
         {
           title: 'Maghain ng libreng decrease-in-services petition',
@@ -477,7 +499,12 @@ export const translations: IssueTranslations = {
         '',
         'Mahal na {{landlordName}},',
         '',
-        'Sumusulat po ako tungkol sa isang serbisyo sa pabahay sa {{unitAddress}} na sa pagkakaunawa ko ay bahagi ng aking upa at inalis o binawasan: {{serviceDescription}}. Nagsimula ang pagbabagong ito noong o malapit sa {{lossDate}}. Nais ko pong pag-usapan ang pagbabalik ng serbisyo o ang pag-aayos ng upa upang tumugma sa pagbabagong ito.',
+        'Sumusulat po ako tungkol sa isang serbisyo sa pabahay sa {{unitAddress}} na sa pagkakaunawa ko ay bahagi ng aking upa at inalis o binawasan.',
+        '',
+        'Serbisyo: {{serviceType}}',
+        'Ano ang nagbago: {{serviceDescription}}',
+        '',
+        'Nagsimula ang pagbabagong ito noong o malapit sa {{lossDate}}. Nais ko pong pag-usapan ang pagbabalik ng serbisyo o ang pag-aayos ng upa upang tumugma sa pagbabagong ito.',
         '',
         'Pakibalik po ang serbisyong ito. Kung wala po kayong planong ibalik ito, pakisabi po sa akin nang nakasulat kung magkanong bawas sa upa ang iminumungkahi ninyo.',
         '',
@@ -542,7 +569,7 @@ export const translations: IssueTranslations = {
             parking: 'Chỗ đậu xe',
             laundry: 'Phòng giặt',
             storage: 'Kho chứa đồ',
-            'shared-facility': 'Phòng tập gym hoặc không gian dùng chung khác',
+            'shared space': 'Phòng tập gym hoặc không gian dùng chung khác',
             other: 'Dịch vụ khác',
           },
         },
@@ -584,16 +611,20 @@ export const translations: IssueTranslations = {
           label:
             'Chủ nhà của quý vị có giảm tiền thuê nhà để bù cho dịch vụ bị mất không?',
         },
+        seismicWork: {
+          label:
+            'Có phải dịch vụ chỉ bị cắt tạm thời do thi công chống động đất bắt buộc theo Building Code Chapter 34B không?',
+          helpText:
+            'Việc mất dịch vụ tạm thời trong thời gian thi công bắt buộc này được áp dụng các quy định khác. Nếu quý vị không chắc chắn, chuyên viên tư vấn cho người thuê nhà hoặc Ủy ban Thuê nhà có thể giúp quý vị kiểm tra.',
+        },
         lossDate: {
           label: 'Quý vị bị mất dịch vụ (hoặc bị cắt giảm) từ khi nào?',
-        },
-        landlordNotified: {
-          label: 'Quý vị đã báo cho chủ nhà biết về vấn đề này chưa?',
         },
       },
       ruleExplanations: [
         'Theo Quy định 10.10 của Ủy ban Thuê nhà (Rent Board Rule 10.10), mức mất dịch vụ phải đáng kể. Chuyên viên tư vấn cho người thuê nhà có thể giúp quý vị xem xét thời gian kéo dài và mức độ ảnh hưởng.',
         'Chỉ người thuê nhà tại các căn hộ thuộc diện kiểm soát tiền thuê nhà mới có thể nộp đơn kiến nghị này lên Ủy ban Thuê nhà.',
+        'Theo San Francisco Administrative Code § 37.2(r), người thuê nhà không được giảm tiền thuê nhà khi tạm thời mất một số dịch vụ nhà ở trong thời gian thi công chống động đất bắt buộc theo Building Code Chapter 34B. Hãy nhờ chuyên viên tư vấn cho người thuê nhà hoặc Ủy ban Thuê nhà kiểm tra xem quy định này có áp dụng cho dịch vụ của quý vị không và những quy định nào khác có thể giúp quý vị.',
         'Chủ nhà của quý vị đã giảm tiền thuê nhà. Trước khi quyết định có nộp đơn hay không, hãy hỏi chuyên viên tư vấn cho người thuê nhà xem mức giảm có tương xứng với giá trị dịch vụ bị mất hay không.',
         'Quy định 10.10 của Ủy ban Thuê nhà nêu rõ việc bảo vệ đối với các dịch vụ thêm sau mà quý vị có trả thêm tiền. Nếu quý vị không trả thêm tiền, hãy nhờ chuyên viên tư vấn cho người thuê nhà kiểm tra xem dịch vụ đó có từng được hứa hay hợp lý được kỳ vọng không.',
         'Căn hộ của quý vị thuộc diện kiểm soát tiền thuê nhà, dịch vụ là một phần trong việc thuê nhà của quý vị và chủ nhà chưa giảm tiền thuê nhà. Ủy ban Thuê nhà sẽ đưa ra quyết định cuối cùng về việc mức mất dịch vụ có đáng kể hay không.',
@@ -607,7 +638,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Thông báo cho chủ nhà bằng văn bản',
           description:
-            'Gửi lá thư bên dưới để yêu cầu chủ nhà khôi phục dịch vụ hoặc giảm tiền thuê nhà, và giữ lại một bản sao. Quy định 10.10 của Ủy ban Thuê nhà không đặt ra yêu cầu riêng bắt buộc quý vị phải đích thân báo cho chủ nhà trước khi nộp đơn. Thông báo có thể đến từ quý vị hoặc nguồn đáng tin cậy khác (bằng văn bản hoặc bằng lời nói), và thông báo suy đoán (constructive notice—khi luật coi như chủ nhà đã biết) cũng có thể quan trọng. Hãy giữ bằng chứng đã thông báo: mức giảm tiền thuê nhà thường chỉ tính lùi một năm trước khi nộp đơn, và việc chủ nhà đã biết từ lâu là một trong các trường hợp ngoại lệ.',
+            'Viết thư yêu cầu chủ nhà khôi phục dịch vụ hoặc giảm tiền thuê nhà, và giữ lại một bản sao. Quy định 10.10 của Ủy ban Thuê nhà không đặt ra yêu cầu riêng bắt buộc quý vị phải đích thân báo cho chủ nhà trước khi nộp đơn. Thông báo có thể đến từ quý vị hoặc nguồn đáng tin cậy khác (bằng văn bản hoặc bằng lời nói), và thông báo suy đoán (constructive notice—khi luật coi như chủ nhà đã biết) cũng có thể quan trọng. Hãy giữ bằng chứng đã thông báo: mức giảm tiền thuê nhà thường chỉ tính lùi một năm trước khi nộp đơn, và việc chủ nhà đã biết từ lâu là một trong các trường hợp ngoại lệ.',
         },
         {
           title: 'Nộp đơn kiến nghị miễn phí vì bị giảm dịch vụ',
@@ -638,7 +669,12 @@ export const translations: IssueTranslations = {
         '',
         'Kính gửi {{landlordName}},',
         '',
-        'Tôi viết thư này về một dịch vụ nhà ở tại {{unitAddress}} mà theo tôi hiểu là một phần trong hợp đồng thuê nhà của tôi và đã bị cắt bỏ hoặc giảm bớt: {{serviceDescription}}. Sự thay đổi này bắt đầu vào khoảng ngày {{lossDate}}. Tôi muốn trao đổi về việc khôi phục dịch vụ hoặc điều chỉnh tiền thuê nhà cho phù hợp với sự thay đổi này.',
+        'Tôi viết thư này về một dịch vụ nhà ở tại {{unitAddress}} mà theo tôi hiểu là một phần trong hợp đồng thuê nhà của tôi và đã bị cắt bỏ hoặc giảm bớt.',
+        '',
+        'Dịch vụ: {{serviceType}}',
+        'Thay đổi: {{serviceDescription}}',
+        '',
+        'Sự thay đổi này bắt đầu vào khoảng ngày {{lossDate}}. Tôi muốn trao đổi về việc khôi phục dịch vụ hoặc điều chỉnh tiền thuê nhà cho phù hợp với sự thay đổi này.',
         '',
         'Xin vui lòng khôi phục dịch vụ này. Nếu quý vị không có kế hoạch khôi phục, xin hãy cho tôi biết bằng văn bản mức giảm tiền thuê nhà mà quý vị đề xuất.',
         '',
