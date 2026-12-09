@@ -50,6 +50,10 @@ export function localizeIssue(
     title: tr.title ?? issue.title,
     shortDescription: tr.shortDescription ?? issue.shortDescription,
     summary: tr.summary ?? issue.summary,
+    featured: issue.featured && {
+      ...issue.featured,
+      hook: tr.featuredHook ?? issue.featured.hook,
+    },
     // Search matches both languages.
     keywords: [...(tr.keywords ?? []), ...issue.keywords, issue.title],
     eligibility: pick(tr.eligibility, issue.eligibility),

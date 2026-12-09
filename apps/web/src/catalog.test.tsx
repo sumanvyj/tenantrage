@@ -1,4 +1,4 @@
-import { act, render, screen } from '@testing-library/react';
+import { act, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fixtureIssues, tenantIssues, type TenantIssue } from '@ratl/shared';
 import { App } from './App.tsx';
@@ -164,15 +164,45 @@ describe('real catalog', () => {
 
 describe('featured section', () => {
   const title = 'Rights you might not know you have';
+  const [a, b, c] = fixtureIssues;
 
-  it('is hidden when it would repeat every issue', () => {
-    const guided = fixtureIssues.filter((i) => i.workflow === 'guided');
-    render(<App issues={guided} />);
+  it('is hidden when no issue is featured', () => {
+    render(<App issues={fixtureIssues.map(({ featured: _, ...i }) => i)} />);
     expect(screen.queryByText(title)).not.toBeInTheDocument();
   });
 
-  it('is shown when it is a subset of all issues', () => {
-    render(<App issues={fixtureIssues} />);
-    expect(screen.getByText(title)).toBeInTheDocument();
+  it('lists featured issues by rank, as one-line links to the guide', () => {
+    render(
+      <App
+        issues={[
+          { ...a!, featured: { rank: 2, hook: 'Second hook' } },
+          { ...b!, featured: { rank: 1, hook: 'First hook' } },
+          c!,
+        ]}
+      />,
+    );
+    const section = screen.getByText(title).closest('section')!;
+    const links = within(section).getAllByRole('link');
+    expect(links.map((l) => l.textContent)).toEqual([
+      'First hook →',
+      'Second hook →',
+    ]);
+    expect(links[0]).toHaveAttribute('href', `#/issues/${b!.id}`);
+  });
+});
+
+describe('the real catalog', () => {
+  it('features five lesser-known rights, each with a short hook', () => {
+    const featured = tenantIssues
+      .filter((i) => i.featured)
+      .sort((x, y) => x.featured!.rank - y.featured!.rank);
+    expect(featured.map((i) => i.id)).toEqual([
+      'deposit-interest-unpaid',
+      'deposit-pre-move-out-inspection',
+      'decreased-housing-services',
+      'sf-no-heat',
+      'sf-buyout-offer',
+    ]);
+    for (const i of featured) expect(i.featured!.hook.length).toBeLessThan(110);
   });
 });

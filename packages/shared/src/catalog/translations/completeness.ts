@@ -21,6 +21,7 @@ export function missingTranslations(issue: TenantIssue): string[] {
     if (!tr.title) at('title');
     if (!tr.shortDescription) at('shortDescription');
     if (!tr.summary) at('summary');
+    if (issue.featured && !tr.featuredHook) at('featuredHook');
     if (!tr.keywords?.length) at('keywords');
     const list = (name: string, tr: unknown[] | undefined, n: number) => {
       for (let i = 0; i < n; i++) if (!tr?.[i]) at(`${name}[${i}]`);

@@ -112,6 +112,18 @@ export function validateIssues(issues: TenantIssue[]): string[] {
     errors.push(...validateTranslations(issue, at, questionIds));
   }
 
+  const ranks = new Map<number, string>();
+  for (const issue of issues) {
+    if (!issue.featured) continue;
+    const { rank, hook } = issue.featured;
+    const at = `issue "${issue.id}"`;
+    if (!hook.trim()) errors.push(`${at}: featured hook is empty`);
+    const other = ranks.get(rank);
+    if (other)
+      errors.push(`${at}: featured rank ${rank} also used by "${other}"`);
+    ranks.set(rank, issue.id);
+  }
+
   for (const issue of issues)
     for (const id of issue.relatedIssueIds ?? [])
       if (id === issue.id || !issueIds.has(id))

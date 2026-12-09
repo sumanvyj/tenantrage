@@ -26,3 +26,20 @@ describe('validateIssues unused questions', () => {
       expect(errors.join('\n')).not.toContain(`"${id}"`);
   });
 });
+
+describe('validateIssues featured', () => {
+  it('flags two featured issues with the same rank, and an empty hook', () => {
+    const errors = validateIssues([
+      { ...fixtureGuidedIssue, featured: { rank: 1, hook: 'A right' } },
+      {
+        ...fixtureGuidedIssue,
+        id: 'other',
+        featured: { rank: 1, hook: ' ' },
+      },
+    ]);
+    expect(errors).toContain('issue "other": featured hook is empty');
+    expect(errors).toContain(
+      `issue "other": featured rank 1 also used by "${fixtureGuidedIssue.id}"`,
+    );
+  });
+});

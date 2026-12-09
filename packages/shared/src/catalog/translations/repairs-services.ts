@@ -7,6 +7,8 @@ export const translations: IssueTranslations = {
   'decreased-housing-services': {
     es: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Si vive en una unidad con control de rentas y le quitan el estacionamiento, la lavandería o el almacenamiento, es posible que le bajen el alquiler.',
       title:
         'Mi propietario me quitó el estacionamiento, la lavandería, el almacén u otro servicio',
       shortDescription:
@@ -180,6 +182,8 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      featuredHook:
+        '如果您住在受租金管制的單位，失去停車位、洗衣設施或儲物空間，可能可以減租。',
       title: '房東取消了我的停車位、洗衣房、儲物空間或其他服務',
       shortDescription:
         '如果房東取消或縮減原本隨房屋提供的服務，您或許可以向租務委員會 (Rent Board) 申請減租。',
@@ -346,6 +350,8 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Kung rent-controlled ang unit ninyo, maaaring bumaba ang upa ninyo kapag nawalan kayo ng parking, laundry o storage.',
       title:
         'Inalis ng landlord ko ang parking, laundry, storage, o iba pang serbisyo',
       shortDescription:
@@ -518,6 +524,8 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Nếu quý vị ở căn hộ có kiểm soát tiền thuê nhà, việc mất chỗ đậu xe, chỗ giặt đồ hoặc kho chứa đồ có thể giúp quý vị được giảm tiền thuê.',
       title:
         'Chủ nhà đã cắt chỗ đậu xe, phòng giặt, kho chứa đồ hoặc dịch vụ khác của tôi',
       shortDescription:
@@ -691,6 +699,8 @@ export const translations: IssueTranslations = {
   'sf-no-heat': {
     es: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'En San Francisco, su propietario debe proveer calefacción permanente. Un calentador portátil no cuenta.',
       title: 'Mi apartamento no tiene suficiente calefacción (San Francisco)',
       shortDescription:
         'Su propietario en San Francisco debe proveer un sistema de calefacción permanente que mantenga las habitaciones lo suficientemente calientes (70°F en la mayoría de los apartamentos). Los calentadores portátiles no cuentan.',
@@ -751,6 +761,7 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      featuredHook: '三藩市房東必須提供固定式暖氣設備，手提式電暖爐並不算數。',
       title: '我的住所暖氣不足（三藩市）',
       shortDescription:
         '三藩市房東必須提供固定式暖氣設備，使房間保持足夠溫暖（大多數公寓為 70°F）。手提式電暖爐不合規格。',
@@ -811,6 +822,8 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Dapat magbigay ng permanenteng heater ang landlord ninyo sa San Francisco. Hindi sapat ang portable space heater.',
       title: 'Walang sapat na init (heat) sa apartment ko (San Francisco)',
       shortDescription:
         'Dapat magbigay ang landlord ninyo sa San Francisco ng permanenteng heater na kayang magpanatili ng sapat na init sa mga kuwarto (70°F sa karamihan ng apartment). Hindi sapat ang portable space heater.',
@@ -870,6 +883,8 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Chủ nhà tại San Francisco phải cung cấp thiết bị sưởi cố định. Máy sưởi di động không được tính.',
       title: 'Căn hộ của tôi không có đủ hệ thống sưởi (San Francisco)',
       shortDescription:
         'Chủ nhà tại San Francisco phải cung cấp thiết bị sưởi cố định có thể giữ ấm đủ cho các phòng (70°F đối với hầu hết căn hộ). Máy sưởi di động không được tính.',

@@ -133,6 +133,13 @@ export interface TenantIssue {
   relatedIssueIds?: string[];
 
   /**
+   * Shown on the home page under "Rights you might not know you have", in
+   * `rank` order. `hook` is one plain sentence naming the right; it must not
+   * say more than the guide's sources support.
+   */
+  featured?: { rank: number; hook: string };
+
+  /**
    * Optional translations layered over the English fields above. English is
    * always the source of truth; rules and answers never change per language.
    */
@@ -150,6 +157,8 @@ export interface IssueTranslation {
   title?: string;
   shortDescription?: string;
   summary?: string;
+  /** Translated `featured.hook`, for featured issues. */
+  featuredHook?: string;
   /** Extra search terms in this language (English keywords still match). */
   keywords?: string[];
   eligibility?: (string | undefined)[];

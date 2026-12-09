@@ -280,6 +280,10 @@ const harassment: TenantIssue = {
 // AmLegal lists Ord. 3-26 effective 2026-02-08; the Rent Board says 02-09, so the catalog deliberately states no date.
 const buyout: TenantIssue = {
   id: 'sf-buyout-offer',
+  featured: {
+    rank: 5,
+    hook: 'You can turn down a buyout offer, and you can usually cancel a buyout within 45 days of signing.',
+  },
   relatedIssueIds: ['eviction-notice', 'sf-landlord-harassment'],
   category: 'harassment',
   jurisdiction: 'SF',

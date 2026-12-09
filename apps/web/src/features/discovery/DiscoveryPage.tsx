@@ -1,6 +1,7 @@
 import { useMemo, useState, type ReactNode } from 'react';
 import type { Category, TenantIssue } from '@ratl/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
+import { hrefFor } from '../../lib/routing.ts';
 import { CATEGORIES, CATEGORY_ICONS, searchIssues } from './categories.ts';
 
 export interface DiscoveryPageProps {
@@ -34,11 +35,11 @@ export function DiscoveryPage({
     [issues, query, category],
   );
 
-  // Until the catalog can mark lesser-known rights, feature the first few
-  // guided issues, and only when that's a subset (otherwise it would just
-  // repeat "All issues").
-  const featured = issues.filter((i) => i.workflow === 'guided').slice(0, 3);
-  const showFeatured = featured.length > 0 && featured.length < issues.length;
+  // Lesser-known rights, hand-picked in the catalog. Kept to one line each so
+  // "All issues" stays near the top.
+  const featured = issues
+    .filter((i) => i.featured)
+    .sort((a, b) => a.featured!.rank - b.featured!.rank);
   const filtering = query.trim() !== '' || category !== null;
 
   const hero = (
@@ -102,10 +103,19 @@ export function DiscoveryPage({
         ))}
       </section>
 
-      {!filtering && showFeatured && (
+      {!filtering && featured.length > 0 && (
         <section className="featured">
           <h2 className="section-title">{t.discovery.featuredTitle}</h2>
-          <IssueList issues={featured} onSelectIssue={onSelectIssue} />
+          <ul className="featured-list">
+            {featured.map((issue) => (
+              <li key={issue.id}>
+                <a href={hrefFor({ name: 'issue', id: issue.id })}>
+                  {issue.featured!.hook}
+                  <span aria-hidden="true"> →</span>
+                </a>
+              </li>
+            ))}
+          </ul>
         </section>
       )}
 

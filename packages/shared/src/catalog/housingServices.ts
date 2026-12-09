@@ -156,6 +156,10 @@ const sources: LegalSource[] = [
 
 const decreasedHousingServices: TenantIssue = {
   id: 'decreased-housing-services',
+  featured: {
+    rank: 3,
+    hook: 'In a rent-controlled unit, losing parking, laundry or storage may get your rent lowered.',
+  },
   relatedIssueIds: ['repairs-not-made', 'sf-landlord-harassment'],
   category: 'housing-services',
   jurisdiction: 'SF',

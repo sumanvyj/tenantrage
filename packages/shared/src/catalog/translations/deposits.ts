@@ -597,6 +597,8 @@ export const translations: IssueTranslations = {
   'deposit-interest-unpaid': {
     es: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'En San Francisco, su propietario le debe intereses cada año sobre un depósito de seguridad que haya retenido por un año o más.',
       title: 'Mi propietario nunca me pagó intereses sobre mi depósito',
       shortDescription:
         'En San Francisco, los propietarios deben pagar intereses anuales sobre los depósitos retenidos durante al menos un año.',
@@ -725,6 +727,8 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      featuredHook:
+        '在三藩市，房東持有您的押金滿一年或以上，每年都要向您支付押金利息。',
       title: '房東從未支付我的押金利息',
       shortDescription: '三藩市房東必須為持有至少一年的押金每年支付利息。',
       summary:
@@ -845,6 +849,8 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Sa San Francisco, may utang sa inyo ang landlord na interes sa deposito bawat taon kapag hawak nila ito nang isang taon o higit pa.',
       title:
         'Hindi kailanman nagbayad ng interes ang landlord ko sa deposito ko',
       shortDescription:
@@ -970,6 +976,8 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Ở San Francisco, chủ nhà phải trả tiền lãi đặt cọc cho quý vị mỗi năm nếu họ đã giữ tiền đặt cọc từ một năm trở lên.',
       title: 'Chủ nhà chưa bao giờ trả tiền lãi trên tiền đặt cọc của tôi',
       shortDescription:
         'Chủ nhà tại San Francisco phải trả tiền lãi hằng năm cho tiền đặt cọc đã giữ từ một năm trở lên.',
@@ -1482,6 +1490,8 @@ export const translations: IssueTranslations = {
   'deposit-pre-move-out-inspection': {
     es: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Antes de mudarse, puede pedir una inspección y arreglar los problemas antes de que se los descuenten de su depósito.',
       title: 'Me voy a mudar y quiero proteger mi depósito',
       shortDescription:
         'Puede pedir una inspección antes de mudarse para tener la oportunidad de arreglar problemas primero.',
@@ -1537,6 +1547,8 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      featuredHook:
+        '搬走之前，您可以要求先做一次檢查，在押金被扣錢之前把問題處理好。',
       title: '我準備搬走，想保障我的押金',
       shortDescription:
         '您可以在搬出前要求進行檢查，以便先有機會修補或處理問題。',
@@ -1593,6 +1605,8 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Bago kayo lumipat, puwede kayong humiling ng inspeksiyon at ayusin ang mga problema bago ito ibawas sa inyong deposito.',
       title:
         'Aalis na ako sa inuupahan at gusto kong protektahan ang deposito ko',
       shortDescription:
@@ -1648,6 +1662,8 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Trước khi dọn đi, quý vị có thể yêu cầu kiểm tra nhà và sửa các vấn đề trước khi bị trừ vào tiền đặt cọc.',
       title: 'Tôi sắp dọn ra và muốn bảo vệ tiền đặt cọc của mình',
       shortDescription:
         'Quý vị có thể yêu cầu kiểm tra nhà trước khi dọn ra để có cơ hội sửa chữa các vấn đề trước.',

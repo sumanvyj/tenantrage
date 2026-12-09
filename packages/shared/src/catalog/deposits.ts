@@ -690,6 +690,10 @@ const ch49SmallClaims: LegalSource = {
 
 const depositInterestUnpaid: TenantIssue = {
   id: 'deposit-interest-unpaid',
+  featured: {
+    rank: 1,
+    hook: "San Francisco landlords owe you interest every year on a deposit they've held for a year or more.",
+  },
   relatedIssueIds: ['deposit-not-returned', 'deposit-too-high'],
   category: 'deposits',
   jurisdiction: 'SF',
@@ -1156,6 +1160,10 @@ const deductionsWearAndTear: TenantIssue = {
 
 const preMoveOutInspection: TenantIssue = {
   id: 'deposit-pre-move-out-inspection',
+  featured: {
+    rank: 2,
+    hook: 'Before you move out, you can ask for an inspection and fix problems before they come out of your deposit.',
+  },
   relatedIssueIds: ['deposit-unfair-deductions', 'deposit-not-returned'],
   category: 'deposits',
   jurisdiction: 'CA',

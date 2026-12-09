@@ -1134,6 +1134,8 @@ export const translations: IssueTranslations = {
   'sf-buyout-offer': {
     es: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Puede rechazar una oferta de compra de contrato (buyout) y, por lo general, puede cancelar el acuerdo dentro de los 45 días después de firmarlo.',
       title: 'Mi propietario me ofrece dinero para que me mude (San Francisco)',
       shortDescription:
         'Usted no tiene que aceptar un acuerdo de compra de contrato (buyout). En San Francisco, su propietario debe darle un formulario de divulgación antes de iniciar conversaciones y, por lo general, usted tiene hasta el día 45 inclusive después de que todas las partes firmen para cancelar.',
@@ -1198,6 +1200,8 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      featuredHook:
+        '您可以拒絕買斷租約提議 (buyout)；即使已簽署，一般也可在 45 天內取消。',
       title: '我的房東出錢叫我搬走（三藩市）',
       shortDescription:
         '您不必接受買斷租約協議 (buyout)。在三藩市，房東在開始商談前必須先給您一份披露表格，而且所有當事人簽署後，您一般可在第 45 天結束前（含當天）取消。',
@@ -1260,6 +1264,8 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Puwede ninyong tanggihan ang alok na buyout, at karaniwang puwede ninyong kanselahin ang buyout sa loob ng 45 araw pagkatapos pumirma.',
       title:
         'Nag-aalok ng pera ang landlord ko para umalis ako (San Francisco)',
       shortDescription:
@@ -1325,6 +1331,8 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      featuredHook:
+        'Quý vị có thể từ chối đề nghị mua lại hợp đồng thuê (buyout), và thường có thể hủy thỏa thuận trong vòng 45 ngày sau khi ký.',
       title: 'Chủ nhà đề nghị trả tiền để tôi dọn đi (San Francisco)',
       shortDescription:
         'Quý vị không bắt buộc phải chấp nhận thỏa thuận mua lại hợp đồng thuê (buyout). Tại San Francisco, chủ nhà phải đưa mẫu công bố thông tin trước khi thương lượng, và quý vị thường có đến hết ngày thứ 45 sau khi tất cả các bên ký để hủy bỏ.',
