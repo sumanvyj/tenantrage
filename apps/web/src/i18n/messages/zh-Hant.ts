@@ -142,6 +142,7 @@ export const zhHant: Messages = {
     reading: (percent: number) => `讀取中… ${percent}%`,
     privacy: '您輸入或加入的任何內容都不會離開這部裝置，重新整理頁面就會清除。',
     unsorted: '我們還未能配對到相關指南。請補充更多細節，或在下方選擇主題。',
+    matched: (topics: string[]) => `符合的主題：${topics.join('、')}`,
     noGuide: '我們目前還沒有這方面的指南。',
     counselorLink: '聯絡租務委員會 (Rent Board) 輔導員',
     orSearch: '或搜尋所有問題',

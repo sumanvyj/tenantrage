@@ -149,6 +149,7 @@ export const vi: Messages = {
       'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này. Tải lại trang sẽ xóa sạch.',
     unsorted:
       'Chúng tôi chưa tìm thấy hướng dẫn phù hợp. Quý vị hãy thêm vài chi tiết nữa, hoặc chọn chủ đề bên dưới.',
+    matched: (topics: string[]) => `Chủ đề phù hợp: ${topics.join(', ')}`,
     noGuide: 'Chúng tôi chưa có hướng dẫn cho vấn đề này.',
     counselorLink:
       'Nói chuyện với chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board)',

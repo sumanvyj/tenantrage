@@ -150,6 +150,7 @@ export const fil: Messages = {
       'Walang anumang itina-type o idinaragdag ninyo ang lumalabas sa device na ito. Mabubura ito kapag ni-refresh ang page.',
     unsorted:
       'Hindi pa namin ito maitugma sa isang gabay. Magdagdag pa ng detalye, o pumili ng paksa sa ibaba.',
+    matched: (topics: string[]) => `Mga tumugmang paksa: ${topics.join(', ')}`,
     noGuide: 'Wala pa kaming gabay para dito.',
     counselorLink: 'Makipag-usap sa isang counselor ng Rent Board',
     orSearch: 'O hanapin sa lahat ng isyu',

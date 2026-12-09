@@ -148,6 +148,8 @@ export const en = {
       'Nothing you type or add leaves this device. Refreshing the page clears it.',
     unsorted:
       "We couldn't match that to a guide yet. Add a few more details, or pick a topic below.",
+    /** Short status read out by screen readers as the tenant types. */
+    matched: (topics: string[]) => `Matched: ${topics.join(', ')}`,
     noGuide: "We don't have a guide for this yet.",
     counselorLink: 'Talk to a Rent Board counselor',
     orSearch: 'Or search all issues',
