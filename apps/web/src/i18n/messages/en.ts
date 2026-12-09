@@ -12,17 +12,17 @@ export const en = {
     brandTag: 'San Francisco',
     methodologyLink: 'How we research the law',
     disclaimer:
-      'Rage Against the Landlord provides AI-assisted legal information, not legal advice or representation. Laws change; verify with the linked sources or a tenant counselor.',
+      'Rage Against the Landlord gives AI-checked legal information, not legal advice. We are not your lawyer. Laws change, so check official sources or talk to a tenant counselor.',
     disclaimerChecked: (date: string) => `Sources checked on ${date}.`,
   },
   content: {
     aiChecked: (date: string) =>
-      `AI-checked guide. We matched every quote on this page against the official source on ${date}. No lawyer has reviewed it, and laws change, so read the linked sources or talk to a tenant counselor before you act.`,
+      `AI-checked on ${date}. Every legal quote in this guide was matched to the official source. No lawyer has reviewed it. Laws change, so read the linked sources or talk to a tenant counselor before you act.`,
     stale: (date: string) =>
-      `This guide's sources were last checked on ${date}, more than three months ago. The law may have changed since. Check the linked sources or talk to a tenant counselor before you act.`,
-    englishOnly: 'This legal information is only available in English for now.',
+      `This guide may be out of date. AI last checked its sources on ${date}, more than three months ago, and no lawyer has reviewed it. Laws change, so check the linked sources or talk to a tenant counselor before you act.`,
+    englishOnly: 'This guide is only in English for now.',
     unreviewed:
-      'Machine translation. If anything is unclear, check the English version.',
+      'AI translated this guide, and no one has reviewed it yet. If anything seems unclear, check the English version.',
   },
   jurisdiction: {
     SF: 'San Francisco law',
@@ -44,7 +44,7 @@ export const en = {
     heroLine2: 'Make them count.',
     tagline: 'Your landlord has lawyers. You have us.',
     searchLabel: "What's your landlord doing?",
-    searchPlaceholder: 'e.g. kept my deposit, took away parking',
+    searchPlaceholder: 'Try: kept my deposit, took away parking',
     categoriesLabel: 'Categories',
     issueCount: (n: number) => (n === 1 ? '1 issue' : `${n} issues`),
     featuredTitle: 'Rights you might not know you have',
@@ -59,7 +59,7 @@ export const en = {
     back: '← All issues',
     urgentTitle: 'Get help now',
     urgentText:
-      'This can move fast. Contact qualified legal help today before doing anything else.',
+      'This can move fast. Contact a lawyer or one of the local help groups below today before you do anything else.',
     buildTitle: 'Build your case.',
     buildText:
       "Answer a few questions and we'll put together your next steps and a letter to your landlord.",
@@ -77,9 +77,9 @@ export const en = {
     back: '← Back to the issue',
     title: 'Build your case.',
     privacy:
-      'Your answers stay in this browser tab. They are never saved or sent anywhere, and refreshing the page clears them.',
+      'Your answers stay only in this browser tab. They are never saved or sent anywhere, and refreshing the page clears them.',
     required: '(required)',
-    fieldRequired: 'This is required.',
+    fieldRequired: 'Please answer this question.',
     yes: 'Yes',
     no: 'No',
     unsure: 'Not sure',
@@ -100,17 +100,17 @@ export const en = {
     evidenceTitle: 'Evidence to collect',
     letterTitle: 'Your letter',
     letterHelp:
-      "Edit anything in [brackets] before sending. Your changes aren't saved.",
+      "Fill in anything in [brackets] before you send it. Your edits aren't saved, so copy the letter before you leave.",
     letterLabel: 'Letter to your landlord',
     letterEnglishNote:
       'The letter is in English because landlords, courts and the Rent Board work in English.',
     translationTitle: 'What this letter says',
     translationNote:
-      "A translation to help you understand the letter. Send the English version. Edits you make above aren't reflected here.",
+      "This translation helps you read the letter. Send the English version above. Any edits you make above won't show up here.",
     copyLetter: 'Copy letter',
     copied: 'Copied.',
     copyLetterFailed:
-      'Couldn’t copy automatically. The letter is selected: press Ctrl+C (Cmd+C on Mac).',
+      "We couldn't copy it automatically. The letter is selected: press Ctrl+C (Cmd+C on Mac).",
     helpTitle: 'Where to get help',
     lawTitle: 'The law',
     copyPlan: 'Copy action plan',
@@ -118,7 +118,7 @@ export const en = {
     startOver: 'Start over',
     planCopied: 'Action plan copied.',
     copyPlanFailed:
-      'Couldn’t copy automatically. Select the text on this page and copy it.',
+      "We couldn't copy it automatically. Select the text on this page to copy it.",
     textHeading: (title: string) => `ACTION PLAN: ${title}`,
     textSteps: 'NEXT STEPS',
     textEvidence: 'EVIDENCE TO COLLECT',
@@ -128,34 +128,36 @@ export const en = {
   },
   engine: {
     urgent:
-      'This situation may need qualified legal help right away. Contact one of the resources below as soon as you can.',
+      'This situation may need legal help right away. Contact one of the help groups below as soon as you can.',
     noMatch:
-      'Based on your answers, we could not confirm that this protection applies. A tenant counselor can help you check your situation.',
+      "From your answers, we can't tell for sure if this protection applies to you. A tenant counselor can help you check your situation.",
     missingInfo: (labels: string[]) =>
-      `We need more information to tell whether this protection applies. Please answer: ${labels.join('; ')}.`,
+      `We need more information to tell if this protection applies. Please answer: ${labels.join('; ')}.`,
   },
   reader: {
     complaintPlaceholder:
-      'Just tell us everything. I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
-    englishOnly:
-      'For now we can only read descriptions and letters written in English.',
+      'Tell us what happened. For example: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
+    englishOnly: 'For now, we can only read text and letters in English.',
     addLetterPhoto: 'Add a photo of a letter',
     unreadablePhoto:
-      "We couldn't read that photo. Try again, closer and with more light.",
-    readFailed: "We couldn't read that photo. Try again with more light.",
+      "We couldn't read that photo. Try taking it closer and in brighter light.",
+    readFailed:
+      "We couldn't read that photo. Try again with a clearer photo in bright light.",
     reading: (percent: number) => `Reading… ${percent}%`,
-    privacy: 'Nothing you type or add leaves this device.',
-    unsorted: "We can't tell what this is about yet. Add more, or pick below.",
-    noGuide: 'No guide for this yet.',
+    privacy:
+      'Nothing you type or add leaves this device. Refreshing the page clears it.',
+    unsorted:
+      "We couldn't match that to a guide yet. Add a few more details, or pick a topic below.",
+    noGuide: "We don't have a guide for this yet.",
     counselorLink: 'Talk to a Rent Board counselor',
     orSearch: 'Or search all issues',
     photoTitle: 'Got a letter from your landlord?',
     photoText:
-      "Take a photo and we'll fill in what it says. It's read on this device and never uploaded.",
+      "Add a photo and we'll fill in answers from it. The photo stays on your device and is never uploaded.",
     addPhoto: 'Add a photo',
     noAnswersFound:
-      "We didn't find any answers in that photo. Fill them in below.",
-    fromLetterTitle: 'From your letter. Is this right?',
+      "We didn't find any answers in that photo. You can fill them in below.",
+    fromLetterTitle: 'We found this in your letter. Does it look right?',
     missing: 'missing',
     changeAnswer: 'Change an answer',
     questionsLeft: (n: number) =>
@@ -163,7 +165,7 @@ export const en = {
   },
   timeline: {
     late: (n: number) =>
-      `${n === 1 ? '1 day' : `${n} days`} since your landlord's deadline.`,
+      `Your landlord's deadline was ${n === 1 ? '1 day' : `${n} days`} ago.`,
     passed: (n: number) =>
       `The deadline passed ${n === 1 ? '1 day' : `${n} days`} ago.`,
     dueToday: "Today is your landlord's deadline.",
@@ -172,8 +174,8 @@ export const en = {
     today: 'Today',
   },
   notFound: {
-    title: 'Not found.',
-    text: "We couldn't find that page or issue.",
+    title: 'Page not found',
+    text: "We couldn't find that page or guide.",
     link: 'See all issues',
   },
 };

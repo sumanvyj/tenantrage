@@ -113,7 +113,7 @@ describe('App', () => {
   it('shows not found for unknown issues', async () => {
     render(<App issues={fixtureIssues} />);
     await go('#/issues/does-not-exist');
-    expect(screen.getByText('Not found.')).toBeInTheDocument();
+    expect(screen.getByText('Page not found')).toBeInTheDocument();
   });
 });
 

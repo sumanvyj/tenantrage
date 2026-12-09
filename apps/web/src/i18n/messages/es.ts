@@ -12,18 +12,17 @@ export const es: Messages = {
     brandTag: 'San Francisco',
     methodologyLink: 'Cómo investigamos la ley',
     disclaimer:
-      'Rage Against the Landlord ofrece información legal con ayuda de inteligencia artificial (IA), no asesoría legal ni representación legal. Las leyes cambian; verifique la información con las fuentes enlazadas o con un consejero de inquilinos.',
-    disclaimerChecked: (date: string) => `Fuentes verificadas el ${date}.`,
+      'Rage Against the Landlord ofrece información legal revisada con IA, no asesoría legal. No somos su abogado. Las leyes cambian, así que consulte las fuentes oficiales o hable con un consejero de inquilinos.',
+    disclaimerChecked: (date: string) => `Fuentes revisadas el ${date}.`,
   },
   content: {
     aiChecked: (date: string) =>
-      `Guía revisada con IA. El ${date} comparamos cada cita de esta página con la fuente oficial. Ningún abogado la ha revisado y las leyes cambian, así que lea las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
+      `Revisada con IA el ${date}. Cada cita legal de esta guía se comparó con la fuente oficial. Ningún abogado la ha revisado. Las leyes cambian, así que lea las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
     stale: (date: string) =>
-      `Las fuentes de esta guía se revisaron por última vez el ${date}, hace más de tres meses. La ley puede haber cambiado desde entonces. Consulte las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
-    englishOnly:
-      'Por ahora, esta información legal solo está disponible en inglés.',
+      `Esta guía puede estar desactualizada. La IA revisó sus fuentes por última vez el ${date}, hace más de tres meses, y ningún abogado la ha revisado. Las leyes cambian, así que consulte las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
+    englishOnly: 'Por ahora, esta guía solo está en inglés.',
     unreviewed:
-      'Traducción automática. Si algo no está claro, consulte la versión en inglés.',
+      'Esta guía fue traducida con IA y todavía ninguna persona la ha revisado. Si algo no le parece claro, consulte la versión en inglés.',
   },
   jurisdiction: {
     SF: 'Ley de San Francisco',
@@ -34,19 +33,19 @@ export const es: Messages = {
     rent: 'Renta',
     repairs: 'Reparaciones',
     'housing-services': 'Servicios de vivienda',
-    privacy: 'Privacidad y entrada a su vivienda',
-    harassment: 'Acoso y cierres de acceso',
+    privacy: 'Privacidad y entrada',
+    harassment: 'Acoso y bloqueo de acceso',
   },
   discovery: {
     comingSoonTitle: 'Próximamente',
     comingSoon:
-      'Estamos verificando nuestras primeras guías con la ley. Vuelva pronto.',
+      'Estamos revisando nuestras primeras guías con la ley. Vuelva pronto.',
     heroLine1: 'Conozca sus derechos.',
     heroLine2: 'Hágalos valer.',
     tagline: 'Su propietario tiene abogados. Usted nos tiene a nosotros.',
     searchLabel: '¿Qué está haciendo su propietario?',
     searchPlaceholder:
-      'p. ej., se quedó con mi depósito, me quitó el estacionamiento',
+      'Pruebe: se quedó con mi depósito, me quitó el estacionamiento',
     categoriesLabel: 'Categorías',
     issueCount: (n: number) => (n === 1 ? '1 problema' : `${n} problemas`),
     featuredTitle: 'Derechos que quizás no sabe que tiene',
@@ -61,7 +60,7 @@ export const es: Messages = {
     back: '← Todos los problemas',
     urgentTitle: 'Obtenga ayuda ahora',
     urgentText:
-      'Esto puede avanzar rápido. Comuníquese hoy mismo con un servicio de ayuda legal calificado antes de hacer cualquier otra cosa.',
+      'Esto puede avanzar rápido. Comuníquese hoy mismo con un abogado o con uno de los grupos de ayuda locales de abajo antes de hacer cualquier otra cosa.',
     buildTitle: 'Arme su caso.',
     buildText:
       'Responda algunas preguntas y prepararemos sus próximos pasos y una carta para su propietario.',
@@ -73,15 +72,15 @@ export const es: Messages = {
     helpTitle: 'Dónde obtener ayuda',
     relatedTitle: 'Guías relacionadas',
     lawTitle: 'La ley',
-    checked: (date: string) => `verificado el ${date}`,
+    checked: (date: string) => `revisado el ${date}`,
   },
   intake: {
     back: '← Volver al problema',
     title: 'Arme su caso.',
     privacy:
-      'Sus respuestas se quedan en esta pestaña del navegador. Nunca se guardan ni se envían a ningún lugar, y se borran si actualiza la página.',
+      'Sus respuestas se quedan solo en esta pestaña del navegador. Nunca se guardan ni se envían a ningún lugar, y se borran si actualiza la página.',
     required: '(obligatorio)',
-    fieldRequired: 'Esta respuesta es obligatoria.',
+    fieldRequired: 'Por favor, responda esta pregunta.',
     yes: 'Sí',
     no: 'No',
     unsure: 'No estoy seguro/a',
@@ -104,17 +103,17 @@ export const es: Messages = {
     evidenceTitle: 'Pruebas que debe reunir',
     letterTitle: 'Su carta',
     letterHelp:
-      'Antes de enviarla, cambie todo lo que esté entre [corchetes]. Sus cambios no se guardan.',
+      'Complete lo que esté entre [corchetes] antes de enviarla. Sus cambios no se guardan, así que copie la carta antes de salir.',
     letterLabel: 'Carta para su propietario',
     letterEnglishNote:
       'La carta está en inglés porque los propietarios, los tribunales y la Junta de Rentas (Rent Board) trabajan en inglés.',
     translationTitle: 'Qué dice esta carta',
     translationNote:
-      'Una traducción para ayudarle a entender la carta. Envíe la versión en inglés. Los cambios que haga arriba no aparecen aquí.',
+      'Esta traducción le ayuda a entender la carta. Envíe la versión en inglés de arriba. Los cambios que haga arriba no aparecerán aquí.',
     copyLetter: 'Copiar carta',
     copied: 'Copiado.',
     copyLetterFailed:
-      'No se pudo copiar automáticamente. La carta está seleccionada: presione Ctrl+C (Cmd+C en Mac).',
+      'No pudimos copiarla automáticamente. La carta está seleccionada: presione Ctrl+C (Cmd+C en Mac).',
     helpTitle: 'Dónde obtener ayuda',
     lawTitle: 'La ley',
     copyPlan: 'Copiar plan de acción',
@@ -122,7 +121,7 @@ export const es: Messages = {
     startOver: 'Empezar de nuevo',
     planCopied: 'Plan de acción copiado.',
     copyPlanFailed:
-      'No se pudo copiar automáticamente. Seleccione el texto de esta página y cópielo.',
+      'No pudimos copiarlo automáticamente. Seleccione el texto de esta página para copiarlo.',
     textHeading: (title: string) => `PLAN DE ACCIÓN: ${title}`,
     textSteps: 'PRÓXIMOS PASOS',
     textEvidence: 'PRUEBAS QUE DEBE REUNIR',
@@ -132,34 +131,36 @@ export const es: Messages = {
   },
   engine: {
     urgent:
-      'Es posible que esta situación necesite ayuda legal calificada de inmediato. Comuníquese con uno de los recursos de abajo lo antes posible.',
+      'Es posible que esta situación necesite ayuda legal de inmediato. Comuníquese con uno de los grupos de ayuda de abajo lo antes posible.',
     noMatch:
-      'Según sus respuestas, no pudimos confirmar que esta protección se aplique. Un consejero de inquilinos puede ayudarle a revisar su situación.',
+      'Según sus respuestas, no podemos asegurar que esta protección se aplique a usted. Un consejero de inquilinos puede ayudarle a revisar su situación.',
     missingInfo: (labels: string[]) =>
       `Necesitamos más información para saber si esta protección se aplica. Por favor, responda: ${labels.join('; ')}.`,
   },
   reader: {
     complaintPlaceholder:
-      'Cuéntenos todo en inglés. Por ejemplo: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
-    englishOnly:
-      'Por ahora solo podemos leer descripciones y cartas escritas en inglés.',
+      'Cuéntenos qué pasó en inglés. Por ejemplo: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
+    englishOnly: 'Por ahora solo podemos leer textos y cartas en inglés.',
     addLetterPhoto: 'Agregar una foto de una carta',
     unreadablePhoto:
-      'No pudimos leer esa foto. Inténtelo de nuevo, más cerca y con más luz.',
-    readFailed: 'No pudimos leer esa foto. Inténtelo de nuevo con más luz.',
+      'No pudimos leer esa foto. Intente tomarla más cerca y con más luz.',
+    readFailed:
+      'No pudimos leer esa foto. Inténtelo de nuevo con una foto más clara y con buena luz.',
     reading: (percent: number) => `Leyendo… ${percent}%`,
-    privacy: 'Nada de lo que escriba o agregue sale de este dispositivo.',
+    privacy:
+      'Nada de lo que escriba o agregue sale de este dispositivo. Si actualiza la página, se borra.',
     unsorted:
-      'Todavía no sabemos de qué se trata. Agregue más detalles o elija abajo.',
-    noGuide: 'Todavía no hay una guía para esto.',
+      'Todavía no pudimos relacionar esto con una guía. Agregue más detalles o elija un tema abajo.',
+    noGuide: 'Todavía no tenemos una guía para esto.',
     counselorLink: 'Hable con un consejero de la Junta de Rentas',
     orSearch: 'O busque entre todos los problemas',
     photoTitle: '¿Recibió una carta de su propietario?',
     photoText:
-      'Tome una foto y completaremos lo que dice. Se lee en este dispositivo y nunca se sube a internet.',
+      'Agregue una foto y completaremos las respuestas según lo que dice. La foto se queda en su dispositivo y nunca se sube a internet.',
     addPhoto: 'Agregar una foto',
-    noAnswersFound: 'No encontramos respuestas en esa foto. Complételas abajo.',
-    fromLetterTitle: 'De su carta. ¿Es correcto?',
+    noAnswersFound:
+      'No encontramos respuestas en esa foto. Puede completarlas abajo.',
+    fromLetterTitle: 'Encontramos esto en su carta. ¿Está correcto?',
     missing: 'falta',
     changeAnswer: 'Cambiar una respuesta',
     questionsLeft: (n: number) =>
@@ -167,7 +168,7 @@ export const es: Messages = {
   },
   timeline: {
     late: (n: number) =>
-      `Han pasado ${n === 1 ? '1 día' : `${n} días`} desde el plazo de su propietario.`,
+      `El plazo de su propietario venció hace ${n === 1 ? '1 día' : `${n} días`}.`,
     passed: (n: number) =>
       `El plazo venció hace ${n === 1 ? '1 día' : `${n} días`}.`,
     dueToday: 'Hoy vence el plazo de su propietario.',
@@ -176,8 +177,8 @@ export const es: Messages = {
     today: 'Hoy',
   },
   notFound: {
-    title: 'No se encontró.',
-    text: 'No pudimos encontrar esa página o ese problema.',
+    title: 'Página no encontrada',
+    text: 'No pudimos encontrar esa página ni esa guía.',
     link: 'Ver todos los problemas',
   },
 };

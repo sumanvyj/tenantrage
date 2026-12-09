@@ -12,17 +12,18 @@ export const vi: Messages = {
     brandTag: 'San Francisco',
     methodologyLink: 'Cách chúng tôi nghiên cứu luật',
     disclaimer:
-      'Rage Against the Landlord cung cấp thông tin pháp lý có sự hỗ trợ của AI, không phải tư vấn pháp lý hay đại diện pháp lý. Luật pháp có thể thay đổi; hãy kiểm chứng với các nguồn được liên kết hoặc với một chuyên viên tư vấn cho người thuê nhà.',
+      'Rage Against the Landlord cung cấp thông tin pháp lý được AI kiểm tra, không phải tư vấn pháp lý. Chúng tôi không phải luật sư của quý vị. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn chính thức hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
     disclaimerChecked: (date: string) =>
-      `Các nguồn đã được kiểm tra vào ngày ${date}.`,
+      `Các nguồn được kiểm tra vào ngày ${date}.`,
   },
   content: {
     aiChecked: (date: string) =>
-      `Hướng dẫn được AI kiểm tra. Ngày ${date}, chúng tôi đã đối chiếu từng trích dẫn trên trang này với nguồn chính thức. Chưa có luật sư nào xem xét, và luật pháp có thể thay đổi, vì vậy hãy đọc các nguồn được liên kết hoặc hỏi một chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
+      `AI đã kiểm tra ngày ${date}. Mọi trích dẫn luật trong hướng dẫn này đều được đối chiếu với nguồn chính thức. Chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy đọc các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
     stale: (date: string) =>
-      `Nguồn của hướng dẫn này được kiểm tra lần cuối vào ngày ${date}, đã hơn ba tháng trước. Luật có thể đã thay đổi. Hãy xem các nguồn được liên kết hoặc hỏi một chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
-    englishOnly: 'Hiện tại, thông tin pháp lý này chỉ có bằng tiếng Anh.',
-    unreviewed: 'Bản dịch máy. Nếu có điều gì chưa rõ, hãy xem bản tiếng Anh.',
+      `Hướng dẫn này có thể đã cũ. Lần gần nhất AI kiểm tra nguồn là ngày ${date}, cách đây hơn ba tháng, và chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
+    englishOnly: 'Hiện tại hướng dẫn này chỉ có bằng tiếng Anh.',
+    unreviewed:
+      'Hướng dẫn này do AI dịch và chưa có người kiểm tra lại. Nếu có chỗ nào chưa rõ, quý vị hãy xem bản tiếng Anh.',
   },
   jurisdiction: {
     SF: 'Luật San Francisco',
@@ -44,13 +45,13 @@ export const vi: Messages = {
     heroLine2: 'Hãy sử dụng các quyền đó.',
     tagline: 'Chủ nhà của quý vị có luật sư. Quý vị có chúng tôi.',
     searchLabel: 'Chủ nhà của quý vị đang làm gì?',
-    searchPlaceholder: 'ví dụ: giữ tiền đặt cọc của tôi, lấy mất chỗ đậu xe',
+    searchPlaceholder: 'Thử nhập: giữ tiền đặt cọc của tôi, lấy mất chỗ đậu xe',
     categoriesLabel: 'Danh mục',
     issueCount: (n: number) => `${n} vấn đề`,
     featuredTitle: 'Những quyền quý vị có thể chưa biết mình có',
     matchingTitle: (n: number) => `${n} vấn đề phù hợp`,
     allTitle: 'Tất cả vấn đề',
-    empty: 'Chưa có kết quả phù hợp.',
+    empty: 'Chưa có kết quả nào phù hợp.',
     clearSearch: 'Xóa tìm kiếm',
     urgentBadge: 'Khẩn cấp',
   },
@@ -58,10 +59,10 @@ export const vi: Messages = {
     back: '← Tất cả vấn đề',
     urgentTitle: 'Tìm trợ giúp ngay',
     urgentText:
-      'Tình huống này có thể diễn biến nhanh. Hãy liên hệ với nơi trợ giúp pháp lý có chuyên môn ngay hôm nay, trước khi làm bất cứ điều gì khác.',
+      'Tình huống này có thể diễn biến rất nhanh. Hãy liên hệ với luật sư hoặc một trong các nhóm hỗ trợ tại địa phương bên dưới ngay hôm nay, trước khi làm bất cứ việc gì khác.',
     buildTitle: 'Xây dựng hồ sơ của quý vị.',
     buildText:
-      'Hãy trả lời một vài câu hỏi và chúng tôi sẽ soạn các bước tiếp theo cùng một lá thư gửi chủ nhà của quý vị.',
+      'Hãy trả lời vài câu hỏi và chúng tôi sẽ soạn các bước tiếp theo cùng một lá thư gửi chủ nhà của quý vị.',
     buildButton: 'Xây dựng hồ sơ',
     eligibilityTitle: 'Khi nào điều này có thể áp dụng',
     exceptionsTitle: 'Các trường hợp ngoại lệ',
@@ -69,16 +70,16 @@ export const vi: Messages = {
     evidenceTitle: 'Bằng chứng cần giữ lại',
     helpTitle: 'Nơi tìm trợ giúp',
     relatedTitle: 'Hướng dẫn liên quan',
-    lawTitle: 'Luật',
+    lawTitle: 'Luật liên quan',
     checked: (date: string) => `đã kiểm tra ngày ${date}`,
   },
   intake: {
     back: '← Quay lại vấn đề',
     title: 'Xây dựng hồ sơ của quý vị.',
     privacy:
-      'Câu trả lời của quý vị chỉ nằm trong thẻ trình duyệt này. Chúng không bao giờ được lưu hoặc gửi đi bất cứ đâu, và sẽ bị xóa khi quý vị tải lại trang.',
+      'Câu trả lời của quý vị chỉ nằm trong thẻ trình duyệt này. Chúng không bao giờ được lưu hay gửi đi đâu, và sẽ bị xóa khi quý vị tải lại trang.',
     required: '(bắt buộc)',
-    fieldRequired: 'Mục này là bắt buộc.',
+    fieldRequired: 'Vui lòng trả lời câu hỏi này.',
     yes: 'Có',
     no: 'Không',
     unsure: 'Không chắc',
@@ -90,8 +91,8 @@ export const vi: Messages = {
     back: '← Sửa câu trả lời',
     title: 'Kế hoạch hành động của quý vị',
     applicability: {
-      'potentially-applicable': 'Sự bảo vệ này có thể áp dụng cho quý vị',
-      'exception-identified': 'Có thể có một trường hợp ngoại lệ được áp dụng',
+      'potentially-applicable': 'Quyền bảo vệ này có thể áp dụng cho quý vị',
+      'exception-identified': 'Có thể có trường hợp ngoại lệ áp dụng',
       'needs-more-information': 'Chúng tôi cần thêm thông tin',
       'seek-legal-help': 'Hãy tìm trợ giúp pháp lý ngay',
     },
@@ -99,25 +100,25 @@ export const vi: Messages = {
     evidenceTitle: 'Bằng chứng cần thu thập',
     letterTitle: 'Lá thư của quý vị',
     letterHelp:
-      'Hãy sửa mọi nội dung trong [ngoặc vuông] trước khi gửi. Các thay đổi của quý vị sẽ không được lưu.',
+      'Hãy điền mọi chỗ trong [ngoặc vuông] trước khi gửi. Các chỉnh sửa của quý vị sẽ không được lưu, nên hãy sao chép lá thư trước khi rời khỏi trang.',
     letterLabel: 'Thư gửi chủ nhà',
     letterEnglishNote:
-      'Lá thư được viết bằng tiếng Anh vì chủ nhà, tòa án và Ủy ban Thuê nhà (Rent Board) đều làm việc bằng tiếng Anh.',
+      'Lá thư viết bằng tiếng Anh vì chủ nhà, tòa án và Ủy ban Thuê nhà (Rent Board) đều làm việc bằng tiếng Anh.',
     translationTitle: 'Nội dung lá thư này',
     translationNote:
-      'Bản dịch này giúp quý vị hiểu lá thư. Hãy gửi bản tiếng Anh. Những thay đổi quý vị thực hiện ở trên sẽ không được cập nhật ở đây.',
+      'Bản dịch này giúp quý vị hiểu lá thư. Hãy gửi bản tiếng Anh ở trên. Mọi chỉnh sửa quý vị làm ở trên sẽ không hiện ở đây.',
     copyLetter: 'Sao chép thư',
     copied: 'Đã sao chép.',
     copyLetterFailed:
-      'Không thể tự động sao chép. Lá thư đã được chọn: hãy nhấn Ctrl+C (Cmd+C trên máy Mac).',
+      'Không thể tự động sao chép. Lá thư đã được chọn sẵn: hãy nhấn Ctrl+C (Cmd+C trên máy Mac).',
     helpTitle: 'Nơi tìm trợ giúp',
-    lawTitle: 'Luật',
+    lawTitle: 'Luật liên quan',
     copyPlan: 'Sao chép kế hoạch hành động',
     editAnswers: 'Sửa câu trả lời',
     startOver: 'Bắt đầu lại',
     planCopied: 'Đã sao chép kế hoạch hành động.',
     copyPlanFailed:
-      'Không thể tự động sao chép. Hãy chọn văn bản trên trang này và sao chép.',
+      'Không thể tự động sao chép. Hãy chọn chữ trên trang này để sao chép.',
     textHeading: (title: string) => `KẾ HOẠCH HÀNH ĐỘNG: ${title}`,
     textSteps: 'CÁC BƯỚC TIẾP THEO',
     textEvidence: 'BẰNG CHỨNG CẦN THU THẬP',
@@ -127,51 +128,52 @@ export const vi: Messages = {
   },
   engine: {
     urgent:
-      'Tình huống này có thể cần trợ giúp pháp lý có chuyên môn ngay lập tức. Hãy liên hệ với một trong các nơi trợ giúp dưới đây càng sớm càng tốt.',
+      'Tình huống này có thể cần trợ giúp pháp lý ngay. Hãy liên hệ với một trong các nhóm hỗ trợ bên dưới càng sớm càng tốt.',
     noMatch:
-      'Dựa trên câu trả lời của quý vị, chúng tôi không thể xác nhận rằng sự bảo vệ này được áp dụng. Một chuyên viên tư vấn cho người thuê nhà có thể giúp quý vị xem xét tình huống của mình.',
+      'Từ câu trả lời của quý vị, chúng tôi chưa thể chắc chắn quyền bảo vệ này có áp dụng hay không. Một chuyên viên tư vấn cho người thuê nhà có thể giúp quý vị xem xét tình huống của mình.',
     missingInfo: (labels: string[]) =>
-      `Chúng tôi cần thêm thông tin để biết sự bảo vệ này có được áp dụng hay không. Vui lòng trả lời: ${labels.join('; ')}.`,
+      `Chúng tôi cần thêm thông tin để biết quyền bảo vệ này có áp dụng hay không. Vui lòng trả lời: ${labels.join('; ')}.`,
   },
   reader: {
     complaintPlaceholder:
-      'Hãy kể cho chúng tôi mọi chuyện bằng tiếng Anh. Ví dụ: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
+      'Hãy kể cho chúng tôi chuyện gì đã xảy ra bằng tiếng Anh. Ví dụ: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
     englishOnly:
-      'Hiện tại chúng tôi chỉ đọc được phần mô tả và thư viết bằng tiếng Anh.',
+      'Hiện tại chúng tôi chỉ đọc được nội dung và thư viết bằng tiếng Anh.',
     addLetterPhoto: 'Thêm ảnh chụp lá thư',
     unreadablePhoto:
-      'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử lại, chụp gần hơn và ở nơi có nhiều ánh sáng hơn.',
+      'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử chụp gần hơn và ở nơi sáng hơn.',
     readFailed:
-      'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử lại ở nơi có nhiều ánh sáng hơn.',
+      'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử lại với ảnh rõ hơn ở nơi đủ sáng.',
     reading: (percent: number) => `Đang đọc… ${percent}%`,
     privacy:
-      'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này.',
+      'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này. Tải lại trang sẽ xóa sạch.',
     unsorted:
-      'Chúng tôi chưa xác định được vấn đề này là gì. Quý vị hãy thêm thông tin, hoặc chọn ở bên dưới.',
-    noGuide: 'Hiện chưa có hướng dẫn cho vấn đề này.',
+      'Chúng tôi chưa tìm thấy hướng dẫn phù hợp. Quý vị hãy thêm vài chi tiết nữa, hoặc chọn chủ đề bên dưới.',
+    noGuide: 'Chúng tôi chưa có hướng dẫn cho vấn đề này.',
     counselorLink: 'Nói chuyện với chuyên viên tư vấn của Ủy ban Thuê nhà',
-    orSearch: 'Hoặc tìm trong tất cả các vấn đề',
+    orSearch: 'Hoặc tìm trong tất cả vấn đề',
     photoTitle: 'Quý vị có nhận được thư từ chủ nhà không?',
     photoText:
-      'Hãy chụp ảnh và chúng tôi sẽ điền những gì trong thư. Ảnh được đọc ngay trên thiết bị này và không bao giờ được tải lên.',
+      'Thêm một tấm ảnh và chúng tôi sẽ tự điền câu trả lời từ lá thư. Ảnh chỉ ở trên thiết bị của quý vị và không bao giờ được tải lên.',
     addPhoto: 'Thêm ảnh',
     noAnswersFound:
-      'Chúng tôi không tìm thấy câu trả lời nào trong ảnh đó. Quý vị hãy điền ở bên dưới.',
-    fromLetterTitle: 'Từ lá thư của quý vị. Thông tin này có đúng không?',
+      'Chúng tôi không tìm thấy câu trả lời nào trong ảnh đó. Quý vị có thể tự điền ở bên dưới.',
+    fromLetterTitle:
+      'Chúng tôi tìm thấy thông tin này trong thư của quý vị. Thông tin có đúng không?',
     missing: 'còn thiếu',
     changeAnswer: 'Thay đổi câu trả lời',
     questionsLeft: (n: number) => `Chỉ còn ${n} câu hỏi`,
   },
   timeline: {
-    late: (n: number) => `Đã ${n} ngày kể từ hạn chót của chủ nhà.`,
+    late: (n: number) => `Hạn chót của chủ nhà đã qua ${n} ngày.`,
     passed: (n: number) => `Thời hạn đã qua ${n} ngày.`,
     dueToday: 'Hôm nay là hạn chót của chủ nhà.',
     left: (n: number) => `Chủ nhà của quý vị còn ${n} ngày.`,
     today: 'Hôm nay',
   },
   notFound: {
-    title: 'Không tìm thấy.',
-    text: 'Chúng tôi không tìm thấy trang hoặc vấn đề đó.',
+    title: 'Không tìm thấy trang',
+    text: 'Chúng tôi không tìm thấy trang hoặc hướng dẫn đó.',
     link: 'Xem tất cả vấn đề',
   },
 };
