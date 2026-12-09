@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { fixtureIssues, tenantIssues, type TenantIssue } from '@ratl/shared';
 import { App } from './App.tsx';
 import { CheckedNotice } from './features/discovery/Layout.tsx';
+import { freshAsOf } from './lib/disclaimer.ts';
 
 const go = (hash: string) =>
   act(() => {
@@ -30,15 +31,18 @@ describe('checked notice', () => {
     const issue = fixtureIssues[0]!;
     await go(`#/issues/${issue.id}`);
     const oldest = issue.sources.map((s) => s.checkedOn).sort()[0]!;
-    expect(screen.getByText(new RegExp(`checked.*on ${oldest}`))).toHaveClass(
-      'notice',
-    );
+    // Whether this shows as fresh or stale depends on today's date and the
+    // last weekly pass; either way it names a check date.
+    const asOf = freshAsOf(oldest);
+    expect(
+      screen.getByText(new RegExp(`checked on (${oldest}|${asOf})`)),
+    ).toHaveClass('notice');
   });
 
   it('says no lawyer has reviewed a freshly checked guide', () => {
     const issue = fixtureIssues[0]!;
     const checkedOn = issue.sources.map((s) => s.checkedOn).sort()[0]!;
-    render(<CheckedNotice issue={issue} today={checkedOn} />);
+    render(<CheckedNotice issue={issue} today={checkedOn} lastPassed={null} />);
     expect(screen.getByText(/No lawyer has reviewed it/)).toBeInTheDocument();
   });
 });
@@ -48,15 +52,71 @@ describe('stale sources', () => {
     const issue = fixtureIssues[0]!;
     const checkedOn = issue.sources.map((s) => s.checkedOn).sort()[0]!;
     const { rerender } = render(
-      <CheckedNotice issue={issue} today={checkedOn} />,
+      <CheckedNotice issue={issue} today={checkedOn} lastPassed={null} />,
     );
     expect(screen.getByText(/AI-checked on/)).toBeInTheDocument();
     const later = new Date(`${checkedOn}T12:00:00Z`);
     later.setUTCDate(later.getUTCDate() + 91);
     rerender(
-      <CheckedNotice issue={issue} today={later.toISOString().slice(0, 10)} />,
+      <CheckedNotice
+        issue={issue}
+        today={later.toISOString().slice(0, 10)}
+        lastPassed={null}
+      />,
     );
     expect(screen.getByText(/more than three months ago/)).toBeInTheDocument();
+  });
+});
+
+describe('weekly quote checks', () => {
+  const issue = fixtureIssues[0]!;
+  const checkedOn = issue.sources.map((s) => s.checkedOn).sort()[0]!;
+  const plusDays = (date: string, n: number) => {
+    const d = new Date(`${date}T12:00:00Z`);
+    d.setUTCDate(d.getUTCDate() + n);
+    return d.toISOString().slice(0, 10);
+  };
+
+  it('a recent pass keeps an older guide from going stale', () => {
+    const passed = plusDays(checkedOn, 120);
+    render(
+      <CheckedNotice
+        issue={issue}
+        today={plusDays(checkedOn, 150)}
+        lastPassed={passed}
+      />,
+    );
+    expect(
+      screen.getByText(new RegExp(`AI-checked on ${checkedOn}.*${passed}`)),
+    ).toHaveClass('notice');
+    expect(screen.queryByText(/may be out of date/)).not.toBeInTheDocument();
+  });
+
+  it('warns 90 days after the last pass, naming that date', () => {
+    const passed = plusDays(checkedOn, 30);
+    render(
+      <CheckedNotice
+        issue={issue}
+        today={plusDays(passed, 91)}
+        lastPassed={passed}
+      />,
+    );
+    expect(
+      screen.getByText(new RegExp(`last checked on ${passed}`)),
+    ).toHaveClass('notice-warning');
+  });
+
+  it('ignores a pass older than the AI check', () => {
+    render(
+      <CheckedNotice
+        issue={issue}
+        today={checkedOn}
+        lastPassed={plusDays(checkedOn, -10)}
+      />,
+    );
+    expect(
+      screen.getByText(/Every legal quote in this guide was matched/),
+    ).not.toHaveTextContent('automatic check');
   });
 });
 

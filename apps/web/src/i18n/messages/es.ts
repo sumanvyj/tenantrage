@@ -22,8 +22,10 @@ export const es: Messages = {
   content: {
     aiChecked: (date: string) =>
       `Revisada con IA el ${date}. Cada cita legal de esta guía se comparó con la fuente oficial. Ningún abogado la ha revisado. Las leyes cambian, así que lea las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
+    aiCheckedAndConfirmed: (checked: string, confirmed: string) =>
+      `Revisada con IA el ${checked}. Cada cita legal de esta guía se comparó con la fuente oficial, y una revisión automática confirmó por última vez el ${confirmed} que las citas siguen ahí. Ningún abogado la ha revisado. Las leyes cambian, así que lea las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
     stale: (date: string) =>
-      `Esta guía puede estar desactualizada. La IA revisó sus fuentes por última vez el ${date}, hace más de tres meses, y ningún abogado la ha revisado. Las leyes cambian, así que consulte las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
+      `Esta guía puede estar desactualizada. Sus fuentes se revisaron por última vez el ${date}, hace más de tres meses, y ningún abogado la ha revisado. Las leyes cambian, así que consulte las fuentes enlazadas o hable con un consejero de inquilinos antes de actuar.`,
     englishOnly: 'Por ahora, esta guía solo está en inglés.',
     unreviewed:
       'Esta guía fue traducida con IA y ninguna persona la ha revisado. Si algo no le parece claro, consulte la versión en inglés.',

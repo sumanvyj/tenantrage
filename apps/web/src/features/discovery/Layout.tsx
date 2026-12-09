@@ -8,6 +8,8 @@ import {
 import { LOCALE_NAMES, useI18n } from '../../i18n/I18nProvider.tsx';
 import {
   disclaimerText,
+  freshAsOf,
+  LAST_PASSED,
   METHODOLOGY_URL,
   oldestCheckedOn,
   STALE_AFTER_DAYS,
@@ -89,21 +91,31 @@ export function ContentNotice({
   return null;
 }
 
-/** Says how and when an issue's sources were checked. */
+/**
+ * Says how and when an issue's sources were checked. The warning counts from
+ * the newer of the oldest AI check and the last passing weekly quote check.
+ */
 export function CheckedNotice({
   issue,
   today = todayLocal(),
+  lastPassed = LAST_PASSED,
 }: {
   issue: TenantIssue;
   today?: string;
+  lastPassed?: string | null;
 }) {
   const { t } = useI18n();
   const checkedOn = oldestCheckedOn(issue.sources);
   if (!checkedOn) return null;
-  const age = daysBetween(checkedOn, today) ?? 0;
+  const asOf = freshAsOf(checkedOn, lastPassed);
+  const age = daysBetween(asOf, today) ?? 0;
   if (age > STALE_AFTER_DAYS)
-    return (
-      <p className="notice notice-warning">{t.content.stale(checkedOn)}</p>
-    );
-  return <p className="notice">{t.content.aiChecked(checkedOn)}</p>;
+    return <p className="notice notice-warning">{t.content.stale(asOf)}</p>;
+  return (
+    <p className="notice">
+      {asOf === checkedOn
+        ? t.content.aiChecked(checkedOn)
+        : t.content.aiCheckedAndConfirmed(checkedOn, asOf)}
+    </p>
+  );
 }

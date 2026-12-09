@@ -22,8 +22,10 @@ export const en = {
   content: {
     aiChecked: (date: string) =>
       `AI-checked on ${date}. Every legal quote in this guide was matched to the official source. No lawyer has reviewed it. Laws change, so read the linked sources or talk to a tenant counselor before you act.`,
+    aiCheckedAndConfirmed: (checked: string, confirmed: string) =>
+      `AI-checked on ${checked}. Every legal quote in this guide was matched to the official source, and an automatic check last confirmed the quotes are still there on ${confirmed}. No lawyer has reviewed it. Laws change, so read the linked sources or talk to a tenant counselor before you act.`,
     stale: (date: string) =>
-      `This guide may be out of date. AI last checked its sources on ${date}, more than three months ago, and no lawyer has reviewed it. Laws change, so check the linked sources or talk to a tenant counselor before you act.`,
+      `This guide may be out of date. Its sources were last checked on ${date}, more than three months ago, and no lawyer has reviewed it. Laws change, so check the linked sources or talk to a tenant counselor before you act.`,
     englishOnly: 'This guide is only in English for now.',
     unreviewed:
       'AI translated this guide, and no one has reviewed it. If anything seems unclear, check the English version.',

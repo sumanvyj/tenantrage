@@ -23,8 +23,10 @@ export const fil: Messages = {
   content: {
     aiChecked: (date: string) =>
       `Sinuri ng AI noong ${date}. Itinugma ang bawat sipi ng batas sa gabay na ito sa opisyal na sanggunian. Walang abogadong sumuri nito. Nagbabago ang mga batas, kaya basahin ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
+    aiCheckedAndConfirmed: (checked: string, confirmed: string) =>
+      `Sinuri ng AI noong ${checked}. Itinugma ang bawat sipi ng batas sa gabay na ito sa opisyal na sanggunian, at huling nakumpirma ng isang awtomatikong pagsusuri noong ${confirmed} na naroon pa rin ang mga sipi. Walang abogadong sumuri nito. Nagbabago ang mga batas, kaya basahin ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
     stale: (date: string) =>
-      `Maaaring luma na ang gabay na ito. Huling sinuri ng AI ang mga sanggunian nito noong ${date}, mahigit tatlong buwan na ang nakalipas, at walang abogadong sumuri nito. Nagbabago ang mga batas, kaya tingnan ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
+      `Maaaring luma na ang gabay na ito. Huling sinuri ang mga sanggunian nito noong ${date}, mahigit tatlong buwan na ang nakalipas, at walang abogadong sumuri nito. Nagbabago ang mga batas, kaya tingnan ang mga naka-link na sanggunian o makipag-usap sa isang tenant counselor bago kumilos.`,
     englishOnly: 'Sa ngayon, nasa Ingles lang ang gabay na ito.',
     unreviewed:
       'AI ang nagsalin ng gabay na ito at walang taong sumuri nito. Kung may hindi malinaw, tingnan ang bersyong Ingles.',

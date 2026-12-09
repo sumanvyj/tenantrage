@@ -5,7 +5,8 @@ on:
     - cron: '23 10 * * 1'
   workflow_dispatch:
 
-# Checkout needs read access; only the issue-reporting job can write issues.
+# Checkout needs read access. Only record-pass can push (the pass date) and
+# start a deploy; only report-failure can write issues.
 permissions:
   contents: read
 
@@ -34,6 +35,49 @@ jobs:
           name: source-check-report
           path: reports/source-check/
           if-no-files-found: warn
+
+  # A full pass moves each guide's "may be out of date" clock forward: write
+  # today's date to the status file the site reads, commit it, and redeploy.
+  # Pushes made with GITHUB_TOKEN don't start other workflows, so the deploy
+  # is started explicitly (workflow_dispatch is the allowed exception).
+  record-pass:
+    needs: check
+    if: needs.check.result == 'success'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+      actions: write
+    env:
+      STATUS_FILE: apps/web/src/lib/source-check-status.json
+      GH_TOKEN: ${{ github.token }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: main
+      - name: Commit the pass date
+        id: commit
+        run: |
+          today=$(date -u +%F)
+          printf '{\n  "lastPassed": "%s"\n}\n' "$today" > "$STATUS_FILE"
+          if git diff --quiet -- "$STATUS_FILE"; then
+            echo "Already recorded $today."
+            echo "pushed=false" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -m "Record a passing legal source check on $today" -- "$STATUS_FILE"
+          # main may have moved while the check ran; this file is only ever
+          # written here, so a rebase can't conflict.
+          for attempt in 1 2 3; do
+            git pull --rebase origin main && git push origin HEAD:main && break
+            [ "$attempt" = 3 ] && exit 1
+            sleep $((attempt * 10))
+          done
+          echo "pushed=true" >> "$GITHUB_OUTPUT"
+      - name: Redeploy the site
+        if: steps.commit.outputs.pushed == 'true'
+        run: gh workflow run deploy.yml --ref main
 
   report-failure:
     needs: check

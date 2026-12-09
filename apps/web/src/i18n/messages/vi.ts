@@ -23,8 +23,10 @@ export const vi: Messages = {
   content: {
     aiChecked: (date: string) =>
       `AI đã kiểm tra ngày ${date}. Mọi trích dẫn luật trong hướng dẫn này đều được đối chiếu với nguồn chính thức. Chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy đọc các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
+    aiCheckedAndConfirmed: (checked: string, confirmed: string) =>
+      `AI đã kiểm tra ngày ${checked}. Mọi trích dẫn luật trong hướng dẫn này đều được đối chiếu với nguồn chính thức, và lần kiểm tra tự động gần nhất vào ngày ${confirmed} xác nhận các trích dẫn vẫn còn đó. Chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy đọc các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
     stale: (date: string) =>
-      `Hướng dẫn này có thể đã cũ. Lần gần nhất AI kiểm tra nguồn là ngày ${date}, cách đây hơn ba tháng, và chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
+      `Hướng dẫn này có thể đã cũ. Lần gần nhất các nguồn được kiểm tra là ngày ${date}, cách đây hơn ba tháng, và chưa có luật sư nào xem qua. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn được liên kết hoặc hỏi chuyên viên tư vấn cho người thuê nhà trước khi hành động.`,
     englishOnly: 'Hiện tại hướng dẫn này chỉ có bằng tiếng Anh.',
     unreviewed:
       'Hướng dẫn này do AI dịch và không có người kiểm tra lại. Nếu có chỗ nào chưa rõ, quý vị hãy xem bản tiếng Anh.',
