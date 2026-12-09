@@ -213,7 +213,8 @@ const decreasedHousingServices: TenantIssue = {
         { label: 'Parking', value: 'parking' },
         { label: 'Laundry', value: 'laundry' },
         { label: 'Storage', value: 'storage' },
-        { label: 'Gym or other shared space', value: 'shared-facility' },
+        // Values are printed in the letter, so they read as plain words.
+        { label: 'Gym or other shared space', value: 'shared space' },
         { label: 'Something else', value: 'other' },
       ],
       required: true,
@@ -283,14 +284,19 @@ const decreasedHousingServices: TenantIssue = {
       affectsEligibility: true,
     },
     {
+      id: 'seismicWork',
+      label:
+        'Is the service cut off only for a time because of mandatory seismic (earthquake) work required by Building Code Chapter 34B?',
+      helpText:
+        'Different rules apply to a temporary loss during this required work. If you are not sure, a tenant counselor or the Rent Board can help you check.',
+      type: 'boolean',
+      allowUnsure: true,
+      affectsEligibility: true,
+    },
+    {
       id: 'lossDate',
       label: 'When did you lose the service (or when was it cut back)?',
       type: 'date',
-    },
-    {
-      id: 'landlordNotified',
-      label: 'Have you already told your landlord about the problem?',
-      type: 'boolean',
     },
   ],
   eligibilityRules: [
@@ -309,6 +315,12 @@ const decreasedHousingServices: TenantIssue = {
       outcome: 'exception',
       explanation:
         'Only tenants in rent-controlled units can file this Rent Board petition.',
+    },
+    {
+      conditions: [{ questionId: 'seismicWork', operator: 'eq', value: true }],
+      outcome: 'exception',
+      explanation:
+        'S.F. Administrative Code § 37.2(r) says tenants are not entitled to a rent reduction for a temporary loss of certain housing services during mandatory seismic work required by Building Code Chapter 34B. Ask a tenant counselor or the Rent Board to check whether this applies to your service and what other rules may help.',
     },
     {
       conditions: [{ questionId: 'rentReduced', operator: 'eq', value: true }],
@@ -330,6 +342,7 @@ const decreasedHousingServices: TenantIssue = {
         { questionId: 'includedAtStart', operator: 'neq', value: 'no' },
         { questionId: 'rentReduced', operator: 'eq', value: false },
         { questionId: 'substantialLoss', operator: 'eq', value: true },
+        { questionId: 'seismicWork', operator: 'eq', value: false },
       ],
       outcome: 'possible',
       explanation:
@@ -346,13 +359,16 @@ const decreasedHousingServices: TenantIssue = {
     {
       title: 'Tell your landlord in writing',
       description:
-        'Send the letter below asking your landlord to bring the service back or lower your rent, and keep a copy. Rent Board Rule 10.10 does not state a separate requirement that you personally notify your landlord before filing. Notice can come from you or another reliable source (in writing or out loud), and constructive notice—where the law treats the landlord as already on notice—may also matter. Keep proof of notice: rent reductions normally go back only one year before you file, and long-term notice to your landlord is one of the exceptions.',
+        'Write to your landlord asking them to bring the service back or lower your rent, and keep a copy. Rent Board Rule 10.10 does not state a separate requirement that you personally notify your landlord before filing. Notice can come from you or another reliable source (in writing or out loud), and constructive notice—where the law treats the landlord as already on notice—may also matter. Keep proof of notice: rent reductions normally go back only one year before you file, and long-term notice to your landlord is one of the exceptions.',
       sourceIds: [
         'sf-admin-37.2r-offset',
         'sf-rules-10.10c',
         'sf-rules-10.10d',
       ],
-      when: [{ questionId: 'rentControlled', operator: 'neq', value: 'no' }],
+      when: [
+        { questionId: 'rentControlled', operator: 'neq', value: 'no' },
+        { questionId: 'seismicWork', operator: 'neq', value: true },
+      ],
     },
     {
       title: 'File a free decrease-in-services petition',
@@ -371,6 +387,7 @@ const decreasedHousingServices: TenantIssue = {
         { questionId: 'rentReduced', operator: 'eq', value: false },
         { questionId: 'includedAtStart', operator: 'neq', value: 'no' },
         { questionId: 'substantialLoss', operator: 'eq', value: true },
+        { questionId: 'seismicWork', operator: 'eq', value: false },
       ],
     },
     {
@@ -408,7 +425,12 @@ const decreasedHousingServices: TenantIssue = {
     '',
     'Dear {{landlordName}},',
     '',
-    'I am writing about a housing service at {{unitAddress}} that I understand was part of my rental and has been removed or reduced: {{serviceDescription}}. This change started on or about {{lossDate}}. I would like to discuss restoring the service or adjusting the rent to reflect this change.',
+    'I am writing about a housing service at {{unitAddress}} that I understand was part of my rental and has been removed or reduced.',
+    '',
+    'Service: {{serviceType}}',
+    'What changed: {{serviceDescription}}',
+    '',
+    'This change started on or about {{lossDate}}. I would like to discuss restoring the service or adjusting the rent to reflect this change.',
     '',
     'Please restore this service. If you do not plan to restore it, please let me know in writing what rent reduction you propose.',
     '',
