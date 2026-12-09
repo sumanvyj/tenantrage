@@ -6,12 +6,16 @@
   "scripts": {
     "dev": "turbo run dev",
     "build": "turbo run build",
-    "test": "turbo run test",
-    "typecheck": "turbo run typecheck",
+    "test": "node --test scripts/*.test.ts && turbo run test",
+    "typecheck": "tsc -p scripts/tsconfig.json && turbo run typecheck",
     "format": "prettier --write .",
-    "format:check": "prettier --check ."
+    "format:check": "prettier --check .",
+    "check:sources": "node scripts/check-sources.ts"
   },
   "devDependencies": {
+    "@types/node": "26.6.11",
+    "pdfjs-dist": "6.5.438",
+    "playwright": "1.65.2",
     "prettier": "^3.10.2",
     "turbo": "^2.11.13",
     "typescript": "^7.0.2"

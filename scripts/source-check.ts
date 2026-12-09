@@ -1,0 +1,169 @@
+import type { TenantIssue } from '../packages/shared/src/types.ts';
+
+export type SourceStatus = 'ok' | 'quote-missing' | 'fetch-failed';
+export interface FetchedPage {
+  text: string;
+  finalUrl: string;
+  attempts: number;
+  error?: string;
+}
+export interface VersionCheck {
+  expected: string | null;
+  observed: string | null;
+  status: 'ok' | 'changed' | 'missing' | 'unbaselined';
+}
+
+/** Comparison only: retain case, punctuation, section numbers and wording. */
+export function normalizeText(text: string): string {
+  return text
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/[\s\u00a0]+/g, ' ')
+    .trim();
+}
+
+export function checkVersion(text: string, expected?: string): VersionCheck {
+  const observed =
+    normalizeText(text).match(/\b\d{4} S-\d+(?: \(current\))?/)?.[0] ?? null;
+  return {
+    expected: expected ?? null,
+    observed,
+    status: !observed
+      ? 'missing'
+      : !expected
+        ? 'unbaselined'
+        : observed === expected
+          ? 'ok'
+          : 'changed',
+  };
+}
+
+export async function collectPages(
+  urls: string[],
+  fetchPage: (url: string) => Promise<FetchedPage>,
+  concurrency = 2,
+): Promise<Map<string, FetchedPage>> {
+  if (!Number.isInteger(concurrency) || concurrency < 1) {
+    throw new Error('Concurrency must be a positive integer');
+  }
+  const pending = [...new Set(urls)];
+  const pages = new Map<string, FetchedPage>();
+  await Promise.all(
+    Array.from({ length: concurrency }, async () => {
+      for (;;) {
+        const url = pending.shift();
+        if (!url) return;
+        try {
+          pages.set(url, await fetchPage(url));
+        } catch (error) {
+          pages.set(url, {
+            text: '',
+            finalUrl: url,
+            attempts: 0,
+            error: error instanceof Error ? error.message : String(error),
+          });
+        }
+      }
+    }),
+  );
+  return pages;
+}
+
+export function buildReport(
+  issues: TenantIssue[],
+  pages: Map<string, FetchedPage>,
+  baseline: Record<string, string>,
+) {
+  const results = issues.map((issue) => ({
+    id: issue.id,
+    title: issue.title,
+    sources: issue.sources.map((source) => {
+      const page = pages.get(source.url);
+      const error = page?.error ?? (!page ? 'No fetch result' : undefined);
+      const quote = normalizeText(source.quote);
+      const status: SourceStatus = error
+        ? 'fetch-failed'
+        : quote && normalizeText(page?.text ?? '').includes(quote)
+          ? 'ok'
+          : 'quote-missing';
+      return {
+        ...source,
+        status,
+        finalUrl: page?.finalUrl ?? source.url,
+        attempts: page?.attempts ?? 0,
+        ...(error ? { error } : {}),
+        ...(new URL(source.url).hostname === 'codelibrary.amlegal.com'
+          ? { version: checkVersion(page?.text ?? '', baseline[source.url]) }
+          : {}),
+      };
+    }),
+  }));
+  const sources = results.flatMap((issue) => issue.sources);
+  const summary = {
+    issues: issues.length,
+    uniqueUrls: new Set(sources.map((source) => source.url)).size,
+    sources: sources.length,
+    ok: sources.filter((s) => s.status === 'ok').length,
+    quoteMissing: sources.filter((s) => s.status === 'quote-missing').length,
+    fetchFailed: sources.filter((s) => s.status === 'fetch-failed').length,
+    versionAlerts: new Set(
+      sources
+        .filter((s) => s.version && s.version.status !== 'ok')
+        .map((s) => s.url),
+    ).size,
+  };
+  return {
+    generatedAt: new Date().toISOString(),
+    passed:
+      summary.quoteMissing === 0 &&
+      summary.fetchFailed === 0 &&
+      summary.versionAlerts === 0,
+    summary,
+    issues: results,
+  };
+}
+
+// Escape source text before embedding it in an issue (including @mentions/HTML).
+function markdown(text: string): string {
+  return text
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/@/g, '&#64;')
+    .replace(/[\\`*_[\]{}|]/g, '\\$&')
+    .replace(/\s+/g, ' ');
+}
+
+export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
+  const { summary } = report;
+  const lines = [
+    '# Legal source check',
+    '',
+    `Generated: ${report.generatedAt}`,
+    '',
+    `Result: **${report.passed ? 'PASS' : 'FAIL'}**. ${summary.issues} issues, ${summary.uniqueUrls} unique URLs, ${summary.sources} source entries: ${summary.ok} ok, ${summary.quoteMissing} quote-missing, ${summary.fetchFailed} fetch-failed. ${summary.versionAlerts} URL(s) with version alerts.`,
+    '',
+    'Quotes are matched using whitespace and curly/straight quote normalization only. Dates remain manual. A matching excerpt does not establish that the law or its interpretation is unchanged.',
+  ];
+  for (const issue of report.issues) {
+    lines.push('', `## ${markdown(issue.title)} (${markdown(issue.id)})`, '');
+    for (const source of issue.sources) {
+      lines.push(
+        `- **${source.status}** — ${markdown(source.id)}: [${markdown(source.citation)}](<${source.url}>) (checkedOn: ${source.checkedOn}; attempts: ${source.attempts})`,
+      );
+      if (source.status !== 'ok') {
+        lines.push(`  - Expected quote: “${markdown(source.quote)}”`);
+      }
+      if (source.error) lines.push(`  - Error: ${markdown(source.error)}`);
+      if (source.finalUrl !== source.url) {
+        lines.push(`  - Final URL: <${source.finalUrl}>`);
+      }
+      if (source.version) {
+        lines.push(
+          `  - Version **${source.version.status}**: ${markdown(source.version.observed ?? '(not found)')}; baseline: ${markdown(source.version.expected ?? '(not recorded)')}`,
+        );
+      }
+    }
+  }
+  return `${lines.join('\n')}\n`;
+}

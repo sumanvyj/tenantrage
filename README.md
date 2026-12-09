@@ -115,6 +115,12 @@ The hand-off between them is [`types.ts`](packages/shared/src/types.ts) and [`va
 - No new runtime dependencies, external requests or analytics without discussion.
 - Legal content: every claim needs an official source, and nothing is invented (deadlines, remedies or citations). See the research rules in [PLAN.md](PLAN.md).
 
+## Source checks
+
+Run `pnpm exec playwright install chromium` once, then `pnpm check:sources` to re-check every catalog quote against its linked page using headless Chromium (PDFs use PDF.js text extraction). Reports are written to `reports/source-check/report.json` and `report.md`, grouped by issue. A missing quote, failed fetch, or AmLegal version alert exits non-zero. Whitespace and curly/straight quote shapes are normalized only for comparison; `checkedOn` dates stay manual.
+
+The independent [source-check workflow](.github/workflows/check-sources.yml) runs weekly and on demand, uploads reports, and opens or updates a `source-check` issue on failure. Review reported mismatches and law changes, then manually update [the version baseline](scripts/source-versions.json) after reviewing a new AmLegal edition. New AmLegal URLs without a baseline also fail. This automated check replaces source sign-off, but a matching excerpt cannot detect every legal or interpretive change.
+
 ## Deployment
 
 Every push to `main` runs [`deploy.yml`](.github/workflows/deploy.yml): install, typecheck, test, build, then publish `apps/web/dist` to GitHub Pages. Vite uses `base: './'` and the app uses hash routes (`#/issues/<id>`), so deep links work under the repo subpath.

@@ -1,0 +1,110 @@
+name: Check legal sources
+
+on:
+  schedule:
+    - cron: '23 10 * * 1'
+  workflow_dispatch:
+
+# Checkout needs read access; only the issue-reporting job can write issues.
+permissions:
+  contents: read
+
+concurrency:
+  group: source-check
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium
+      - id: check
+        run: pnpm check:sources
+      - uses: actions/upload-artifact@v6
+        if: always()
+        with:
+          name: source-check-report
+          path: reports/source-check/
+          if-no-files-found: warn
+
+  report-failure:
+    needs: check
+    if: always() && needs.check.result == 'failure'
+    runs-on: ubuntu-latest
+    permissions:
+      issues: write
+    steps:
+      - uses: actions/download-artifact@v7
+        id: report
+        continue-on-error: true
+        with:
+          name: source-check-report
+          path: source-check-report
+      - uses: actions/github-script@v8
+        env:
+          REPORT_AVAILABLE: ${{ steps.report.outcome == 'success' }}
+        with:
+          script: |
+            const fs = require('node:fs');
+            const { owner, repo } = context.repo;
+            const marker = '<!-- automated-legal-source-check -->';
+            const runUrl = `${context.serverUrl}/${owner}/${repo}/actions/runs/${context.runId}`;
+            const report = process.env.REPORT_AVAILABLE === 'true'
+              ? fs.readFileSync('source-check-report/report.md', 'utf8')
+              : 'Source checking failed before reports were generated. Inspect the workflow logs.';
+            const prefix = `${marker}\n[Workflow run and full JSON/Markdown artifacts](${runUrl})\n\n`;
+            // Keep the complete Markdown, using managed continuation comments
+            // when it exceeds GitHub's 65,536-character issue body limit.
+            const chunks = [''];
+            for (const line of report.split('\n')) {
+              if (chunks[chunks.length - 1].length + line.length > 58000) chunks.push('');
+              chunks[chunks.length - 1] += line + '\n';
+            }
+            try {
+              await github.rest.issues.getLabel({ owner, repo, name: 'source-check' });
+            } catch (error) {
+              if (error.status !== 404) throw error;
+              await github.rest.issues.createLabel({ owner, repo, name: 'source-check', color: 'B60205', description: 'Automated legal source verification failures' });
+            }
+            const issues = await github.paginate(github.rest.issues.listForRepo, {
+              owner, repo, state: 'open', labels: 'source-check', per_page: 100,
+            });
+            const existing = issues.find(issue => !issue.pull_request && issue.body?.includes(marker))
+              ?? issues.find(issue => !issue.pull_request);
+            const fields = { owner, repo, title: 'Legal source check needs review', body: prefix + chunks[0] };
+            let issueNumber;
+            if (existing) {
+              await github.rest.issues.update({ ...fields, issue_number: existing.number });
+              issueNumber = existing.number;
+            } else {
+              issueNumber = (await github.rest.issues.create({ ...fields, labels: ['source-check'] })).data.number;
+            }
+            const comments = await github.paginate(github.rest.issues.listComments, {
+              owner, repo, issue_number: issueNumber, per_page: 100,
+            });
+            const managed = comments.filter(comment => comment.user?.login === 'github-actions[bot]'
+              && comment.body?.startsWith('<!-- source-check-continuation:'));
+            for (let index = 1; index < chunks.length; index++) {
+              const commentMarker = `<!-- source-check-continuation:${index} -->`;
+              const body = `${commentMarker}\n${prefix}${chunks[index]}`;
+              const previous = managed.find(comment => comment.body.startsWith(commentMarker));
+              if (previous) {
+                await github.rest.issues.updateComment({ owner, repo, comment_id: previous.id, body });
+              } else {
+                await github.rest.issues.createComment({ owner, repo, issue_number: issueNumber, body });
+              }
+            }
+            for (const comment of managed) {
+              const index = Number(comment.body.match(/source-check-continuation:(\d+)/)?.[1]);
+              if (index >= chunks.length) {
+                await github.rest.issues.deleteComment({ owner, repo, comment_id: comment.id });
+              }
+            }
