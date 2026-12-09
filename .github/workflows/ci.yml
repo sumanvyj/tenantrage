@@ -1,0 +1,41 @@
+name: CI
+
+# Runs the same checks as the deploy workflow, without deploying, so a
+# pull request (or a push to a feature branch) is checked before merge.
+on:
+  pull_request:
+  push:
+    branches-ignore: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# A newer push to the same pull request or branch supersedes the older run.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+
+      # Reads the pnpm version from packageManager in package.json.
+      - uses: pnpm/action-setup@v6
+
+      # Node version is pinned in .node-version.
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+
+      - run: pnpm install --frozen-lockfile
+
+      # Root scripts, not bare turbo: they also typecheck and test scripts/.
+      - run: pnpm typecheck
+      - run: pnpm test
+      - run: pnpm exec prettier --check .
+      - run: pnpm build
