@@ -1,4 +1,5 @@
 import { describe, expect, it } from 'vitest';
+import { tenantIssues } from '../catalog/index.ts';
 import { fixtureGuidedIssue } from '../fixtures.ts';
 import type { Answers } from '../types.ts';
 import { buildTimeline } from './timeline.ts';
@@ -25,6 +26,35 @@ describe('buildTimeline', () => {
   it('counts the days left, including the deadline day itself', () => {
     expect(build({}, '2026-10-30')?.daysLate).toBe(-6);
     expect(build({}, '2026-11-05')?.daysLate).toBe(0);
+  });
+
+  it('dates nothing from a start date in the future', () => {
+    // Moved out 2026-10-15. Today, tomorrow and future relative to that.
+    expect(build({}, '2026-10-15')?.daysLate).toBe(-21);
+    expect(build({}, '2026-10-14')).toBe(undefined);
+    expect(build({}, '2026-10-03')).toBe(undefined);
+  });
+
+  it('counts both sides of the 21-day boundary', () => {
+    expect(build({}, '2026-11-05')?.daysLate).toBe(0); // 21 days
+    expect(build({}, '2026-11-06')?.daysLate).toBe(1); // 22 days
+  });
+
+  it('shows no countdown for a future move-out in the real catalog', () => {
+    const real = tenantIssues.find((i) => i.id === 'deposit-not-returned')!;
+    const realAnswers: Answers = {
+      inCalifornia: true,
+      receivedSoFar: 'nothing',
+      moveOutDate: '2026-12-20',
+    };
+    expect(buildTimeline(real, realAnswers, '2026-12-08')).toBe(undefined);
+    expect(
+      buildTimeline(
+        real,
+        { ...realAnswers, moveOutDate: '2026-12-08' },
+        '2026-12-08',
+      )?.daysLate,
+    ).toBe(-21);
   });
 
   it('never says the landlord is late when it is not established', () => {

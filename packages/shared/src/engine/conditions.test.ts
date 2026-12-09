@@ -77,4 +77,16 @@ describe('evaluateCondition', () => {
     expect(check(lte, { d: 'not a date' })).toBe(false);
     expect(check(gt, { d: 20260101 })).toBe(false);
   });
+
+  it('daysSince never matches a date after today', () => {
+    const lte = (value: number) =>
+      ({ questionId: 'd', operator: 'daysSinceLte', value }) as const;
+    const gt = (value: number) =>
+      ({ questionId: 'd', operator: 'daysSinceGt', value }) as const;
+    expect(check(lte(21), { d: TODAY })).toBe(true); // 0 days
+    expect(check(gt(-1), { d: TODAY })).toBe(true);
+    expect(check(lte(21), { d: '2026-02-02' })).toBe(false); // tomorrow
+    expect(check(lte(21), { d: '2026-02-13' })).toBe(false); // 12 days ahead
+    expect(check(gt(-5), { d: '2026-02-02' })).toBe(false);
+  });
 });
