@@ -131,3 +131,31 @@ test('a changed version fails the report even when its quote matches', () => {
   assert.equal(report.summary.versionAlerts, 1);
   assert.equal(report.passed, false);
 });
+
+test('a hostile redirect URL cannot break out of its link in the issue Markdown', () => {
+  const original = tenantIssues[0]!;
+  const source = original.sources[0]!;
+  const url = 'https://example.com/ok';
+  const hostile =
+    'https://evil.example/x> **pwned** @maintainer [click](https://evil.example)\n# Heading <img src=x>`';
+  const pages = new Map<string, FetchedPage>([
+    [url, { text: source.quote, finalUrl: hostile, attempts: 1 }],
+  ]);
+  const report = buildReport(
+    [{ ...original, sources: [{ ...source, url }] }],
+    pages,
+    {},
+  );
+  const line = renderMarkdown(report)
+    .split('\n')
+    .find((l) => l.includes('Final URL'));
+  assert.ok(line, 'Expected the redirect target to be reported');
+  assert.equal(
+    line,
+    '  - Final URL: <https://evil.example/x%3E%20**pwned**%20%40maintainer%20[click](https://evil.example)%0A#%20Heading%20%3Cimg%20src=x%3E%60>',
+  );
+  // One autolink, closed only at the end; no raw mention, space or HTML.
+  const target = line.slice(line.indexOf('<') + 1, -1);
+  assert.equal(line.indexOf('>'), line.length - 1);
+  assert.doesNotMatch(target, /[\s<>@`]/);
+});

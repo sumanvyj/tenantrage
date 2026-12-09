@@ -134,6 +134,20 @@ function markdown(text: string): string {
     .replace(/\s+/g, ' ');
 }
 
+// Percent-encode everything outside the RFC 3986 URL characters so a URL
+// (such as a redirect target chosen by a remote server) stays inside its
+// `<...>` autolink and cannot inject Markdown, HTML or @mentions.
+function autolink(url: string): string {
+  const safe = url.replace(/[^A-Za-z0-9\-._~:/?#[\]!$&'()*+,;=%]/gu, (char) => {
+    try {
+      return encodeURIComponent(char);
+    } catch {
+      return '%EF%BF%BD'; // A lone surrogate: encode U+FFFD instead.
+    }
+  });
+  return `<${safe}>`;
+}
+
 export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
   const { summary } = report;
   const lines = [
@@ -149,14 +163,14 @@ export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
     lines.push('', `## ${markdown(issue.title)} (${markdown(issue.id)})`, '');
     for (const source of issue.sources) {
       lines.push(
-        `- **${source.status}** — ${markdown(source.id)}: [${markdown(source.citation)}](<${source.url}>) (checkedOn: ${source.checkedOn}; attempts: ${source.attempts})`,
+        `- **${source.status}** — ${markdown(source.id)}: [${markdown(source.citation)}](${autolink(source.url)}) (checkedOn: ${source.checkedOn}; attempts: ${source.attempts})`,
       );
       if (source.status !== 'ok') {
         lines.push(`  - Expected quote: “${markdown(source.quote)}”`);
       }
       if (source.error) lines.push(`  - Error: ${markdown(source.error)}`);
       if (source.finalUrl !== source.url) {
-        lines.push(`  - Final URL: <${source.finalUrl}>`);
+        lines.push(`  - Final URL: ${autolink(source.finalUrl)}`);
       }
       if (source.version) {
         lines.push(
