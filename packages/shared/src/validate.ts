@@ -90,8 +90,17 @@ export function validateIssues(issues: TenantIssue[]): string[] {
 
     if (issue.sources.length === 0) errors.push(`${at}: no sources`);
 
+    for (const r of issue.escalationResources)
+      if (!r.url.startsWith('https://'))
+        errors.push(`${at}: resource "${r.title}" url is not https`);
+
     errors.push(...validateTranslations(issue, at, questionIds));
   }
+
+  for (const issue of issues)
+    for (const id of issue.relatedIssueIds ?? [])
+      if (id === issue.id || !issueIds.has(id))
+        errors.push(`issue "${issue.id}": unknown related issue "${id}"`);
 
   return errors;
 }

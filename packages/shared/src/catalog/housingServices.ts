@@ -156,6 +156,7 @@ const sources: LegalSource[] = [
 
 const decreasedHousingServices: TenantIssue = {
   id: 'decreased-housing-services',
+  relatedIssueIds: ['repairs-not-made', 'sf-landlord-harassment'],
   category: 'housing-services',
   jurisdiction: 'SF',
   title: 'My landlord took away parking, laundry, storage or another service',

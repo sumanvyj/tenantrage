@@ -22,6 +22,7 @@ const rentBoardCounselors = {
 
 const repairsNotMade: TenantIssue = {
   id: 'repairs-not-made',
+  relatedIssueIds: ['sf-no-heat', 'mold', 'pests', 'retaliation'],
   category: 'repairs',
   jurisdiction: 'CA',
   title: "My landlord won't make repairs",
@@ -233,13 +234,14 @@ const repairsNotMade: TenantIssue = {
 
 const rentIncrease: TenantIssue = {
   id: 'rent-increase',
+  relatedIssueIds: ['ca-rent-cap', 'rent-increase-notice'],
   category: 'rent',
   jurisdiction: 'SF',
   title: 'My rent increase seems too high',
   shortDescription:
     'Your landlord raised your rent by a lot, or did not give you proper notice.',
   summary:
-    'San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Banked increases and authorized passthroughs can affect the total; ask the Rent Board to review your notice and coverage. See the separate California rent cap issue for AB 1482.',
+    'San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Banked increases and authorized passthroughs can affect the total; ask the Rent Board to review your notice and coverage. See the related California rent cap guide for AB 1482.',
   keywords: [
     'rent increase',
     'raise rent',
@@ -328,13 +330,13 @@ const rentIncrease: TenantIssue = {
     {
       title: 'Check your notice',
       description:
-        'Keep the written notice and envelope. Have a counselor check the timing, service method, and whether the notice separates the annual increase, banked increases and other charges. See the separate rent increase notice issue.',
+        'Keep the written notice and envelope. Have a counselor check the timing, service method, and whether the notice separates the annual increase, banked increases and other charges. See the related rent increase notice guide.',
       sourceIds: ['sf-increase-notice', 'sf-rent-ordinance'],
     },
     {
       title: 'Find out which limit applies',
       description:
-        'Ask a Rent Board counselor whether SF annual rent limits apply to your tenancy. For the separate state protection, use the California rent cap issue; the SF annual percentage is not the AB 1482 cap.',
+        'Ask a Rent Board counselor whether SF annual rent limits apply to your tenancy. For the separate state protection, use the related California rent cap guide; the SF annual percentage is not the AB 1482 cap.',
       sourceIds: ['sf-allowed-increase', 'sf-rent-ordinance'],
     },
     {
@@ -361,17 +363,6 @@ const rentIncrease: TenantIssue = {
     'Proof of the rent you have paid',
   ],
   escalationResources: [
-    {
-      title: 'California rent cap (AB 1482)',
-      description: 'Separate statewide coverage, limits and exceptions.',
-      url: '#/issues/ca-rent-cap',
-    },
-    {
-      title: 'Rent increase notice',
-      description:
-        'Check notice requirements separately from the SF annual limit.',
-      url: '#/issues/rent-increase-notice',
-    },
     rentBoardCounselors,
     {
       title: 'Rent Board petition for an unlawful rent increase',

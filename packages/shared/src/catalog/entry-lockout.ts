@@ -4,6 +4,7 @@ import { pageSource, rechecked } from './sources.ts';
 
 const entryWithoutNotice: TenantIssue = {
   id: 'entry-without-notice',
+  relatedIssueIds: ['sf-landlord-harassment', 'lockout-or-threats'],
   category: 'privacy',
   jurisdiction: 'CA',
   title: 'My landlord comes in without notice',
@@ -265,6 +266,7 @@ const entryWithoutNotice: TenantIssue = {
 
 export const lockoutOrThreats: TenantIssue = {
   id: 'lockout-or-threats',
+  relatedIssueIds: ['eviction-notice', 'sf-landlord-harassment'],
   category: 'harassment',
   jurisdiction: 'SF',
   title: 'My landlord locked me out, cut my utilities or is threatening me',

@@ -227,6 +227,11 @@ const smallClaimsResource = {
 
 const depositNotReturned: TenantIssue = {
   id: 'deposit-not-returned',
+  relatedIssueIds: [
+    'deposit-unfair-deductions',
+    'deposit-pre-move-out-inspection',
+    'deposit-interest-unpaid',
+  ],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'My landlord kept my security deposit',
@@ -654,6 +659,7 @@ const ch49SmallClaims: LegalSource = {
 
 const depositInterestUnpaid: TenantIssue = {
   id: 'deposit-interest-unpaid',
+  relatedIssueIds: ['deposit-not-returned', 'deposit-too-high'],
   category: 'deposits',
   jurisdiction: 'SF',
   title: 'My landlord never paid interest on my deposit',
@@ -955,6 +961,7 @@ const agDepositNames = rechecked(
 
 const nonrefundableDeposit: TenantIssue = {
   id: 'deposit-nonrefundable',
+  relatedIssueIds: ['deposit-too-high', 'move-in-fees', 'deposit-not-returned'],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'My lease says part of my deposit is “nonrefundable”',
@@ -1019,6 +1026,7 @@ const nonrefundableDeposit: TenantIssue = {
 
 const deductionsWearAndTear: TenantIssue = {
   id: 'deposit-unfair-deductions',
+  relatedIssueIds: ['deposit-not-returned', 'deposit-pre-move-out-inspection'],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'My landlord took money from my deposit for normal wear and tear',
@@ -1101,6 +1109,7 @@ const deductionsWearAndTear: TenantIssue = {
 
 const preMoveOutInspection: TenantIssue = {
   id: 'deposit-pre-move-out-inspection',
+  relatedIssueIds: ['deposit-unfair-deductions', 'deposit-not-returned'],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'I’m moving out and want to protect my deposit',
@@ -1238,6 +1247,7 @@ const civTrust = civ1950_5(
 // tenant. Keep this informational rather than infer the small-owner exception.
 const depositTooHigh: TenantIssue = {
   id: 'deposit-too-high',
+  relatedIssueIds: ['deposit-nonrefundable', 'move-in-fees'],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'My landlord wants an excessive security deposit',

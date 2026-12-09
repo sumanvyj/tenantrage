@@ -42,6 +42,7 @@ const heatCode = (id: string, citation: string, quote: string) =>
 
 const noHeat: TenantIssue = {
   id: 'sf-no-heat',
+  relatedIssueIds: ['repairs-not-made', 'mold'],
   category: 'repairs',
   jurisdiction: 'SF',
   title: 'My apartment doesn’t have enough heat (San Francisco)',
@@ -166,6 +167,7 @@ const noHeat: TenantIssue = {
 
 const mold: TenantIssue = {
   id: 'mold',
+  relatedIssueIds: ['repairs-not-made', 'pests'],
   category: 'repairs',
   jurisdiction: 'CA',
   title: 'There is mold or dampness in my home',

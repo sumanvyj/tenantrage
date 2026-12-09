@@ -4,6 +4,7 @@ import { pageSource, rechecked } from './sources.ts';
 
 const rentIncreaseNotice: TenantIssue = {
   id: 'rent-increase-notice',
+  relatedIssueIds: ['rent-increase', 'ca-rent-cap'],
   category: 'rent',
   jurisdiction: 'CA',
   title: 'My landlord raised my rent by text, or without enough notice',
@@ -212,6 +213,7 @@ const rentIncreaseNotice: TenantIssue = {
 
 const statewideRentCap: TenantIssue = {
   id: 'ca-rent-cap',
+  relatedIssueIds: ['rent-increase', 'rent-increase-notice'],
   category: 'rent',
   jurisdiction: 'CA',
   title: 'My unit isn’t rent-controlled. Is there any limit on increases?',

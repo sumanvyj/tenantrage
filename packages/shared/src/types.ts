@@ -33,6 +33,10 @@ export interface LegalSource {
   jurisdiction: Jurisdiction;
   /** 'YYYY-MM-DD' */
   checkedOn: string;
+  /**
+   * Who last matched the quote against the page. AI checks are enough to
+   * publish (see docs/methodology.md); 'human' just records an extra check.
+   */
   verifiedBy: 'human' | 'ai-only';
   /** Short verbatim excerpt from the source supporting the claim. */
   quote: string;
@@ -125,6 +129,9 @@ export interface TenantIssue {
   letterTemplate?: string;
   escalationResources: Resource[];
 
+  /** Ids of other catalog issues worth reading alongside this one. */
+  relatedIssueIds?: string[];
+
   /**
    * Optional translations layered over the English fields above. English is
    * always the source of truth; rules and answers never change per language.
@@ -138,7 +145,7 @@ export interface TenantIssue {
  * issue's English arrays (`undefined` entries fall back to English).
  */
 export interface IssueTranslation {
-  /** Legal text is only shown in production once a human has reviewed it. */
+  /** Who reviewed the translation. Unreviewed ones are shown with a notice. */
   reviewedBy: 'human' | 'ai-only';
   title?: string;
   shortDescription?: string;

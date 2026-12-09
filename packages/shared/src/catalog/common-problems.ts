@@ -29,6 +29,7 @@ const escalationResources = [
 
 const evictionNotice: TenantIssue = {
   id: 'eviction-notice',
+  relatedIssueIds: ['retaliation', 'sf-buyout-offer'],
   category: 'harassment',
   jurisdiction: 'SF',
   title: 'I got an eviction notice or court papers',
@@ -206,6 +207,11 @@ const evictionNotice: TenantIssue = {
 
 const retaliation: TenantIssue = {
   id: 'retaliation',
+  relatedIssueIds: [
+    'repairs-not-made',
+    'eviction-notice',
+    'sf-landlord-harassment',
+  ],
   category: 'harassment',
   jurisdiction: 'CA',
   title: 'My landlord is punishing me for speaking up',
@@ -305,6 +311,7 @@ const retaliation: TenantIssue = {
 
 const discrimination: TenantIssue = {
   id: 'discrimination',
+  relatedIssueIds: ['retaliation', 'sf-landlord-harassment'],
   category: 'harassment',
   jurisdiction: 'CA',
   title: 'My landlord is discriminating against me',
@@ -397,6 +404,7 @@ const discrimination: TenantIssue = {
 
 const pests: TenantIssue = {
   id: 'pests',
+  relatedIssueIds: ['repairs-not-made', 'mold'],
   category: 'repairs',
   jurisdiction: 'CA',
   title: 'My home has rats, roaches or other pests',
@@ -510,6 +518,7 @@ const pests: TenantIssue = {
 
 const depositTooHigh: TenantIssue = {
   id: 'move-in-fees',
+  relatedIssueIds: ['deposit-too-high', 'deposit-nonrefundable'],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'My move-in fee or deposit seems too high',

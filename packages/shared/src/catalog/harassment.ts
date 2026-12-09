@@ -4,6 +4,7 @@ import { pageSource, rechecked } from './sources.ts';
 
 const harassment: TenantIssue = {
   id: 'sf-landlord-harassment',
+  relatedIssueIds: ['retaliation', 'sf-buyout-offer', 'lockout-or-threats'],
   category: 'harassment',
   jurisdiction: 'SF',
   title: 'My landlord is harassing me (San Francisco)',
@@ -278,6 +279,7 @@ const harassment: TenantIssue = {
 
 const buyout: TenantIssue = {
   id: 'sf-buyout-offer',
+  relatedIssueIds: ['eviction-notice', 'sf-landlord-harassment'],
   category: 'harassment',
   jurisdiction: 'SF',
   title: 'My landlord is offering me money to move out (San Francisco)',

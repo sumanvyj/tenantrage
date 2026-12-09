@@ -40,6 +40,26 @@ describe('validateIssues', () => {
       true,
     );
   });
+
+  it('reports bad related issues and resource links', () => {
+    const [a, b] = fixtureIssues;
+    const errors = validateIssues([
+      {
+        ...a!,
+        relatedIssueIds: [b!.id, a!.id, 'nope'],
+        escalationResources: [{ title: 'In-app', description: '', url: '#/x' }],
+      },
+      b!,
+    ]);
+    expect(errors).toContain(`issue "${a!.id}": unknown related issue "nope"`);
+    expect(errors).toContain(
+      `issue "${a!.id}": unknown related issue "${a!.id}"`,
+    );
+    expect(errors.some((e) => e.includes(`"${b!.id}"`))).toBe(false);
+    expect(errors.some((e) => e.includes('"In-app" url is not https'))).toBe(
+      true,
+    );
+  });
 });
 
 describe('validateIssues translations', () => {
