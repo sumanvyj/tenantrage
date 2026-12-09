@@ -85,6 +85,11 @@ export const fil: Messages = {
       'Mananatili lang ang inyong mga sagot sa tab na ito ng browser. Hindi kailanman sine-save o ipinapadala kahit saan ang mga ito, at mabubura kapag ni-refresh ninyo ang page.',
     required: '(kailangan)',
     fieldRequired: 'Pakisagot ang tanong na ito.',
+    negativeAmount: 'Maglagay ng halagang $0 o higit pa.',
+    invalidDate:
+      'Maglagay ng buong petsa na may apat na digit na taon, 1900 o mas bago.',
+    futureDate:
+      'Nasa hinaharap ang petsang ito. Ilagay ang petsa kung kailan ito nangyari.',
     yes: 'Oo',
     no: 'Hindi',
     unsure: 'Hindi sigurado',

@@ -85,6 +85,10 @@ export const es: Messages = {
       'Sus respuestas se quedan solo en esta pestaña del navegador. Nunca se guardan ni se envían a ningún lugar, y se borran si actualiza la página.',
     required: '(obligatorio)',
     fieldRequired: 'Por favor, responda esta pregunta.',
+    negativeAmount: 'Escriba una cantidad de $0 o más.',
+    invalidDate:
+      'Escriba una fecha completa, con un año de cuatro dígitos, de 1900 en adelante.',
+    futureDate: 'Esta fecha es futura. Escriba la fecha en que ocurrió.',
     yes: 'Sí',
     no: 'No',
     unsure: 'No estoy seguro/a',

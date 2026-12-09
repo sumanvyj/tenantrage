@@ -1,5 +1,6 @@
-import { useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent } from 'react';
 import {
+  daysBetween,
   UNSURE,
   type Answer,
   type Answers,
@@ -10,6 +11,8 @@ import { findAnswers } from '../reader/findAnswers.ts';
 import { formatAnswer } from '../reader/format.ts';
 import { PhotoReader } from '../reader/PhotoReader.tsx';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
+import type { Messages } from '../../i18n/messages/en.ts';
+import { todayLocal } from '../../lib/routing.ts';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import { ContentNotice, CheckedNotice } from '../discovery/Layout.tsx';
 import { contentLang } from '../discovery/IssueDetailPage.tsx';
@@ -42,6 +45,14 @@ export function IntakePage({
   const [answers, setAnswers] = useState<Answers>(initialAnswers);
   const [fromLetter, setFromLetter] = useState(initialFromLetter);
   const [showErrors, setShowErrors] = useState(false);
+  // Bumped on each failed submit; focus waits for the render that shows errors.
+  const [focusRequest, setFocusRequest] = useState(0);
+  // The photo reader answers asynchronously, so it reads answers from here.
+  const answersRef = useRef(answers);
+  useEffect(() => {
+    answersRef.current = answers;
+  }, [answers]);
+  const today = todayLocal();
 
   const setAnswer = (id: string, value: Answer | undefined) =>
     setAnswers((prev) => {
@@ -51,15 +62,31 @@ export function IntakePage({
       return next;
     });
 
+  const errors = new Map<string, FieldError>();
+  for (const q of issue.questions) {
+    const error = fieldError(q, answers[q.id], today);
+    if (error) errors.set(q.id, error);
+  }
   const missing = issue.questions.filter(
-    (q) => q.required && answers[q.id] === undefined,
+    (q) => errors.get(q.id) === 'required',
   );
+  const firstInvalid = issue.questions.find((q) => errors.has(q.id));
+
+  useEffect(() => {
+    if (focusRequest === 0 || !firstInvalid) return;
+    const field = document.getElementById(fieldId(firstInvalid));
+    // A field from the letter may sit inside a closed "Change an answer".
+    const details = field?.closest('details');
+    if (details) details.open = true;
+    field?.focus();
+    // Only after a submit, not as the tenant fixes answers.
+  }, [focusRequest]);
 
   const handleSubmit = (e: FormEvent) => {
     e.preventDefault();
-    if (missing.length > 0) {
+    if (firstInvalid) {
       setShowErrors(true);
-      document.getElementById(fieldId(missing[0]!))?.focus();
+      setFocusRequest((n) => n + 1);
       return;
     }
     onSubmit(answers);
@@ -77,7 +104,8 @@ export function IntakePage({
       question={q}
       value={answers[q.id]}
       onChange={(v) => setAnswer(q.id, v)}
-      error={showErrors && !!q.required && answers[q.id] === undefined}
+      error={showErrors ? errors.get(q.id) : undefined}
+      today={today}
       lang={lang}
     />
   );
@@ -87,7 +115,9 @@ export function IntakePage({
       <button type="button" className="link-button" onClick={onBack}>
         {t.intake.back}
       </button>
-      <h1 className="page-title">{t.intake.title}</h1>
+      <h1 className="page-title" tabIndex={-1}>
+        {t.intake.title}
+      </h1>
       <p className="lede" lang={lang}>
         {issue.title}
       </p>
@@ -101,11 +131,17 @@ export function IntakePage({
           onText={(text) => {
             const found = findAnswers(text, englishQuestions);
             if (found.length === 0) return t.reader.noAnswersFound;
+            // Never overwrite, or label as "from your letter", an answer the
+            // tenant already gave.
+            const current = answersRef.current;
+            const filled = found.filter(
+              (f) => current[f.questionId] === undefined,
+            );
             setAnswers((prev) => ({
-              ...Object.fromEntries(found.map((f) => [f.questionId, f.value])),
+              ...Object.fromEntries(filled.map((f) => [f.questionId, f.value])),
               ...prev,
             }));
-            setFromLetter(found.map((f) => f.questionId));
+            setFromLetter(filled.map((f) => f.questionId));
             return undefined;
           }}
         />
@@ -121,7 +157,7 @@ export function IntakePage({
                   <mark>
                     {value === undefined
                       ? t.reader.missing
-                      : formatAnswer(q, value, locale)}
+                      : formatAnswer(q, value, locale, t.intake)}
                   </mark>
                 </li>
               );
@@ -158,19 +194,67 @@ export function IntakePage({
 
 const fieldId = (q: Question) => `q-${q.id}`;
 
+type FieldError = 'required' | 'negativeAmount' | 'invalidDate' | 'futureDate';
+
+/** Message key for each field error. */
+const ERROR_TEXT: Record<FieldError, keyof Messages['intake']> = {
+  required: 'fieldRequired',
+  negativeAmount: 'negativeAmount',
+  invalidDate: 'invalidDate',
+  futureDate: 'futureDate',
+};
+
+/** Earliest year a date answer can plausibly have. */
+const MIN_DATE = '1900-01-01';
+
+/**
+ * Why an answer can't be used, if it can't. Every date question in the
+ * catalog asks when something already happened (moved out, deposit paid,
+ * service lost), so dates after today are rejected too. The form has
+ * `noValidate`, so `min` and `max` on the inputs don't enforce anything.
+ */
+export function fieldError(
+  q: Question,
+  value: Answer | undefined,
+  today: string,
+): FieldError | undefined {
+  if (value === undefined) return q.required ? 'required' : undefined;
+  if (value === UNSURE) return undefined;
+  if (q.type === 'number' && typeof value === 'number' && value < 0)
+    return 'negativeAmount';
+  if (q.type === 'date' && typeof value === 'string') {
+    // daysBetween is undefined for anything that isn't a real YYYY-MM-DD.
+    if (daysBetween(value, value) === undefined || value < MIN_DATE)
+      return 'invalidDate';
+    if (value > today) return 'futureDate';
+  }
+  return undefined;
+}
+
 interface FieldProps {
   question: Question;
   value: Answer | undefined;
   onChange: (value: Answer | undefined) => void;
-  error: boolean;
+  error: FieldError | undefined;
+  /** Latest allowed date, as YYYY-MM-DD. */
+  today: string;
   /** Set to 'en' when question text is shown untranslated. */
   lang?: string;
 }
 
-function Field({ question: q, value, onChange, error, lang }: FieldProps) {
+function Field({
+  question: q,
+  value,
+  onChange,
+  error,
+  today,
+  lang,
+}: FieldProps) {
   const { t } = useI18n();
   const id = fieldId(q);
   const helpId = q.helpText ? `${id}-help` : undefined;
+  const errorId = error ? `${id}-error` : undefined;
+  const describedBy = [helpId, errorId].filter(Boolean).join(' ') || undefined;
   const label = (
     <>
       <span lang={lang}>{q.label}</span>
@@ -183,8 +267,15 @@ function Field({ question: q, value, onChange, error, lang }: FieldProps) {
     </p>
   );
   const errorText = error && (
-    <p className="field-error">{t.intake.fieldRequired}</p>
+    <p id={errorId} className="field-error">
+      {t.intake[ERROR_TEXT[error]]}
+    </p>
   );
+  const a11y = {
+    'aria-describedby': describedBy,
+    'aria-invalid': error ? true : undefined,
+    'aria-required': q.required || undefined,
+  };
 
   if (q.type === 'boolean') {
     const choices: { label: string; value: Answer }[] = [
@@ -194,9 +285,14 @@ function Field({ question: q, value, onChange, error, lang }: FieldProps) {
     if (q.allowUnsure) choices.push({ label: t.intake.unsure, value: UNSURE });
     return (
       <fieldset className={`field${error ? ' has-error' : ''}`}>
-        <legend>{label}</legend>
+        <legend id={`${id}-label`}>{label}</legend>
         {help}
-        <div className="choices" role="radiogroup" aria-describedby={helpId}>
+        <div
+          className="choices"
+          role="radiogroup"
+          aria-labelledby={`${id}-label`}
+          {...a11y}
+        >
           {choices.map((c, i) => (
             <label key={String(c.value)} className="choice">
               <input
@@ -215,11 +311,7 @@ function Field({ question: q, value, onChange, error, lang }: FieldProps) {
     );
   }
 
-  const common = {
-    id,
-    'aria-describedby': helpId,
-    'aria-invalid': error || undefined,
-  };
+  const common = { id, ...a11y };
 
   let input;
   if (q.type === 'select') {
@@ -258,6 +350,7 @@ function Field({ question: q, value, onChange, error, lang }: FieldProps) {
       <input
         {...common}
         type={q.type === 'date' ? 'date' : 'text'}
+        {...(q.type === 'date' && { min: MIN_DATE, max: today })}
         value={typeof value === 'string' && value !== UNSURE ? value : ''}
         onChange={(e) =>
           onChange(e.target.value.trim() ? e.target.value : undefined)
