@@ -26,6 +26,13 @@ describe('tenantIssues', () => {
     expect(partial).toEqual({});
   });
 
+  it('translates every issue into every language', () => {
+    const untranslated = tenantIssues
+      .filter((i) => missingTranslations(i).length > 0)
+      .map((i) => i.id);
+    expect(untranslated).toEqual([]);
+  });
+
   it('lists what a translation is missing', () => {
     const missing = missingTranslations({
       ...fixtureGuidedIssue,
