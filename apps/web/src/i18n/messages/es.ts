@@ -177,6 +177,10 @@ export const es: Messages = {
     left: (n: number) =>
       `A su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
     today: 'Hoy',
+    ifDueToday:
+      'Si este plazo se aplica, hoy vence el plazo de su propietario.',
+    ifLeft: (n: number) =>
+      `Si este plazo se aplica, a su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
   },
   notFound: {
     title: 'Página no encontrada',

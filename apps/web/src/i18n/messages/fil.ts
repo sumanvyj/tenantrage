@@ -173,6 +173,10 @@ export const fil: Messages = {
     dueToday: 'Ngayon ang deadline ng landlord ninyo.',
     left: (n: number) => `May ${n} araw pa ang landlord ninyo.`,
     today: 'Ngayon',
+    ifDueToday:
+      'Kung naaangkop ang deadline na ito, ngayon ang deadline ng landlord ninyo.',
+    ifLeft: (n: number) =>
+      `Kung naaangkop ang deadline na ito, may ${n} araw pa ang landlord ninyo.`,
   },
   notFound: {
     title: 'Hindi nakita ang page',

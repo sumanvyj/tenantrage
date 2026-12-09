@@ -162,6 +162,8 @@ export const zhHant: Messages = {
     dueToday: '今天是房東的期限。',
     left: (n: number) => `您的房東還有 ${n} 天。`,
     today: '今天',
+    ifDueToday: '如果此期限適用，今天就是房東的期限。',
+    ifLeft: (n: number) => `如果此期限適用，您的房東還有 ${n} 天。`,
   },
   notFound: {
     title: '找不到頁面',

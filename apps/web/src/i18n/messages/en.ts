@@ -173,6 +173,9 @@ export const en = {
     left: (n: number) =>
       `Your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
     today: 'Today',
+    ifDueToday: "If this deadline applies, today is your landlord's deadline.",
+    ifLeft: (n: number) =>
+      `If this deadline applies, your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
   },
   notFound: {
     title: 'Page not found',

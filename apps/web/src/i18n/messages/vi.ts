@@ -173,6 +173,9 @@ export const vi: Messages = {
     dueToday: 'Hôm nay là hạn chót của chủ nhà.',
     left: (n: number) => `Chủ nhà của quý vị còn ${n} ngày.`,
     today: 'Hôm nay',
+    ifDueToday: 'Nếu thời hạn này áp dụng, hôm nay là hạn chót của chủ nhà.',
+    ifLeft: (n: number) =>
+      `Nếu thời hạn này áp dụng, chủ nhà của quý vị còn ${n} ngày.`,
   },
   notFound: {
     title: 'Không tìm thấy trang',
