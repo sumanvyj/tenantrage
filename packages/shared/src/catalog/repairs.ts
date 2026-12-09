@@ -47,9 +47,9 @@ const noHeat: TenantIssue = {
   jurisdiction: 'SF',
   title: 'My apartment doesn’t have enough heat (San Francisco)',
   shortDescription:
-    'San Francisco landlords must provide a permanent heat source that can keep rooms at 70°F. Space heaters don’t count.',
+    'Your San Francisco landlord must provide a permanent heater that can keep rooms warm enough (70°F in most apartments). Portable space heaters do not count.',
   summary:
-    'Heat is a required housing service in San Francisco. Most rental units must have a permanent heating source that can keep habitable rooms at 70°F. For units other than residential hotel rooms, the SF Rent Board says that if you don’t control the heat, the landlord must provide it 24 hours a day. Residential hotel rooms have a different standard: 68°F from 5 AM to 11 AM and 3 PM to 10 PM, measured three feet above the floor midway between the heater and the furthest wall. Providing portable space heaters doesn’t meet the requirement. If you don’t get enough heat, contact the Department of Building Inspection. Ask a tenant counselor to check Rent Ordinance coverage before seeking a Rent Board rent reduction. If the cold creates an immediate health or safety danger, seek qualified help promptly.',
+    'If unsafe cold puts your health or safety in immediate danger, get medical or emergency help right away. In San Francisco, your landlord must provide heat—it is a required housing service. Most rental units must have a permanent heater that can keep habitable rooms (living spaces) at least 70°F. For units other than residential hotel rooms, the SF Rent Board says your landlord must provide heat 24 hours a day if you do not control it. Residential hotel rooms have a different rule: at least 68°F from 5 AM to 11 AM and 3 PM to 10 PM (13 hours a day), measured three feet above the floor midway between the heater and the farthest wall. Portable space heaters do not count. If your home is not warm enough, you can report it to the Department of Building Inspection. You can also ask a tenant counselor whether your unit is covered by the Rent Ordinance before asking the Rent Board for a rent reduction.',
   keywords: [
     'heat',
     'heating',
@@ -62,10 +62,10 @@ const noHeat: TenantIssue = {
   ],
   workflow: 'urgent',
   eligibility: [
-    'You rent in San Francisco and your unit can’t be kept warm enough with the heat the landlord provides.',
+    'You rent a home in San Francisco, and the heat your landlord provides cannot keep it warm enough.',
   ],
   exceptions: [
-    'Residential hotel rooms have a different standard: 68°F for 13 hours a day.',
+    'Residential hotel rooms have a different rule: at least 68°F for 13 hours a day (from 5 AM to 11 AM and 3 PM to 10 PM).',
   ],
   sources: [
     heatSource(
@@ -118,15 +118,15 @@ const noHeat: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Get qualified help for unsafe cold',
+      title: 'Get help right away for unsafe cold',
       description:
-        'If the cold threatens health or safety, seek medical or emergency help as appropriate and contact a city inspector promptly. A tenant counselor can help with housing options.',
+        'If the cold threatens your health or safety, get medical or emergency help right away and contact a city building inspector as soon as possible. A tenant counselor can also help you explore your housing options.',
       sourceIds: ['sf-heat-dbi'],
     },
     {
       title: 'Ask your landlord for heat in writing',
       description:
-        'Describe the problem and keep a copy. The SF Rent Board says that if you don’t control the heat, the landlord must provide it 24 hours a day; residential hotel rooms have the separate schedule described below. A portable space heater doesn’t meet the requirement.',
+        'Write to your landlord describing the heating problem and keep a copy. The SF Rent Board says that if you do not control the heat, your landlord must provide it 24 hours a day (residential hotel rooms follow the separate schedule below). A portable space heater does not meet the law.',
       sourceIds: [
         'sf-heat-70',
         'sf-heat-24-hours',
@@ -136,9 +136,9 @@ const noHeat: TenantIssue = {
       ],
     },
     {
-      title: 'Measure the temperature',
+      title: 'Track the temperature in your home',
       description:
-        'Write down readings with the date and time. For apartments, measure three feet above the floor in habitable rooms; the standard is 70°F. For residential hotel rooms, measure three feet above the floor midway between the heater and the furthest wall; the standard is 68°F from 5 AM to 11 AM and 3 PM to 10 PM.',
+        'Write down temperature readings with the date and time. In apartments, measure three feet above the floor in habitable rooms (living spaces); the minimum is 70°F. In residential hotel rooms, measure three feet above the floor midway between the heater and the farthest wall; the minimum is 68°F from 5 AM to 11 AM and 3 PM to 10 PM.',
       sourceIds: [
         'sf-heat-70',
         'sf-heat-hotel',
@@ -147,34 +147,34 @@ const noHeat: TenantIssue = {
       ],
     },
     {
-      title: 'Contact the Department of Building Inspection',
+      title: 'Report the problem to the Department of Building Inspection',
       description:
-        'A building inspector can issue a Notice of Violation ordering the landlord to provide adequate heat.',
+        'Contact a building inspector at the Department of Building Inspection (DBI). An inspector can issue a Notice of Violation ordering your landlord to provide proper heat.',
       sourceIds: ['sf-heat-dbi'],
     },
     {
-      title: 'Consider a Rent Board petition',
+      title: 'Ask the Rent Board about a rent reduction',
       description:
-        'If the landlord still doesn’t provide adequate heat after being asked, consult the Rent Board about rent-control coverage and a decrease-in-services petition.',
+        'If your landlord still does not provide enough heat after you ask, talk to the Rent Board or a tenant counselor. They can check whether your unit is covered by rent control and whether you can file a decrease-in-services petition.',
       sourceIds: ['sf-heat-petition'],
     },
   ],
   evidenceChecklist: [
-    'Your written requests for heat and any replies',
-    'Dated temperature readings',
+    'Copies of your written requests for heat and any replies from your landlord',
+    'A log of temperature readings with the date and time',
     'Any Notice of Violation from the Department of Building Inspection',
   ],
   escalationResources: [
     {
       title: 'SF Rent Board: Minimum heat requirements',
-      description: 'The heat standard and how to get help.',
+      description: 'Read the official heat rules and learn how to get help.',
       url: `${SF_GOV}${SF_HEAT}`,
     },
     {
       title:
         'SF Rent Board: Request a rent reduction for decreased housing services',
       description:
-        'Petition for lower rent when the landlord doesn’t provide heat.',
+        'Learn how to file a petition for lower rent when your landlord does not provide enough heat.',
       url: DECREASED_SERVICES_URL,
     },
     rentBoardCounseling,
@@ -188,9 +188,9 @@ const mold: TenantIssue = {
   jurisdiction: 'CA',
   title: 'There is mold or dampness in my home',
   shortDescription:
-    'Document mold, leaks or dampness and ask for repairs and an inspection.',
+    'Record mold, leaks, or dampness, ask your landlord in writing to fix them, and request a city inspection.',
   summary:
-    'California Health and Safety Code § 17920.3 lists dampness and certain visible mold growth as substandard conditions when they endanger occupants or the public. A health officer or code enforcement officer determines qualifying visible mold. Minor mold on surfaces that collect moisture during their proper intended use is excluded. In San Francisco, report the condition to the Department of Building Inspection and ask for an inspection. If conditions are dangerous or someone is unwell, seek qualified medical or emergency help promptly and contact a tenant counselor.',
+    'You can ask your landlord in writing to fix mold, leaks, or dampness, and ask the city to inspect your home. Under California Health and Safety Code § 17920.3, dampness in habitable rooms and certain visible mold are substandard (unsafe or unlivable) building conditions when they endanger the health, safety, or welfare of residents or the public. A health officer or code enforcement officer decides whether visible mold meets this legal standard. Minor mold on surfaces that collect moisture during their normal, proper use does not count as a violation. In San Francisco, you can report the problem to the Department of Building Inspection and ask for an inspection. If the mold or dampness is dangerous or makes someone sick, get medical or emergency help right away and talk to a tenant counselor.',
   keywords: [
     'mold',
     'mould',
@@ -202,10 +202,10 @@ const mold: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent a home with mold, dampness or a recurring moisture problem.',
+    'You rent a home with mold, dampness, or an ongoing leak or moisture problem.',
   ],
   exceptions: [
-    'Not every patch of mold establishes a code violation. The statute excludes minor mold on surfaces that accumulate moisture as part of their properly functioning and intended use.',
+    'Not every patch of mold is a building-code violation. California law excludes minor mold on surfaces that normally collect moisture when they are working and used as intended.',
   ],
   sources: [
     rechecked(
@@ -277,21 +277,21 @@ const mold: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Seek qualified help if conditions are dangerous',
+      title: 'Get help right away if conditions are dangerous',
       description:
-        'For immediate danger or illness, seek medical or emergency help as appropriate. Get a tenant counselor’s help with housing decisions; do not wait for an ordinary repair schedule in an emergency.',
+        'If the mold or dampness creates an immediate danger or makes someone sick, get medical or emergency help right away. Talk to a tenant counselor about your housing options—do not wait for a routine repair timeline in an emergency.',
       sourceIds: ['hsc-substandard-danger'],
     },
     {
-      title: 'Document the problem and request repairs',
+      title: 'Record the problem and ask for repairs in writing',
       description:
-        'Keep dated photos, notes about leaks and recurring moisture, and copies of written requests and replies. Ask the landlord to address the moisture source as well as the visible problem.',
+        'Take dated photos and keep notes about leaks and ongoing moisture. Write to your landlord listing the problems you want fixed, and ask them to fix both the moisture source and the visible mold or dampness. Keep copies of your messages and any replies.',
       sourceIds: ['hsc-dampness', 'mold-written-request'],
     },
     {
-      title: 'Ask for a city inspection',
+      title: 'Request a city inspection',
       description:
-        'Report living conditions to DBI online or through 311. An inspector can assess whether there is a code violation; a photo alone does not determine the statutory mold standard.',
+        'Report the problem to the San Francisco Department of Building Inspection (DBI) online or by calling 311. A code enforcement or health officer can inspect and decide whether there is a code violation—a photo alone cannot establish the legal standard for mold.',
       sourceIds: [
         'mold-dbi-complaint',
         'hsc-mold-standard',
@@ -300,15 +300,15 @@ const mold: TenantIssue = {
     },
   ],
   evidenceChecklist: [
-    'Dated photos of visible mold and water damage',
-    'Repair requests, replies and leak history',
-    'Inspection reports or notices of violation',
+    'Dated photos of visible mold, dampness, and water damage',
+    'Copies of your written repair requests, your landlord’s replies, and notes on past leaks',
+    'Any city inspection reports or notices of violation',
   ],
   escalationResources: [
     {
       title: 'SF Department of Building Inspection complaints',
       description:
-        'Request an inspection of living conditions online or through 311.',
+        'Ask for a city inspection of living conditions online or by calling 311.',
       url: 'https://www.sf.gov/report-building-problem',
     },
     rentBoardCounseling,

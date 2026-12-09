@@ -16,7 +16,7 @@ const checked: Pick<LegalSource, 'checkedOn' | 'verifiedBy'> = {
 const rentBoardCounselors = {
   title: 'San Francisco Rent Board counselors',
   description:
-    'Free counseling on Rent Ordinance topics at 415-252-4600. They cannot give legal advice.',
+    'Free information on San Francisco Rent Ordinance topics at 415-252-4600. Counselors cannot give legal advice.',
   url: 'https://www.sf.gov/speak-rent-board-counselor',
 };
 
@@ -27,9 +27,9 @@ const repairsNotMade: TenantIssue = {
   jurisdiction: 'CA',
   title: "My landlord won't make repairs",
   shortDescription:
-    'Your home has mold, leaks, no heat or another serious problem, and your landlord has not fixed it.',
+    'If your home has mold, leaks, no heat, or another serious repair problem, you can request repairs in writing and ask the city to inspect.',
   summary:
-    'California Civil Code § 1941.1 sets minimum habitability standards, including weather protection, working plumbing and heating. For leases entered into, amended or extended on or after January 1, 2026, AB 628 adds working, safe stoves and refrigerators, with housing exceptions and a conditional option to supply your own refrigerator. Ask your local housing or code enforcement agency to inspect serious problems; in San Francisco, contact the Department of Building Inspection. Civil Code § 1942.4 provides protections in certain cited, uncorrected substandard conditions; an attorney should assess its requirements. If conditions threaten health or safety, seek qualified help promptly.',
+    'If a repair problem threatens your health or safety, get medical or emergency help right away and contact a local building inspector. Under California Civil Code § 1941.1, your landlord must meet basic habitability (safe and livable housing) standards—including weather protection, working plumbing, and working heat. For leases entered into, amended, or extended on or after January 1, 2026, California law (AB 628) also requires a safe, working stove and refrigerator, though some housing types are excluded and you have a conditional option to supply your own refrigerator. For serious problems, ask your local housing or code enforcement agency to inspect—in San Francisco, contact the Department of Building Inspection. California Civil Code § 1942.4 provides additional protections when certain serious conditions are cited by an inspector and left unfixed, and an attorney can review whether its requirements apply to you.',
   keywords: [
     'repairs',
     'mold',
@@ -52,8 +52,8 @@ const repairsNotMade: TenantIssue = {
   ],
   exceptions: [
     'If you caused the damage, you may have to pay for the repair.',
-    'The new stove and refrigerator standards do not apply to permanent supportive housing, qualifying single-room occupancy units, residential hotel units, or units in housing facilities offering shared or communal kitchens, including assisted living facilities.',
-    'A tenant may choose to supply and maintain their own refrigerator by mutual agreement at lease signing only under the statutory lease conditions. A landlord cannot require this as a condition of tenancy.',
+    'The stove and refrigerator rules do not apply to permanent supportive housing, qualifying single-room occupancy (SRO) units, residential hotel units, or units in buildings with shared or communal kitchens (including assisted living facilities).',
+    'When signing a lease, you and your landlord may agree that you will supply and maintain your own refrigerator, but only if the lease meets the conditions required by law. Your landlord cannot require you to supply your own refrigerator as a condition of renting the unit.',
   ],
   sources: [
     {
@@ -294,15 +294,15 @@ const repairsNotMade: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Get qualified help for dangerous conditions',
+      title: 'Get help right away for dangerous conditions',
       description:
-        'Contact your local housing or code enforcement agency promptly and seek emergency or medical help as appropriate if the condition threatens health or safety. Ask a tenant counselor or attorney for help with housing decisions.',
+        'If a repair problem threatens your health or safety, contact your local housing or code enforcement agency right away and get medical or emergency help if needed. Ask a tenant counselor or attorney to help you with housing decisions.',
       sourceIds: ['civ-1941.1-heat', 'sf-building-complaint'],
     },
     {
       title: 'Ask for repairs in writing',
       description:
-        'List each problem and ask for a repair date. Keep a copy, and take photos or videos.',
+        'Write to your landlord listing each problem you want fixed and ask for a repair date. Keep a copy of your message, and take dated photos or videos.',
       sourceIds: [
         'civ-1941.1-weather',
         'civ-1941.1-heat',
@@ -312,15 +312,15 @@ const repairsNotMade: TenantIssue = {
       ],
     },
     {
-      title: 'Follow up if nothing happens',
+      title: 'Follow up if the problem is not fixed',
       description:
-        'Follow up with the landlord and request an inspection if the problem remains unresolved. The appropriate response time depends on the condition; do not wait for a routine repair schedule when there is a health or safety danger.',
+        'Follow up with your landlord in writing and ask for a city inspection if the repairs are not made. How long it is reasonable to wait depends on the problem—do not wait for a routine repair schedule if there is a health or safety danger.',
       sourceIds: ['sf-repair-steps'],
     },
     {
-      title: 'Check the stove and refrigerator standards',
+      title: 'Check the stove and refrigerator rules',
       description:
-        'For a lease entered into, amended or extended on or after January 1, 2026, ask about a working, safe stove and refrigerator. The appliance standards exclude permanent supportive housing, qualifying single-room occupancy units, residential hotel units and units in facilities with shared or communal kitchens, including assisted living. At lease signing, you may choose to supply and maintain your own refrigerator only by mutual agreement with the required lease statement and a right to request a landlord-provided refrigerator with 30 days written notice. The landlord must install it at the end of that notice period and cannot make supplying your own refrigerator a condition of tenancy. Ask a counselor to review your lease and any exception.',
+        'If your lease was entered into, amended, or extended on or after January 1, 2026, ask about a safe, working stove and refrigerator. These rules do not apply to permanent supportive housing, qualifying single-room occupancy (SRO) units, residential hotel units, or units in buildings with shared or communal kitchens (including assisted living). When you sign a lease, you and your landlord may agree that you will supply and maintain your own refrigerator only if the lease includes the required written statement and gives you the right to request a landlord-provided refrigerator with 30 days’ written notice. If you give that 30-day notice, your landlord must install a working refrigerator at the end of the 30 days. Your landlord cannot require you to supply your own refrigerator in order to rent the unit. Ask a tenant counselor to review your lease and check whether any exception applies.',
       sourceIds: [
         'civ-1941.1-stove',
         'civ-1941.1-refrigerator',
@@ -339,13 +339,13 @@ const repairsNotMade: TenantIssue = {
     {
       title: 'Ask your local agency to inspect',
       description:
-        'Contact your local housing or code enforcement agency for an inspection. In San Francisco, file a complaint with the Department of Building Inspection online or by calling 311. SF complaints may be anonymous, but complaint records are public.',
+        'Contact your local housing or code enforcement agency and ask for an inspection. In San Francisco, you can file a complaint with the Department of Building Inspection (DBI) online or by calling 311. You can file a San Francisco complaint anonymously, though complaint records are public.',
       sourceIds: ['sf-building-complaint'],
     },
     {
-      title: 'Have an attorney review cited, unresolved conditions',
+      title: 'Ask an attorney to review cited, unfixed problems',
       description:
-        'Civil Code § 1942.4 has multiple requirements, including a qualifying serious condition, an inspection and written notice from an enforcement officer, an uncorrected condition 35 days after service without good cause for delay, and conditions not caused by the tenant in violation of the specified duties. Ask an attorney whether all requirements apply. This is not a general 35-day repair deadline or permission to stop paying rent.',
+        'California Civil Code § 1942.4 applies only when several strict conditions are all met: a qualifying serious condition exists, a housing or code enforcement officer has inspected and sent written notice to your landlord, the problem is still unfixed 35 days after that notice was served with no good cause for delay, and you did not cause the problem by violating your tenant duties under the law. Ask an attorney whether every requirement applies in your case. This 35-day rule is not a general repair deadline and is not permission to stop paying rent.',
       sourceIds: [
         'civ-1942.4-danger',
         'civ-1942.4-notice',
@@ -356,21 +356,21 @@ const repairsNotMade: TenantIssue = {
     {
       title: 'Ask a tenant counselor about your options',
       description:
-        'Ask a local tenant counselor or attorney about repair options. In San Francisco, ask a Rent Board counselor about Rent Ordinance coverage and a decrease-in-services petition. Repair-and-deduct under Civil Code § 1942 and rent withholding have specific state-law requirements; this tool does not recommend or condemn either. Get individualized advice before changing what you pay.',
+        'Talk to a local tenant counselor or attorney about your repair options. In San Francisco, you can also ask a Rent Board counselor whether your unit is covered by the Rent Ordinance and whether you can file a decrease-in-services petition. Repair-and-deduct (under Civil Code § 1942) and withholding rent each have strict state-law rules—this guide does not recommend either one, and does not say they are illegal. Get advice for your specific situation before changing how much rent you pay.',
       sourceIds: ['sf-repair-steps'],
     },
   ],
   evidenceChecklist: [
-    'Dated photos or videos of the problem',
-    'Your repair requests and any replies',
-    'A log of calls and what was said',
-    'Any city inspection report or notice of violation',
+    'Dated photos or videos of the repair problem',
+    'Copies of your written repair requests and any replies from your landlord',
+    'A log of phone calls, including dates and what was said',
+    'Any city inspection report or Notice of Violation',
   ],
   escalationResources: [
     {
       title: 'California Attorney General: Tenants’ Rights',
       description:
-        'Statewide housing-condition information and links to legal assistance.',
+        'Statewide information on safe housing conditions and links to legal help.',
       url: OAG_TENANTS,
     },
     {
@@ -389,9 +389,9 @@ const rentIncrease: TenantIssue = {
   jurisdiction: 'SF',
   title: 'My rent increase seems too high',
   shortDescription:
-    'Your landlord raised your rent by a lot, or did not give you proper notice.',
+    'Check whether your San Francisco rent increase follows local limits and notice rules, and learn how to ask the Rent Board to review it.',
   summary:
-    'San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Landlords must report to the Rent Board Housing Inventory and have a rent increase license before imposing annual or banked increases. Banked increases and capital-improvement passthroughs have separate rules that can change; check the Rent Board’s rent-increase page or ask a counselor. See the related California rent cap guide for AB 1482.',
+    'If your San Francisco rent is going up, you can check whether your home is covered by local rent limits and ask the Rent Board to review an increase that looks wrong. San Francisco rent control and California’s Tenant Protection Act (AB 1482) are separate laws—see our related California rent cap guide for AB 1482. For homes covered by San Francisco’s yearly rent limits, the allowed annual increase is 1.6% from March 1, 2026 through February 28, 2027, and 2.3% from March 1, 2027 through February 29, 2028. Before raising rent with an annual or banked (saved from earlier years) increase, your landlord must report unit details to the Rent Board Housing Inventory and hold a rent increase license. Banked increases and capital-improvement passthroughs (charges for major building work) have separate rules that can change, so check the Rent Board’s rent-increase page or ask a tenant counselor.',
   keywords: [
     'rent increase',
     'raise rent',
@@ -407,11 +407,11 @@ const rentIncrease: TenantIssue = {
   workflow: 'information',
   eligibility: [
     'You rent a home in San Francisco.',
-    'Your landlord has raised your rent or told you they will.',
+    'Your landlord raised your rent or told you they plan to.',
   ],
   exceptions: [
-    'Not every home is rent controlled. A separate state limit may apply if yours is not.',
-    'An increase above the yearly limit can be allowed. For example, a landlord may add increases saved from earlier years or pass on some costs.',
+    'Not every San Francisco home is covered by local rent control. If yours is not, a separate California rent limit may still apply.',
+    'An increase above the yearly limit can sometimes be allowed—for example, if your landlord adds increases saved from earlier years (“banked” increases) or passes on certain costs.',
   ],
   sources: [
     {
@@ -498,27 +498,27 @@ const rentIncrease: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Check your notice',
+      title: 'Check your rent increase notice',
       description:
-        'Keep the written notice and envelope. Have a counselor check the timing, service method, and whether the notice separates the annual increase, banked increases and other charges. See the related rent increase notice guide.',
+        'Save the written notice and the envelope it came in. Ask a tenant counselor to check the timing, how it was delivered, and whether it separates the yearly increase, banked increases, and any other charges. See our related rent increase notice guide for more details.',
       sourceIds: ['sf-increase-notice', 'sf-rent-ordinance'],
     },
     {
-      title: 'Find out which limit applies',
+      title: 'Find out which rent limit applies to your home',
       description:
-        'Ask a Rent Board counselor whether SF annual rent limits apply to your tenancy. For the separate state protection, use the related California rent cap guide; the SF annual percentage is not the AB 1482 cap.',
+        'Ask a Rent Board counselor whether San Francisco’s yearly rent limits cover your unit. If you want to check the separate state protection, see our related California rent cap guide—the San Francisco yearly percentage is not the same as the AB 1482 state cap.',
       sourceIds: ['sf-allowed-increase', 'sf-rent-ordinance'],
     },
     {
-      title: 'Compare the increase with the limit',
+      title: 'Compare your increase with the yearly limit',
       description:
-        'Use the SF annual percentage in effect when the increase starts. Banked increases and capital-improvement passthroughs have separate rules that can change; check the Rent Board’s rent-increase page or ask a counselor.',
+        'Check the San Francisco yearly percentage that is in effect on the date your increase starts (1.6% from March 1, 2026 through February 28, 2027, or 2.3% from March 1, 2027 through February 29, 2028). Banked increases and capital-improvement passthroughs follow separate rules that can change, so check the Rent Board’s rent-increase page or ask a tenant counselor.',
       sourceIds: ['sf-allowed-increase', 'sf-allowed-increase-2027'],
     },
     {
-      title: 'Check Housing Inventory reporting and the license',
+      title: 'Check Housing Inventory reporting and the landlord’s license',
       description:
-        'For SF annual or banked increases, the landlord must report required unit information to the Rent Board Housing Inventory and have a rent increase license before imposing the increase. Ask the Rent Board to check the license and your notice; get individualized advice about any reporting or licensing problem.',
+        'Before imposing a San Francisco yearly or banked rent increase, your landlord must report required unit details to the Rent Board Housing Inventory and have a rent increase license. Ask the Rent Board to check whether your landlord has a license and review your notice. If there is a reporting or licensing problem, get individualized advice from a tenant counselor or attorney.',
       sourceIds: [
         'sf-increase-license',
         'sf-inventory-reporting',
@@ -526,29 +526,30 @@ const rentIncrease: TenantIssue = {
       ],
     },
     {
-      title: 'Ask the Rent Board to review it',
+      title: 'Ask the Rent Board to review the increase',
       description:
-        'If your home is rent controlled and the increase looks wrong, you can file a free petition.',
+        'If your unit is covered by San Francisco rent control and the increase looks wrong, you can file a free petition with the Rent Board to have it reviewed.',
       sourceIds: ['sf-rent-petition'],
     },
   ],
   evidenceChecklist: [
-    'Lease or rental agreement',
-    'The rent increase notice, and the envelope if it was mailed',
-    'Earlier rent increase notices',
-    'Proof of the rent you have paid',
+    'Your lease or rental agreement',
+    'The rent increase notice, plus the envelope if it came by mail',
+    'Any earlier rent increase notices you received',
+    'Proof of the rent you have paid (such as receipts or bank statements)',
   ],
   escalationResources: [
     {
       title: 'Rent Board: Current rent increase rules',
       description:
-        'Check annual increases, banking, passthroughs and licensing requirements.',
+        'Check current yearly rent limits, banked increases, passthroughs, and licensing rules.',
       url: SF_RENT_INCREASES,
     },
     rentBoardCounselors,
     {
-      title: 'Rent Board petition for an unlawful rent increase',
-      description: 'Forms and instructions for asking for a review.',
+      title: 'Rent Board: Petition for an unlawful rent increase',
+      description:
+        'Get forms and instructions to ask the Rent Board to review your rent increase.',
       url: SF_RENT_PETITION,
     },
   ],
