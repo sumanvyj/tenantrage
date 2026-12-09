@@ -6,9 +6,9 @@
 // checkedOn date; agency quotes come from CA AG, CA Courts and SF Rent Board.
 
 import type { LegalSource, TenantIssue } from '../types.ts';
-import { agTenantsResource, pageSource } from './sources.ts';
+import { agTenantsResource, pageSource, rechecked } from './sources.ts';
 
-const CHECKED_ON = '2026-12-03';
+const CHECKED_ON = '2026-12-08';
 
 const CIV_1950_5_URL =
   'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1950.5';
@@ -76,6 +76,113 @@ const civSmallClaims = civ1950_5(
   'An action under this section may be maintained in small claims court',
 );
 
+const civAllowed = civ1950_5(
+  'civ-1950.5-e1',
+  '(e)(1)',
+  'the landlord may claim of the security only those amounts as are reasonably necessary for the purposes specified in subdivision (b).',
+);
+const civRent = civ1950_5(
+  'civ-1950.5-b1',
+  '(b)(1)',
+  'The compensation of a landlord for a tenant’s default in the payment of rent.',
+);
+const civCleaning = civ1950_5(
+  'civ-1950.5-b3',
+  '(b)(3)',
+  'The cleaning of the premises upon termination of the tenancy necessary to return the unit to the same level of cleanliness it was in at the inception of the tenancy.',
+);
+const civMailReturn = civ1950_5(
+  'civ-1950.5-h1-mail',
+  '(h)(1)(A)(i)',
+  'the landlord shall return the remainder of the security by personal delivery or by a check made payable to the tenant and mailed by first-class mail, postage prepaid.',
+);
+const civElectronic = civ1950_5(
+  'civ-1950.5-h1-electronic',
+  '(h)(1)(A)(ii)(I)',
+  'the landlord shall return the remainder of the security electronically to a bank account or other financial institution designated by the tenant in writing',
+);
+const civStatement = civ1950_5(
+  'civ-1950.5-h1-statement',
+  '(h)(1)',
+  'a copy of an itemized statement indicating the basis for, and the amount of, any security received and the disposition of the security, and shall return any remaining portion of the security',
+);
+const civReceiptException = civ1950_5(
+  'civ-1950.5-h4',
+  '(h)(4)(A)',
+  'The deductions for repairs and cleaning together do not exceed one hundred twenty-five dollars ($125).',
+);
+const civEstimate = civ1950_5(
+  'civ-1950.5-h3',
+  '(h)(3)',
+  'the landlord may deduct the amount of a good faith estimate of the charges that will be incurred and provide that estimate with the itemized statement.',
+);
+const civRequestResponse = civ1950_5(
+  'civ-1950.5-h5-response',
+  '(h)(5)',
+  'The landlord shall comply within 14 calendar days after receiving the request from the tenant.',
+);
+const civMoveInPhotos = civ1950_5(
+  'civ-1950.5-g1',
+  '(g)(1)',
+  'For tenancies that begin on or after July 1, 2025, the landlord shall take photographs of the unit immediately before, or at the inception of, the tenancy.',
+);
+const civMoveOutPhotos = civ1950_5(
+  'civ-1950.5-g2',
+  '(g)(2)',
+  'Beginning April 1, 2025, the landlord shall take photographs of the unit within a reasonable time after the possession of the unit is returned to the landlord',
+);
+const civAfterPhotos = civ1950_5(
+  'civ-1950.5-g2-after',
+  '(g)(2)',
+  'and shall also take photographs of the unit within a reasonable time after such repairs or cleanings are completed.',
+);
+
+const civDamage = civ1950_5(
+  'civ-1950.5-b2',
+  '(b)(2)',
+  'The repair of damages to the premises, exclusive of ordinary wear and tear, caused by the tenant or by a guest or licensee of the tenant.',
+);
+const civProperty = civ1950_5(
+  'civ-1950.5-b4',
+  '(b)(4)',
+  'to restore, replace, or return personal property or appurtenances, exclusive of ordinary wear and tear, if the security deposit is authorized to be applied thereto by the rental agreement.',
+);
+const civWaiverDocs = civ1950_5(
+  'civ-1950.5-h4-waiver',
+  '(h)(4)(B)',
+  'The tenant waived the rights specified in paragraphs (2) and (3).',
+);
+const civEstimateFollowup = civ1950_5(
+  'civ-1950.5-h3-followup',
+  '(h)(3)',
+  'Within 14 calendar days of completing the repair or receiving the documentation, the landlord shall complete the requirements in paragraphs (1) and (2) in the manner specified.',
+);
+const civBeforePhotos = civ1950_5(
+  'civ-1950.5-g2-before',
+  '(g)(2)',
+  'but prior to any repairs or cleanings for which the landlord will make a deduction from or claim against the security deposit pursuant to this section',
+);
+const civCure = civ1950_5(
+  'civ-1950.5-f3',
+  '(f)(3)',
+  'The tenant shall have the opportunity during the period following the initial inspection until termination of the tenancy to remedy identified deficiencies',
+);
+const civInspectionException = civ1950_5(
+  'civ-1950.5-f7',
+  '(f)(7)',
+  'The requirements of this subdivision do not apply when the tenancy is terminated pursuant to subdivision (2), (3), or (4) of Section 1161 of the Code of Civil Procedure.',
+);
+const civHidden = civ1950_5(
+  'civ-1950.5-f6',
+  '(f)(6)',
+  'or that was not identified during the initial inspection due to the presence of a tenant’s possessions.',
+);
+const civFirstMonth = civ1950_5(
+  'civ-1950.5-c1-first-month',
+  '(c)(1)',
+  'in addition to any rent for the first month paid on or before initial occupancy.',
+);
+
 const oagTenants: LegalSource = {
   id: 'oag-tenants-deposits',
   title: 'California Attorney General: Tenants’ Rights (Security Deposits)',
@@ -126,7 +233,7 @@ const depositNotReturned: TenantIssue = {
   shortDescription:
     'You moved out and haven’t received your deposit back or an itemized statement.',
   summary:
-    'In California, no later than 21 calendar days after you move out, your landlord must return your security deposit along with an itemized statement of any deductions. Deductions are limited: a landlord can charge for damage beyond ordinary wear and tear, unpaid rent and necessary cleaning, but not for ordinary wear and tear itself. For deductions over $125, the landlord must include receipts or invoices, and photos where required. If the deadline passes and you have received nothing, you can ask in writing for your deposit, and if that fails you can bring a claim in small claims court. If a court finds the deposit was kept in bad faith, it may award up to twice the deposit in addition to actual damages.',
+    'In California, no later than 21 calendar days after you vacate the premises, your landlord must furnish an itemized statement and return any remaining deposit by an authorized method. A refund check may be mailed by first-class mail, postage prepaid, within that period; not receiving it by day 21 alone does not establish lateness. Electronic-payment and multiple-tenant rules can affect the return method. Deductions are limited: a landlord can charge for damage beyond ordinary wear and tear, unpaid rent and necessary cleaning, but not for ordinary wear and tear itself. For repair and cleaning deductions totaling more than $125, supporting documents and required photos generally accompany the statement. A permitted waiver or a good-faith estimate while work or documents remain pending can affect documentation. If the deadline passes and you have received nothing, you can ask in writing for your deposit, and if that fails you can bring a claim in small claims court. If a court finds the deposit was kept in bad faith, it may award up to twice the deposit in addition to actual damages.',
   keywords: [
     'security deposit',
     'deposit',
@@ -148,10 +255,27 @@ const depositNotReturned: TenantIssue = {
   exceptions: [
     'If 21 calendar days or fewer have passed since you moved out, your landlord may still be within the deadline.',
     'A landlord may deduct unpaid rent, damage beyond ordinary wear and tear, and cleaning needed to return the unit to its move-in condition, as long as the deductions are itemized.',
-    'Receipts and invoices are not required when deductions for repairs and cleaning total $125 or less, unless you ask for them within 14 days of receiving the statement.',
+    'The initial documentation requirement has exceptions for repair and cleaning deductions totaling $125 or less and a permitted signed waiver. Request documentation within 14 calendar days after receiving the statement. Permitted estimates for unfinished repairs or unavailable documents require follow-up within 14 calendar days after completion or receipt.',
   ],
   sources: [
     civDeadline,
+    civStatement,
+    civAllowed,
+    civDamage,
+    civProperty,
+    civRent,
+    civCleaning,
+    civReceiptException,
+    civEstimate,
+    civWaiverDocs,
+    civEstimateFollowup,
+    civMailReturn,
+    civElectronic,
+    civRequestResponse,
+    civMoveInPhotos,
+    civMoveOutPhotos,
+    civAfterPhotos,
+    civBeforePhotos,
     civWearAndTear,
     civReceipts,
     civPhotos,
@@ -177,11 +301,20 @@ const depositNotReturned: TenantIssue = {
       required: true,
     },
     {
+      id: 'inCalifornia',
+      label: 'Is the rental home in California?',
+      type: 'boolean',
+      allowUnsure: true,
+      affectsEligibility: true,
+    },
+    {
       id: 'moveOutDate',
       label: 'Date you moved out and returned the keys',
-      helpText: 'The 21-day deadline is counted from when you moved out.',
+      helpText:
+        'The statute counts from when you vacated the premises, rather than from the lease end date. If key return and move-out differ, ask a counselor which date applies.',
       type: 'date',
       required: true,
+      allowUnsure: true,
       affectsEligibility: true,
     },
     {
@@ -210,6 +343,11 @@ const depositNotReturned: TenantIssue = {
       affectsEligibility: true,
     },
     {
+      id: 'amountReturned',
+      label: 'Amount of your deposit returned so far, in dollars',
+      type: 'number',
+    },
+    {
       id: 'forwardingAddress',
       label: 'Your current mailing address',
       helpText: 'Where you want the deposit or statement sent.',
@@ -217,6 +355,13 @@ const depositNotReturned: TenantIssue = {
     },
   ],
   eligibilityRules: [
+    {
+      conditions: [
+        { questionId: 'inCalifornia', operator: 'eq', value: false },
+      ],
+      outcome: 'exception',
+      explanation: 'This workflow covers California residential rentals.',
+    },
     {
       conditions: [
         { questionId: 'receivedSoFar', operator: 'eq', value: 'full-refund' },
@@ -237,16 +382,18 @@ const depositNotReturned: TenantIssue = {
     {
       conditions: [
         { questionId: 'moveOutDate', operator: 'daysSinceGt', value: 21 },
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
         { questionId: 'receivedSoFar', operator: 'eq', value: 'nothing' },
       ],
       outcome: 'possible',
       explanation:
-        'More than 21 days have passed since you moved out and you have received neither your deposit nor an itemized statement.',
+        'More than 21 days have passed since you vacated and you have received neither your deposit nor an itemized statement. Ask whether and when a permitted refund and statement were mailed; arrival after day 21 alone does not show a missed deadline.',
       landlordDeadline: 'Deadline to return your deposit',
     },
     {
       conditions: [
         { questionId: 'moveOutDate', operator: 'daysSinceGt', value: 21 },
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
         {
           questionId: 'receivedSoFar',
           operator: 'eq',
@@ -281,19 +428,33 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Wait for the 21-day deadline',
       description:
-        'Your landlord has until 21 calendar days after you moved out to return the deposit and send an itemized statement. Give them your current mailing address in writing: mailings go to the address you provide, or to the unit you left if you provide none.',
-      sourceIds: ['civ-1950.5-h1', 'civ-1950.5-h6'],
+        'Your landlord has until 21 calendar days after you vacated to furnish the statement and return any balance by an authorized method. A permitted first-class mailed check need not arrive by day 21. If you paid rent or the deposit electronically, designate a bank account in writing or agree in writing to another return method. Give them your current mailing address in writing: mailings go to the address you provide, or to the unit you left if you provide none.',
+      sourceIds: [
+        'civ-1950.5-h1',
+        'civ-1950.5-h6',
+        'civ-1950.5-h1-mail',
+        'civ-1950.5-h1-electronic',
+        'civ-1950.5-h1-statement',
+      ],
       when: [
         { questionId: 'moveOutDate', operator: 'daysSinceLte', value: 21 },
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
       ],
     },
     {
       title: 'Send a written request',
       description:
-        'Send the letter below asking for your deposit or an itemized statement. Keep a copy and note the date you sent it. The 14-day response date in the letter is a suggestion, not a legal deadline.',
-      sourceIds: ['civ-1950.5-h1', 'civ-1950.5-h6'],
+        'Ask whether and when the refund and statement were sent, and keep the envelope or postmark if they arrive. Send the letter below asking for any remaining deposit or an itemized statement. Keep a copy and note the date you sent it. The 14-day response date in the letter is a suggestion, not a legal deadline.',
+      sourceIds: [
+        'civ-1950.5-h1',
+        'civ-1950.5-h6',
+        'civ-1950.5-h1-mail',
+        'civ-1950.5-h1-electronic',
+        'civ-1950.5-h1-statement',
+      ],
       when: [
         { questionId: 'moveOutDate', operator: 'daysSinceGt', value: 21 },
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
         { questionId: 'receivedSoFar', operator: 'neq', value: 'full-refund' },
         {
           questionId: 'receivedSoFar',
@@ -318,8 +479,8 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Ask for receipts and photos',
       description:
-        'If you request documentation within 14 calendar days after receiving the itemized statement, the landlord must send copies of the bills, invoices or receipts for repairs and cleaning, and the photos required for those deductions, within 14 calendar days of your request.',
-      sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h2d'],
+        'If you request documentation within 14 calendar days after receiving the itemized statement, the landlord must send copies of the required documentation for repairs and cleaning, including applicable bills, invoices, receipts or the landlord’s work and hourly-rate statement, and required photos. The response is due within 14 calendar days after the landlord receives your request; permitted estimates have a separate follow-up period.',
+      sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
       when: [
         {
           questionId: 'receivedSoFar',
@@ -335,6 +496,7 @@ const depositNotReturned: TenantIssue = {
       sourceIds: ['civ-1950.5-o', 'courts-small-claims', 'civ-1950.5-m'],
       when: [
         { questionId: 'moveOutDate', operator: 'daysSinceGt', value: 21 },
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
         { questionId: 'receivedSoFar', operator: 'neq', value: 'full-refund' },
       ],
     },
@@ -345,7 +507,8 @@ const depositNotReturned: TenantIssue = {
     'Your own photos or video of the unit at move-in and move-out',
     'Proof of your move-out date (key return, messages, moving receipts)',
     'Proof you gave the landlord your new mailing address',
-    'Any itemized statement, receipts, landlord photos or partial refund you received',
+    'Any itemized statement, receipts, partial refund, and envelopes or postmarks showing when they were mailed',
+    'Landlord photos: for tenancies beginning on or after July 1, 2025, at move-in; beginning April 1, 2025, before and after repairs or cleaning claimed against the deposit (§1950.5(g), (h)(2)(D))',
     'Copies of every letter or message you send your landlord, with dates',
   ],
   letterTemplate: [
@@ -358,9 +521,9 @@ const depositNotReturned: TenantIssue = {
     '',
     'I moved out of {{unitAddress}} and returned the keys on {{moveOutDate}}. I paid a security deposit of {{depositAmount}}.',
     '',
-    'California Civil Code section 1950.5(h) requires a landlord, no later than 21 calendar days after the tenant has vacated, to return any remaining security deposit and provide an itemized statement of any deductions. As of today I have not received my full deposit or an itemized statement.',
+    'Please account for my security deposit under California Civil Code section 1950.5(h), including any deductions, any remaining balance, and the date and method of any refund or statement already sent.',
     '',
-    'Please send my deposit, or an itemized statement of any deductions with the remaining balance, to this address:',
+    'Please provide the itemized statement and any required supporting documents and photographs. Please contact me to confirm the authorized refund method; my mailing address is:',
     '',
     '{{forwardingAddress}}',
     '',
@@ -376,15 +539,15 @@ const depositNotReturned: TenantIssue = {
 
 const sfDepositsPage = 'https://www.sf.gov/reports--security-deposits/';
 
-const CH49_URL =
-  'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-49507';
-
 const ch49 = (id: string, section: string, quote: string): LegalSource => ({
   id,
   title:
     'S.F. Administrative Code Chapter 49 (Security Deposits for Residential Rental Property)',
   citation: `S.F. Admin. Code § ${section}`,
-  url: CH49_URL,
+  url:
+    section === '49.4'
+      ? 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-18293'
+      : 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-18277',
   jurisdiction: 'SF',
   checkedOn: CHECKED_ON,
   verifiedBy: 'ai-only',
@@ -394,7 +557,7 @@ const ch49 = (id: string, section: string, quote: string): LegalSource => ({
 const ch49Statute = ch49(
   'sf-admin-49.2a',
   '49.2(a)',
-  'shall pay simple interest on all security deposits held for at least one year for his/her tenants; provided, however, that this requirement shall not apply where the rent is assisted or subsidized by any government unit, agency or authority.',
+  'shall pay simple interest on all security deposits held for at least one year for his/her tenants;',
 );
 
 const ch49Annual = ch49(
@@ -415,17 +578,31 @@ const ch49Waiver = ch49(
   'Any waiver by a tenant of rights under this Chapter shall be void as contrary to public policy.',
 );
 
-const ch49FeeDeduction: LegalSource = {
-  id: 'sf-rentboard-deposit-interest-fee',
-  title: 'SF Rent Board: Security Deposits',
-  citation: 'S.F. Admin. Code § 49.2(e) (as summarized by the SF Rent Board)',
-  url: 'https://www.sf.gov/reports--security-deposits/',
-  jurisdiction: 'SF',
-  checkedOn: CHECKED_ON,
-  verifiedBy: 'ai-only',
-  quote:
-    'If a unit is covered by the Rent Ordinance and subject to the annual Rent Board fee, the landlord is allowed to deduct 50% of the annual Rent Board fee from the security deposit interest payment due to the tenant each year.',
-};
+const ch49FeeDeduction = ch49(
+  'sf-admin-49.2e',
+  '49.2(e)',
+  'the landlord may deduct said fee from the next interest payment owed to the tenant pursuant to this Chapter.',
+);
+const ch49SubsidyLaw = ch49(
+  'sf-admin-49.2a-subsidy',
+  '49.2(a)',
+  'this requirement shall not apply where the rent is assisted or subsidized by any government unit, agency or authority.',
+);
+const ch49AnnualLaw = ch49(
+  'sf-admin-49.2b-annual',
+  '49.2(b)',
+  'and annually thereafter on the same month and day, a tenant shall be given the unpaid accrued interest',
+);
+const ch49Retain = ch49(
+  'sf-admin-49.2c-retain',
+  '49.2(c)',
+  'a landlord may retain any portion of the unpaid accrued interest, subject to the limitations and requirements set forth in Section 1950.5(e) of the California Civil Code, where the security deposit alone is insufficient',
+);
+const ch49Rate = ch49(
+  'sf-admin-49.2f',
+  '49.2(f)',
+  'to be effective on March 1 of each year.',
+);
 
 const ch49Duty: LegalSource = {
   id: 'sf-rentboard-deposit-interest',
@@ -483,7 +660,7 @@ const depositInterestUnpaid: TenantIssue = {
   shortDescription:
     'San Francisco landlords must pay yearly interest on deposits held for at least a year.',
   summary:
-    'In San Francisco, landlords must pay simple interest on security deposits they have held for at least one year, every year on the anniversary of when they received the deposit, either as a payment or as a credit against rent. This applies to almost every rental unit in the city, including units that are not rent-controlled. The exception is housing where the rent is assisted or subsidized by a government agency. The Rent Board sets the interest rate each year (4.2% for March 2026 through February 2027), and the amount is often small. For rent-controlled units, landlords may deduct 50% of the annual Rent Board fee from the payment. If you move out, unpaid interest is due within two weeks. A lease clause giving up these rights is void. Disputes generally go to small claims court, not the Rent Board.',
+    'In San Francisco, landlords must pay simple interest on security deposits they have held for at least one year, every year on the annual due date (generally the anniversary of receipt for deposits received after September 1, 1983), either as a payment or as a credit against rent. This applies to almost every rental unit in the city, including units that are not rent-controlled. The exception is housing where the rent is assisted or subsidized by a government agency. The Rent Board determines the interest rate annually, effective March 1. A landlord seeking the authorized Rent Board fee reimbursement may deduct it from the next interest payment. After the deposit has been held at least one year, unpaid accrued interest is due within two weeks after you vacate, subject to permitted deductions if the deposit alone is insufficient. A lease clause giving up these rights is void. Disputes generally go to small claims court, not the Rent Board.',
   keywords: [
     'deposit interest',
     'security deposit interest',
@@ -502,10 +679,14 @@ const depositInterestUnpaid: TenantIssue = {
   exceptions: [
     'Units where the rent is assisted or subsidized by a government agency (for example, Section 8) are exempt.',
     'No interest is due if the deposit has been held for less than one year.',
-    'If your unit is covered by the Rent Ordinance and subject to the annual Rent Board fee, your landlord may deduct 50% of that fee from the interest payment.',
+    'A landlord seeking the authorized annual Rent Board fee reimbursement may deduct it from the next interest payment. Ask for an accounting of the fee and the unpaid interest.',
   ],
   sources: [
     ch49Statute,
+    ch49SubsidyLaw,
+    ch49AnnualLaw,
+    ch49Retain,
+    ch49Rate,
     ch49Annual,
     ch49Vacate,
     ch49Waiver,
@@ -532,15 +713,31 @@ const depositInterestUnpaid: TenantIssue = {
       id: 'depositDate',
       label: 'Date your landlord received your security deposit',
       helpText:
-        'Usually your move-in or lease signing date. Interest is due every year on this date.',
+        'Usually your move-in or lease signing date. For deposits received after September 1, 1983, this generally determines the annual due date. Earlier deposits use September 1.',
       type: 'date',
       required: true,
-      affectsEligibility: true,
     },
     {
       id: 'depositAmount',
       label: 'Security deposit amount',
       type: 'number',
+    },
+    {
+      id: 'inSanFrancisco',
+      label: 'Is the rental unit in San Francisco?',
+      type: 'boolean',
+      allowUnsure: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'heldOneYear',
+      label:
+        'Has your landlord held the deposit for at least one full calendar year?',
+      helpText:
+        'Use the calendar anniversary, not a fixed number of days. If you moved out earlier, answer no.',
+      type: 'boolean',
+      allowUnsure: true,
+      affectsEligibility: true,
     },
     {
       id: 'subsidized',
@@ -575,15 +772,20 @@ const depositInterestUnpaid: TenantIssue = {
   ],
   eligibilityRules: [
     {
+      conditions: [
+        { questionId: 'inSanFrancisco', operator: 'eq', value: false },
+      ],
+      outcome: 'exception',
+      explanation: 'Chapter 49 applies to San Francisco rentals.',
+    },
+    {
       conditions: [{ questionId: 'subsidized', operator: 'eq', value: true }],
       outcome: 'exception',
       explanation:
         'Deposit interest rules do not apply where the rent is assisted or subsidized by a government agency.',
     },
     {
-      conditions: [
-        { questionId: 'depositDate', operator: 'daysSinceLte', value: 364 },
-      ],
+      conditions: [{ questionId: 'heldOneYear', operator: 'eq', value: false }],
       outcome: 'exception',
       explanation:
         'Your landlord has held the deposit for less than one year, so no interest is due yet.',
@@ -599,7 +801,8 @@ const depositInterestUnpaid: TenantIssue = {
     {
       conditions: [
         { questionId: 'subsidized', operator: 'eq', value: false },
-        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
+        { questionId: 'inSanFrancisco', operator: 'eq', value: true },
+        { questionId: 'heldOneYear', operator: 'eq', value: true },
         {
           questionId: 'interestReceived',
           operator: 'neq',
@@ -622,9 +825,11 @@ const depositInterestUnpaid: TenantIssue = {
       title: 'Ask for an accounting',
       description:
         'Send the letter below asking your landlord for an accounting of the interest owed on your deposit and payment of any unpaid interest. The Rent Board publishes each year’s rate; the letter does not name a dollar amount.',
-      sourceIds: ['sf-admin-49.2a', 'sf-rentboard-deposit-interest-fee'],
+      sourceIds: ['sf-admin-49.2a', 'sf-admin-49.2e'],
       when: [
-        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
+        { questionId: 'subsidized', operator: 'eq', value: false },
+        { questionId: 'inSanFrancisco', operator: 'eq', value: true },
+        { questionId: 'heldOneYear', operator: 'eq', value: true },
         {
           questionId: 'interestReceived',
           operator: 'neq',
@@ -635,10 +840,13 @@ const depositInterestUnpaid: TenantIssue = {
     {
       title: 'If you have moved out',
       description:
-        'Interest for the final partial year must be paid within two weeks of the date you moved out.',
-      sourceIds: ['sf-admin-49.2c'],
+        'If the deposit was held for at least one year, unpaid accrued interest, including a pro-rated final partial year, is due within two weeks after you vacate. Permitted deductions may apply if the deposit alone is insufficient.',
+      sourceIds: ['sf-admin-49.2c', 'sf-admin-49.2c-retain'],
       when: [
         { questionId: 'tenancyStatus', operator: 'eq', value: 'moved-out' },
+        { questionId: 'heldOneYear', operator: 'eq', value: true },
+        { questionId: 'subsidized', operator: 'eq', value: false },
+        { questionId: 'inSanFrancisco', operator: 'eq', value: true },
       ],
     },
     {
@@ -647,7 +855,9 @@ const depositInterestUnpaid: TenantIssue = {
         'If your landlord does not pay, deposit interest disputes are generally decided in small claims court. The Rent Board does not decide these disputes.',
       sourceIds: ['sf-rentboard-deposit-interest-disputes'],
       when: [
-        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
+        { questionId: 'subsidized', operator: 'eq', value: false },
+        { questionId: 'inSanFrancisco', operator: 'eq', value: true },
+        { questionId: 'heldOneYear', operator: 'eq', value: true },
       ],
     },
   ],
@@ -667,7 +877,7 @@ const depositInterestUnpaid: TenantIssue = {
     '',
     'I paid a security deposit of {{depositAmount}} for {{unitAddress}}, which you received on {{depositDate}}.',
     '',
-    'San Francisco Administrative Code section 49.2 requires landlords to pay simple interest each year on security deposits held for at least one year, at the rate set annually by the San Francisco Rent Board, as a direct payment or a credit against rent. To my knowledge I have not received all of the interest owed on my deposit.',
+    'Please review my deposit under San Francisco Administrative Code section 49.2, including the one-year holding requirement and the exception for government-assisted or subsidized rent. If interest is payable, please account for payments or rent credits at the applicable annual rates.',
     '',
     'Please send me a written accounting of the interest owed on my deposit for each year you have held it, the payments or rent credits you have already made, and any deduction you have taken, and pay any unpaid interest.',
     '',
@@ -704,7 +914,7 @@ const civNonrefundable = civ1950_5(
 const civCarpet = civ1950_5(
   'civ-1950.5-e2c',
   '(e)(2)(C)',
-  'The landlord shall not require a tenant to pay for, or assert a claim against the tenant or the security for, professional carpet cleaning or other professional cleaning services, unless reasonably necessary to return the premises to the condition it was in at the inception of tenancy, exclusive of ordinary wear and tear.',
+  'professional carpet cleaning or other professional cleaning services, unless reasonably necessary to return the premises to the condition it was in at the inception of tenancy, exclusive of ordinary wear and tear.',
 );
 
 const civInspection = civ1950_5(
@@ -716,7 +926,7 @@ const civInspection = civ1950_5(
 const civInspectionTiming = civ1950_5(
   'civ-1950.5-f1-timing',
   '(f)(1)',
-  'At a reasonable time, but no earlier than two weeks before the termination or the end of lease date, the landlord, or an agent of the landlord, shall, upon the request of the tenant, make an initial inspection of the premises',
+  'no earlier than two weeks before the termination or the end of lease date',
 );
 
 const civInspectionStatement = civ1950_5(
@@ -731,13 +941,16 @@ const civInspectionLimit = civ1950_5(
   'the landlord shall not use the security for deductions for repairs or cleanings that are not identified in the itemized statement described in paragraph (2).',
 );
 
-const agDepositNames = pageSource(
-  'oag-deposit-names',
-  'CA',
-  'https://oag.ca.gov/tenants',
-  'California Attorney General: Tenants’ Rights',
-  'Cal. Civ. Code § 1950.5 (as summarized by the Attorney General)',
-  'A security deposit, which some landlords call a “pet deposit,” “move-in fee,” “cleaning fee,” “damage deposit,” or other term, is money that a landlord can hold during a tenancy.',
+const agDepositNames = rechecked(
+  pageSource(
+    'oag-deposit-names',
+    'CA',
+    'https://oag.ca.gov/tenants',
+    'California Attorney General: Tenants’ Rights',
+    'Cal. Civ. Code § 1950.5 (as summarized by the Attorney General)',
+    'A security deposit, which some landlords call a “pet deposit,” “move-in fee,” “cleaning fee,” “damage deposit,” or other term, is money that a landlord can hold during a tenancy.',
+  ),
+  CHECKED_ON,
 );
 
 const nonrefundableDeposit: TenantIssue = {
@@ -746,7 +959,7 @@ const nonrefundableDeposit: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My lease says part of my deposit is “nonrefundable”',
   shortDescription:
-    'California leases can’t call any security deposit or fee “nonrefundable.”',
+    'California leases can’t label security “nonrefundable,” whatever the deposit is called.',
   summary:
     'In California, a lease or rental agreement cannot call any part of a security deposit “nonrefundable.” Security includes any payment, fee or charge collected at the start of the tenancy to cover things like unpaid rent, damage or cleaning, no matter what it is called. After you move out, those amounts can only be kept for allowed purposes, with an itemized statement.',
   keywords: [
@@ -769,6 +982,13 @@ const nonrefundableDeposit: TenantIssue = {
     civSecurityDefinition,
     agDepositNames,
     civDeadline,
+    civStatement,
+    civAllowed,
+    civDamage,
+    civProperty,
+    civRent,
+    civCleaning,
+    civMailReturn,
   ],
   questions: [],
   eligibilityRules: [],
@@ -782,8 +1002,12 @@ const nonrefundableDeposit: TenantIssue = {
     {
       title: 'Expect an itemized statement when you move out',
       description:
-        'No later than 21 calendar days after you move out, your landlord must return what’s left and itemize anything kept.',
-      sourceIds: ['civ-1950.5-h1'],
+        'No later than 21 calendar days after you vacate, your landlord must return any balance by an authorized method and furnish an itemized statement. A permitted first-class mailed refund check need not arrive by day 21.',
+      sourceIds: [
+        'civ-1950.5-h1',
+        'civ-1950.5-h1-statement',
+        'civ-1950.5-h1-mail',
+      ],
     },
   ],
   evidenceChecklist: [
@@ -817,11 +1041,21 @@ const deductionsWearAndTear: TenantIssue = {
   ],
   exceptions: [
     'Landlords can deduct for damage beyond ordinary wear and tear caused by you or your guests, and for cleaning needed to return the unit to its move-in level of cleanliness.',
-    'Receipts are not required when repair and cleaning deductions total $125 or less, unless you ask for them within 14 days.',
+    'The initial documentation requirement has exceptions for repair and cleaning deductions totaling $125 or less and a permitted signed waiver. A written request within 14 calendar days after receipt of the statement restores the documentation duty. Permitted estimates for unfinished repairs or unavailable documents require follow-up within 14 calendar days after completion or receipt.',
   ],
   sources: [
     civWearAndTear,
     civCarpet,
+    civAllowed,
+    civDamage,
+    civProperty,
+    civRent,
+    civCleaning,
+    civReceiptException,
+    civEstimate,
+    civWaiverDocs,
+    civEstimateFollowup,
+    civRequestResponse,
     civReceipts,
     civPhotos,
     civBadFaith,
@@ -845,8 +1079,8 @@ const deductionsWearAndTear: TenantIssue = {
     {
       title: 'Ask for receipts and photos within 14 days',
       description:
-        'Within 14 calendar days of receiving the statement, ask in writing for the bills, invoices or receipts and the photos for each deduction. The landlord must send them within 14 days of your request.',
-      sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h2d'],
+        'Within 14 calendar days after receiving the statement, ask in writing for the required repair and cleaning documentation and photos. The landlord must comply within 14 calendar days after receiving your request; permitted estimates have a separate follow-up period.',
+      sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
     },
     {
       title: 'Dispute in writing, then consider small claims',
@@ -873,7 +1107,7 @@ const preMoveOutInspection: TenantIssue = {
   shortDescription:
     'You can ask for an inspection before you move out, so you have a chance to fix problems first.',
   summary:
-    'When you or your landlord give notice to end the tenancy, your landlord must tell you in writing that you can ask for an initial inspection and be present for it. If you ask, the inspection happens no earlier than two weeks before you move out. The landlord then gives you an itemized list of proposed repairs or cleaning, and you can fix those items before you leave. Generally, the landlord can’t later deduct for repairs or cleaning that weren’t on that list, unless they were hidden by your belongings or happened after the inspection.',
+    'When you or your landlord give notice to end the tenancy, your landlord must tell you in writing that you can ask for an initial inspection and be present for it. If you ask, the inspection happens no earlier than two weeks before the termination or end-of-lease date. The landlord then gives you an itemized list of proposed repairs or cleaning, and you can fix those items before you leave. Generally, the landlord can’t later deduct for repairs or cleaning that weren’t on that list, unless they were hidden by your belongings or happened after the inspection.',
   keywords: [
     'move out',
     'moving out',
@@ -896,6 +1130,15 @@ const preMoveOutInspection: TenantIssue = {
     civInspectionTiming,
     civInspectionStatement,
     civInspectionLimit,
+    civCure,
+    civInspectionException,
+    civHidden,
+    civReceiptException,
+    civWaiverDocs,
+    civMoveInPhotos,
+    civMoveOutPhotos,
+    civAfterPhotos,
+    civBeforePhotos,
     civPhotos,
   ],
   questions: [],
@@ -904,14 +1147,14 @@ const preMoveOutInspection: TenantIssue = {
     {
       title: 'Request an initial inspection in writing',
       description:
-        'Ask your landlord for an initial inspection and say you want to be present. It can happen no earlier than two weeks before you move out.',
+        'Ask your landlord for an initial inspection and say you want to be present. It can happen no earlier than two weeks before the termination or end-of-lease date.',
       sourceIds: ['civ-1950.5-f1', 'civ-1950.5-f1-timing'],
     },
     {
       title: 'Get the itemized list and fix what you can',
       description:
         'After the inspection the landlord must give you an itemized statement of proposed repairs or cleaning. You can fix those items before you move out to avoid deductions.',
-      sourceIds: ['civ-1950.5-f2'],
+      sourceIds: ['civ-1950.5-f2', 'civ-1950.5-f3'],
     },
     {
       title: 'Keep the list',
@@ -922,8 +1165,16 @@ const preMoveOutInspection: TenantIssue = {
     {
       title: 'Take your own photos',
       description:
-        'Photograph or video every room when you return the keys. Landlords must also take photos before deducting for repairs or cleaning.',
-      sourceIds: ['civ-1950.5-h2d'],
+        'Photograph or video every room when you return the keys. For tenancies beginning on or after July 1, 2025, landlords must take move-in photos. Beginning April 1, 2025, they must photograph the unit after possession is returned, before repairs or cleaning claimed against the deposit, and after that work; required photos accompany the deduction documentation, subject to statutory documentation exceptions.',
+      sourceIds: [
+        'civ-1950.5-h2d',
+        'civ-1950.5-g1',
+        'civ-1950.5-g2',
+        'civ-1950.5-g2-after',
+        'civ-1950.5-g2-before',
+        'civ-1950.5-h4',
+        'civ-1950.5-h4-waiver',
+      ],
     },
   ],
   evidenceChecklist: [
@@ -931,7 +1182,133 @@ const preMoveOutInspection: TenantIssue = {
     'The landlord’s itemized list from the inspection',
     'Receipts for any repairs or cleaning you did',
     'Dated photos or video of every room at move-out',
+    'Landlord move-in photos for tenancies beginning on or after July 1, 2025, and before-and-after deduction photos beginning April 1, 2025 (§1950.5(g), (h)(2)(D))',
     'Your forwarding address, given in writing',
+  ],
+  escalationResources: [agTenantsResource, smallClaimsResource],
+};
+
+const civCap = civ1950_5(
+  'civ-1950.5-c1',
+  '(c)(1)',
+  'a landlord shall not demand or receive security, however denominated, in an amount or value in excess of an amount equal to one month’s rent',
+);
+const civSmallCap = civ1950_5(
+  'civ-1950.5-c5-cap',
+  '(c)(5)(A)',
+  'in an amount or value in excess of an amount equal to two months’ rent',
+);
+const civSmallOwner = civ1950_5(
+  'civ-1950.5-c5-owner',
+  '(c)(5)(A)(i)',
+  'The landlord is a natural person or a limited liability company in which all members are natural persons.',
+);
+const civSmallUnits = civ1950_5(
+  'civ-1950.5-c5-units',
+  '(c)(5)(A)(ii)',
+  'The landlord owns no more than two residential rental properties that collectively include no more than four dwelling units offered for rent.',
+);
+const civServiceMember = civ1950_5(
+  'civ-1950.5-c5-service',
+  '(c)(5)(B)',
+  'Subparagraph (A) shall not apply if the prospective tenant is a service member.',
+);
+const civCapDate = civ1950_5(
+  'civ-1950.5-c6',
+  '(c)(6)',
+  'This subdivision shall not apply to a security collected or demanded by the landlord before July 1, 2024.',
+);
+const civAdvance = civ1950_5(
+  'civ-1950.5-c2',
+  '(c)(2)',
+  'This subdivision does not prohibit an advance payment of not less than six months’ rent if the term of the lease is six months or longer.',
+);
+const civAlterations = civ1950_5(
+  'civ-1950.5-c3',
+  '(c)(3)',
+  'at the request of the tenant and for a specified fee or charge, to make structural, decorative, furnishing, or other similar alterations',
+);
+const civTrust = civ1950_5(
+  'civ-1950.5-c5-trust',
+  '(c)(5)(C)(i)',
+  '“Natural person” includes any natural person who is a settlor or beneficiary of a family trust.',
+);
+
+// Ownership form and the landlord's entire rental portfolio may be unknown to a
+// tenant. Keep this informational rather than infer the small-owner exception.
+const depositTooHigh: TenantIssue = {
+  id: 'deposit-too-high',
+  category: 'deposits',
+  jurisdiction: 'CA',
+  title: 'My landlord wants an excessive security deposit',
+  shortDescription:
+    'California generally limits newer security deposits to one month’s rent, with a small-landlord exception.',
+  summary:
+    'For security demanded or collected on or after July 1, 2024, Civil Code section 1950.5(c), as amended by AB 12, generally caps the total security at one month’s rent, in addition to the first month’s rent. This applies to furnished and unfurnished homes. A qualifying small landlord may demand up to two months’ rent as security: the landlord must be a natural person or an LLC whose members are all natural persons, and own no more than two residential rental properties with no more than four dwelling units offered for rent in total. Certain family trusts count under the natural-person definition. The small-landlord exception does not apply to a prospective tenant who is a service member. A tenant may not know the landlord’s full ownership structure or rental holdings; ask for clarification and have a counselor review the demand.',
+  keywords: [
+    'deposit too high',
+    'excessive deposit',
+    'AB 12',
+    'one month',
+    'two months',
+    'security deposit cap',
+  ],
+  workflow: 'information',
+  eligibility: [
+    'You rent or are applying to rent a California home, and security was demanded or collected on or after July 1, 2024.',
+  ],
+  exceptions: [
+    'The current subdivision does not apply to security demanded or collected before July 1, 2024; an older deposit is not automatically refundable just because it exceeds the newer cap.',
+    'The two-month small-landlord cap requires both the ownership-form and total-property/unit conditions, and is unavailable for prospective service-member tenants.',
+    'The statute separately permits advance payment of at least six months’ rent on a lease of at least six months, and certain mutually agreed tenant-requested alterations other than cleaning or repairs chargeable to the previous tenant. Get advice about these arrangements.',
+  ],
+  sources: [
+    civCap,
+    civFirstMonth,
+    civSmallCap,
+    civSmallOwner,
+    civSmallUnits,
+    civServiceMember,
+    civCapDate,
+    civAdvance,
+    civAlterations,
+    civTrust,
+    civSecurityDefinition,
+  ],
+  questions: [],
+  eligibilityRules: [],
+  actionSteps: [
+    {
+      title: 'Collect the demand and payment dates',
+      description:
+        'Keep the listing, lease, demand for security and receipts. Identify when the deposit was demanded as well as when it was paid; the current cap excludes security demanded or collected before July 1, 2024.',
+      sourceIds: ['civ-1950.5-c6'],
+    },
+    {
+      title: 'Check the total security and any claimed exception',
+      description:
+        'Compare all amounts functioning as security with the rent. The usual cap is one month’s rent in addition to the first month’s rent. If the landlord claims the two-month exception, ask for the ownership form and total rental-property and unit counts. A service-member applicant should have that exception reviewed separately.',
+      sourceIds: [
+        'civ-1950.5-b',
+        'civ-1950.5-c1',
+        'civ-1950.5-c5-cap',
+        'civ-1950.5-c5-owner',
+        'civ-1950.5-c5-units',
+        'civ-1950.5-c5-service',
+      ],
+    },
+    {
+      title: 'Ask for a corrected demand or an explanation',
+      description:
+        'Write to the landlord identifying the amount and dates and asking how the requested security fits section 1950.5(c). Bring any claimed exception or unusual advance-rent arrangement to a tenant counselor before deciding how to respond.',
+      sourceIds: ['civ-1950.5-c1', 'civ-1950.5-c2', 'civ-1950.5-c3'],
+    },
+  ],
+  evidenceChecklist: [
+    'Listing and lease showing rent and every deposit or fee',
+    'Dated deposit demands and payment receipts',
+    'Any written explanation of the landlord’s claimed exception or ownership',
+    'Any agreement for advance rent or tenant-requested alterations',
   ],
   escalationResources: [agTenantsResource, smallClaimsResource],
 };
@@ -942,4 +1319,5 @@ export const depositIssues: TenantIssue[] = [
   nonrefundableDeposit,
   deductionsWearAndTear,
   preMoveOutInspection,
+  depositTooHigh,
 ];
