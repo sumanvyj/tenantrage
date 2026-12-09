@@ -29,7 +29,7 @@ const repairsNotMade: TenantIssue = {
   shortDescription:
     'Your home has mold, leaks, no heat or another serious problem, and your landlord has not fixed it.',
   summary:
-    'California Civil Code § 1941.1 sets minimum habitability standards, including weather protection, working plumbing and heating. In San Francisco, ask a city inspector to check serious problems. Civil Code § 1942.4 provides protections in certain cited, uncorrected substandard conditions; an attorney should assess its requirements. If conditions threaten health or safety, seek qualified help promptly.',
+    'California Civil Code § 1941.1 sets minimum habitability standards, including weather protection, working plumbing and heating. For leases entered into, amended or extended on or after January 1, 2026, AB 628 adds working, safe stoves and refrigerators, with housing exceptions and a conditional option to supply your own refrigerator. Ask your local housing or code enforcement agency to inspect serious problems; in San Francisco, contact the Department of Building Inspection. Civil Code § 1942.4 provides protections in certain cited, uncorrected substandard conditions; an attorney should assess its requirements. If conditions threaten health or safety, seek qualified help promptly.',
   keywords: [
     'repairs',
     'mold',
@@ -47,11 +47,136 @@ const repairsNotMade: TenantIssue = {
   ],
   workflow: 'urgent',
   eligibility: [
-    'You rent a home in San Francisco.',
+    'You rent a home in California.',
     'Your home has a health or safety problem that needs repair.',
   ],
-  exceptions: ['If you caused the damage, you may have to pay for the repair.'],
+  exceptions: [
+    'If you caused the damage, you may have to pay for the repair.',
+    'The new stove and refrigerator standards do not apply to permanent supportive housing, qualifying single-room occupancy units, residential hotel units, or units in housing facilities offering shared or communal kitchens, including assisted living facilities.',
+    'A tenant may choose to supply and maintain their own refrigerator by mutual agreement at lease signing only under the statutory lease conditions. A landlord cannot require this as a condition of tenancy.',
+  ],
   sources: [
+    {
+      id: 'civ-1941.1-stove',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(10)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'Except as provided in subdivision (b), a stove that is maintained in good working order and capable of safely generating heat for cooking purposes.',
+    },
+    {
+      id: 'civ-1941.1-refrigerator',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(11)(A)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'Except as provided in subdivision (b) and subparagraph (B), a refrigerator that is maintained in good working order and capable of safely storing food.',
+    },
+    {
+      id: 'civ-1941.1-appliance-date',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(10), (a)(11)(C)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'This paragraph shall only apply to a lease entered into, amended, or extended on or after January 1, 2026.',
+    },
+    {
+      id: 'civ-1941.1-supportive-exception',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(b)(1)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'Permanent supportive housing, as that term is defined in paragraph (2) of subdivision (c) of Section 8698.4 of the Government Code.',
+    },
+    {
+      id: 'civ-1941.1-sro-exception',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(b)(2)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'A single-room occupancy unit that provides living and sleeping space for the exclusive use of the occupant, including those in which occupants share food preparation facilities with occupants.',
+    },
+    {
+      id: 'civ-1941.1-hotel-exception',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(b)(3)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'A unit in a residential hotel, as that term is defined in paragraph (1) of subdivision (b) of Section 50519 of the Health and Safety Code.',
+    },
+    {
+      id: 'civ-1941.1-kitchen-exception',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(b)(4)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'A dwelling unit within a housing facility that offers shared or communal kitchen spaces to its residents, including a dwelling unit within an assisted living facility.',
+    },
+    {
+      id: 'civ-1941.1-own-refrigerator',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(11)(B)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'A tenant and landlord may mutually agree when the lease is signed if the tenant chooses to provide and maintain their own refrigerator, provided that all of the following apply:',
+    },
+    {
+      id: 'civ-1941.1-refrigerator-statement',
+      title:
+        'California Civil Code: Tenant-supplied refrigerator lease statement',
+      citation: 'Cal. Civ. Code § 1941.1(a)(11)(B)(i)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'The lease contains a statement in substantially the following form:',
+    },
+    {
+      id: 'civ-1941.1-refrigerator-notice',
+      title: 'California Civil Code: Request a landlord-provided refrigerator',
+      citation: 'Cal. Civ. Code § 1941.1(a)(11)(B)(ii)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'The lease provides that the tenant may, with 30 days written notice, inform the landlord that they no longer wish to keep their own refrigerator in the unit,',
+    },
+    {
+      id: 'civ-1941.1-refrigerator-return',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(11)(B)(ii)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'at the end of the 30-day notice period, the landlord shall install a refrigerator in good working order in the unit.',
+    },
+    {
+      id: 'civ-1941.1-refrigerator-choice',
+      title: 'California Civil Code: Stove and refrigerator standards',
+      citation: 'Cal. Civ. Code § 1941.1(a)(11)(B)(iii)',
+      url: 'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1941.1.',
+      jurisdiction: 'CA',
+      ...checked,
+      quote:
+        'A landlord shall not condition a tenancy upon the tenant providing their own refrigerator.',
+    },
     {
       id: 'civ-1942.4-danger',
       title: 'California Civil Code: Cited substandard conditions',
@@ -171,7 +296,7 @@ const repairsNotMade: TenantIssue = {
     {
       title: 'Get qualified help for dangerous conditions',
       description:
-        'Contact a city inspector promptly and seek emergency or medical help as appropriate if the condition threatens health or safety. Ask a tenant counselor or attorney for help with housing decisions.',
+        'Contact your local housing or code enforcement agency promptly and seek emergency or medical help as appropriate if the condition threatens health or safety. Ask a tenant counselor or attorney for help with housing decisions.',
       sourceIds: ['civ-1941.1-heat', 'sf-building-complaint'],
     },
     {
@@ -193,9 +318,28 @@ const repairsNotMade: TenantIssue = {
       sourceIds: ['sf-repair-steps'],
     },
     {
-      title: 'Ask the city to inspect',
+      title: 'Check the stove and refrigerator standards',
       description:
-        'File a complaint with the Department of Building Inspection online or by calling 311. You can stay anonymous, but complaint records are public.',
+        'For a lease entered into, amended or extended on or after January 1, 2026, ask about a working, safe stove and refrigerator. The appliance standards exclude permanent supportive housing, qualifying single-room occupancy units, residential hotel units and units in facilities with shared or communal kitchens, including assisted living. At lease signing, you may choose to supply and maintain your own refrigerator only by mutual agreement with the required lease statement and a right to request a landlord-provided refrigerator with 30 days written notice. The landlord must install it at the end of that notice period and cannot make supplying your own refrigerator a condition of tenancy. Ask a counselor to review your lease and any exception.',
+      sourceIds: [
+        'civ-1941.1-stove',
+        'civ-1941.1-refrigerator',
+        'civ-1941.1-appliance-date',
+        'civ-1941.1-supportive-exception',
+        'civ-1941.1-sro-exception',
+        'civ-1941.1-hotel-exception',
+        'civ-1941.1-kitchen-exception',
+        'civ-1941.1-own-refrigerator',
+        'civ-1941.1-refrigerator-statement',
+        'civ-1941.1-refrigerator-notice',
+        'civ-1941.1-refrigerator-return',
+        'civ-1941.1-refrigerator-choice',
+      ],
+    },
+    {
+      title: 'Ask your local agency to inspect',
+      description:
+        'Contact your local housing or code enforcement agency for an inspection. In San Francisco, file a complaint with the Department of Building Inspection online or by calling 311. SF complaints may be anonymous, but complaint records are public.',
       sourceIds: ['sf-building-complaint'],
     },
     {
@@ -210,9 +354,9 @@ const repairsNotMade: TenantIssue = {
       ],
     },
     {
-      title: 'Ask a Rent Board counselor about your options',
+      title: 'Ask a tenant counselor about your options',
       description:
-        'Ask a counselor about Rent Ordinance coverage and a decrease-in-services petition. Repair-and-deduct under Civil Code § 1942 and rent withholding have specific state-law requirements; this tool does not recommend or condemn either. Get individualized advice before changing what you pay.',
+        'Ask a local tenant counselor or attorney about repair options. In San Francisco, ask a Rent Board counselor about Rent Ordinance coverage and a decrease-in-services petition. Repair-and-deduct under Civil Code § 1942 and rent withholding have specific state-law requirements; this tool does not recommend or condemn either. Get individualized advice before changing what you pay.',
       sourceIds: ['sf-repair-steps'],
     },
   ],
@@ -224,7 +368,13 @@ const repairsNotMade: TenantIssue = {
   ],
   escalationResources: [
     {
-      title: 'Department of Building Inspection complaints',
+      title: 'California Attorney General: Tenants’ Rights',
+      description:
+        'Statewide housing-condition information and links to legal assistance.',
+      url: OAG_TENANTS,
+    },
+    {
+      title: 'San Francisco Department of Building Inspection complaints',
       description: 'Report unsafe living conditions online or by calling 311.',
       url: SF_BUILDING_COMPLAINT,
     },
@@ -241,7 +391,7 @@ const rentIncrease: TenantIssue = {
   shortDescription:
     'Your landlord raised your rent by a lot, or did not give you proper notice.',
   summary:
-    'San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Banked increases and authorized passthroughs can affect the total; ask the Rent Board to review your notice and coverage. See the related California rent cap guide for AB 1482.',
+    'San Francisco rent control and the state Tenant Protection Act are separate protections. For homes subject to SF annual rent limits, the annual allowable increase is 1.6% from March 1, 2026 through February 28, 2027, then 2.3% from March 1, 2027 through February 29, 2028. Landlords must report to the Rent Board Housing Inventory and have a rent increase license before imposing annual or banked increases. Banked increases and capital-improvement passthroughs have separate rules that can change; check the Rent Board’s rent-increase page or ask a counselor. See the related California rent cap guide for AB 1482.',
   keywords: [
     'rent increase',
     'raise rent',
@@ -305,14 +455,34 @@ const rentIncrease: TenantIssue = {
         'Effective March 1, 2027, the allowed rent increase percentage is 2.3%. The percentage is effective through February 29, 2028.',
     },
     {
-      id: 'sf-increase-proposal',
-      title:
-        'San Francisco Rent Board: Proposed changes to rent increase limitations',
-      citation: 'Rent Board notice posted November 9, 2026 (File No. 261020)',
-      url: SF_RENT_INCREASES,
+      id: 'sf-increase-license',
+      title: 'San Francisco Rent Board: Rent increase license',
+      citation: 'Rent Board Topic 050',
+      url: 'https://www.sf.gov/learn-about-rent-increases-san-francisco',
       jurisdiction: 'SF',
       ...checked,
-      quote: 'This legislation has not been enacted and is subject to change.',
+      quote:
+        'A landlord must get a rent increase license before imposing annual allowable and/or banked rent increases on a tenant.',
+    },
+    {
+      id: 'sf-inventory-reporting',
+      title: 'S.F. Administrative Code: Reporting obligations',
+      citation: 'S.F. Admin. Code § 37.15(a)',
+      url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16540',
+      jurisdiction: 'SF',
+      ...checked,
+      quote:
+        'Owners of residential dwelling units subject to this Chapter 37 shall be required to report certain information about their units to the Rent Board, as set forth in subsections (b) and (c).',
+    },
+    {
+      id: 'sf-inventory-license',
+      title: 'S.F. Administrative Code: Rent increase licensing',
+      citation: 'S.F. Admin. Code § 37.15(e)',
+      url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16540',
+      jurisdiction: 'SF',
+      ...checked,
+      quote:
+        'the landlord shall receive a license to impose rent increases on tenants in that unit under Sections 37.3(a)(1)-(2).',
     },
     {
       id: 'sf-rent-petition',
@@ -342,11 +512,17 @@ const rentIncrease: TenantIssue = {
     {
       title: 'Compare the increase with the limit',
       description:
-        'Use the SF annual percentage in effect when the increase starts. Banked increases and authorized passthroughs require separate review. The Rent Board page also flags proposed legislation affecting banked and capital improvement increases; confirm its current status before relying on those rules.',
+        'Use the SF annual percentage in effect when the increase starts. Banked increases and capital-improvement passthroughs have separate rules that can change; check the Rent Board’s rent-increase page or ask a counselor.',
+      sourceIds: ['sf-allowed-increase', 'sf-allowed-increase-2027'],
+    },
+    {
+      title: 'Check Housing Inventory reporting and the license',
+      description:
+        'For SF annual or banked increases, the landlord must report required unit information to the Rent Board Housing Inventory and have a rent increase license before imposing the increase. Ask the Rent Board to check the license and your notice; get individualized advice about any reporting or licensing problem.',
       sourceIds: [
-        'sf-allowed-increase',
-        'sf-allowed-increase-2027',
-        'sf-increase-proposal',
+        'sf-increase-license',
+        'sf-inventory-reporting',
+        'sf-inventory-license',
       ],
     },
     {
@@ -363,6 +539,12 @@ const rentIncrease: TenantIssue = {
     'Proof of the rent you have paid',
   ],
   escalationResources: [
+    {
+      title: 'Rent Board: Current rent increase rules',
+      description:
+        'Check annual increases, banking, passthroughs and licensing requirements.',
+      url: SF_RENT_INCREASES,
+    },
     rentBoardCounselors,
     {
       title: 'Rent Board petition for an unlawful rent increase',
