@@ -351,7 +351,7 @@ const depositNotReturned: TenantIssue = {
       affectsEligibility: true,
     },
     {
-      id: 'amountReturned',
+      id: 'returnedAmount',
       label: 'Amount of your deposit returned so far, in dollars',
       type: 'number',
     },
@@ -379,9 +379,27 @@ const depositNotReturned: TenantIssue = {
       explanation:
         'You said you got your full deposit back, so there is nothing left to ask for.',
     },
+    // The 21-day framing only fits while nothing final has arrived. Two
+    // rules because conditions can't say "unanswered or neither of these".
     {
       conditions: [
         { questionId: 'moveOutDate', operator: 'daysSinceLte', value: 21 },
+        {
+          questionId: 'receivedSoFar',
+          operator: 'neq',
+          value: 'itemized-statement',
+        },
+        { questionId: 'receivedSoFar', operator: 'neq', value: 'full-refund' },
+      ],
+      outcome: 'uncertain',
+      explanation:
+        'It has been 21 days or fewer since you moved out, so your landlord may still be within the legal deadline.',
+      landlordDeadline: 'Deadline to return your deposit',
+    },
+    {
+      conditions: [
+        { questionId: 'moveOutDate', operator: 'daysSinceLte', value: 21 },
+        { questionId: 'receivedSoFar', operator: 'unanswered' },
       ],
       outcome: 'uncertain',
       explanation:
@@ -433,6 +451,7 @@ const depositNotReturned: TenantIssue = {
       description:
         'Collect your lease, proof that you paid the deposit, move-in and move-out photos, and any messages with your landlord about moving out. You can prove your deposit with a lease, receipt, canceled check, or other reliable proof.',
       sourceIds: ['civ-1950.5-p'],
+      when: [{ questionId: 'inCalifornia', operator: 'eq', value: true }],
     },
     {
       title: 'Wait for the 21-day deadline',
@@ -448,6 +467,12 @@ const depositNotReturned: TenantIssue = {
       when: [
         { questionId: 'moveOutDate', operator: 'daysSinceLte', value: 21 },
         { questionId: 'inCalifornia', operator: 'eq', value: true },
+        {
+          questionId: 'receivedSoFar',
+          operator: 'neq',
+          value: 'itemized-statement',
+        },
+        { questionId: 'receivedSoFar', operator: 'neq', value: 'full-refund' },
       ],
     },
     {
@@ -478,6 +503,7 @@ const depositNotReturned: TenantIssue = {
         'Compare every charge on the statement with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in.',
       sourceIds: ['civ-1950.5-e2'],
       when: [
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
         {
           questionId: 'receivedSoFar',
           operator: 'eq',
@@ -491,6 +517,7 @@ const depositNotReturned: TenantIssue = {
         'If you ask within 14 calendar days after you get the list of charges, your landlord must send copies of the required proof for repairs and cleaning. This includes applicable bills, invoices, receipts, or a statement of the landlord’s own work and hourly rate, plus required photos. Your landlord must send these within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.',
       sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
       when: [
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
         {
           questionId: 'receivedSoFar',
           operator: 'eq',
@@ -528,7 +555,7 @@ const depositNotReturned: TenantIssue = {
     '',
     'Dear {{landlordName}},',
     '',
-    'I moved out of {{unitAddress}} and returned the keys on {{moveOutDate}}. I paid a security deposit of {{depositAmount}}.',
+    'I moved out of {{unitAddress}} and returned the keys on {{moveOutDate}}. I paid a security deposit of {{depositAmount}}. The amount I have received back so far is {{returnedAmount}}.',
     '',
     'Under California Civil Code section 1950.5(h), please send me an update on my security deposit. Please include any deductions, any remaining balance, and the date and method of any refund or itemized statement you have already sent.',
     '',
@@ -726,6 +753,7 @@ const depositInterestUnpaid: TenantIssue = {
         'Usually the day you moved in or signed your lease. For deposits received after September 1, 1983, this usually sets the yearly due date. Earlier deposits use September 1.',
       type: 'date',
       required: true,
+      affectsEligibility: true,
     },
     {
       id: 'depositAmount',
@@ -802,6 +830,16 @@ const depositInterestUnpaid: TenantIssue = {
         'Your landlord has held your deposit for less than one year, so no interest is due yet.',
     },
     {
+      // 364 days is under a year even across a leap day, so this never
+      // overrules a true "held one year" answer.
+      conditions: [
+        { questionId: 'depositDate', operator: 'daysSinceLte', value: 364 },
+      ],
+      outcome: 'exception',
+      explanation:
+        'The date you gave for when your landlord received your deposit is less than one year ago. Interest is owed only on deposits held for at least one year, so no interest is due yet.',
+    },
+    {
       conditions: [
         { questionId: 'interestReceived', operator: 'eq', value: 'every-year' },
       ],
@@ -814,6 +852,7 @@ const depositInterestUnpaid: TenantIssue = {
         { questionId: 'subsidized', operator: 'eq', value: false },
         { questionId: 'inSanFrancisco', operator: 'eq', value: true },
         { questionId: 'heldOneYear', operator: 'eq', value: true },
+        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
         {
           questionId: 'interestReceived',
           operator: 'neq',
@@ -841,6 +880,7 @@ const depositInterestUnpaid: TenantIssue = {
         { questionId: 'subsidized', operator: 'eq', value: false },
         { questionId: 'inSanFrancisco', operator: 'eq', value: true },
         { questionId: 'heldOneYear', operator: 'eq', value: true },
+        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
         {
           questionId: 'interestReceived',
           operator: 'neq',
@@ -856,6 +896,7 @@ const depositInterestUnpaid: TenantIssue = {
       when: [
         { questionId: 'tenancyStatus', operator: 'eq', value: 'moved-out' },
         { questionId: 'heldOneYear', operator: 'eq', value: true },
+        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
         { questionId: 'subsidized', operator: 'eq', value: false },
         { questionId: 'inSanFrancisco', operator: 'eq', value: true },
       ],
@@ -869,6 +910,7 @@ const depositInterestUnpaid: TenantIssue = {
         { questionId: 'subsidized', operator: 'eq', value: false },
         { questionId: 'inSanFrancisco', operator: 'eq', value: true },
         { questionId: 'heldOneYear', operator: 'eq', value: true },
+        { questionId: 'depositDate', operator: 'daysSinceGt', value: 364 },
       ],
     },
   ],
