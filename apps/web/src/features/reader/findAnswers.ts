@@ -66,7 +66,7 @@ const RULES: Record<string, Rule> = {
     pastOnly: true,
   },
   depositAmount: { words: ['deposit'], unless: RETURNED },
-  amountReturned: {
+  returnedAmount: {
     words: [
       'returned',
       'returning',

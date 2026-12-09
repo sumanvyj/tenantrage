@@ -69,7 +69,7 @@ describe('findAnswers with the real deposit guide', () => {
       depositAmount: 2400,
     });
     expect(found('We refunded your deposit of $500.')).toEqual({
-      amountReturned: 500,
+      returnedAmount: 500,
     });
   });
 
@@ -78,7 +78,7 @@ describe('findAnswers with the real deposit guide', () => {
       found(
         'Your security deposit was $2,400. We have enclosed a check for $850.',
       ),
-    ).toEqual({ depositAmount: 2400, amountReturned: 850 });
+    ).toEqual({ depositAmount: 2400, returnedAmount: 850 });
   });
 
   it('does not treat an instruction or a notice as the move-out date', () => {
@@ -91,7 +91,7 @@ describe('findAnswers with the real deposit guide', () => {
       found(
         'The landlord returned only $500 of my deposit on November 20. I moved out in October.',
       ),
-    ).toEqual({ amountReturned: 500 });
+    ).toEqual({ returnedAmount: 500 });
   });
 
   it('still finds a move-out date written as an event', () => {
