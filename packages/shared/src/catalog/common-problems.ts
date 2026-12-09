@@ -62,7 +62,7 @@ const evictionNotice: TenantIssue = {
     'You got a written notice to pay, fix something or move out, or you got eviction court papers.',
   ],
   exceptions: [
-    'Not every home has the same eviction protections. In San Francisco, a landlord who lives in the same unit with you does not need "just cause" (a legally allowed reason) to evict you. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you.',
+    'Not every home has the same eviction protections. In San Francisco, S.F. Admin. Code § 37.9(b) has an exception to § 37.9(a)’s just-cause requirement when the landlord lives in the same rental unit with the tenant. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you.',
   ],
   sources: [
     rechecked(
@@ -506,7 +506,7 @@ const pests: TenantIssue = {
   shortDescription:
     'Your home has pests and your landlord has not fixed the problem.',
   summary:
-    'Get qualified local help right away if pests threaten your health or safety. Rats, roaches and other pests can make a home unlivable (uninhabitable). California law requires clean, pest-free conditions at the start of a tenancy and in areas your landlord controls. An infestation confirmed by a health officer can also make a building substandard.',
+    'Get qualified local help right away if pests threaten your health or safety. Rats, roaches and other pests can make a home unlivable (uninhabitable). California law requires clean, pest-free conditions at the start of a tenancy and in areas your landlord controls. An infestation that meets the legal requirements can also make a building substandard.',
   keywords: [
     'pests',
     'rats',
@@ -723,7 +723,7 @@ const sfRentalFeeDisclosures: TenantIssue = {
   shortDescription:
     'Starting January 1, 2027, San Francisco online rental listings must list fees upfront, and leases dated on or after that day must show the total monthly cost.',
   summary:
-    'Starting January 1, 2027, San Francisco online rental listings must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing or lease does not substantially follow these rules, you may have the right to end your lease early. If a lease fails to properly disclose a fee, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.',
+    'Starting January 1, 2027, San Francisco online rental listings must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing’s total-cost disclosure does not substantially follow these rules, or a lease requires a fee without substantially following the disclosure rules, you may have the right to end your lease early. If a covered lease requires a fee without substantially following the disclosure rules, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.',
   keywords: [
     'hidden fees',
     'rental fees',
@@ -742,7 +742,7 @@ const sfRentalFeeDisclosures: TenantIssue = {
   exceptions: [
     'As of our AI check on December 8, 2026, these fee disclosure rules have not started yet.',
     'Listing a fee does not allow a landlord to charge a fee or raise rent if San Francisco’s Rent Ordinance (Chapter 37) does not allow it for a rent-controlled tenant.',
-    'Section 37.9G(d) bars eviction and late charges over an undisclosed fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.',
+    'For a fee required by a covered lease without substantially compliant disclosure, Section 37.9G(d) bars eviction for nonpayment of that fee and late charges due to that unpaid fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.',
     'Whether a landlord’s disclosure substantially follows the law depends on the details of your case. If you get an eviction notice or court papers, get legal help right away and do not miss any response deadlines.',
   ],
   sources: [
@@ -986,7 +986,7 @@ const sfRentalFeeDisclosures: TenantIssue = {
     {
       title: 'Get legal advice about an undisclosed lease fee',
       description:
-        'If a covered lease requires a fee without substantially following the disclosure rules, S.F. Admin. Code § 37.9G(d) stops your landlord from evicting you for not paying that fee. It also bars late fees, penalties, interest, liquidated damages (preset contract penalties) or similar charges for that unpaid fee. However, it does not cancel a fee you otherwise lawfully agreed to, or stop your landlord from collecting amounts owed. Ask a lawyer how this applies to you, and do not ignore any notice or court papers.',
+        'If a covered lease requires a fee without substantially following the disclosure rules, S.F. Admin. Code § 37.9G(d) stops your landlord from evicting you for not paying that fee. It also bars late fees, penalties, interest, liquidated damages or similar charges for that unpaid fee. However, it does not cancel a fee you otherwise lawfully agreed to, or stop your landlord from collecting amounts owed. Ask a lawyer how this applies to you, and do not ignore any notice or court papers.',
       sourceIds: [
         'sf-fee-lease-noncompliance',
         'sf-fee-no-eviction',

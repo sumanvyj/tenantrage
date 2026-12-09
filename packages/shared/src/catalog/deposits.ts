@@ -238,7 +238,7 @@ const depositNotReturned: TenantIssue = {
   shortDescription:
     'You moved out, and your landlord has not sent back your deposit or a list of charges.',
   summary:
-    'You can ask for your security deposit in writing if more than 21 days have passed since you moved out. In California, your landlord has 21 calendar days after you move out to send you a list of any charges (an itemized statement) and return the rest of your deposit using an allowed method. Your landlord may mail a check by first-class mail with postage paid within those 21 days, so getting it after day 21 does not by itself prove it was late. Rules for electronic payments and multiple tenants can also affect how the refund is sent. Your landlord can only deduct unpaid rent, damage beyond normal wear and tear, and needed cleaning—never normal wear and tear itself. If repair and cleaning charges total more than $125, your landlord generally must include receipts or other documents and required photos with the statement. A valid waiver, or a good-faith estimate while repairs or documents are still pending, can affect what must be sent at first. If you still do not get your deposit after writing to your landlord, you can file a claim in small claims court. If a court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to actual damages (the money you are owed).',
+    'You can ask for your security deposit in writing if more than 21 days have passed since you moved out. In California, your landlord has 21 calendar days after you move out to send you a list of any charges (an itemized statement) and return the rest of your deposit using an allowed method. Your landlord may mail a check by first-class mail with postage paid within those 21 days, so getting it after day 21 does not by itself prove it was late. Rules for electronic payments and multiple tenants can also affect how the refund is sent. Deductions are limited: your landlord can deduct unpaid rent, damage beyond normal wear and tear, and needed cleaning—never normal wear and tear itself. If repair and cleaning charges total more than $125, your landlord generally must include receipts or other documents and required photos with the statement. A valid waiver, or a good-faith estimate while repairs or documents are still pending, can affect what must be sent at first. If you still do not get your deposit after writing to your landlord, you can file a claim in small claims court. If a court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to actual damages.',
   keywords: [
     'security deposit',
     'deposit',
@@ -488,7 +488,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Ask for receipts and photos',
       description:
-        'If you ask in writing within 14 calendar days after you get the list of charges, your landlord must send copies of the required proof for repairs and cleaning. This includes applicable bills, invoices, receipts, or a statement of the landlord’s own work and hourly rate, plus required photos. Your landlord must send these within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.',
+        'If you ask within 14 calendar days after you get the list of charges, your landlord must send copies of the required proof for repairs and cleaning. This includes applicable bills, invoices, receipts, or a statement of the landlord’s own work and hourly rate, plus required photos. Your landlord must send these within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.',
       sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
       when: [
         {
@@ -670,7 +670,7 @@ const depositInterestUnpaid: TenantIssue = {
   shortDescription:
     'San Francisco landlords must pay yearly interest on deposits held for at least a year.',
   summary:
-    'You can ask your landlord in writing for an accounting and payment of any unpaid interest on your security deposit. In San Francisco, landlords must pay simple interest (interest on the deposit itself) on any security deposit they hold for at least one year. They must pay it every year on the annual due date—usually the anniversary of when they received your deposit, for deposits paid after September 1, 1983—either as a direct payment or as a credit toward your rent. This covers almost every rental home in the city, including homes that are not rent-controlled. The exception is housing where a government agency assists or subsidizes your rent. The San Francisco Rent Board sets the interest rate each year, starting March 1. A landlord who collects the allowed Rent Board fee reimbursement may deduct that fee from your next interest payment. Once your deposit has been held for at least one year, any unpaid interest you earned is due within two weeks after you move out, though your landlord may keep part of it for allowed deductions if the deposit alone is not enough. Any lease term that gives up these rights is not valid (void). Disputes over deposit interest generally go to small claims court, not the Rent Board.',
+    'You can ask your landlord in writing for an accounting and payment of any unpaid interest on your security deposit. In San Francisco, landlords must pay simple interest (interest on the deposit itself) on any security deposit they hold for at least one year. They must pay it every year on the annual due date—usually the anniversary of when they received your deposit, for deposits received after September 1, 1983—either as a direct payment or as a credit toward your rent. This covers almost every rental home in the city, including homes that are not rent-controlled. The exception is housing where a government agency assists or subsidizes your rent. The San Francisco Rent Board sets the interest rate each year, starting March 1. A landlord seeking the allowed Rent Board fee reimbursement may deduct that fee from your next interest payment. Once your deposit has been held for at least one year, any unpaid interest you earned is due within two weeks after you move out, though your landlord may keep part of it for allowed deductions if the deposit alone is not enough. Any lease term that gives up these rights is not valid (void). Disputes over deposit interest generally go to small claims court, not the Rent Board.',
   keywords: [
     'deposit interest',
     'security deposit interest',
@@ -689,7 +689,7 @@ const depositInterestUnpaid: TenantIssue = {
   exceptions: [
     'Homes where a government agency assists or subsidizes your rent (such as Section 8) are not covered.',
     'No interest is owed if your landlord has held your deposit for less than one year.',
-    'If your landlord collects the allowed annual Rent Board fee reimbursement, they may deduct it from your next interest payment. You can ask for a breakdown showing both the fee and the unpaid interest.',
+    'If your landlord seeks the allowed annual Rent Board fee reimbursement, they may deduct it from your next interest payment. You can ask for a breakdown showing both the fee and the unpaid interest.',
   ],
   sources: [
     ch49Statute,
@@ -723,7 +723,7 @@ const depositInterestUnpaid: TenantIssue = {
       id: 'depositDate',
       label: 'Date your landlord received your security deposit',
       helpText:
-        'Usually the day you moved in or signed your lease. For deposits paid after September 1, 1983, this usually sets the yearly due date. Earlier deposits use September 1.',
+        'Usually the day you moved in or signed your lease. For deposits received after September 1, 1983, this usually sets the yearly due date. Earlier deposits use September 1.',
       type: 'date',
       required: true,
     },
@@ -835,7 +835,7 @@ const depositInterestUnpaid: TenantIssue = {
     {
       title: 'Ask for a written breakdown',
       description:
-        'Send the letter below asking your landlord for a written breakdown (an accounting) of the interest owed on your deposit and payment of any unpaid interest. Because the Rent Board changes the rate each year, the letter does not name a dollar amount.',
+        'Send the letter below asking your landlord for a written breakdown (an accounting) of the interest owed on your deposit and payment of any unpaid interest. The Rent Board publishes each year’s rate; the letter does not name a dollar amount.',
       sourceIds: ['sf-admin-49.2a', 'sf-admin-49.2e'],
       when: [
         { questionId: 'subsidized', operator: 'eq', value: false },
@@ -1038,7 +1038,7 @@ const deductionsWearAndTear: TenantIssue = {
   shortDescription:
     'Your landlord cannot charge your deposit for normal wear and tear or for damage that was already there before you moved in.',
   summary:
-    'You can challenge unfair charges in writing, ask for receipts and photos within 14 calendar days, and take your case to small claims court if needed. In California, your landlord can only use your security deposit for unpaid rent, damage beyond normal wear and tear, cleaning needed to leave the home as clean as when you moved in, and certain personal property items covered by your lease. They cannot charge you for normal wear and tear, for damage that was already there before you moved in, or for professional carpet or other cleaning unless it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear. Your landlord must list every charge (an itemized statement). If a court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to actual damages (the money you are owed).',
+    'You can challenge unfair charges in writing, ask for receipts and photos within 14 calendar days after receiving the itemized statement, and take your case to small claims court if needed. In California, your landlord can only use your security deposit for unpaid rent, damage beyond normal wear and tear, cleaning needed to leave the home as clean as when you moved in, and certain personal property items covered by your lease. They cannot charge you for normal wear and tear, for damage that was already there before you moved in, or for professional carpet or other cleaning unless it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear. Your landlord must list every charge (an itemized statement). If a court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to actual damages.',
   keywords: [
     'wear and tear',
     'deductions',
@@ -1121,7 +1121,7 @@ const preMoveOutInspection: TenantIssue = {
   shortDescription:
     'You can ask for an inspection before you move out, so you have a chance to fix problems first.',
   summary:
-    'You can ask for an early walkthrough (an initial inspection) before you move out so you have a chance to fix issues and protect your deposit. Once you or your landlord give notice to end the tenancy, your landlord must tell you in writing that you have the right to request this inspection and be there for it. If you ask for one, it takes place no earlier than two weeks before the tenancy or lease ends. After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge you for (an itemized statement), and you can take care of those items before you leave. In general, your landlord cannot later charge your deposit for repairs or cleaning that were not on that list—unless your belongings hid them during the inspection or the damage happened afterward.',
+    'You can ask for an early walkthrough (an initial inspection) before you move out so you have a chance to fix issues and protect your deposit. Once you or your landlord give notice to end the tenancy, your landlord must tell you in writing that you have the right to request this inspection and be there for it. If you ask for one, it takes place no earlier than two weeks before the tenancy or lease ends. After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge you for (an itemized statement), and you can take care of those items before you leave. In general, your landlord cannot later charge your deposit for repairs or cleaning that were not on that list—unless your belongings hid them during the inspection or the problems arose afterward.',
   keywords: [
     'move out',
     'moving out',
