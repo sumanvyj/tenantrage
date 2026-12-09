@@ -98,8 +98,8 @@ export function I18nProvider({
   }, []);
 
   useEffect(() => {
+    // App sets document.title per page; setting it here would overwrite it.
     document.documentElement.lang = locale;
-    document.title = MESSAGES[locale].meta.documentTitle;
   }, [locale]);
 
   const value = useMemo(
