@@ -38,9 +38,9 @@ const evictionNotice: TenantIssue = {
   jurisdiction: 'SF',
   title: 'I got an eviction notice or court papers',
   shortDescription:
-    'Your landlord gave you a notice to pay or move out, or you were served with an eviction case.',
+    'Your landlord gave you a notice to pay or move out, or you got eviction court papers.',
   summary:
-    'Get local legal help today and do not ignore any notice or court papers. If handed an unlawful detainer Summons and Complaint, you generally have 10 court days to respond, excluding weekends and court holidays. Ask a lawyer to confirm your exact deadline and available defenses.',
+    'Get local legal help today, and do not ignore any notice or court papers. If someone handed you eviction court papers (a Summons and Complaint for an unlawful detainer), you usually have 10 court days to respond. Court days do not include weekends or court holidays. Ask a lawyer to confirm your exact deadline and what defenses you may have.',
   keywords: [
     'evict',
     'eviction',
@@ -62,7 +62,7 @@ const evictionNotice: TenantIssue = {
     'You got a written notice to pay, fix something or move out, or you got eviction court papers.',
   ],
   exceptions: [
-    'Coverage and exceptions matter. San Francisco has a shared-unit exception when the landlord lives with the tenant. State just-cause protection has occupancy requirements and exemptions, and does not apply alongside a local just-cause ordinance covering the property. Ask a lawyer which law applies.',
+    'Not every home has the same eviction protections. In San Francisco, a landlord who lives in the same unit with you does not need "just cause" (a legally allowed reason) to evict you. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you.',
   ],
   sources: [
     rechecked(
@@ -260,15 +260,15 @@ const evictionNotice: TenantIssue = {
       sourceIds: ['sf-eviction-help', 'courts-notice-days', 'ccp-answer-days'],
     },
     {
-      title: 'If you got court papers, respond on time',
+      title: 'Respond on time if you got court papers',
       description:
-        'If the Summons and Complaint were handed to you, generally file a response within 10 court days, excluding Saturdays, Sundays and court holidays. Other service methods can change the deadline. Contact local legal help immediately to confirm it; negotiations do not replace filing a timely response.',
+        'If someone handed you eviction court papers (a Summons and Complaint), you usually have 10 court days to file your response papers. Saturdays, Sundays and court holidays do not count. If you got the papers another way, your deadline may be different. Contact local legal help right away to confirm your deadline. Negotiating with your landlord does not replace filing your response on time.',
       sourceIds: ['courts-answer', 'ccp-answer-days', 'courts-service'],
     },
     {
-      title: 'Ask if the reason is allowed',
+      title: 'Ask a lawyer if the eviction reason is allowed',
       description:
-        'Ask a lawyer whether San Francisco Rent Ordinance §37.9 or state Civil Code §1946.2 applies and whether the reason and notice satisfy that law. State protection has occupancy requirements and exemptions; the two just-cause regimes do not both apply to the same property.',
+        'Ask a lawyer whether San Francisco Rent Ordinance § 37.9 or California Civil Code § 1946.2 covers your home, and whether your landlord’s reason and notice follow that law. California’s law has occupancy rules and exempts some properties. The San Francisco and state just-cause laws do not both apply to the same property.',
       sourceIds: [
         'sf-just-cause-law',
         'sf-shared-home',
@@ -277,9 +277,9 @@ const evictionNotice: TenantIssue = {
       ],
     },
     {
-      title: 'Have a lawyer check nonpayment amounts and fees',
+      title: 'Ask a lawyer to check unpaid rent amounts and fees',
       description:
-        'Effective November 29, 2026, SF §37.9(a)(1)(D) limits nonpayment evictions to amounts exceeding one month of HUD fair market rent for the San Francisco metropolitan area for an equivalent sized unit. The notice required by §37.9(c) must state the number of bedrooms. Ask a lawyer how the rule applies and what to do if that information is missing. This does not cancel rent owed or prevent recovery of rent due. Section 37.9(a)(1)(A) also excludes nonpayment of fees imposed in violation of §37.9G(d) or other law; the new §37.9G(d) disclosures apply to leases dated January 1, 2027 or later. Keep all response deadlines.',
+        'Starting November 29, 2026, San Francisco law (S.F. Admin. Code § 37.9(a)(1)(D)) limits nonpayment evictions to unpaid amounts over one month of fair market rent for a unit your size in the San Francisco metropolitan area, set each year by the U.S. Department of Housing and Urban Development (HUD). The written notice required under § 37.9(c) must state how many bedrooms your unit has. Ask a lawyer how this rule applies and what to do if that information is missing. This rule does not cancel rent you owe or stop your landlord from collecting rent that is due. Section 37.9(a)(1)(A) also does not allow eviction for unpaid fees charged in violation of § 37.9G(d) or other law; the new § 37.9G(d) fee disclosures apply to leases dated January 1, 2027 or later. Meet all response deadlines.',
       sourceIds: [
         'sf-nonpayment-amendments',
         'sf-fee-disclosure-start',
@@ -292,8 +292,8 @@ const evictionNotice: TenantIssue = {
     },
   ],
   evidenceChecklist: [
-    'The notice or court papers, with every page',
-    'The date and how you got them',
+    'Every page of the notice or court papers',
+    'The date you got the papers and how they were delivered',
     'Your lease and proof of rent payments',
     'Messages with your landlord',
   ],
@@ -313,7 +313,7 @@ const retaliation: TenantIssue = {
   shortDescription:
     'You asked for repairs or used your rights, and now your landlord is trying to evict you or take things away.',
   summary:
-    'A landlord may not retaliate against you for using your rights, such as asking for repairs or questioning a rent increase.',
+    'Your landlord may not retaliate against you (punish you or get back at you) for lawfully using your tenant rights, such as asking for repairs, questioning a rent increase or joining a tenants’ group. Retaliation can include raising your rent, cutting services, trying to evict you or threatening to do any of those things. Write down what happened and talk to a tenant counselor or lawyer.',
   keywords: [
     'retaliation',
     'retaliate',
@@ -332,7 +332,7 @@ const retaliation: TenantIssue = {
     'Your landlord acted against you after you used your rights as a tenant.',
   ],
   exceptions: [
-    'Action taken afterward is not automatically retaliation. The law permits action for a lawful cause, and tenants need evidence of a retaliatory purpose. Special protections for habitability complaints have additional conditions; ask a lawyer to assess the facts.',
+    'An action your landlord takes after you speak up is not automatically retaliation. Your landlord can still act for a lawful reason, so you need evidence showing they acted to punish you. Extra protections for complaints about unlivable conditions (habitability) have added requirements. Ask a lawyer to review your facts.',
     'If you got an eviction notice or court papers, get legal help today. The deadlines are short.',
   ],
   sources: [
@@ -383,7 +383,7 @@ const retaliation: TenantIssue = {
     {
       title: 'Write down what happened, in order',
       description:
-        'Note the date you asked for repairs or complained, and the date of each thing your landlord did after that.',
+        'Write down the date you asked for repairs or used your rights, and the date of each action or threat your landlord made after that.',
       sourceIds: [
         'retaliation-law',
         'retaliation-protected-rights',
@@ -413,7 +413,7 @@ const discrimination: TenantIssue = {
   shortDescription:
     'You were refused a home or treated worse because of who you are, a disability, or a Section 8 voucher.',
   summary:
-    'California housing law prohibits discrimination based on protected characteristics such as race, religion, gender, disability, familial status and source of income, including Section 8 housing vouchers.',
+    'California law does not allow housing discrimination based on protected traits, such as race, religion, gender, disability, family status or source of income (including Section 8 housing vouchers). You can write down what happened and talk to a lawyer or file a complaint with the California Civil Rights Department.',
   keywords: [
     'discrimination',
     'discriminate',
@@ -430,7 +430,7 @@ const discrimination: TenantIssue = {
   workflow: 'information',
   eligibility: [
     'You rent, or tried to rent, a home in California.',
-    'You think you were treated worse because of a protected characteristic.',
+    'You believe a landlord refused to rent to you, gave you worse terms or treated you worse because of a protected trait.',
   ],
   exceptions: [
     'Not all unfair treatment is illegal discrimination. A lawyer can tell you whether the law covers what happened.',
@@ -479,20 +479,20 @@ const discrimination: TenantIssue = {
     {
       title: 'Write down what was said and done',
       description:
-        'Note dates, names and exact words. Save listings, applications and messages.',
+        'Write down dates, names and exact words. Save rental listings, applications and messages.',
       sourceIds: ['feha-discrimination', 'feha-vouchers', 'oag-discrimination'],
     },
     {
       title: 'Talk to a lawyer or file a complaint',
       description:
-        'You can file a complaint with the California Civil Rights Department. Ask soon, because deadlines may apply.',
+        'Talk to a lawyer, or file a complaint with the California Civil Rights Department. Act soon, because filing deadlines may apply.',
       sourceIds: ['oag-discrimination-help'],
     },
   ],
   evidenceChecklist: [
     'Texts, emails, voicemails and letters',
     'The rental listing and your application',
-    'Names of witnesses',
+    'Names of anyone who saw or heard what happened',
   ],
   escalationResources,
 };
@@ -504,9 +504,9 @@ const pests: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My home has rats, roaches or other pests',
   shortDescription:
-    'There are pests in your home and your landlord has not dealt with them.',
+    'Your home has pests and your landlord has not fixed the problem.',
   summary:
-    'Rodents and vermin can make housing uninhabitable. State law sets sanitation standards for the start of a tenancy and areas under landlord control; a qualifying infestation can make a building substandard. Get qualified local help promptly if conditions threaten your health or safety.',
+    'Get qualified local help right away if pests threaten your health or safety. Rats, roaches and other pests can make a home unlivable (uninhabitable). California law requires clean, pest-free conditions at the start of a tenancy and in areas your landlord controls. An infestation confirmed by a health officer can also make a building substandard.',
   keywords: [
     'pests',
     'rats',
@@ -523,9 +523,11 @@ const pests: TenantIssue = {
   workflow: 'urgent',
   eligibility: [
     'You rent a home in California.',
-    'Your home has rats, mice, roaches or other vermin.',
+    'Your home has rats, mice, roaches or other pests.',
   ],
-  exceptions: ['Tenants must keep their own unit clean and sanitary.'],
+  exceptions: [
+    'You are responsible for keeping your own unit clean and sanitary.',
+  ],
   sources: [
     rechecked(
       pageSource(
@@ -584,13 +586,13 @@ const pests: TenantIssue = {
     {
       title: 'Get qualified local help first',
       description:
-        'Contact a tenant counselor or lawyer promptly, especially if the infestation threatens health or safety. Ask how to get an inspection and safe treatment.',
+        'Contact a tenant counselor or lawyer right away, especially if the pests threaten your health or safety. Ask how to request an inspection and safe pest treatment.',
       sourceIds: ['habitability-vermin', 'substandard-infestation'],
     },
     {
       title: 'Tell your landlord in writing',
       description:
-        'Say what you saw, where and when, and ask for a treatment date. Keep a copy.',
+        'Describe what pests you saw, where and when you saw them, and ask for a date when they will be treated. Keep a copy of your message.',
       sourceIds: [
         'habitability-vermin',
         'substandard-infestation',
@@ -622,9 +624,9 @@ const moveInFees: TenantIssue = {
   jurisdiction: 'CA',
   title: 'I was charged move-in or application screening fees',
   shortDescription:
-    'Your landlord adds move-in, pet, cleaning or application screening charges.',
+    'A landlord is charging you move-in, pet, cleaning or application screening fees.',
   summary:
-    'Ask what each non-deposit move-in charge pays for. A fee called a move-in, pet or cleaning fee can count as security depending on its purpose; see the related guide on excessive security deposits for deposit limits. Security cannot be labeled nonrefundable. Application screening fees are governed separately by Civil Code §1950.6.',
+    'Ask what each move-in fee pays for. Even if a landlord calls something a move-in, pet or cleaning fee, it can still count as a security deposit ("security" under California law) depending on its purpose. See our related guide on excessive security deposits for deposit limits. A lease cannot call a security deposit "nonrefundable." Application screening fees are not treated as security deposits; they follow separate rules under California Civil Code § 1950.6.',
   keywords: [
     'move-in fee',
     'move in fee',
@@ -637,10 +639,10 @@ const moveInFees: TenantIssue = {
   workflow: 'information',
   eligibility: [
     'You rent, or are about to rent, a home in California.',
-    'You were asked to pay a move-in, pet or cleaning charge, or an application screening fee.',
+    'A landlord asked you to pay a move-in, pet or cleaning fee, or an application screening fee.',
   ],
   exceptions: [
-    'Whether a charge counts as security depends on its purpose, not just its name. Use the related guide on excessive security deposits for the cap and its exceptions; ask a counselor to classify the charge and check the screening process.',
+    'Whether a fee counts as a security deposit depends on what it pays for, not just what the landlord calls it. Check our related guide on excessive security deposits for deposit caps and exceptions. Ask a tenant counselor to review how each charge is classified and check the application screening process.',
   ],
   sources: [
     rechecked(
@@ -692,21 +694,21 @@ const moveInFees: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Add up what you were charged',
+      title: 'List every fee you were charged',
       description:
-        'List each move-in, pet or cleaning charge, with its purpose and date. Ask a counselor which charges count as security, then check the related guide on excessive security deposits for the cap. List application screening fees separately; they are governed by §1950.6.',
+        'Write down each move-in, pet or cleaning charge, along with its date and what it pays for. Ask a tenant counselor which charges count as a security deposit, then check our related guide on excessive security deposits for the legal cap. Keep application screening fees on a separate list, because they follow California Civil Code § 1950.6.',
       sourceIds: ['deposit-security-definition', 'screening-fee-separate'],
     },
     {
-      title: 'Ask your landlord to explain in writing',
+      title: 'Ask for a written explanation and receipt',
       description:
-        'Ask what each fee is for and request the itemized receipt for any application screening fee. Keep the reply, then ask a tenant counselor to check the charges and the screening process.',
+        'Ask the landlord in writing what each fee pays for. If you paid an application screening fee, ask for an itemized receipt showing their out-of-pocket costs and time spent. Save the reply and ask a tenant counselor to review the charges and the screening process.',
       sourceIds: ['screening-fee-receipt'],
     },
   ],
   evidenceChecklist: [
     'Your lease and the list of move-in charges',
-    'Receipts or bank records',
+    'Receipts or bank statements showing what you paid',
     'Messages about the fees',
   ],
   escalationResources: escalationResources.slice(1),
@@ -719,9 +721,9 @@ const sfRentalFeeDisclosures: TenantIssue = {
   jurisdiction: 'SF',
   title: 'Starting January 1, 2027: SF rental fee disclosures',
   shortDescription:
-    'Starting January 1, 2027, SF online listings must disclose rental fees; leases dated on or after that day must show the total cost.',
+    'Starting January 1, 2027, San Francisco online rental listings must list fees upfront, and leases dated on or after that day must show the total monthly cost.',
   summary:
-    'Starting January 1, 2027, San Francisco online rental listings must clearly disclose application, screening and similar charges. If rent is shown, the Total Estimated Monthly Cost must appear beside it in the same size font. Leases dated January 1, 2027 or later must show that total on page one and beside rent wherever rent appears, and itemize fees. Missing substantial compliance can give a tenant an early termination option; lease disclosure failures also limit eviction and late penalties over the undisclosed fee. Ask a counselor or lawyer before acting.',
+    'Starting January 1, 2027, San Francisco online rental listings must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing or lease does not substantially follow these rules, you may have the right to end your lease early. If a lease fails to properly disclose a fee, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.',
   keywords: [
     'hidden fees',
     'rental fees',
@@ -734,14 +736,14 @@ const sfRentalFeeDisclosures: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You are considering or renting a San Francisco rental unit; ask a counselor whether Chapter 37 covers it.',
-    'For online listing requirements, the start date is January 1, 2027; lease requirements cover agreements dated January 1, 2027 or later.',
+    'You are looking at or renting a home in San Francisco. Ask a tenant counselor whether San Francisco’s Rent Ordinance (Chapter 37) covers the unit.',
+    'Online listing rules start on January 1, 2027. Lease rules apply to leases dated January 1, 2027 or later.',
   ],
   exceptions: [
-    'These disclosure requirements have a future start date as of the AI check on December 8, 2026.',
-    'Disclosure does not authorize a fee or rent increase otherwise prohibited for a rent-controlled tenant.',
-    'Section 37.9G(d) limits specified remedies and penalties; it does not cancel a fee otherwise lawfully agreed to in the lease or prevent the landlord from recovering amounts due.',
-    'Whether a disclosure substantially complies requires individual review. Get legal help immediately for any eviction notice or court papers, and keep all response deadlines.',
+    'As of our AI check on December 8, 2026, these fee disclosure rules have not started yet.',
+    'Listing a fee does not allow a landlord to charge a fee or raise rent if San Francisco’s Rent Ordinance (Chapter 37) does not allow it for a rent-controlled tenant.',
+    'Section 37.9G(d) bars eviction and late charges over an undisclosed fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.',
+    'Whether a landlord’s disclosure substantially follows the law depends on the details of your case. If you get an eviction notice or court papers, get legal help right away and do not miss any response deadlines.',
   ],
   sources: [
     rechecked(
@@ -947,9 +949,9 @@ const sfRentalFeeDisclosures: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Starting January 1, 2027: save and check the listing',
+      title: 'Starting January 1, 2027: save and check the online listing',
       description:
-        'Save a dated copy. Check for clear application, screening and similar charges. When rent is stated, check for the Total Estimated Monthly Cost beside it in the same size font, and an itemization giving each included fee’s purpose and amount. The total includes base rent and other lawful ongoing fees required as a condition of tenancy, paid to or on behalf of the landlord.',
+        'Save a copy of the listing with the date visible. Check that any application, screening or similar fees are clearly shown. If the listing shows the rent, check that the Total Estimated Monthly Cost is right next to it in the same size font, with a list showing what each included fee is for and how much it costs. That total covers base rent plus any other lawful ongoing fees you must pay to the landlord, or on the landlord’s behalf, as a condition of renting.',
       sourceIds: [
         'sf-fee-listing-application',
         'sf-fee-listing-rent',
@@ -961,7 +963,7 @@ const sfRentalFeeDisclosures: TenantIssue = {
     {
       title: 'Check leases dated January 1, 2027 or later',
       description:
-        'Check page one for the total and check that it appears beside rent in the same size font wherever rent appears. Each included fee must have its purpose and amount itemized. For a fee that varies monthly, the itemization must explain how it is calculated and state the unit’s average monthly costs over the prior 12 months.',
+        'Look on page one for the Total Estimated Monthly Cost, and check that it appears right next to the rent in the same size font wherever rent is listed. The lease must list each included fee separately, with its purpose and amount. If a fee changes from month to month, the lease must explain how it is calculated and state the unit’s average monthly cost over the past 12 months.',
       sourceIds: [
         'sf-fee-lease-date',
         'sf-fee-lease-placement',
@@ -970,9 +972,9 @@ const sfRentalFeeDisclosures: TenantIssue = {
       ],
     },
     {
-      title: 'Ask a lawyer about missing disclosures before terminating',
+      title: 'Ask a lawyer before ending your lease over missing disclosures',
       description:
-        'If the listing’s total-cost disclosure does not substantially comply, the subsequent tenant may terminate during the lease term at any time by giving the landlord written notice. The landlord cannot impose penalties or deduct from security solely because of that early termination. A lease requiring a fee without substantially compliant disclosure also gives the termination option under §37.9G(c). Ask a lawyer to review the documents and notice before acting.',
+        'If an online listing does not substantially follow the total-cost disclosure rules, the tenant who rents the unit has the option to end the lease at any time during the lease term by giving the landlord written notice. The landlord cannot charge penalties or deduct from your security deposit solely because of that early termination. You also have this option under S.F. Admin. Code § 37.9G(c) if your lease requires a fee without substantially following the disclosure rules. Ask a lawyer to review your documents and notice before you act.',
       sourceIds: [
         'sf-fee-listing-noncompliance',
         'sf-fee-termination-notice',
@@ -982,9 +984,9 @@ const sfRentalFeeDisclosures: TenantIssue = {
       ],
     },
     {
-      title: 'Get advice about an undisclosed lease fee',
+      title: 'Get legal advice about an undisclosed lease fee',
       description:
-        'For a fee required by a covered lease without substantially compliant disclosure, §37.9G(d) bars recovery of possession for nonpayment of that fee and bars late fees, penalties, interest, liquidated damages or similar charges due to the unpaid fee. It does not cancel an otherwise lawfully agreed fee or prevent recovery of amounts due. Ask a lawyer how this applies; do not ignore any notice or court papers.',
+        'If a covered lease requires a fee without substantially following the disclosure rules, S.F. Admin. Code § 37.9G(d) stops your landlord from evicting you for not paying that fee. It also bars late fees, penalties, interest, liquidated damages (preset contract penalties) or similar charges for that unpaid fee. However, it does not cancel a fee you otherwise lawfully agreed to, or stop your landlord from collecting amounts owed. Ask a lawyer how this applies to you, and do not ignore any notice or court papers.',
       sourceIds: [
         'sf-fee-lease-noncompliance',
         'sf-fee-no-eviction',
@@ -995,9 +997,9 @@ const sfRentalFeeDisclosures: TenantIssue = {
   ],
   evidenceChecklist: [
     'Dated screenshots of the entire online listing, including rent and fees',
-    'Every page of the dated lease and all fee schedules or addenda',
-    'Fee demands, payment records and messages about disclosures',
-    'Any termination notice or eviction papers, with the date and method of service',
+    'Every page of the dated lease, plus any fee lists or extra lease pages (addenda)',
+    'Bills or demands for fees, payment records and messages about fee disclosures',
+    'Any lease-ending notice, eviction notice or court papers, with the date and how they were delivered',
   ],
   escalationResources,
 };

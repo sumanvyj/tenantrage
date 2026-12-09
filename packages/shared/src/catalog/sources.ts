@@ -62,27 +62,27 @@ export const sfSource = (
 export const rentBoardCounseling: Resource = {
   title: 'SF Rent Board counseling',
   description:
-    'Free general information on Rent Ordinance topics at 415-252-4600, or at 25 Van Ness Avenue, Suite 700, San Francisco, CA 94102. Counselors cannot give legal advice; check the page for current hours.',
+    'Call 415-252-4600 or visit 25 Van Ness Avenue, Suite 700, San Francisco, CA 94102 for free general information about San Francisco’s Rent Ordinance. Counselors cannot give legal advice. Check the website for current hours.',
   url: `${SF_GOV}speak-rent-board-counselor`,
 };
 
 export const evictionNoticeHelp: Resource = {
-  title: 'SF Rent Board: What to do with an Eviction Notice',
+  title: 'SF Rent Board: What to do with an eviction notice',
   description:
-    'If you receive an Unlawful Detainer (court eviction papers), contact the Eviction Defense Collaborative right away at 415-659-9184.',
+    'If you get court eviction papers (called an Unlawful Detainer), call the Eviction Defense Collaborative right away at 415-659-9184.',
   url: `${SF_GOV}information--what-do-eviction-notice`,
 };
 
 export const lawHelpCA: Resource = {
-  title: 'LawHelpCA: find free legal aid',
+  title: 'LawHelpCA: Find free legal aid',
   description:
-    'Search for free or low-cost legal aid near you. Recommended by the California Attorney General.',
+    'Find free or low-cost legal help near you. Recommended by the California Attorney General.',
   url: 'https://www.lawhelpca.org/',
 };
 
 export const agTenantsResource: Resource = {
   title: 'California Attorney General: Tenants’ Rights',
   description:
-    'Plain-language summary of statewide tenant protections, with links to Know Your Rights guides.',
+    'Read a plain-language overview of California tenant rights, with links to Know Your Rights guides.',
   url: AG_TENANTS_URL,
 };
