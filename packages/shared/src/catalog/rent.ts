@@ -9,9 +9,9 @@ const rentIncreaseNotice: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My landlord raised my rent by text, or without enough notice',
   shortDescription:
-    'California landlords must give written notice: 30 days for increases of 10% or less, 90 days for more.',
+    'In California, your landlord must give you written notice before raising your rent: at least 30 days for increases of 10% or less, and at least 90 days for increases over 10%.',
   summary:
-    'For periodic residential tenancies covered by Civil Code § 827, a rent increase requires written notice delivered personally or by mail. The current thresholds are at least 30 days for an increase of 10% or less and at least 90 days for more than 10%, counting other increases in the preceding 12 months. Mailing rules can extend the notice period. A required income or family-composition recertification has a 30-day exception. Notice does not override rent limits or your lease.',
+    'Check whether your rent increase notice is in writing and gives you enough time. Under Civil Code § 827, if you have a month-to-month, week-to-week, or other periodic tenancy (a rental that renews automatically with no set end date), your landlord must give you written notice in person or by mail—a call, text, or email is not enough. You must get at least 30 days’ notice for an increase of 10% or less, or at least 90 days for more than 10%, counting any other increases in the 12 months before the new rent takes effect. If the notice is mailed, mail rules can add extra days. A rent change from an income or family-composition recertification (an official review of your income or household) required by law has a 30-day exception. Proper notice does not let your landlord break your lease or charge more than a rent limit allows.',
   keywords: [
     'rent increase notice',
     '30 day notice',
@@ -22,14 +22,14 @@ const rentIncreaseNotice: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent a California home under a week-to-week, month-to-month or other periodic tenancy covered by § 827.',
+    'You rent a home in California on a week-to-week, month-to-month, or other periodic tenancy (one that renews automatically) covered by Civil Code § 827.',
   ],
   exceptions: [
-    'Section 827(b) addresses periodic tenancies; ask a counselor about a fixed-term lease.',
-    'A rent change caused by an income or family-composition recertification required by law has a 30-day notice exception.',
-    'Mail service follows Code of Civil Procedure § 1013; do not count only from the date you received a mailed notice.',
-    'A law, regulation, recorded regulatory agreement or contract may require a longer notice period.',
-    'Proper notice does not authorize an increase above an applicable rent limit.',
+    'Civil Code § 827(b) covers periodic tenancies, like month-to-month rentals. If you have a fixed-term lease (such as a one-year lease), ask a tenant counselor what rules apply.',
+    'If your rent changes because of an income or family-composition recertification required by law, the 30-day notice rule applies instead of the 90-day rule.',
+    'Mailed notices follow Code of Civil Procedure § 1013, which can add extra days. Do not count only from the date the notice arrived in your mailbox—ask a counselor how to count the days.',
+    'Another law, regulation, recorded regulatory agreement, or contract (such as your lease) may require a longer notice period.',
+    'Even if the notice is proper and on time, your landlord still cannot raise your rent above any rent limit that applies to your home.',
   ],
   sources: [
     rechecked(
@@ -158,15 +158,15 @@ const rentIncreaseNotice: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Check the notice was in writing',
+      title: 'Check that the notice is in writing',
       description:
-        'A call, text or email that the rent is going up is not a formal written notice.',
+        'Your landlord must deliver a formal written notice of the rent increase. A phone call, text, or email saying your rent is going up is not enough.',
       sourceIds: ['oag-rent-increase-written'],
     },
     {
-      title: 'Check the whole notice period',
+      title: 'Count the notice days carefully',
       description:
-        'For periodic tenancies, check all increases in the preceding 12 months: 10% or less generally requires 30 days; more than 10% generally requires 90 days. Ask a counselor about mailed notices, required recertification and longer contractual notice periods.',
+        'For periodic tenancies, add up all rent increases in the 12 months before the new rent takes effect. A total increase of 10% or less generally needs at least 30 days’ notice, and more than 10% generally needs at least 90 days. Ask a tenant counselor how to count days for mailed notices, required recertifications, or longer notice periods in your lease or another agreement.',
       sourceIds: [
         'oag-rent-increase-timing',
         'civ-827-ten-percent',
@@ -179,21 +179,21 @@ const rentIncreaseNotice: TenantIssue = {
       ],
     },
     {
-      title: 'Get advice if the notice falls short',
+      title: 'Talk to a counselor if the notice falls short',
       description:
-        'If the notice wasn’t in writing or wasn’t on time, talk to a tenant counselor or lawyer about your rights.',
+        'If the notice was not in writing or did not give enough days, talk to a tenant counselor or lawyer about your options before you decide what to do.',
       sourceIds: ['oag-rent-increase-written'],
     },
   ],
   evidenceChecklist: [
-    'The rent increase notice or message, with the date you received it',
-    'Your lease and current rent amount',
+    'The rent increase notice or message, with the date you got it (and the envelope, if it came by mail)',
+    'Your lease and proof of your current rent amount',
   ],
   escalationResources: [
     {
       title: 'California Attorney General: Tenants’ Rights',
       description:
-        'Plain-language summary of statewide tenant protections, with links to Know Your Rights guides.',
+        'Plain-language guide to statewide tenant protections, with links to Know Your Rights resources.',
       url: 'https://oag.ca.gov/tenants',
     },
     {
@@ -216,11 +216,11 @@ const statewideRentCap: TenantIssue = {
   relatedIssueIds: ['rent-increase', 'rent-increase-notice'],
   category: 'rent',
   jurisdiction: 'CA',
-  title: 'My unit isn’t rent-controlled. Is there any limit on increases?',
+  title: 'My unit isn’t rent-controlled. Is there any limit on rent increases?',
   shortDescription:
-    'California’s Tenant Protection Act caps yearly increases for many units not covered by local rent control.',
+    'California’s Tenant Protection Act limits yearly rent increases for many homes that are not covered by local rent control.',
   summary:
-    'For covered homes, Civil Code § 1947.12 (AB 1482) limits increases over any 12-month period using the formula “5 percent plus the percentage change in the cost of living, or 10 percent, whichever is lower,” applied to the lowest gross rental rate in the preceding 12 months. Coverage has detailed exemptions, including ownership and written-notice requirements for separately alienable homes. More protective local rent control is separate. This entry does not calculate a cap or determine coverage. The current section is operative April 1, 2024 and is scheduled to be repealed January 1, 2030.',
+    'Check first whether San Francisco rent control covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current law took effect April 1, 2024, and is scheduled to end on January 1, 2030.',
   keywords: [
     'AB 1482',
     'tenant protection act',
@@ -233,17 +233,17 @@ const statewideRentCap: TenantIssue = {
   ],
   workflow: 'information',
   eligibility: [
-    'You rent in California and your unit is not covered by a more protective local rent control law.',
-    'Your unit is not in one of the Act’s exempt categories.',
+    'You rent a home in California that is not covered by a local rent control law with stricter limits.',
+    'Your home does not fall into one of the law’s exempt categories below.',
   ],
   exceptions: [
-    'Deed-, regulatory- or agreement-restricted affordable housing described in § 1947.12(d)(1). A tenant’s Section 8 voucher alone does not make market-rate housing exempt.',
-    'Dormitories owned and operated by an institution of higher education or a kindergarten through grade 12 school.',
-    'Housing under a valid local rent or price control law that restricts annual increases to less than the state cap.',
-    'Housing issued a certificate of occupancy within the previous 15 years, unless it is a mobilehome.',
-    'Separately alienable property (such as some houses or condos) only if the owner meets § 1947.12(d)(5)(A) and the tenant received the required written exemption notice. Excluded owners include REITs, corporations, LLCs with a corporate member, and mobilehome park management. Notice belongs in the rental agreement for tenancies commenced or renewed on or after July 1, 2020 (July 1, 2022 for mobilehomes).',
-    'A two-unit single structure where the owner occupied one unit as a principal residence at the start of the tenancy and continues living there; neither unit may be an ADU or junior ADU.',
-    'Section 1947.12 does not apply to a mobilehome homeowner; renting a mobilehome is different.',
+    'Affordable housing restricted by a deed, government regulatory agreement, other recorded document, or housing subsidy agreement under Civil Code § 1947.12(d)(1). Having a Section 8 voucher does not by itself make market-rate housing exempt.',
+    'Dormitories owned and run by a college, university, or K–12 school.',
+    'Housing already covered by a local rent or price control law that limits yearly increases to less than the state cap.',
+    'Newer buildings that received their certificate of occupancy (official approval to live in the building) within the past 15 years, unless the home is a mobilehome.',
+    'Homes that can be sold separately from any other unit (such as single-family houses, condos, or some mobilehomes), but only if both rules are met: (1) the owner is not a real estate investment trust (REIT), a corporation, an LLC with at least one corporate member, or mobilehome park management (Civil Code § 1947.12(d)(5)(A)); and (2) you received the required written exemption notice. For leases started or renewed on or after July 1, 2020 (July 1, 2022 for mobilehomes), that notice must be in the rental agreement.',
+    'A duplex (two units in one building) where the owner lived in one unit as their main home when your tenancy started and still lives there, as long as neither unit is an accessory dwelling unit (ADU, like an in-law unit) or junior ADU.',
+    'People who own their mobilehome (Civil Code § 1947.12 does not cover mobilehome owners, though renting a mobilehome is different).',
   ],
   sources: [
     rechecked(
@@ -482,15 +482,15 @@ const statewideRentCap: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Check local rent control first',
+      title: 'Check San Francisco rent control first',
       description:
-        'Ask the Rent Board whether a more protective San Francisco rent limit applies to your unit.',
+        'Ask the SF Rent Board whether San Francisco’s rent control law—which may give you stronger limits—covers your home.',
       sourceIds: ['civ-cap-local'],
     },
     {
-      title: 'Check every exemption condition',
+      title: 'Check whether an exemption really applies',
       description:
-        'Ask a counselor to review the ownership, exemption notice, certificate of occupancy and any affordable housing restriction. A house or condo is not automatically exempt.',
+        'A house or condo is not automatically exempt. Ask a tenant counselor to check who owns the property, whether you got the required written exemption notice, when the building got its certificate of occupancy, and whether any affordable housing rules apply.',
       sourceIds: [
         'oag-rent-cap-single-family',
         'oag-rent-cap-15-years',
@@ -501,28 +501,28 @@ const statewideRentCap: TenantIssue = {
       ],
     },
     {
-      title: 'Collect your rent history',
+      title: 'Gather your rent records from the past 12 months',
       description:
-        'Bring every increase notice and your rent records for the preceding 12 months to a counselor. The statute uses the lowest gross rental rate in that period; this page does not calculate your allowed increase.',
+        'Bring every rent increase notice and your rent payment records from the past 12 months to a counselor. The law bases the cap on your lowest gross rent during that time. This guide does not calculate your allowed increase.',
       sourceIds: ['oag-rent-cap', 'civ-cap-period', 'civ-cap-baseline'],
     },
     {
-      title: 'Get advice about a questionable increase',
+      title: 'Talk to a counselor before you respond',
       description:
-        'Ask a tenant counselor or legal aid to check coverage and the applicable formula before deciding how to respond.',
+        'If an increase looks too high, ask a tenant counselor or legal aid to check whether your home is covered and how the formula applies before you decide what to do.',
       sourceIds: ['oag-rent-cap'],
     },
   ],
   evidenceChecklist: [
-    'Every rent increase notice from the last 12 months',
-    'Your lease and rent payment records',
-    'Information about who owns the property (a person, LLC or corporation)',
+    'Every rent increase notice you got in the last 12 months',
+    'Your lease and records of your rent payments',
+    'Any details about who owns the property (an individual, an LLC, or a corporation)',
   ],
   escalationResources: [
     {
       title: 'California Attorney General: Tenants’ Rights',
       description:
-        'Plain-language summary of statewide tenant protections, with links to Know Your Rights guides.',
+        'Plain-language guide to statewide tenant protections, with links to Know Your Rights resources.',
       url: 'https://oag.ca.gov/tenants',
     },
     {
