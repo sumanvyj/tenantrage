@@ -4,12 +4,12 @@
 name = "tenantrage"
 main = "src/index.ts"
 compatibility_date = "2026-11-01"
-# The workers.dev address, for checking a deploy before the domain points
-# here. Turn it off after the move so the site has one address.
-workers_dev = true
+# Served only at tenantrage.org, so the site has one address. Set to true
+# for a workers.dev address (e.g. to check a deploy before a domain move).
+workers_dev = false
 
-# Uncomment once tenantrage.org's DNS is on Cloudflare (see README.md).
-# routes = [{ pattern = "tenantrage.org", custom_domain = true }]
+# Cloudflare creates the DNS record and certificate for this.
+routes = [{ pattern = "tenantrage.org", custom_domain = true }]
 
 [assets]
 directory = "../web/dist"

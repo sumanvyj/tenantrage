@@ -14,26 +14,19 @@ It logs nothing about the report itself, only GitHub's status code if filing fai
 
 Routing, the 404 page and trailing slashes are set in [`wrangler.toml`](wrangler.toml); HTTP headers in [`apps/web/public/_headers`](../web/public/_headers).
 
-## Setup
+## How it's set up
 
-One-time steps, with a free Cloudflare account. Commands run from this folder.
+Everything lives in one Cloudflare account. To rebuild it, or to rotate a token:
 
-1. **Cloudflare token for CI.** In Cloudflare, create an API token from the **Edit Cloudflare Workers** template. In GitHub, create an environment named `production` (Settings → Environments) and add two environment secrets: `CLOUDFLARE_API_TOKEN` and `CLOUDFLARE_ACCOUNT_ID` (on the Workers overview page).
-2. **First deploy.** Run the **Deploy to Cloudflare** workflow, or push to `main`. The site appears at `https://tenantrage.<your-subdomain>.workers.dev`. The feedback form links to GitHub until step 4.
-3. **GitHub token.** Create a [fine-grained personal access token](https://github.com/settings/personal-access-tokens/new) with access to this repository only and one permission: **Issues: Read and write**. Issues are filed under the token owner's account. Create a `feedback` label in the repo.
-4. **Turnstile.** In Cloudflare, go to Turnstile → Add widget, add the hostnames `tenantrage.org` and your `workers.dev` address, and choose **Managed** mode. Then:
-   ```sh
-   pnpm dlx wrangler@4.171.1 login
-   pnpm dlx wrangler@4.171.1 secret put GITHUB_TOKEN
-   pnpm dlx wrangler@4.171.1 secret put TURNSTILE_SECRET
-   ```
-   and add the widget's site key as the Actions **variable** `TURNSTILE_SITE_KEY` (Settings → Secrets and variables → Actions → Variables). Re-run the deploy workflow.
-5. **Move the domain.** Add `tenantrage.org` as a site in Cloudflare (free plan). It imports the existing DNS records; check the `google-site-verification` TXT record came across. At Porkbun, change the nameservers to the two Cloudflare gives you. Once Cloudflare shows the domain as active, uncomment `routes` in [`wrangler.toml`](wrangler.toml) and deploy: Cloudflare creates the DNS record and certificate.
-6. **Tidy up.** Turn off GitHub Pages (Settings → Pages) and delete the `github-pages` environment. Set `workers_dev = false` in `wrangler.toml` so the site has one address.
+- **Domain.** `tenantrage.org` is registered at Porkbun, with its nameservers pointed at Cloudflare, which hosts the DNS (free plan). The `routes` entry in [`wrangler.toml`](wrangler.toml) attaches the domain to the Worker; Cloudflare manages that DNS record and certificate. The `google-site-verification` TXT record keeps Search Console verified.
+- **Deploys.** [`deploy.yml`](../../.github/workflows/deploy.yml) uses two secrets on the GitHub `production` environment: `CLOUDFLARE_API_TOKEN` (an account API token from the **Edit Cloudflare Workers** template) and `CLOUDFLARE_ACCOUNT_ID`. CI doesn't touch the Worker's secrets.
+- **Worker secrets**, set with `wrangler secret put <NAME>` (or `cf workers secrets update`):
+  - `GITHUB_TOKEN`: a fine-grained personal access token for this repository only, with **Issues: Read and write**. Issues are filed under its owner's account.
+  - `TURNSTILE_SECRET`: the secret key of the Turnstile widget for `tenantrage.org` (Managed mode).
+- **Turnstile site key.** The Actions **variable** `TURNSTILE_SITE_KEY` (Settings → Secrets and variables → Actions → Variables). Builds without it link the feedback form to a prefilled GitHub issue instead.
+- **`feedback` label** on the repo, added to every report.
 
-Until step 5, the old GitHub Pages deploy keeps serving whatever it last published.
-
-Deploys from CI don't touch the secrets set with `wrangler secret put`.
+To check a deploy somewhere other than the real domain, set `workers_dev = true` and deploy. The site then also appears at `tenantrage.<subdomain>.workers.dev`, but its feedback form fails the Turnstile check unless that hostname is added to the widget.
 
 ## Local testing
 
