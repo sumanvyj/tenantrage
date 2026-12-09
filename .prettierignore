@@ -4,3 +4,5 @@ dist-ssr/
 coverage/
 .turbo/
 apps/web/public/ocr/
+# Google Search Console verification: must stay byte-for-byte as Google issued it.
+apps/web/public/google*.html
