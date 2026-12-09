@@ -34,7 +34,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Usted vive en una unidad con control de rentas en San Francisco.',
-        'El servicio venía con su vivienda cuando se mudó, se lo prometieron antes de mudarse de una manera que puede comprobar, es algo que razonablemente se espera tener (como calefacción o agua), o se agregó después y usted pagó un monto adicional por él.',
+        'El servicio se proporcionaba cuando comenzó su arrendamiento, se prometió antes de que comenzara de una manera que puede comprobar, es algo que razonablemente se espera tener (como calefacción o agua), o se agregó después y usted pagó un monto adicional por él.',
         'Su propietario redujo sustancialmente o eliminó el servicio sin bajarle la renta.',
       ],
       exceptions: [
@@ -195,7 +195,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         '您居住在三藩市受租金管制的單位。',
-        '該服務在您搬入時已包含在內、搬入前曾獲房東以可證實的方式承諾、屬於合理預期的服務（例如暖氣或食水），或是後來新增且您為此額外付費的服務。',
+        '該服務在您的租賃開始時已包含在內、租賃開始前曾獲房東以可證實的方式承諾、屬於合理預期的服務（例如暖氣或食水），或是後來新增且您為此額外付費的服務。',
         '您的房東大幅縮減或取消了該服務，卻沒有降低您的租金。',
       ],
       exceptions: [
@@ -353,7 +353,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Nakatira kayo sa isang unit na sakop ng rent control sa San Francisco.',
-        'Kasama na ang serbisyo nang lumipat kayo, ipinangako ito bago kayo lumipat sa paraang mapapatunayan ninyo, makatuwirang inaasahan ito (tulad ng heat o tubig), o idinagdag ito kalaunan at nagbayad kayo nang dagdag para dito.',
+        'Kasama na ang serbisyo nang magsimula ang inyong tenancy, ipinangako ito bago magsimula ang tenancy sa paraang mapapatunayan ninyo, makatuwirang inaasahan ito (tulad ng heat o tubig), o idinagdag ito kalaunan at nagbayad kayo nang dagdag para dito.',
         'Malaki ang ibinawas o inalis ng landlord ninyo sa serbisyo nang hindi binabawasan ang inyong upa.',
       ],
       exceptions: [
@@ -515,7 +515,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Quý vị sống trong một căn hộ thuộc diện kiểm soát tiền thuê nhà tại San Francisco.',
-        'Dịch vụ đó đi kèm khi quý vị dọn vào, đã được chủ nhà hứa trước khi dọn vào theo cách quý vị có thể chứng minh, là dịch vụ hợp lý thường được kỳ vọng (như hệ thống sưởi hoặc nước), hoặc được thêm vào sau đó và quý vị đã trả thêm tiền cho dịch vụ đó.',
+        'Dịch vụ đó đi kèm khi thời gian thuê của quý vị bắt đầu, đã được chủ nhà hứa trước khi thời gian thuê bắt đầu theo cách quý vị có thể chứng minh, là dịch vụ hợp lý thường được kỳ vọng (như hệ thống sưởi hoặc nước), hoặc được thêm vào sau đó và quý vị đã trả thêm tiền cho dịch vụ đó.',
         'Chủ nhà của quý vị đã cắt giảm đáng kể hoặc bỏ dịch vụ đó mà không giảm tiền thuê nhà cho quý vị.',
       ],
       exceptions: [
@@ -1427,7 +1427,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Verifique si su aumento de renta en San Francisco cumple con los límites locales y las reglas de aviso, y aprenda cómo pedirle a la Junta de Rentas (Rent Board) que lo revise.',
       summary:
-        'Si su renta en San Francisco va a subir, puede verificar si su vivienda está cubierta por los límites locales de renta y pedirle a la Junta de Rentas (Rent Board) que revise un aumento que parezca incorrecto. El control de rentas de San Francisco y la Ley de Protección al Inquilino de California (Tenant Protection Act, AB 1482) son leyes distintas; consulte nuestra guía relacionada sobre el límite estatal de renta en California para AB 1482. Para viviendas cubiertas por los límites anuales de renta de San Francisco, el aumento anual permitido es del 1.6% del 1 de marzo de 2026 al 28 de febrero de 2027, y del 2.3% del 1 de marzo de 2027 al 29 de febrero de 2028. Antes de subir la renta con un aumento anual o acumulado (aumentos guardados de años anteriores, o «banked increases»), su propietario debe reportar los datos de la unidad al Inventario de Viviendas de la Junta de Rentas (Rent Board Housing Inventory) y tener una licencia de aumento de renta. Los aumentos acumulados y los traspasos por mejoras de capital (cobros por obras importantes en el edificio, o «capital-improvement passthroughs») tienen reglas separadas que pueden cambiar; consulte la página de aumentos de renta de la Junta de Rentas o pregunte a un consejero de inquilinos.',
+        'Si su renta en San Francisco va a subir, puede verificar si su vivienda está cubierta por los límites locales de renta y pedirle a la Junta de Rentas (Rent Board) que revise un aumento que parezca incorrecto. El control de rentas de San Francisco y la Ley de Protección al Inquilino de California (Tenant Protection Act, AB 1482) son leyes distintas; consulte nuestra guía relacionada sobre el límite estatal de renta en California para AB 1482. Para viviendas cubiertas por los límites anuales de renta de San Francisco, el aumento anual permitido es del 1.6% del 1 de marzo de 2026 al 28 de febrero de 2027, y del 2.3% del 1 de marzo de 2027 al 29 de febrero de 2028. Antes de subir la renta con un aumento anual o acumulado (aumentos guardados de años anteriores, o «banked increases»), su propietario debe reportar los datos de la unidad al Inventario de Viviendas de la Junta de Rentas (Rent Board Housing Inventory) y tener una licencia de aumento de renta. Los aumentos acumulados y los traspasos por mejoras de capital («capital-improvement passthroughs») tienen reglas separadas que pueden cambiar; consulte la página de aumentos de renta de la Junta de Rentas o pregunte a un consejero de inquilinos.',
       keywords: [
         'aumento de renta',
         'subida de renta',
@@ -1491,7 +1491,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '查看您的三藩市加租是否符合當地幅度和通知規定，並了解如何要求租務委員會 (Rent Board) 審核。',
       summary:
-        '如果您在三藩市的租金即將調升，您可以查核您的住所是否受當地加租上限保障，並要求租務委員會 (Rent Board) 審核看似有問題的加租。三藩市租金管制與加州《租客保護法》(Tenant Protection Act，AB 1482) 是兩項獨立法律——有關 AB 1482，請參閱我們的相關「加州租金上限」指南。對於受三藩市年度加租上限保障的單位，2026 年 3 月 1 日至 2027 年 2 月 28 日期間的年度允許加幅為 1.6%，2027 年 3 月 1 日至 2028 年 2 月 29 日期間為 2.3%。房東在徵收年度加租或累積加租（以往年度未使用並保留下來的加幅，即 banked increases）前，必須先向租務委員會房屋清冊 (Rent Board Housing Inventory) 申報單位資料，並持有加租許可證。累積加租及重大資本改善轉嫁費（大樓大型工程的費用轉嫁，即 capital-improvement passthroughs）另有獨立且可能變動的規定，請查看租務委員會的加租專頁或諮詢租客輔導員。',
+        '如果您在三藩市的租金即將調升，您可以查核您的住所是否受當地加租上限保障，並要求租務委員會 (Rent Board) 審核看似有問題的加租。三藩市租金管制與加州《租客保護法》(Tenant Protection Act，AB 1482) 是兩項獨立法律——有關 AB 1482，請參閱我們的相關「加州租金上限」指南。對於受三藩市年度加租上限保障的單位，2026 年 3 月 1 日至 2027 年 2 月 28 日期間的年度允許加幅為 1.6%，2027 年 3 月 1 日至 2028 年 2 月 29 日期間為 2.3%。房東在徵收年度加租或累積加租（以往年度未使用並保留下來的加幅，即 banked increases）前，必須先向租務委員會房屋清冊 (Rent Board Housing Inventory) 申報單位資料，並持有加租許可證。累積加租及資本改善轉嫁費（capital-improvement passthroughs）另有獨立且可能變動的規定，請查看租務委員會的加租專頁或諮詢租客輔導員。',
       keywords: [
         '加租',
         '加租金',
@@ -1553,7 +1553,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Tingnan kung sumusunod sa lokal na limitasyon at patakaran sa abiso ang taas-upa ninyo sa San Francisco, at alamin kung paano magpasuri sa Rent Board.',
       summary:
-        'Kung tumataas ang upa ninyo sa San Francisco, maaari ninyong tingnan kung sakop ng lokal na limitasyon sa upa ang inyong tirahan at humiling sa Rent Board (Lupon sa Upa) na suriin ang taas-upa na mukhang mali. Magkaibang batas ang San Francisco rent control at ang Tenant Protection Act ng California (AB 1482)—tingnan ang kaugnay naming gabay sa California rent cap para sa AB 1482. Para sa mga tirahang sakop ng taunang limitasyon sa upa ng San Francisco, ang pinapayagang taunang taas-upa ay 1.6% mula March 1, 2026 hanggang February 28, 2027, at 2.3% mula March 1, 2027 hanggang February 29, 2028. Bago magpataw ng taunang taas-upa o banked increase (mga taas-upang naipon mula sa mga nakaraang taon), kailangang i-report ng landlord ninyo ang detalye ng unit sa Rent Board Housing Inventory at magkaroon ng rent increase license. May hiwalay na patakaran na maaaring magbago ang mga banked increase at capital-improvement passthrough (singil para sa malalaking pagpapagawa sa gusali), kaya tingnan ang pahina ng Rent Board tungkol sa taas-upa o magtanong sa isang tenant counselor.',
+        'Kung tumataas ang upa ninyo sa San Francisco, maaari ninyong tingnan kung sakop ng lokal na limitasyon sa upa ang inyong tirahan at humiling sa Rent Board (Lupon sa Upa) na suriin ang taas-upa na mukhang mali. Magkaibang batas ang San Francisco rent control at ang Tenant Protection Act ng California (AB 1482)—tingnan ang kaugnay naming gabay sa California rent cap para sa AB 1482. Para sa mga tirahang sakop ng taunang limitasyon sa upa ng San Francisco, ang pinapayagang taunang taas-upa ay 1.6% mula March 1, 2026 hanggang February 28, 2027, at 2.3% mula March 1, 2027 hanggang February 29, 2028. Bago magpataw ng taunang taas-upa o banked increase (mga taas-upang naipon mula sa mga nakaraang taon), kailangang i-report ng landlord ninyo ang detalye ng unit sa Rent Board Housing Inventory at magkaroon ng rent increase license. May hiwalay na patakaran na maaaring magbago ang mga banked increase at capital-improvement passthrough, kaya tingnan ang pahina ng Rent Board tungkol sa taas-upa o magtanong sa isang tenant counselor.',
       keywords: [
         'taas-upa',
         'pagtaas ng upa',
@@ -1617,7 +1617,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Kiểm tra xem mức tăng tiền thuê nhà của quý vị tại San Francisco có tuân thủ giới hạn địa phương và quy định thông báo hay không, đồng thời tìm hiểu cách yêu cầu Ủy ban Thuê nhà (Rent Board) xem xét.',
       summary:
-        'Nếu tiền thuê nhà của quý vị tại San Francisco sắp tăng, quý vị có thể kiểm tra xem nhà của mình có thuộc diện giới hạn tiền thuê nhà của địa phương không và yêu cầu Ủy ban Thuê nhà (Rent Board) xem xét nếu mức tăng có vẻ sai. Quy định kiểm soát tiền thuê nhà của San Francisco và Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act, AB 1482) là hai đạo luật riêng biệt—hãy xem hướng dẫn liên quan của chúng tôi về giới hạn tăng tiền thuê nhà của California đối với AB 1482. Đối với nhà ở thuộc diện giới hạn tăng tiền thuê nhà hằng năm của San Francisco, mức tăng hằng năm được phép là 1.6% từ ngày 1 tháng 3 năm 2026 đến hết ngày 28 tháng 2 năm 2027, và 2.3% từ ngày 1 tháng 3 năm 2027 đến hết ngày 29 tháng 2 năm 2028. Trước khi tăng tiền thuê nhà theo mức hằng năm hoặc mức tăng tích lũy (phần tăng được giữ lại từ các năm trước, gọi là “banked increases”), chủ nhà phải báo cáo thông tin căn hộ cho Danh mục Nhà ở của Ủy ban Thuê nhà (Rent Board Housing Inventory) và phải có giấy phép tăng tiền thuê nhà. Các mức tăng tích lũy và khoản chuyển giao chi phí cải tạo lớn (phí cho các công trình lớn của tòa nhà, gọi là “capital-improvement passthroughs”) có quy định riêng có thể thay đổi, vì vậy hãy kiểm tra trang thông tin tăng tiền thuê nhà của Ủy ban Thuê nhà hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
+        'Nếu tiền thuê nhà của quý vị tại San Francisco sắp tăng, quý vị có thể kiểm tra xem nhà của mình có thuộc diện giới hạn tiền thuê nhà của địa phương không và yêu cầu Ủy ban Thuê nhà (Rent Board) xem xét nếu mức tăng có vẻ sai. Quy định kiểm soát tiền thuê nhà của San Francisco và Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act, AB 1482) là hai đạo luật riêng biệt—hãy xem hướng dẫn liên quan của chúng tôi về giới hạn tăng tiền thuê nhà của California đối với AB 1482. Đối với nhà ở thuộc diện giới hạn tăng tiền thuê nhà hằng năm của San Francisco, mức tăng hằng năm được phép là 1.6% từ ngày 1 tháng 3 năm 2026 đến hết ngày 28 tháng 2 năm 2027, và 2.3% từ ngày 1 tháng 3 năm 2027 đến hết ngày 29 tháng 2 năm 2028. Trước khi tăng tiền thuê nhà theo mức hằng năm hoặc mức tăng tích lũy (phần tăng được giữ lại từ các năm trước, gọi là “banked increases”), chủ nhà phải báo cáo thông tin căn hộ cho Danh mục Nhà ở của Ủy ban Thuê nhà (Rent Board Housing Inventory) và phải có giấy phép tăng tiền thuê nhà. Các mức tăng tích lũy và khoản chuyển giao chi phí cải tạo vốn (“capital-improvement passthroughs”) có quy định riêng có thể thay đổi, vì vậy hãy kiểm tra trang thông tin tăng tiền thuê nhà của Ủy ban Thuê nhà hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
       keywords: [
         'tăng tiền thuê nhà',
         'tăng giá thuê',

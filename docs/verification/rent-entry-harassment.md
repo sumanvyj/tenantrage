@@ -229,3 +229,108 @@ Repeat the checklist for each issue below. All boxes deliberately remain uncheck
 - `pnpm test`: passed, 36 shared tests and 48 web tests; all tests were also run without the Turborepo cache.
 - `pnpm exec prettier --check .`: passed for the full repository.
 - An independent exact-string comparison checks every final source against the fetched text; no source is marked human. No new issue or calculator was added.
+
+## Plain-English rewrite review 2026-12-08
+
+Compared every tenant-facing text field in the assigned issues with commit `021c900`, including question labels/help/options, rule explanations, action steps, evidence, letter text and resource descriptions. Sources, identifiers, rule conditions, and workflow metadata were left unchanged. All corrected fields were also corrected at the same index in Spanish, Traditional Chinese, Filipino, and Vietnamese; translation terminology and AI-only review labels are retained.
+
+| Issue                  | Text fields checked | Fields corrected | Fields found fine |
+| ---------------------- | ------------------: | ---------------: | ----------------: |
+| rent-increase-notice   |                  23 |                1 |                22 |
+| ca-rent-cap            |                  29 |                3 |                26 |
+| entry-without-notice   |                  24 |                2 |                22 |
+| lockout-or-threats     |                  25 |                2 |                23 |
+| sf-landlord-harassment |                  26 |                1 |                25 |
+| sf-buyout-offer        |                  28 |                3 |                25 |
+
+Counts are individual string fields, including unchanged fields. Multiple defects in one field count once: the lockout summary restores both consent scope and damages scope, and the buyout cancellation step restores both timely delivery and the additional-rights advice caveat.
+
+### rent-increase-notice: `actionSteps.1.description`
+
+- **Before rewrite:** For periodic tenancies, check all increases in the preceding 12 months: 10% or less generally requires 30 days; more than 10% generally requires 90 days. Ask a counselor about mailed notices, required recertification and longer contractual notice periods.
+- **After rewrite:** For periodic tenancies, add up all rent increases in the 12 months before the new rent takes effect. A total increase of 10% or less generally needs at least 30 days’ notice, and more than 10% generally needs at least 90 days. Ask a tenant counselor how to count days for mailed notices, required recertifications, or longer notice periods in your lease or another agreement.
+- **Now:** For periodic tenancies, check the proposed increase together with all other increases in the 12 months before it takes effect. A total increase of 10% or less generally needs at least 30 days’ notice, and more than 10% generally needs at least 90 days. Ask a tenant counselor how to count days for mailed notices, required recertifications, or longer notice periods in your lease or another agreement.
+- **Reason:** The proposed increase must be included, not only earlier increases; avoid suggesting addition of percentage figures with potentially different baselines.
+
+### ca-rent-cap: `summary`
+
+- **Before rewrite:** For covered homes, Civil Code § 1947.12 (AB 1482) limits increases over any 12-month period using the formula “5 percent plus the percentage change in the cost of living, or 10 percent, whichever is lower,” applied to the lowest gross rental rate in the preceding 12 months. Coverage has detailed exemptions, including ownership and written-notice requirements for separately alienable homes. More protective local rent control is separate. This entry does not calculate a cap or determine coverage. The current section is operative April 1, 2024 and is scheduled to be repealed January 1, 2030.
+- **After rewrite:** Check first whether San Francisco rent control covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current law took effect April 1, 2024, and is scheduled to end on January 1, 2030.
+- **Now:** Check first whether San Francisco rent control covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current section became operative on April 1, 2024, and is scheduled to be repealed on January 1, 2030.
+- **Reason:** An operative date is distinct from the enactment’s effective date.
+
+### ca-rent-cap: `exceptions.3`
+
+- **Before rewrite:** Housing issued a certificate of occupancy within the previous 15 years, unless it is a mobilehome.
+- **After rewrite:** Newer buildings that received their certificate of occupancy (official approval to live in the building) within the past 15 years, unless the home is a mobilehome.
+- **Now:** Housing issued a certificate of occupancy within the past 15 years, unless it is a mobilehome.
+- **Reason:** The statutory test concerns housing issued a certificate, not whether the building itself is newer.
+
+### ca-rent-cap: `actionSteps.1.description`
+
+- **Before rewrite:** Ask a counselor to review the ownership, exemption notice, certificate of occupancy and any affordable housing restriction. A house or condo is not automatically exempt.
+- **After rewrite:** A house or condo is not automatically exempt. Ask a tenant counselor to check who owns the property, whether you got the required written exemption notice, when the building got its certificate of occupancy, and whether any affordable housing rules apply.
+- **Now:** A house or condo is not automatically exempt. Ask a tenant counselor to check who owns the property, whether you got the required written exemption notice, when the housing was issued a certificate of occupancy, and whether any affordable housing rules apply.
+- **Reason:** Restore the housing/certificate inquiry rather than a building-age inquiry.
+
+### entry-without-notice: `eligibility.1`
+
+- **Before rewrite:** Your landlord or their agent came in without proper notice.
+- **After rewrite:** Your landlord, or someone acting for them, came into your home without proper notice or a permitted reason.
+- **Now:** Your landlord, or someone acting for them, came into your home without proper notice.
+- **Reason:** Remove the new alternative eligibility ground; the guide’s eligibility previously concerned improper notice.
+
+### entry-without-notice: `exceptions.1`
+
+- **Before rewrite:** For purchaser showings, oral notice is allowed if the required written sale notice was given within 120 days; 24 hours is presumed reasonable, and written evidence must be left inside after entry.
+- **After rewrite:** If the landlord is showing the home to buyers, spoken notice (in person or by phone) is allowed if the landlord gave you written notice within 120 days before the spoken notice that the property is for sale. Twenty-four hours is presumed reasonable, and the landlord or agent must leave written proof of the visit inside your unit at the time of entry.
+- **Now:** If the landlord is showing the home to buyers, spoken notice (in person or by phone) is allowed if the landlord gave you written notice within 120 days before the spoken notice that the property is for sale and that the landlord or agent may contact you orally to arrange showings. Twenty-four hours is presumed reasonable, and the landlord or agent must leave written proof of the visit inside your unit at the time of entry.
+- **Reason:** The rewritten explanation of the required sale notice omitted its required warning that oral showing notices may follow; confirmed in the full text of § 1954(d)(2).
+
+### lockout-or-threats: `summary`
+
+- **Before rewrite:** Get local legal help today. Civil Code § 789.3 prohibits willful utility interruptions and lockouts intended to terminate a residential tenancy, and also addresses removing doors, windows or belongings. San Francisco law also prohibits bad-faith threats of physical harm. A landlord must use the legal eviction process. A court may award damages for a violation; ask a lawyer about urgent relief and returning to your home.
+- **After rewrite:** Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, remove outside doors or windows, or take your belongings without your prior written consent in order to make you move out. San Francisco law also bans landlords from threatening you with physical harm in bad faith. A court may award damages (money to cover your losses) if your landlord breaks these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.
+- **Now:** Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, or remove outside doors or windows in order to make you move out. The law also addresses taking your belongings without your prior written consent for that purpose, subject to the personal-property procedure exception below. San Francisco law also bans landlords from threatening you with physical harm in bad faith. A court may award damages if your landlord breaks these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.
+- **Reason:** Scope the prior-written-consent qualification only to removal of property, not utilities, access, doors or windows; remove the gloss limiting damages to compensation for losses.
+
+### lockout-or-threats: `exceptions.0`
+
+- **Before rewrite:** A sheriff can remove a tenant after a court judgment. If you have court papers or a sheriff notice, get legal help right away.
+- **After rewrite:** A sheriff or other legal authority can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.
+- **Now:** A sheriff can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.
+- **Reason:** Restore the specific enforcing official instead of the undefined broader category added by the rewrite.
+
+### sf-landlord-harassment: `summary`
+
+- **Before rewrite:** San Francisco’s Rent Ordinance (Section 37.10B) lists things a landlord, or anyone working for them, may not do in bad faith. These include cutting off services, refusing required repairs, abusing the right to enter, threatening physical harm, and refusing lawful rent payments. You can report harassment to the Rent Board, and some kinds (cutting services or failing to repair) can support a petition for a rent reduction. A court may award damages for violations. A tenant counselor or lawyer can help you decide what to do.
+- **After rewrite:** Keep a dated log of what happens, and talk to a tenant counselor or lawyer about your options. Under San Francisco’s Rent Ordinance (S.F. Admin. Code § 37.10B), your landlord—and anyone working for them—may not harass you by doing certain listed acts in bad faith. These include cutting off required housing services, failing to make required repairs, abusing the right to enter your home, threatening physical harm, refusing to accept a lawful rent payment, or asking for private information like your citizenship status or Social Security number. You can report harassment to the SF Rent Board. If the harassment involves cut services or missed repairs, you may also be able to ask the Rent Board for a rent reduction. A court may award damages for violations.
+- **Now:** Keep a dated log of what happens, and talk to a tenant counselor or lawyer about your options. Under San Francisco’s Rent Ordinance (S.F. Admin. Code § 37.10B), your landlord—and anyone working for them—may not harass you by doing certain listed acts in bad faith. These include cutting off required housing services, failing to make required repairs, abusing the right to enter your home, threatening physical harm, refusing to accept a lawful rent payment, or requesting information that violates your right to privacy, including your citizenship status or Social Security number. You can report harassment to the SF Rent Board. If the harassment involves cut services or missed repairs, you may also be able to ask the Rent Board for a rent reduction. A court may award damages for violations.
+- **Reason:** The quoted prohibition requires a request that violates the tenant’s right to privacy; private information alone is a broader category.
+
+### sf-buyout-offer: `shortDescription`
+
+- **Before rewrite:** You don’t have to accept a buyout. San Francisco landlords must give you a disclosure first, and you can cancel within 45 days.
+- **After rewrite:** You do not have to accept a buyout. In San Francisco, your landlord must give you a disclosure form before talks begin, and you generally have 45 days after signing to cancel.
+- **Now:** You do not have to accept a buyout. In San Francisco, your landlord must give you a disclosure form before talks begin, and you generally have through the 45th day after all parties sign to cancel.
+- **Reason:** The ordinary rescission clock starts after execution by all parties, not merely the tenant’s signature.
+
+### sf-buyout-offer: `exceptions.2`
+
+- **Before rewrite:** The 45-day period is not an absolute limit for defective agreements: § 37.9E(f) permits rescission at any time for specified failures. Ask a lawyer before assuming your rights have expired.
+- **After rewrite:** The 45-day deadline does not always end your right to cancel. Under S.F. Admin. Code § 37.9E(f), an agreement that misses required items is not effective and may be canceled at any time. Ask a lawyer before assuming your time has run out.
+- **Now:** The 45-day deadline does not always end your right to cancel. Under S.F. Admin. Code § 37.9E(f), an agreement that fails the specified requirements in subsections (f)(1)–(5) is not effective and may be canceled at any time. Ask a lawyer before assuming your time has run out.
+- **Reason:** The unlimited rescission provision concerns specified statutory failures, not every possible missing item.
+
+### sf-buyout-offer: `actionSteps.4.description`
+
+- **Before rewrite:** The ordinary rescission period runs through the 45th day after all parties sign. Hand deliver, email or mail a statement to the landlord within that period and keep proof. Ask a lawyer promptly about defective agreements and any additional rights.
+- **After rewrite:** You normally have up to and including 45 days after everyone signs to cancel (rescind). Hand-deliver, email, or mail a statement to your landlord saying you have canceled (rescinded) the buyout agreement, and keep proof. If you think the agreement is missing required terms or initials, ask a lawyer right away about your right to cancel.
+- **Now:** You normally have up to and including 45 days after everyone signs to cancel (rescind). Within that period, hand-deliver, email, or mail a statement to your landlord saying you have canceled (rescinded) the buyout agreement, and keep proof. Ask a lawyer promptly about defective agreements and any additional rights.
+- **Reason:** Restore explicit service within the rescission period and the broader advice caveat about defective agreements and additional rights.
+
+Re-read the full official [Civil Code § 1954](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.) and [§ 789.3](https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=789.3.) in the Orca browser after the web-fetch tool could not load LegInfo. Section 1954(d)(2) confirms the omitted oral-contact warning; § 789.3(b)(3) scopes prior written consent to property removal, and (c) includes a separate statutory award as well as actual damages. The full official § 1947.12 text was also re-read in the Orca browser and confirms the operative date and housing/certificate wording. The current [harassment ordinance](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16480) and [buyout ordinance](https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-49496) were also opened; privacy, defective-agreement and rescission corrections track their quoted requirements.
+
+No unresolved interpretation is needed for these corrections; the existing individual-case legal questions above remain. This review does not mark any content as human-verified.
+
+Validation passed: `pnpm typecheck`; `pnpm test` (7 source-check script tests, 43 shared tests including translation completeness, and 54 web tests); `pnpm exec prettier --check .`; and `pnpm check:sources` (303/303 quotes across 47 URLs, no missing quotes, fetch failures or version alerts). Source objects, identifiers, questions, eligibility rules, workflows, action source references and conditions were also compared with the pre-review snapshot and are unchanged.
