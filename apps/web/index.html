@@ -4,10 +4,13 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <!--
-      Everything loads from this site; nothing goes to a third party. The
-      one exception is added at build time when the feedback service is
-      configured (feedbackCsp in vite.config.ts): sending reports to it, and
-      Cloudflare's Turnstile spam check, loaded when the form is opened.
+      Everything loads from this site, with two exceptions:
+      - Cloudflare Web Analytics, which Cloudflare adds to each page it
+        serves: its script (static.cloudflareinsights.com) and the report it
+        sends (cloudflareinsights.com). No cookies or storage.
+      - Cloudflare's Turnstile spam check for the feedback form, added at
+        build time when the form is set up (feedbackCsp in vite.config.ts)
+        and loaded only when the form is opened.
       'wasm-unsafe-eval' lets the photo reader compile its WebAssembly
       (libheif runs on this page). style-src allows 'unsafe-inline' only
       because the Vite dev server injects CSS as <style> tags; the build
@@ -16,7 +19,7 @@
     -->
     <meta
       http-equiv="Content-Security-Policy"
-      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self'; worker-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
+      content="default-src 'self'; script-src 'self' 'wasm-unsafe-eval' https://static.cloudflareinsights.com; connect-src 'self' https://cloudflareinsights.com; worker-src 'self'; img-src 'self'; style-src 'self' 'unsafe-inline'; font-src 'self'; object-src 'none'; base-uri 'self'; form-action 'none'"
     />
     <!--
       Everything between page-head markers differs per page. The build

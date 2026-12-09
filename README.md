@@ -19,7 +19,9 @@ A tenant rights portal for San Francisco. It turns local and California tenant l
 3. **Build your case.** For guided issues (unreturned deposit, unpaid deposit interest, lost housing services), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
-It's a static site with no accounts or analytics, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with one exception: the feedback form (below).
+It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below).
+
+**Analytics.** Cloudflare adds its [Web Analytics](https://developers.cloudflare.com/web-analytics/) beacon to each page. It counts page views and measures load speed, uses no cookies or browser storage, and Cloudflare discards visitors' IP addresses. It doesn't run for visitors in the EU, UK or Switzerland. It reports each page's address and the previous one, so on case pages it may record the part after the `#`: which guide, a case number and the step. It never sees answers, which are never in an address.
 
 The **feedback button** in the corner is the one thing that can send anything, and only when someone fills it in and presses Send. It posts the message, and page info if they leave that box ticked (the page address without the `#` part, language, browser, screen size, the build and the last error), to `/api/feedback` on this site, which files it as a public GitHub issue, so no GitHub account is needed. It never sends answers, complaint text or anything saved on the device, and nothing keeps a log of messages or addresses. Opening the form loads Cloudflare's Turnstile spam check. Builds without Turnstile set up link to a prefilled GitHub issue instead. See [`apps/worker`](apps/worker/README.md).
 
@@ -161,7 +163,7 @@ The build writes a real HTML file for each public page, so they load directly an
 | `/case/#/issues/<case>/intake` or `/plan` | A tenant's questions and action plan                |
 | anything else                             | `404.html`, served with a 404 status                |
 
-Case pages share one empty file. Which guide and which case stay after the `#`, so they never reach the server, Cloudflare's logs or a referrer. Answers are never in any address. Cloudflare does see which guide pages are opened, like any web host.
+Case pages share one empty file. Which guide and which case stay after the `#`, so they never reach the server, Cloudflare's request logs or a referrer (Web Analytics may record them; see above). Answers are never in any address. Cloudflare does see which guide pages are opened, like any web host.
 
 ### Feedback form
 
