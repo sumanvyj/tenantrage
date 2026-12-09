@@ -63,12 +63,12 @@ export const sfSource = (
 export const rentBoardCounseling: Resource = {
   title: 'SF Rent Board counseling',
   description:
-    'Free general information from Rent Board counselors by phone at 415-252-4600, or in person at 25 Van Ness Avenue, Suite 700.',
-  url: `${SF_GOV}departments--rent-board`,
+    'Free general information on Rent Ordinance topics at 415-252-4600, or at 25 Van Ness Avenue, Suite 700, San Francisco, CA 94102. Counselors cannot give legal advice; check the page for current hours.',
+  url: `${SF_GOV}speak-rent-board-counselor`,
 };
 
 export const evictionNoticeHelp: Resource = {
-  title: 'SF Rent Board: What to do if you get an eviction notice',
+  title: 'SF Rent Board: What to do with an Eviction Notice',
   description:
     'If you receive an Unlawful Detainer (court eviction papers), contact the Eviction Defense Collaborative right away at 415-659-9184.',
   url: `${SF_GOV}information--what-do-eviction-notice`,
