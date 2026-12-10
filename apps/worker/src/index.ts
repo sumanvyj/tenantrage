@@ -35,6 +35,7 @@ const TURNSTILE_VERIFY =
 type Failure =
   | 'not-found'
   | 'bad-request'
+  | 'wrong-method'
   | 'forbidden'
   | 'too-many'
   | 'failed-check'
@@ -43,6 +44,7 @@ type Failure =
 const STATUS: Record<Failure, number> = {
   'not-found': 404,
   'bad-request': 400,
+  'wrong-method': 405,
   forbidden: 403,
   'failed-check': 403,
   'too-many': 429,
@@ -104,12 +106,14 @@ async function fileIssue(report: Report, env: Env) {
 
 export default {
   async fetch(request: Request, env: Env): Promise<Response> {
-    const fail = (error: Failure) =>
-      Response.json({ error }, { status: STATUS[error] });
+    const fail = (error: Failure, headers?: HeadersInit) =>
+      Response.json({ error }, { status: STATUS[error], headers });
 
     const url = new URL(request.url);
     if (url.pathname !== '/api/feedback') return fail('not-found');
-    if (request.method !== 'POST') return fail('bad-request');
+    // The right address used the wrong way: say which method it takes.
+    if (request.method !== 'POST')
+      return fail('wrong-method', { allow: 'POST' });
     // Only the site's own pages may send reports. Browsers always send
     // Origin with a POST, and the site is served from this same origin.
     if (request.headers.get('origin') !== url.origin) return fail('forbidden');
