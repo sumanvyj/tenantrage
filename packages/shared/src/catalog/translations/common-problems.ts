@@ -1006,11 +1006,11 @@ export const translations: IssueTranslations = {
     es: {
       reviewedBy: 'ai-only',
       title:
-        'A partir del 1 de enero de 2027: divulgación de cargos de renta en San Francisco',
+        'Divulgación de cargos de renta en San Francisco (anuncios y contratos a partir del 1 de enero de 2027)',
       shortDescription:
-        'A partir del 1 de enero de 2027, los anuncios de renta en línea en San Francisco deben mostrar los cargos desde el principio, y los contratos fechados ese día o después deben mostrar el costo mensual total.',
+        'En San Francisco, los anuncios de renta en línea del 1 de enero de 2027 en adelante deben mostrar los cargos desde el principio, y los contratos fechados ese día o después deben mostrar el costo mensual total.',
       summary:
-        'A partir del 1 de enero de 2027, los anuncios de renta en línea en San Francisco deben mostrar claramente cualquier cargo de solicitud, verificación o cargos similares. Si un anuncio muestra la renta, también debe mostrar el Costo Mensual Total Estimado (Total Estimated Monthly Cost) justo al lado de la renta y en el mismo tamaño de letra. Los contratos de arrendamiento fechados el 1 de enero de 2027 o después deben mostrar ese total en la primera página y junto a la renta en cada lugar donde aparezca, y detallar cada cargo por separado. Si la divulgación del costo total de un anuncio no cumple sustancialmente con estas reglas, o un contrato exige un cargo sin cumplir sustancialmente con las reglas de divulgación, usted puede tener derecho a terminar su contrato antes de tiempo. Si un contrato cubierto exige un cargo sin cumplir sustancialmente con las reglas de divulgación, su propietario tampoco puede desalojarlo ni cobrarle recargos por mora por ese cargo impago. Hable con un consejero de inquilinos o un abogado antes de actuar.',
+        'En San Francisco, los anuncios de renta en línea del 1 de enero de 2027 en adelante deben mostrar claramente cualquier cargo de solicitud, verificación o cargos similares. Si un anuncio muestra la renta, también debe mostrar el Costo Mensual Total Estimado (Total Estimated Monthly Cost) justo al lado de la renta y en el mismo tamaño de letra. Los contratos de arrendamiento fechados el 1 de enero de 2027 o después deben mostrar ese total en la primera página y junto a la renta en cada lugar donde aparezca, y detallar cada cargo por separado. Si la divulgación del costo total de un anuncio no cumple sustancialmente con estas reglas, o un contrato exige un cargo sin cumplir sustancialmente con las reglas de divulgación, usted puede tener derecho a terminar su contrato antes de tiempo. Si un contrato cubierto exige un cargo sin cumplir sustancialmente con las reglas de divulgación, su propietario tampoco puede desalojarlo ni cobrarle recargos por mora por ese cargo impago. Hable con un consejero de inquilinos o un abogado antes de actuar.',
       keywords: [
         'cargos ocultos',
         'tarifas ocultas',
@@ -1026,10 +1026,10 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Usted está buscando o rentando una vivienda en San Francisco. Pregúntele a un consejero de inquilinos si la Ordenanza de Rentas de San Francisco (San Francisco Rent Ordinance, Chapter 37) cubre la unidad.',
-        'Las reglas para anuncios en línea comienzan el 1 de enero de 2027. Las reglas para contratos se aplican a los contratos fechados el 1 de enero de 2027 o después.',
+        'Las reglas para anuncios en línea se aplican a partir del 1 de enero de 2027. Las reglas para contratos se aplican a los contratos fechados el 1 de enero de 2027 o después.',
       ],
       exceptions: [
-        'Hasta nuestra verificación con IA del 8 de diciembre de 2026, estas reglas de divulgación de cargos aún no han entrado en vigor.',
+        'Las reglas para anuncios en línea no se aplican antes del 1 de enero de 2027, y las reglas para contratos no cubren los contratos fechados antes de ese día.',
         'Incluir un cargo en la lista no autoriza a un propietario a cobrar un cargo ni a subir la renta si la Ordenanza de Rentas de San Francisco (Capítulo 37) no lo permite para un inquilino con control de rentas.',
         'Para un cargo exigido por un contrato cubierto sin divulgación sustancialmente conforme, la sección 37.9G(d) prohíbe el desalojo por no pagar ese cargo y los recargos por mora debidos a ese cargo impago, pero no cancela un cargo que usted haya aceptado legalmente en su contrato ni impide que su propietario cobre los montos adeudados.',
         'Determinar si la divulgación de un propietario cumple sustancialmente con la ley depende de los detalles de su caso. Si recibe un aviso de desalojo o documentos judiciales, busque ayuda legal de inmediato y no pierda ningún plazo de respuesta.',
@@ -1037,7 +1037,7 @@ export const translations: IssueTranslations = {
       actionSteps: [
         {
           title:
-            'A partir del 1 de enero de 2027: guarde y revise el anuncio en línea',
+            'Guarde y revise los anuncios en línea del 1 de enero de 2027 en adelante',
           description:
             'Guarde una copia del anuncio donde se vea la fecha. Verifique que se muestren claramente los cargos de solicitud, verificación o cargos similares. Si el anuncio muestra la renta, verifique que el Costo Mensual Total Estimado (Total Estimated Monthly Cost) aparezca justo al lado en el mismo tamaño de letra, junto con una lista que muestre para qué sirve cada cargo incluido y cuánto cuesta. Ese total incluye la renta base más cualquier otro cargo continuo legal que deba pagar al propietario, o en nombre del propietario, como condición para rentar.',
         },
@@ -1069,11 +1069,12 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
-      title: '2027 年 1 月 1 日起生效：三藩市租屋費用披露規定',
+      title:
+        '三藩市租屋費用披露規定（適用於 2027 年 1 月 1 日或之後的廣告及租約）',
       shortDescription:
-        '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須預先列出費用；日期為該日或之後的租約必須顯示每月總費用。',
+        '2027 年 1 月 1 日或之後的三藩市網上租屋廣告必須預先列出費用；日期為該日或之後的租約必須顯示每月總費用。',
       summary:
-        '自 2027 年 1 月 1 日起，三藩市網上租屋廣告必須清楚列出任何申請費、審查費或類似費用。如果廣告顯示租金，亦必須在租金旁邊以相同字體大小顯示預計每月總費用 (Total Estimated Monthly Cost)。日期為 2027 年 1 月 1 日或之後的租約，必須在第一頁及租約中每次出現租金的旁邊顯示該總額，並分項列出各項費用。如果廣告的總費用披露未實質遵守這些規定，或租約要求支付某項費用而未實質遵守披露規定，您可能有權提前終止租約。如果受涵蓋的租約要求支付某項費用而未實質遵守披露規定，您的房東亦不能因未繳付該費用而迫遷您或收取逾期罰款。採取行動前，請先諮詢租客輔導員或律師。',
+        '2027 年 1 月 1 日或之後的三藩市網上租屋廣告必須清楚列出任何申請費、審查費或類似費用。如果廣告顯示租金，亦必須在租金旁邊以相同字體大小顯示預計每月總費用 (Total Estimated Monthly Cost)。日期為 2027 年 1 月 1 日或之後的租約，必須在第一頁及租約中每次出現租金的旁邊顯示該總額，並分項列出各項費用。如果廣告的總費用披露未實質遵守這些規定，或租約要求支付某項費用而未實質遵守披露規定，您可能有權提前終止租約。如果受涵蓋的租約要求支付某項費用而未實質遵守披露規定，您的房東亦不能因未繳付該費用而迫遷您或收取逾期罰款。採取行動前，請先諮詢租客輔導員或律師。',
       keywords: [
         '隱藏費用',
         '雜費',
@@ -1088,17 +1089,17 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         '您正在三藩市尋找或租住單位。請向租客輔導員查詢三藩市《租務條例》(San Francisco Rent Ordinance, Chapter 37) 是否涵蓋該單位。',
-        '網上租屋廣告規定於 2027 年 1 月 1 日生效。租約規定適用於日期為 2027 年 1 月 1 日或之後的租約。',
+        '網上租屋廣告規定自 2027 年 1 月 1 日起適用。租約規定適用於日期為 2027 年 1 月 1 日或之後的租約。',
       ],
       exceptions: [
-        '截至我們於 2026 年 12 月 8 日進行的 AI 核對，這些費用披露規定尚未生效。',
+        '網上租屋廣告規定在 2027 年 1 月 1 日之前不適用，租約規定亦不涵蓋日期早於該日的租約。',
         '列出某項費用並不代表房東可以向受租金管制保障的租客收取三藩市《租務條例》（第 37 章）所禁止的費用或加租。',
         '對於受涵蓋租約要求支付而未有實質合規披露的費用，S.F. Admin. Code § 37.9G(d) 禁止因未繳付該費用而迫遷租客及收取逾期罰款，但不會取消您在租約中以其他合法方式同意支付的費用，亦不會阻止房東追討欠款。',
         '房東的披露是否實質符合法律規定，取決於您個案的具體細節。如果您收到任何迫遷通知或法院文件，請立即尋求法律協助，切勿錯過任何回應期限。',
       ],
       actionSteps: [
         {
-          title: '2027 年 1 月 1 日起：保存並核對網上租屋廣告',
+          title: '保存並核對 2027 年 1 月 1 日或之後的網上租屋廣告',
           description:
             '保存顯示日期的廣告副本。檢查是否清楚顯示任何申請費、審查費或類似費用。如果廣告列出租金，請檢查租金旁邊是否以相同字體大小列出預計每月總費用 (Total Estimated Monthly Cost)，並附有清單列明每項所含費用的用途及金額。該總額包括基本租金，以及作為租住條件您必須向房東或代房東支付的其他合法持續性費用。',
         },
@@ -1128,11 +1129,11 @@ export const translations: IssueTranslations = {
     fil: {
       reviewedBy: 'ai-only',
       title:
-        'Simula Enero 1, 2027: mga pagbubunyag ng bayarin sa upa sa San Francisco',
+        'Mga pagbubunyag ng bayarin sa upa sa San Francisco (mga listing at kontrata mula Enero 1, 2027)',
       shortDescription:
-        'Simula Enero 1, 2027, dapat ilista agad ng mga online rental listing sa San Francisco ang mga bayarin, at ang mga kontrata ng upa na may petsang sa araw na iyon o mas bago ay dapat magpakita ng kabuuang buwanang gastos.',
+        'Ang mga online rental listing sa San Francisco mula Enero 1, 2027 ay dapat maglista agad ng mga bayarin, at ang mga kontrata ng upa na may petsang sa araw na iyon o mas bago ay dapat magpakita ng kabuuang buwanang gastos.',
       summary:
-        'Simula Enero 1, 2027, dapat malinaw na ipakita ng mga online rental listing sa San Francisco ang anumang bayad sa aplikasyon, screening fee o katulad na singil. Kung ipinapakita ng listing ang upa, dapat din nitong ipakita ang Total Estimated Monthly Cost (Kabuuang Tinatayang Buwanang Gastos) katabi mismo ng upa sa parehong laki ng font. Ang mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago ay dapat magpakita ng kabuuang iyon sa unang pahina at katabi ng upa saanman nakalista ang upa, at dapat ilista nang hiwalay ang bawat bayarin. Kung hindi substantially compliant ang pagbubunyag ng kabuuang gastos sa listing, o humihingi ang kontrata ng bayarin nang walang substantially compliant na pagbubunyag, maaaring may karapatan kayong tapusin nang maaga ang inyong kontrata ng upa. Kung humihingi ang isang sakop na kontrata ng bayarin nang walang substantially compliant na pagbubunyag, hindi rin kayo maaaring paalisin ng inyong landlord o singilin ng multa sa pagkahuli dahil sa hindi nabayarang singil na iyon. Makipag-usap muna sa isang tenant counselor o abogado bago kumilos.',
+        'Ang mga online rental listing sa San Francisco mula Enero 1, 2027 ay dapat malinaw na magpakita ng anumang bayad sa aplikasyon, screening fee o katulad na singil. Kung ipinapakita ng listing ang upa, dapat din nitong ipakita ang Total Estimated Monthly Cost (Kabuuang Tinatayang Buwanang Gastos) katabi mismo ng upa sa parehong laki ng font. Ang mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago ay dapat magpakita ng kabuuang iyon sa unang pahina at katabi ng upa saanman nakalista ang upa, at dapat ilista nang hiwalay ang bawat bayarin. Kung hindi substantially compliant ang pagbubunyag ng kabuuang gastos sa listing, o humihingi ang kontrata ng bayarin nang walang substantially compliant na pagbubunyag, maaaring may karapatan kayong tapusin nang maaga ang inyong kontrata ng upa. Kung humihingi ang isang sakop na kontrata ng bayarin nang walang substantially compliant na pagbubunyag, hindi rin kayo maaaring paalisin ng inyong landlord o singilin ng multa sa pagkahuli dahil sa hindi nabayarang singil na iyon. Makipag-usap muna sa isang tenant counselor o abogado bago kumilos.',
       keywords: [
         'hidden fees',
         'nakatagong bayarin',
@@ -1148,17 +1149,17 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Naghahanap o nangungupahan kayo ng tirahan sa San Francisco. Magtanong sa isang tenant counselor kung sakop ng San Francisco Rent Ordinance (Chapter 37) ang unit.',
-        'Magsisimula sa Enero 1, 2027 ang mga patakaran para sa online listing. Naaangkop ang mga patakaran para sa kontrata sa mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago.',
+        'Naaangkop ang mga patakaran para sa online listing mula Enero 1, 2027. Naaangkop ang mga patakaran para sa kontrata sa mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago.',
       ],
       exceptions: [
-        'Sa petsa ng aming pagsusuri ng AI noong Disyembre 8, 2026, hindi pa nagsisimula ang mga patakarang ito sa pagbubunyag ng bayarin.',
+        'Hindi naaangkop ang mga patakaran para sa online listing bago ang Enero 1, 2027, at hindi saklaw ng mga patakaran para sa kontrata ang mga kontrata ng upa na may petsang mas maaga sa araw na iyon.',
         'Ang paglilista ng bayarin ay hindi nagbibigay ng pahintulot sa landlord na maningil ng bayarin o magtaas ng upa kung hindi ito pinapayagan ng San Francisco Rent Ordinance (Chapter 37) para sa tenant na sakop ng rent control.',
         'Para sa bayaring hinihingi ng isang sakop na kontrata nang walang substantially compliant na pagbubunyag, ipinagbabawal ng Section 37.9G(d) ang eviction dahil sa hindi pagbabayad nito at mga singil sa pagkahuli dahil sa hindi nabayarang bayaring iyon, ngunit hindi nito binubura ang bayarin na legal ninyong sinang-ayunan sa inyong kontrata o pinipigilan ang inyong landlord na singilin ang halagang dapat bayaran.',
         'Nakadepende sa mga detalye ng inyong kaso kung halos sumusunod sa batas ang pagbubunyag ng landlord. Kung makatanggap kayo ng abiso ng eviction o mga papeles ng korte, humingi agad ng legal na tulong at huwag palampasin ang anumang deadline ng pagsagot.',
       ],
       actionSteps: [
         {
-          title: 'Simula Enero 1, 2027: i-save at suriin ang online listing',
+          title: 'I-save at suriin ang mga online listing mula Enero 1, 2027',
           description:
             'Mag-save ng kopya ng listing na kita ang petsa. Suriin kung malinaw na ipinapakita ang anumang bayad sa aplikasyon, screening fee o katulad na singil. Kung ipinapakita ng listing ang upa, tingnan kung ang Total Estimated Monthly Cost ay nasa tabi mismo nito sa parehong laki ng font, na may listahan ng layunin at halaga ng bawat kasamang bayarin. Saklaw ng kabuuang iyon ang base rent dagdag pa ang iba pang legal na tuloy-tuloy na bayaring kailangan ninyong bayaran sa landlord, o sa ngalan ng landlord, bilang kondisyon ng pangungupahan.',
         },
@@ -1191,11 +1192,11 @@ export const translations: IssueTranslations = {
     vi: {
       reviewedBy: 'ai-only',
       title:
-        'Từ ngày 1 tháng 1 năm 2027: quy định công khai phí thuê nhà tại San Francisco',
+        'Quy định công khai phí thuê nhà tại San Francisco (tin đăng và hợp đồng từ ngày 1 tháng 1 năm 2027)',
       shortDescription:
-        'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê trực tuyến tại San Francisco phải liệt kê rõ các khoản phí ngay từ đầu, và hợp đồng thuê nhà ghi từ ngày đó trở đi phải hiển thị tổng chi phí hằng tháng.',
+        'Tin đăng cho thuê trực tuyến tại San Francisco từ ngày 1 tháng 1 năm 2027 trở đi phải liệt kê rõ các khoản phí ngay từ đầu, và hợp đồng thuê nhà ghi từ ngày đó trở đi phải hiển thị tổng chi phí hằng tháng.',
       summary:
-        'Từ ngày 1 tháng 1 năm 2027, tin đăng cho thuê nhà trực tuyến tại San Francisco phải công khai rõ ràng mọi khoản phí nộp đơn, phí xét duyệt hoặc các khoản phí tương tự. Nếu tin đăng nêu giá thuê, tin đăng cũng phải hiển thị Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) ngay bên cạnh giá thuê với cùng cỡ chữ. Hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau phải hiển thị tổng số tiền đó ở trang đầu tiên và ngay cạnh giá thuê ở mọi nơi giá thuê xuất hiện, đồng thời liệt kê riêng từng khoản phí. Nếu việc công khai tổng chi phí trong tin đăng không tuân thủ cơ bản các quy định này, hoặc hợp đồng yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, quý vị có thể có quyền chấm dứt hợp đồng thuê nhà trước hạn. Nếu hợp đồng thuộc diện điều chỉnh yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, chủ nhà cũng không được trục xuất quý vị hay thu phí phạt chậm trả đối với khoản phí chưa đóng đó. Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư trước khi hành động.',
+        'Tin đăng cho thuê nhà trực tuyến tại San Francisco từ ngày 1 tháng 1 năm 2027 trở đi phải công khai rõ ràng mọi khoản phí nộp đơn, phí xét duyệt hoặc các khoản phí tương tự. Nếu tin đăng nêu giá thuê, tin đăng cũng phải hiển thị Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) ngay bên cạnh giá thuê với cùng cỡ chữ. Hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau phải hiển thị tổng số tiền đó ở trang đầu tiên và ngay cạnh giá thuê ở mọi nơi giá thuê xuất hiện, đồng thời liệt kê riêng từng khoản phí. Nếu việc công khai tổng chi phí trong tin đăng không tuân thủ cơ bản các quy định này, hoặc hợp đồng yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, quý vị có thể có quyền chấm dứt hợp đồng thuê nhà trước hạn. Nếu hợp đồng thuộc diện điều chỉnh yêu cầu một khoản phí mà không tuân thủ cơ bản các quy định công khai, chủ nhà cũng không được trục xuất quý vị hay thu phí phạt chậm trả đối với khoản phí chưa đóng đó. Hãy trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư trước khi hành động.',
       keywords: [
         'phí ẩn',
         'phí thuê nhà',
@@ -1210,10 +1211,10 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Quý vị đang tìm hiểu hoặc đang thuê nhà tại San Francisco. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem Sắc lệnh Thuê nhà San Francisco (San Francisco Rent Ordinance, Chapter 37) có áp dụng cho căn hộ đó hay không.',
-        'Quy định đối với tin đăng trực tuyến bắt đầu có hiệu lực từ ngày 1 tháng 1 năm 2027. Quy định đối với hợp đồng áp dụng cho các hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau.',
+        'Quy định đối với tin đăng trực tuyến áp dụng từ ngày 1 tháng 1 năm 2027. Quy định đối với hợp đồng áp dụng cho các hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau.',
       ],
       exceptions: [
-        'Tính đến lần kiểm tra bằng AI của chúng tôi vào ngày 8 tháng 12 năm 2026, các quy định công khai phí này vẫn chưa bắt đầu có hiệu lực.',
+        'Quy định đối với tin đăng trực tuyến không áp dụng trước ngày 1 tháng 1 năm 2027, và quy định đối với hợp đồng không áp dụng cho các hợp đồng thuê nhà ghi ngày sớm hơn ngày đó.',
         'Việc liệt kê một khoản phí không cho phép chủ nhà thu phí hoặc tăng tiền thuê nhà nếu Sắc lệnh Thuê nhà San Francisco (Chương 37) không cho phép điều đó đối với người thuê nhà thuộc diện kiểm soát tiền thuê nhà.',
         'Đối với khoản phí được yêu cầu trong hợp đồng thuộc diện điều chỉnh mà không được công khai tuân thủ cơ bản quy định, Mục 37.9G(d) cấm trục xuất vì không trả khoản phí đó và phạt chậm trả do khoản phí chưa đóng đó, nhưng không xóa bỏ khoản phí mà quý vị đã thỏa thuận hợp pháp trong hợp đồng hay ngăn chủ nhà thu hồi số tiền còn nợ.',
         'Việc công khai của chủ nhà có tuân thủ cơ bản theo luật hay không tùy thuộc vào chi tiết cụ thể trong trường hợp của quý vị. Nếu quý vị nhận được thông báo trục xuất hoặc giấy tờ tòa án, hãy tìm trợ giúp pháp lý ngay lập tức và đừng bỏ lỡ bất kỳ hạn chót phản hồi nào.',
@@ -1221,7 +1222,7 @@ export const translations: IssueTranslations = {
       actionSteps: [
         {
           title:
-            'Từ ngày 1 tháng 1 năm 2027: lưu và kiểm tra tin đăng trực tuyến',
+            'Lưu và kiểm tra tin đăng trực tuyến từ ngày 1 tháng 1 năm 2027 trở đi',
           description:
             'Lưu lại bản sao tin đăng có hiển thị rõ ngày tháng. Kiểm tra xem mọi khoản phí nộp đơn, phí xét duyệt hoặc khoản phí tương tự có được hiển thị rõ ràng hay không. Nếu tin đăng nêu giá thuê, hãy kiểm tra xem Tổng Chi Phí Ước Tính Hằng Tháng (Total Estimated Monthly Cost) có nằm ngay bên cạnh với cùng cỡ chữ hay không, kèm danh sách nêu rõ mục đích và số tiền của từng khoản phí được tính vào. Tổng số này bao gồm tiền thuê cơ bản cộng với mọi khoản phí định kỳ hợp pháp khác mà quý vị phải trả cho chủ nhà, hoặc trả thay mặt chủ nhà, như một điều kiện thuê nhà.',
         },
