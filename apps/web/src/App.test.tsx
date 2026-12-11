@@ -216,9 +216,9 @@ describe('a guide that is urgent and guided', () => {
 
     await go(at(urgent));
     order(screen.getByRole('button', { name: 'Make your plan' }));
-    // Steps that depend on the answers aren't listed yet.
+    // Every step is listed, with or without answers.
     expect(screen.getByText('Gather your records')).toBeInTheDocument();
-    expect(screen.queryByText('Send a request letter')).toBeNull();
+    expect(screen.getByText('Send a request letter')).toBeInTheDocument();
 
     await go(at(urgent, 'intake'));
     order(screen.getByLabelText(/Your name/));

@@ -85,9 +85,11 @@ export const fil: Messages = {
     urgentTitle: 'Humingi ng tulong ngayon',
     urgentText:
       'Maaaring mabilis ang takbo nito. Kung may taong nasa panganib, humingi muna ng emergency na tulong. Pagkatapos, makipag-ugnayan ngayong araw sa isang abogado o sa isa sa mga grupong makakatulong sa ibaba.',
-    buildTitle: 'Gawin ang inyong plano.',
+    buildTitle: 'Kumuha ng plano para sa inyong sitwasyon.',
     buildText:
-      'Sagutin ang ilang tanong at ihahanda namin ang inyong mga susunod na hakbang at isang sulat para sa inyong landlord.',
+      'Sagutin ang ilang tanong para makita kung aling mga hakbang ang angkop sa inyo, at makakuha ng sulat para sa inyong landlord kapag makakatulong ito.',
+    buildTextNoLetter:
+      'Sagutin ang ilang tanong para makita kung aling mga hakbang ang angkop sa inyo.',
     buildButton: 'Gawin ang inyong plano',
     eligibilityTitle: 'Kailan ito maaaring angkop',
     exceptionsTitle: 'Mga eksepsiyon',

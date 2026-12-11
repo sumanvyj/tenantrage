@@ -161,7 +161,10 @@ export interface TenantIssue {
   actionSteps: ActionStep[];
   evidenceChecklist: string[];
 
-  /** Uses {{questionId}} placeholders; {{today}} is reserved. */
+  /**
+   * Uses {{questionId}} placeholders; {{today}} is reserved. Optional: a plan
+   * without one still fits the steps to the tenant's answers.
+   */
   letterTemplate?: string;
   escalationResources: Resource[];
 

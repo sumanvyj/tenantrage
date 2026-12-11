@@ -80,8 +80,8 @@ export function validateIssues(issues: TenantIssue[]): string[] {
     }
 
     // A question nothing reads only costs the tenant time. The letter fields
-    // are exempt: guided issues must ask them (checked below).
-    const used = new Set<string>(LETTER_FIELDS);
+    // are exempt if there's a letter, which must ask them (checked below).
+    const used = new Set<string>(issue.letterTemplate ? LETTER_FIELDS : []);
     for (const rule of issue.eligibilityRules)
       for (const c of rule.conditions) used.add(c.questionId);
     for (const step of issue.actionSteps)
@@ -97,11 +97,11 @@ export function validateIssues(issues: TenantIssue[]): string[] {
     if (issue.workflow === 'guided') {
       if (issue.questions.length === 0)
         errors.push(`${at}: guided issue has no questions`);
-      if (!issue.letterTemplate)
-        errors.push(`${at}: guided issue has no letterTemplate`);
-      for (const field of LETTER_FIELDS)
-        if (!questionIds.has(field))
-          errors.push(`${at}: guided issue is missing the "${field}" question`);
+      // A letter is optional, but one has to say who it's from and to.
+      if (issue.letterTemplate)
+        for (const field of LETTER_FIELDS)
+          if (!questionIds.has(field))
+            errors.push(`${at}: its letter needs the "${field}" question`);
     } else {
       if (issue.questions.length > 0)
         errors.push(`${at}: has questions but is not guided`);

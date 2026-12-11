@@ -101,17 +101,17 @@ export const translations: IssueTranslations = {
         {
           title: 'Espere el plazo de 21 días',
           description:
-            'Su propietario tiene 21 días calendario después de su mudanza para enviar una lista de cargos y devolver cualquier saldo por un método permitido. Si envía un cheque por correo de primera clase a tiempo, no tiene que llegar para el día 21. Si pagó la renta o el depósito de forma electrónica, indique por escrito una cuenta bancaria o acuerde por escrito otra forma de recibir el reembolso. Déle por escrito su dirección postal actual; si no lo hace, el correo se enviará a la vivienda que acaba de dejar.',
+            'Si se mudó hace 21 días o menos, es posible que su propietario todavía esté a tiempo. Su propietario tiene 21 días calendario después de su mudanza para enviar una lista de cargos y devolver cualquier saldo por un método permitido. Si envía un cheque por correo de primera clase a tiempo, no tiene que llegar para el día 21. Si pagó la renta o el depósito de forma electrónica, indique por escrito una cuenta bancaria o acuerde por escrito otra forma de recibir el reembolso. Déle por escrito su dirección postal actual; si no lo hace, el correo se enviará a la vivienda que acaba de dejar.',
         },
         {
           title: 'Envíe una solicitud por escrito',
           description:
-            'Pregúntele a su propietario si envió el reembolso y la lista de cargos y cuándo lo hizo, y guarde el sobre y el matasellos si llegan. Envíe la carta de abajo para pedir el saldo de su depósito o un estado detallado. Guarde una copia y anote la fecha en que la envió. El plazo de 14 días para responder que aparece en la carta es una solicitud cortés, no un plazo legal.',
+            'Si se mudó hace más de 21 días y no ha recibido una lista de cargos ni el reembolso completo, pregúntele a su propietario si los envió y cuándo lo hizo, y guarde el sobre y el matasellos si llegan. Envíe la carta de su plan para pedir el saldo de su depósito o un estado detallado. Guarde una copia y anote la fecha en que la envió. El plazo de 14 días para responder que aparece en la carta es una solicitud cortés, no un plazo legal.',
         },
         {
           title: 'Revise cada cargo',
           description:
-            'Compare cada cargo de la lista con sus fotos de entrada y salida. Su propietario no puede cobrarle por desgaste normal ni por daños que ya existían antes de que usted se mudara. La guía “Mi propietario descontó dinero de mi depósito por desgaste normal” tiene una carta que puede enviar.',
+            'Si recibió una lista de cargos, compare cada cargo con sus fotos de entrada y salida. Su propietario no puede cobrarle por desgaste normal ni por daños que ya existían antes de que usted se mudara. La guía “Mi propietario descontó dinero de mi depósito por desgaste normal” tiene una carta que puede enviar.',
         },
         {
           title: 'Pida recibos y fotos',
@@ -121,7 +121,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Considere el Tribunal de Reclamos Menores',
           description:
-            'Si su propietario no responde, puede presentar un reclamo en el Tribunal de Reclamos Menores. Por lo general, las personas individuales pueden demandar allí por hasta $12,500. Si el tribunal determina que su propietario retuvo el depósito de mala fe, puede otorgar hasta el doble del depósito además de sus daños reales.',
+            'Si se mudó hace más de 21 días y su propietario no responde, puede presentar un reclamo en el Tribunal de Reclamos Menores. Por lo general, las personas individuales pueden demandar allí por hasta $12,500. Si el tribunal determina que su propietario retuvo el depósito de mala fe, puede otorgar hasta el doble del depósito además de sus daños reales.',
         },
       ],
       evidenceChecklist: [
@@ -242,17 +242,17 @@ export const translations: IssueTranslations = {
         {
           title: '等待 21 天期限屆滿',
           description:
-            '房東在您搬出後有 21 個日曆日，以法定許可的方式寄出扣款清單並退還餘款。如果房東按時以一等郵件寄出支票，不必在第 21 天前送達。如果您是以電子方式支付租金或押金，請以書面指定收款銀行帳戶，或以書面同意其他退款方式。請以書面提供您目前的郵寄地址；否則郵件可能會寄到您剛搬離的住所。',
+            '如果您搬出未超過 21 天，房東可能仍在期限之內。房東在您搬出後有 21 個日曆日，以法定許可的方式寄出扣款清單並退還餘款。如果房東按時以一等郵件寄出支票，不必在第 21 天前送達。如果您是以電子方式支付租金或押金，請以書面指定收款銀行帳戶，或以書面同意其他退款方式。請以書面提供您目前的郵寄地址；否則郵件可能會寄到您剛搬離的住所。',
         },
         {
           title: '寄出書面要求',
           description:
-            '詢問房東是否已寄出退款和扣款清單以及寄出日期；如果收到郵件，請保留信封和郵戳。寄出下方的信件，要求退還剩餘押金或提供費用明細表。請保留副本並記下寄出日期。信中提到的 14 天回覆時間只是禮貌請求，並非法律期限。',
+            '如果您搬出已超過 21 天，而且尚未收到扣款清單或全額退款，請詢問房東是否已寄出以及寄出日期；如果收到郵件，請保留信封和郵戳。寄出您計劃中的信，要求退還剩餘押金或提供費用明細表。請保留副本並記下寄出日期。信中提到的 14 天回覆時間只是禮貌請求，並非法律期限。',
         },
         {
           title: '核對每一筆扣款',
           description:
-            '將清單上的每一筆費用與您入住和搬出時的照片比對。房東不能因正常損耗或入住前已存在的損壞而扣款。指南「房東因正常損耗從我的押金中扣款」有一封您可以寄出的信。',
+            '如果您收到扣款清單，請將清單上的每一筆費用與您入住和搬出時的照片比對。房東不能因正常損耗或入住前已存在的損壞而扣款。指南「房東因正常損耗從我的押金中扣款」有一封您可以寄出的信。',
         },
         {
           title: '索取收據和照片',
@@ -262,7 +262,7 @@ export const translations: IssueTranslations = {
         {
           title: '考慮向小額索償法庭申索',
           description:
-            '如果房東不作回應，您可以向小額索償法庭提出申索。個人在該法庭通常最高可追討 $12,500。如果法庭裁定房東惡意扣留押金，除了您的實際損失外，還可能判處最高兩倍押金的賠償。',
+            '如果您搬出已超過 21 天，而房東不作回應，您可以向小額索償法庭提出申索。個人在該法庭通常最高可追討 $12,500。如果法庭裁定房東惡意扣留押金，除了您的實際損失外，還可能判處最高兩倍押金的賠償。',
         },
       ],
       evidenceChecklist: [
@@ -390,17 +390,17 @@ export const translations: IssueTranslations = {
         {
           title: 'Hintayin ang 21-araw na palugit',
           description:
-            'May 21 araw sa kalendaryo ang inyong landlord matapos kayong umalis para magpadala ng listahan ng mga singil at ibalik ang natitirang deposito gamit ang pinapayagang paraan. Kung magpadala sila ng tseke sa first-class mail nang nasa oras, hindi ito kailangang dumating bago o sa ika-21 araw. Kung nagbayad kayo ng upa o deposito nang elektroniko, magbigay nang nakasulat ng bank account o magkasundo nang nakasulat sa ibang paraan ng pagbabalik. Ibigay nang nakasulat ang kasalukuyan ninyong mailing address; kung hindi, maaaring ipadala ang sulat sa bahay na inalisan ninyo.',
+            'Kung 21 araw o mas kaunti pa lang mula nang umalis kayo, maaaring nasa oras pa ang inyong landlord. May 21 araw sa kalendaryo sila matapos kayong umalis para magpadala ng listahan ng mga singil at ibalik ang natitirang deposito gamit ang pinapayagang paraan. Kung magpadala sila ng tseke sa first-class mail nang nasa oras, hindi ito kailangang dumating bago o sa ika-21 araw. Kung nagbayad kayo ng upa o deposito nang elektroniko, magbigay nang nakasulat ng bank account o magkasundo nang nakasulat sa ibang paraan ng pagbabalik. Ibigay nang nakasulat ang kasalukuyan ninyong mailing address; kung hindi, maaaring ipadala ang sulat sa bahay na inalisan ninyo.',
         },
         {
           title: 'Magpadala ng nakasulat na kahilingan',
           description:
-            'Tanungin ang inyong landlord kung naipadala na nila ang refund at listahan ng mga singil at kung kailan, at itago ang sobre at postmark kung dumating ito. Ipadala ang sulat sa ibaba upang hingin ang natitirang deposito o ang detalyadong listahan. Magtabi ng kopya at isulat ang petsa ng pagpapadala. Ang 14 araw na hinihiling na sagot sa sulat ay magalang na pakiusap lamang, hindi legal na palugit.',
+            'Kung mahigit 21 araw na mula nang umalis kayo at wala pa kayong natatanggap na listahan ng mga singil o buong refund, tanungin ang inyong landlord kung naipadala na nila ang mga ito at kung kailan, at itago ang sobre at postmark kung dumating ito. Ipadala ang sulat sa inyong plano upang hingin ang natitirang deposito o ang detalyadong listahan. Magtabi ng kopya at isulat ang petsa ng pagpapadala. Ang 14 araw na hinihiling na sagot sa sulat ay magalang na pakiusap lamang, hindi legal na palugit.',
         },
         {
           title: 'Suriin ang bawat singil',
           description:
-            'Ikumpara ang bawat singil sa listahan sa mga litrato ninyo noong lumipat at umalis kayo. Hindi kayo maaaring singilin ng landlord para sa normal na pagkasira o pagkaluma o para sa pinsalang naroon na bago kayo lumipat. May sulat na maaari ninyong ipadala sa gabay na “Binawasan ng landlord ko ang deposito ko para sa normal na pagkasira o pagkaluma.”',
+            'Kung nakatanggap kayo ng listahan ng mga singil, ikumpara ang bawat singil sa listahan sa mga litrato ninyo noong lumipat at umalis kayo. Hindi kayo maaaring singilin ng landlord para sa normal na pagkasira o pagkaluma o para sa pinsalang naroon na bago kayo lumipat. May sulat na maaari ninyong ipadala sa gabay na “Binawasan ng landlord ko ang deposito ko para sa normal na pagkasira o pagkaluma.”',
         },
         {
           title: 'Humingi ng mga resibo at litrato',
@@ -410,7 +410,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pag-isipan ang Small Claims Court',
           description:
-            'Kung hindi sumagot ang inyong landlord, maaari kayong magsampa ng habol sa Small Claims Court. Karaniwang maaaring maghabol ang isang indibidwal nang hanggang $12,500 doon. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
+            'Kung mahigit 21 araw na mula nang umalis kayo at hindi sumagot ang inyong landlord, maaari kayong magsampa ng habol sa Small Claims Court. Karaniwang maaaring maghabol ang isang indibidwal nang hanggang $12,500 doon. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
         },
       ],
       evidenceChecklist: [
@@ -538,17 +538,17 @@ export const translations: IssueTranslations = {
         {
           title: 'Chờ hết thời hạn 21 ngày',
           description:
-            'Chủ nhà có 21 ngày theo lịch sau khi quý vị dọn ra để gửi bảng kê các khoản khấu trừ và hoàn trả số tiền còn lại theo phương thức được phép. Nếu họ gửi séc qua thư hạng nhất đúng hạn, séc không nhất thiết phải đến tay quý vị vào ngày thứ 21. Nếu quý vị đã trả tiền thuê nhà hoặc tiền đặt cọc bằng hình thức điện tử, hãy cung cấp tài khoản ngân hàng bằng văn bản hoặc thỏa thuận bằng văn bản một cách hoàn tiền khác. Hãy cung cấp địa chỉ nhận thư hiện tại bằng văn bản; nếu không, thư từ sẽ được gửi đến địa chỉ cũ mà quý vị vừa dọn đi.',
+            'Nếu quý vị dọn ra chưa quá 21 ngày, chủ nhà có thể vẫn còn trong thời hạn. Chủ nhà có 21 ngày theo lịch sau khi quý vị dọn ra để gửi bảng kê các khoản khấu trừ và hoàn trả số tiền còn lại theo phương thức được phép. Nếu họ gửi séc qua thư hạng nhất đúng hạn, séc không nhất thiết phải đến tay quý vị vào ngày thứ 21. Nếu quý vị đã trả tiền thuê nhà hoặc tiền đặt cọc bằng hình thức điện tử, hãy cung cấp tài khoản ngân hàng bằng văn bản hoặc thỏa thuận bằng văn bản một cách hoàn tiền khác. Hãy cung cấp địa chỉ nhận thư hiện tại bằng văn bản; nếu không, thư từ sẽ được gửi đến địa chỉ cũ mà quý vị vừa dọn đi.',
         },
         {
           title: 'Gửi yêu cầu bằng văn bản',
           description:
-            'Hỏi chủ nhà xem họ đã gửi tiền hoàn lại và bảng kê chưa, gửi vào ngày nào, và giữ lại phong bì cùng dấu bưu điện nếu nhận được. Gửi lá thư dưới đây để yêu cầu phần tiền đặt cọc còn lại hoặc bảng kê chi tiết. Giữ lại một bản sao và ghi ngày gửi. Thời hạn phản hồi 14 ngày trong thư là đề nghị lịch sự, không phải hạn chót theo luật.',
+            'Nếu quý vị dọn ra đã quá 21 ngày mà chưa nhận được bảng kê các khoản khấu trừ hoặc toàn bộ tiền hoàn lại, hãy hỏi chủ nhà xem họ đã gửi chưa, gửi vào ngày nào, và giữ lại phong bì cùng dấu bưu điện nếu nhận được. Gửi lá thư trong kế hoạch để yêu cầu phần tiền đặt cọc còn lại hoặc bảng kê chi tiết. Giữ lại một bản sao và ghi ngày gửi. Thời hạn phản hồi 14 ngày trong thư là đề nghị lịch sự, không phải hạn chót theo luật.',
         },
         {
           title: 'Kiểm tra từng khoản khấu trừ',
           description:
-            'Đối chiếu từng khoản trên bảng kê với ảnh chụp lúc dọn vào và dọn ra của quý vị. Chủ nhà không được tính phí hao mòn tự nhiên hoặc những hư hại đã có sẵn trước khi quý vị dọn vào. Hướng dẫn “Chủ nhà trừ tiền đặt cọc của tôi vì hao mòn tự nhiên” có lá thư quý vị có thể gửi.',
+            'Nếu quý vị nhận được bảng kê các khoản khấu trừ, hãy đối chiếu từng khoản với ảnh chụp lúc dọn vào và dọn ra của quý vị. Chủ nhà không được tính phí hao mòn tự nhiên hoặc những hư hại đã có sẵn trước khi quý vị dọn vào. Hướng dẫn “Chủ nhà trừ tiền đặt cọc của tôi vì hao mòn tự nhiên” có lá thư quý vị có thể gửi.',
         },
         {
           title: 'Yêu cầu biên lai và ảnh chụp',
@@ -558,7 +558,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Cân nhắc Tòa án Khiếu nại Nhỏ',
           description:
-            'Nếu chủ nhà không phản hồi, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ. Cá nhân thường có thể kiện đòi tối đa $12,500 tại đây. Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách thiếu thiện chí, tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế của quý vị.',
+            'Nếu quý vị dọn ra đã quá 21 ngày và chủ nhà không phản hồi, quý vị có thể nộp đơn kiện tại Tòa án Khiếu nại Nhỏ. Cá nhân thường có thể kiện đòi tối đa $12,500 tại đây. Nếu tòa án xác định chủ nhà giữ tiền đặt cọc một cách thiếu thiện chí, tòa có thể buộc bồi thường tối đa gấp đôi tiền đặt cọc ngoài thiệt hại thực tế của quý vị.',
         },
       ],
       evidenceChecklist: [
@@ -686,7 +686,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida un desglose por escrito',
           description:
-            'Envíe la carta de abajo para pedirle a su propietario un desglose por escrito (un estado de cuentas) de los intereses adeudados sobre su depósito y el pago de cualquier interés pendiente. La Junta de Rentas publica la tasa de cada año; la carta no indica un monto en dólares.',
+            'Si su propietario ha tenido su depósito por al menos un año, su renta no está subsidiada por el gobierno y usted no ha recibido intereses todos los años, envíe la carta de su plan para pedirle a su propietario un desglose por escrito (un estado de cuentas) de los intereses adeudados sobre su depósito y el pago de cualquier interés pendiente. La Junta de Rentas publica la tasa de cada año; la carta no indica un monto en dólares.',
         },
         {
           title: 'Si ya se mudó',
@@ -808,7 +808,7 @@ export const translations: IssueTranslations = {
         {
           title: '要求書面明細帳目',
           description:
-            '寄出下方的信件，要求房東提供押金應付利息的書面明細帳目，並支付任何未付利息。租務委員會公布各年度利率；信中不會列出具體美元金額。',
+            '如果房東持有您的押金至少一年，您的租金沒有政府補助，而且您並非每年都收到利息，請寄出您計劃中的信，要求房東提供押金應付利息的書面明細帳目，並支付任何未付利息。租務委員會公布各年度利率；信中不會列出具體美元金額。',
         },
         {
           title: '如果您已經搬走',
@@ -935,7 +935,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi ng nakasulat na kwenta',
           description:
-            'Ipadala ang sulat sa ibaba upang humiling sa inyong landlord ng nakasulat na kwenta (accounting) ng interes na dapat ibayad sa deposito at bayad para sa anumang hindi pa nabayarang interes. Inilalathala ng Rent Board ang antas ng interes para sa bawat taon; walang nakalagay na halaga sa dolyar sa sulat.',
+            'Kung hawak ng inyong landlord ang inyong deposito nang hindi bababa sa isang taon, hindi subsidized ng gobyerno ang inyong upa, at hindi kayo nakatanggap ng interes taon-taon, ipadala ang sulat sa inyong plano upang humiling sa inyong landlord ng nakasulat na kwenta (accounting) ng interes na dapat ibayad sa deposito at bayad para sa anumang hindi pa nabayarang interes. Inilalathala ng Rent Board ang antas ng interes para sa bawat taon; walang nakalagay na halaga sa dolyar sa sulat.',
         },
         {
           title: 'Kung umalis na kayo',
@@ -1062,7 +1062,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu bản sao kê chi tiết bằng văn bản',
           description:
-            'Gửi lá thư dưới đây để yêu cầu chủ nhà cung cấp bản sao kê chi tiết bằng văn bản về tiền lãi phải trả trên tiền đặt cọc và thanh toán mọi khoản lãi chưa trả. Ủy ban Thuê nhà công bố lãi suất của từng năm; lá thư không ghi một số tiền đô la cụ thể.',
+            'Nếu chủ nhà đã giữ tiền đặt cọc của quý vị ít nhất một năm, tiền thuê nhà của quý vị không được chính phủ trợ cấp và quý vị không nhận được tiền lãi mỗi năm, hãy gửi lá thư trong kế hoạch để yêu cầu chủ nhà cung cấp bản sao kê chi tiết bằng văn bản về tiền lãi phải trả trên tiền đặt cọc và thanh toán mọi khoản lãi chưa trả. Ủy ban Thuê nhà công bố lãi suất của từng năm; lá thư không ghi một số tiền đô la cụ thể.',
         },
         {
           title: 'Nếu quý vị đã dọn ra',
@@ -1950,7 +1950,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida una inspección inicial por escrito',
           description:
-            'Cuando usted o su propietario haya dado aviso, o antes de que termine su contrato, escríbale a su propietario para pedir una inspección inicial y dígale que quiere estar presente. Puede usar la carta de su plan. La inspección puede hacerse, como muy pronto, dos semanas antes de que termine su arrendamiento o contrato.',
+            'Cuando usted o su propietario haya dado aviso, o antes de que termine su contrato, escríbale a su propietario para pedir una inspección inicial y dígale que quiere estar presente. Puede usar la carta de su plan. La inspección puede hacerse, como muy pronto, dos semanas antes de que termine su arrendamiento o contrato. Si recibió un aviso de 3 días o documentos judiciales, o no quiere mudarse, busque ayuda legal antes de enviar nada.',
         },
         {
           title: 'Acuerden una hora',
@@ -2085,7 +2085,7 @@ export const translations: IssueTranslations = {
         {
           title: '以書面要求初步檢查',
           description:
-            '在您或房東發出通知後，或在租約到期之前，寫信向房東要求進行初步檢查，並說明您希望在場。您可以使用計劃中的信。檢查最早可在租期或租約結束前兩星期進行。',
+            '在您或房東發出通知後，或在租約到期之前，寫信向房東要求進行初步檢查，並說明您希望在場。您可以使用計劃中的信。檢查最早可在租期或租約結束前兩星期進行。如果您收到 3 天通知或法院文件，或不想搬走，請先尋求法律協助，再寄出任何信件。',
         },
         {
           title: '約定時間',
@@ -2221,7 +2221,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi ng paunang inspeksiyon nang nakasulat',
           description:
-            'Kapag nagbigay na kayo o ang inyong landlord ng abiso, o bago magtapos ang inyong kontrata, sumulat sa inyong landlord upang humiling ng paunang inspeksiyon at sabihing gusto ninyong naroon kayo. Maaari ninyong gamitin ang sulat sa inyong plano. Magagawa ang inspeksiyon nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata.',
+            'Kapag nagbigay na kayo o ang inyong landlord ng abiso, o bago magtapos ang inyong kontrata, sumulat sa inyong landlord upang humiling ng paunang inspeksiyon at sabihing gusto ninyong naroon kayo. Maaari ninyong gamitin ang sulat sa inyong plano. Magagawa ang inspeksiyon nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata. Kung nakatanggap kayo ng 3-day notice o mga papeles ng korte, o ayaw ninyong umalis, humingi muna ng tulong legal bago magpadala ng anuman.',
         },
         {
           title: 'Magtakda ng oras',
@@ -2356,7 +2356,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu kiểm tra ban đầu bằng văn bản',
           description:
-            'Khi quý vị hoặc chủ nhà đã gửi thông báo, hoặc trước khi hợp đồng hết hạn, hãy viết thư cho chủ nhà để yêu cầu buổi kiểm tra ban đầu và nói rõ quý vị muốn có mặt. Quý vị có thể dùng lá thư trong kế hoạch. Buổi kiểm tra có thể diễn ra sớm nhất là hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng.',
+            'Khi quý vị hoặc chủ nhà đã gửi thông báo, hoặc trước khi hợp đồng hết hạn, hãy viết thư cho chủ nhà để yêu cầu buổi kiểm tra ban đầu và nói rõ quý vị muốn có mặt. Quý vị có thể dùng lá thư trong kế hoạch. Buổi kiểm tra có thể diễn ra sớm nhất là hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng. Nếu quý vị nhận được thông báo 3 ngày hoặc giấy tờ tòa án, hoặc không muốn dọn đi, hãy tìm trợ giúp pháp lý trước khi gửi bất cứ thứ gì.',
         },
         {
           title: 'Hẹn giờ',
