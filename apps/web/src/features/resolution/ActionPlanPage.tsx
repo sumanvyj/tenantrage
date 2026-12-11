@@ -13,6 +13,7 @@ import { groupSources } from '../../lib/sources.ts';
 import {
   contentLang,
   InYourCity,
+  RelatedGuides,
   ResourceList,
   SourceList,
   StepList,
@@ -28,6 +29,8 @@ export interface ActionPlanPageProps {
   onBack: () => void;
   onRestart: () => void;
   timeline?: ReactNode;
+  /** Other guides this one links to, already localized. */
+  related?: TenantIssue[];
   /** Shown after the help list. */
   aiPrompts?: ReactNode;
   /** Read-only translated copy of the letter, when one exists. */
@@ -52,6 +55,7 @@ export function ActionPlanPage({
   onBack,
   onRestart,
   timeline,
+  related = [],
   aiPrompts,
   letterTranslation,
   contentStatus = 'source',
@@ -196,6 +200,8 @@ export function ActionPlanPage({
       )}
 
       {aiPrompts}
+
+      <RelatedGuides related={related} />
 
       <section>
         <h2 className="section-title">{t.plan.lawTitle}</h2>

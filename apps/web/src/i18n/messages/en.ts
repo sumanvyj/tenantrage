@@ -89,6 +89,7 @@ export const en = {
     eligibilityTitle: 'When this may apply',
     exceptionsTitle: 'Exceptions',
     stepsTitle: 'What you can do',
+    planSteps: 'Your plan shows only the steps that fit your answers.',
     evidenceTitle: 'Evidence to keep',
     helpTitle: 'Where to get help',
     relatedTitle: 'Related guides',
