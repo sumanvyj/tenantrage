@@ -26,6 +26,8 @@ export interface IssueDetailPageProps {
   related?: TenantIssue[];
   /** Shown after the help list, which guided guides don't have here. */
   aiPrompts?: ReactNode;
+  /** The guide's calculator. */
+  tool?: ReactNode;
 }
 
 /** lang attribute for catalog text shown in English inside another language. */
@@ -38,6 +40,7 @@ export function IssueDetailPage({
   contentStatus = 'source',
   related = [],
   aiPrompts,
+  tool,
 }: IssueDetailPageProps) {
   const { t } = useI18n();
   const href = useHref();
@@ -68,6 +71,8 @@ export function IssueDetailPage({
       {urgent && <UrgentHelp issue={issue} lang={lang} />}
 
       <CityNote issue={issue} />
+
+      {tool}
 
       {guided && (
         <section className="callout">
