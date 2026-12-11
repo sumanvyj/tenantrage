@@ -39,7 +39,7 @@ export const PROMPT_GUIDES: Record<string, boolean> = {
 };
 
 export const hasPrompt = (issue: TenantIssue): boolean =>
-  issue.workflow !== 'urgent' && PROMPT_GUIDES[issue.id] === true;
+  !issue.urgent && PROMPT_GUIDES[issue.id] === true;
 
 const REPLY_LANGUAGE: Record<Locale, string> = {
   en: 'English',
