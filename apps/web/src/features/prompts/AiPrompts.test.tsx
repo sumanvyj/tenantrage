@@ -93,6 +93,8 @@ describe('AI prompts', () => {
         answers: {
           'deposit-not-returned': {
             tenantName: 'Zelda Quill',
+            unitAddress: '9 Quill Lane',
+            moveOutDate: '2026-10-15',
             depositAmount: 98765,
           },
         },
@@ -107,6 +109,6 @@ describe('AI prompts', () => {
         byId('eviction-notice').escalationResources,
       ),
     );
-    expect(textarea().value).not.toMatch(/Zelda|98765/);
+    expect(textarea().value).not.toMatch(/Quill|98765|2026-10-15/);
   });
 });
