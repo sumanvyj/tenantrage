@@ -286,6 +286,17 @@ const entryWithoutNotice: TenantIssue = {
     ),
     rechecked(
       pageSource(
+        'pen-recording',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=PEN&sectionNum=632.',
+        'Cal. Penal Code § 632',
+        'Cal. Penal Code § 632(a)',
+        'without the consent of all parties to a confidential communication, uses an electronic amplifying or recording device to eavesdrop upon or record the confidential communication',
+      ),
+      '2026-12-11',
+    ),
+    rechecked(
+      pageSource(
         'civ-entry-business-hours',
         'CA',
         'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.',
@@ -506,7 +517,7 @@ const entryWithoutNotice: TenantIssue = {
     'A log of every entry, with dates and times',
     'Any entry notices your landlord gave you',
     'Texts, emails, or letters with your landlord about entering your unit',
-    'Photos or video of the entry, if you have them',
+    'Photos or video of the entry, if you have them. Don’t secretly record conversations: California law generally requires everyone’s consent to record a private one.',
   ],
   letterTemplate: [
     '{{today}}',
@@ -522,7 +533,7 @@ const entryWithoutNotice: TenantIssue = {
     '',
     'My understanding is that California Civil Code section 1954 generally calls for reasonable written notice before a landlord enters, giving the date, approximate time and purpose, with exceptions the section lists, and says that 24 hours’ notice, or mailing the notice six days ahead, is presumed reasonable.',
     '',
-    'From now on, please give me written notice, as section 1954 describes, before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.',
+    'From now on, please give me written notice whenever section 1954 requires it before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.',
     '',
     'I would appreciate a written reply.',
     '',

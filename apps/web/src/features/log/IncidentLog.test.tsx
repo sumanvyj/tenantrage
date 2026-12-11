@@ -38,6 +38,10 @@ describe('the log to copy', () => {
     expect(screen.getByRole('heading', { name: t.title })).toBeVisible();
   });
 
+  it('doesn’t ask what the tenant did, which could be used against them', () => {
+    expect(blankLog(MESSAGES.en)).not.toMatch(/you did/i);
+  });
+
   it('is not on the eviction guide, whose one job is help today', () => {
     show('eviction-notice');
     expect(screen.queryByRole('heading', { name: t.title })).toBeNull();
@@ -57,6 +61,7 @@ describe('the log to copy', () => {
       expect(sheet).toContain(
         locale === 'en' ? `\n${field}:` : `\n${field} / ${t.fields[i]}:`,
       );
+    expect(screen.getByText(m.only)).toBeVisible();
     expect(m.fields).toHaveLength(t.fields.length);
   });
 

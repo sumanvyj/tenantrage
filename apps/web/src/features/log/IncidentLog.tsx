@@ -70,6 +70,7 @@ export function IncidentLog({ guideId }: { guideId: string }) {
             <li key={field}>{field}</li>
           ))}
         </ul>
+        <p>{t.log.only}</p>
         <p>{t.log.keep}</p>
         <div className="actions">
           <button

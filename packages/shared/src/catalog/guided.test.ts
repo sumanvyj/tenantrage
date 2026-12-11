@@ -255,6 +255,17 @@ describe.each(Object.entries(SCENARIOS))('%s', (id, scenarios) => {
   });
 });
 
+it('asks for written notice before entry only when the law does', () => {
+  const entry = byId('entry-without-notice');
+  expect(entry.letterTemplate).toContain(
+    'written notice whenever section 1954 requires it',
+  );
+  // The advice on recording, in every language, and its source.
+  expect(entry.sources.map((s) => s.id)).toContain('pen-recording');
+  for (const tr of Object.values(entry.translations!))
+    expect(tr.evidenceChecklist!.at(-1)).toMatch(/California|加州/);
+});
+
 /** Every guide's answers that change its plan, in every combination. */
 function combinations(issue: TenantIssue): Answers[] {
   const conditions = [
