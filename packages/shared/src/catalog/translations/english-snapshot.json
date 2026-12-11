@@ -554,7 +554,7 @@
       "I am your tenant at {{unitAddress}}. I am writing about entry into my home:",
       "{{entryDetails}}",
       "My understanding is that California Civil Code section 1954 generally calls for reasonable written notice before a landlord enters, giving the date, approximate time and purpose, with exceptions the section lists, and says that 24 hours’ notice, or mailing the notice six days ahead, is presumed reasonable.",
-      "From now on, please give me written notice whenever section 1954 requires it before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.",
+      "From now on, please give me written notice whenever section 1954 requires it, before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.",
       "I would appreciate a written reply.",
       "Sincerely,",
       "{{tenantName}}"

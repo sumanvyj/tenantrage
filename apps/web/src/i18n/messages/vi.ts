@@ -265,7 +265,7 @@ export const vi: Messages = {
       'Bằng chứng quý vị giữ lại (ảnh, tin nhắn, thư từ)',
       'Quý vị đã kể với ai hoặc nhờ ai giúp',
     ],
-    only: 'Chỉ ghi những gì quý vị nhìn thấy và nghe thấy. Người khác có thể xem nhật ký này trong một vụ kiện.',
+    only: 'Chỉ ghi những gì quý vị nhìn thấy và nghe thấy. Đừng ghi lại những gì luật sư nói với quý vị. Người khác có thể xem nhật ký này trong một vụ kiện.',
     keep: 'Hãy cất ở nơi chỉ quý vị mở được, và giữ thêm một bản sao.',
     sheetTitle: 'Nhật ký của tôi',
     copy: 'Sao chép mẫu nhật ký trống',

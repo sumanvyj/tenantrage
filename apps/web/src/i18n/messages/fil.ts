@@ -267,7 +267,7 @@ export const fil: Messages = {
       'Katibayang itinago ninyo (mga litrato, mensahe, sulat)',
       'Sino ang sinabihan ninyo o hiningan ng tulong',
     ],
-    only: 'Isulat lamang ang nakita at narinig ninyo. Maaari itong makita ng iba sa isang kaso sa korte.',
+    only: 'Isulat lamang ang nakita at narinig ninyo. Huwag isulat ang sinasabi sa inyo ng isang abogado. Maaari itong makita ng iba sa isang kaso sa korte.',
     keep: 'Itago ito kung saan kayo lang ang makakabukas, at magtago ng pangalawang kopya.',
     sheetTitle: 'Aking talaan',
     copy: 'Kopyahin ang blangkong talaan',

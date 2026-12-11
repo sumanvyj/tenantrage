@@ -260,7 +260,7 @@ export const en = {
       'Proof you kept (photos, messages, letters)',
       'Who you told or asked for help',
     ],
-    only: 'Write only what you saw and heard. Others may see this in a court case.',
+    only: 'Write only what you saw and heard. Don’t write down what a lawyer tells you. Others may see this in a court case.',
     keep: 'Keep it somewhere only you can open, and keep a second copy.',
     sheetTitle: 'My log',
     copy: 'Copy blank log',
