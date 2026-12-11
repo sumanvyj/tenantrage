@@ -67,7 +67,7 @@ export const en = {
     back: '← All issues',
     urgentTitle: 'Get help now',
     urgentText:
-      'This can move fast. Contact a lawyer or one of the local help groups below today before you do anything else.',
+      'This can move fast. If anyone is in danger, get emergency help first. Then contact a lawyer or one of the local help groups below today.',
     buildTitle: 'Build your case.',
     buildText:
       "Answer a few questions and we'll put together your next steps and a letter to your landlord.",
@@ -142,7 +142,7 @@ export const en = {
   },
   engine: {
     urgent:
-      'This situation may need legal help right away. Contact one of the help groups below as soon as you can.',
+      'If anyone is in danger, get emergency help first. This situation may also need legal help right away: contact one of the help groups below as soon as you can.',
     noMatch:
       "From your answers, we can't tell for sure if this protection applies to you. A tenant counselor can help you check your situation.",
     missingInfo: (labels: string[]) =>

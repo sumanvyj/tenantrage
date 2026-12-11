@@ -15,7 +15,7 @@ import type { Messages } from '../../i18n/messages/en.ts';
 import { todayLocal } from '../../lib/routing.ts';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import { ContentNotice, CheckedNotice } from '../discovery/Layout.tsx';
-import { contentLang } from '../discovery/IssueDetailPage.tsx';
+import { contentLang, UrgentHelp } from '../discovery/IssueDetailPage.tsx';
 import './resolution.css';
 
 export interface IntakePageProps {
@@ -171,6 +171,7 @@ export function IntakePage({
       <p className="lede" lang={lang}>
         {issue.title}
       </p>
+      {issue.urgent && <UrgentHelp resources={issue.escalationResources} />}
       <p className="notice">{t.intake.privacy}</p>
       <ContentNotice status={contentStatus} />
       <CheckedNotice issue={issue} />

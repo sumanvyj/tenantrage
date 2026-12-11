@@ -45,7 +45,8 @@ const repairsNotMade: TenantIssue = {
     'habitability',
     'building inspection',
   ],
-  workflow: 'urgent',
+  workflow: 'information',
+  urgent: true,
   eligibility: [
     'You rent a home in California.',
     'Your home has a health or safety problem that needs repair.',

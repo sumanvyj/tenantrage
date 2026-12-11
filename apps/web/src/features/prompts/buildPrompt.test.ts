@@ -18,11 +18,11 @@ describe('which guides have a prompt', () => {
   });
 
   it('never enables an urgent guide, even by mistake', () => {
-    for (const issue of tenantIssues.filter((i) => i.workflow === 'urgent'))
+    for (const issue of tenantIssues.filter((i) => i.urgent))
       expect(PROMPT_GUIDES[issue.id]).toBe(false);
-    expect(
-      hasPrompt({ ...byId('deposit-not-returned'), workflow: 'urgent' }),
-    ).toBe(false);
+    expect(hasPrompt({ ...byId('deposit-not-returned'), urgent: true })).toBe(
+      false,
+    );
   });
 });
 

@@ -103,7 +103,7 @@ export interface Resource {
   url: string;
 }
 
-export type Workflow = 'guided' | 'information' | 'urgent';
+export type Workflow = 'guided' | 'information';
 
 export interface TenantIssue {
   id: string;
@@ -115,6 +115,11 @@ export interface TenantIssue {
   keywords: string[];
 
   workflow: Workflow;
+  /**
+   * Free help comes first on the guide, its questions and its plan, which is
+   * always `seek-legal-help`. Independent of `workflow`.
+   */
+  urgent?: boolean;
 
   eligibility: string[];
   exceptions: string[];

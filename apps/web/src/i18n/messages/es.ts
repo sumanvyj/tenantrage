@@ -68,7 +68,7 @@ export const es: Messages = {
     back: '← Todos los problemas',
     urgentTitle: 'Obtenga ayuda ahora',
     urgentText:
-      'Esto puede avanzar rápido. Comuníquese hoy mismo con un abogado o con uno de los grupos de ayuda locales de abajo antes de hacer cualquier otra cosa.',
+      'Esto puede avanzar rápido. Si alguien está en peligro, busque primero ayuda de emergencia. Después, comuníquese hoy mismo con un abogado o con uno de los grupos de ayuda locales de abajo.',
     buildTitle: 'Arme su caso.',
     buildText:
       'Responda algunas preguntas y prepararemos sus próximos pasos y una carta para su propietario.',
@@ -146,7 +146,7 @@ export const es: Messages = {
   },
   engine: {
     urgent:
-      'Es posible que esta situación necesite ayuda legal de inmediato. Comuníquese con uno de los grupos de ayuda de abajo lo antes posible.',
+      'Si alguien está en peligro, busque primero ayuda de emergencia. Es posible que esta situación también necesite ayuda legal de inmediato: comuníquese con uno de los grupos de ayuda de abajo lo antes posible.',
     noMatch:
       'Según sus respuestas, no podemos asegurar que esta protección se aplique a usted. Un consejero de inquilinos puede ayudarle a revisar su situación.',
     missingInfo: (labels: string[]) =>

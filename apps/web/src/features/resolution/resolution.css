@@ -108,6 +108,15 @@
   color: var(--color-paper);
 }
 
+.status-urgent a {
+  color: var(--color-paper);
+}
+
+.status .resources {
+  margin-top: var(--space-3);
+  padding: 0;
+}
+
 .checklist {
   padding: 0;
   list-style: none;

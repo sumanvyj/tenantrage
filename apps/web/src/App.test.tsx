@@ -1,14 +1,23 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import {
+  fixtureAnswers,
   fixtureGuidedIssue,
   fixtureInfoIssue,
   fixtureIssues,
   fixturePlans,
+  fixtureUrgentIssue,
+  generateActionPlan,
+  type TenantIssue,
 } from '@tenantrage/shared';
 import { App } from './App.tsx';
-import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
-import { BASE, hrefFor, parseLocation } from './lib/routing.ts';
+import {
+  ActionPlanPage,
+  planAsText,
+} from './features/resolution/ActionPlanPage.tsx';
+import { KEY } from './features/saved/useSaved.ts';
+import { en } from './i18n/messages/en.ts';
+import { BASE, hrefFor, navigate, parseLocation } from './lib/routing.ts';
 
 const go = (hash: string) =>
   act(() => {
@@ -150,6 +159,92 @@ describe('App', () => {
     render(<App issues={fixtureIssues} />);
     await go('#/issues/does-not-exist');
     expect(screen.getByText('Page not found')).toBeInTheDocument();
+  });
+});
+
+describe('a guide that is urgent and guided', () => {
+  const urgent: TenantIssue = {
+    ...fixtureGuidedIssue,
+    urgent: true,
+    escalationResources: fixtureUrgentIssue.escalationResources,
+  };
+  const [help] = urgent.escalationResources;
+  const { id } = urgent;
+  const title = new RegExp(`^${urgent.title.replace(/[()]/g, '\\$&')} →`);
+  const emergency = /If anyone is in danger, get emergency help first/;
+  const before = (a: Node, b: Node) =>
+    (a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING) !== 0;
+
+  it('puts help first on the guide, the questions and the plan', async () => {
+    sessionStorage.setItem(
+      KEY,
+      JSON.stringify({
+        complaint: '',
+        answers: { [id]: { ...fixtureAnswers } },
+        fromLetter: {},
+      }),
+    );
+    render(<App issues={[urgent]} />);
+    const order = (next: HTMLElement) => {
+      const text = screen.getByText(emergency);
+      const links = screen.getAllByRole('link', { name: help!.title });
+      expect(links).toHaveLength(1);
+      expect(before(text, links[0]!)).toBe(true);
+      expect(before(links[0]!, next)).toBe(true);
+    };
+
+    await go(`#/issues/${id}`);
+    order(screen.getByRole('button', { name: 'Build your case' }));
+    // Steps that depend on the answers aren't listed yet.
+    expect(screen.getByText('Gather your records')).toBeInTheDocument();
+    expect(screen.queryByText('Send a request letter')).toBeNull();
+
+    await go(`#/issues/${id}/intake`);
+    order(screen.getByLabelText(/Your name/));
+
+    await go(`#/issues/${id}/plan`);
+    order(screen.getByText('Next steps'));
+    expect(
+      screen.getByLabelText<HTMLTextAreaElement>('Letter to your landlord')
+        .value,
+    ).toContain('Fixture Tenant');
+  });
+
+  it('is opened by the complaint box, then its existing case is', async () => {
+    render(<App issues={[urgent]} />);
+    const complain = async () => {
+      fireEvent.change(screen.getByLabelText("What's your landlord doing?"), {
+        target: { value: 'They kept my deposit. I moved out October 1.' },
+      });
+      fireEvent.click(screen.getByRole('button', { name: title }));
+      await go(window.location.hash);
+    };
+    await complain();
+    expect(screen.getByText(emergency)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole('button', { name: 'Build your case' }));
+    await go(window.location.hash);
+    // What the tenant wrote still waits to be confirmed.
+    expect(screen.getByText('Use this')).toBeInTheDocument();
+    fireEvent.change(screen.getByLabelText(/Your name/), {
+      target: { value: 'Pat' },
+    });
+
+    act(() => navigate({ name: 'home' }));
+    await complain();
+    expect(window.location.hash).toBe(`#/issues/${id}/intake`);
+    expect(screen.getByLabelText(/Your name/)).toHaveValue('Pat');
+    expect(screen.getByText(/\(1\)/)).toBeInTheDocument();
+  });
+
+  it('copies the plan with the help first', () => {
+    const plan = generateActionPlan(urgent, fixtureAnswers, '2026-02-01');
+    const text = planAsText(en, urgent, plan, plan.letter!);
+    const at = [emergency.source, help!.url, 'NEXT STEPS', 'LETTER'].map((s) =>
+      text.indexOf(s),
+    );
+    expect(at).not.toContain(-1);
+    expect(at).toEqual([...at].sort((a, b) => a - b));
+    expect(text.split(help!.url)).toHaveLength(2);
   });
 });
 

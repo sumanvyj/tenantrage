@@ -10,7 +10,7 @@ import { evaluateConditions, isAnswered } from './conditions.ts';
 import { renderTemplate } from './renderTemplate.ts';
 
 export const URGENT_EXPLANATION =
-  'This situation may need qualified legal help right away. Contact one of the resources below as soon as you can.';
+  'If anyone is in danger, get emergency help first. This situation may also need legal help right away: contact one of the help groups below as soon as you can.';
 export const NO_MATCH_EXPLANATION =
   'Based on your answers, we could not confirm that this protection applies. A tenant counselor can help you check your situation.';
 
@@ -23,6 +23,7 @@ export function missingInfoExplanation(labels: string[]): string {
  * still missing (its placeholders show what to fill in). It is not drafted
  * when the answers point the other way, e.g. a deadline that hasn't passed, or
  * when the tenant isn't sure of a deciding fact: the letter would assert it.
+ * An urgent guide that has a letter drafts it, below the help.
  */
 function wantsLetter(
   applicability: Applicability,
@@ -31,6 +32,7 @@ function wantsLetter(
   unsure: boolean,
 ): boolean {
   if (applicability === 'potentially-applicable') return true;
+  if (applicability === 'seek-legal-help') return !unsure;
   return (
     applicability === 'needs-more-information' &&
     missingLabels.length > 0 &&
@@ -49,7 +51,7 @@ function decide(
       .filter((r) => outcomes.includes(r.outcome))
       .map((r) => r.explanation);
 
-  if (issue.workflow === 'urgent') {
+  if (issue.urgent) {
     return {
       applicability: 'seek-legal-help',
       explanation: [URGENT_EXPLANATION],

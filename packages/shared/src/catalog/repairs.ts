@@ -64,7 +64,8 @@ const noHeat: TenantIssue = {
     'temperature',
     'radiator',
   ],
-  workflow: 'urgent',
+  workflow: 'information',
+  urgent: true,
   eligibility: [
     'You rent a home in San Francisco, and the heat your landlord provides cannot keep it warm enough.',
   ],

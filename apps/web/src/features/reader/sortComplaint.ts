@@ -80,8 +80,7 @@ function rank(text: string, issues: TenantIssue[]): TenantIssue[] {
   }));
   const hit = scored.filter((s) => s.hits > 0);
   if (hit.length === 0) return issues.slice(0, 3);
-  const urgent = (s: (typeof hit)[number]) =>
-    s.issue.workflow === 'urgent' ? 1 : 0;
+  const urgent = (s: (typeof hit)[number]) => (s.issue.urgent ? 1 : 0);
   return hit
     .sort(
       (a, b) => urgent(b) - urgent(a) || b.hits - a.hits || a.order - b.order,

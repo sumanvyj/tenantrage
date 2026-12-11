@@ -1,6 +1,6 @@
 import { fixtureGuidedIssue, fixtureIssues } from '@tenantrage/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
 import { hrefFor, todayLocal } from '../../lib/routing.ts';
 import { KEY } from './useSaved.ts';
@@ -13,6 +13,10 @@ beforeEach(() => {
   vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
 
+// "Add another case" focuses the complaint box 100 ms later. Let that happen
+// before the page is torn down, or it fails the run.
+afterAll(() => new Promise((done) => setTimeout(done, 150)));
+
 const box = () =>
   screen.getByLabelText<HTMLTextAreaElement>("What's your landlord doing?");
 
@@ -20,6 +24,12 @@ const moveOut = (daysAgo: number) =>
   new Date(Date.parse(todayLocal()) - daysAgo * 86_400_000)
     .toISOString()
     .slice(0, 10);
+
+const REQUIRED = {
+  tenantName: 'Pat',
+  unitAddress: '1 Main St',
+  depositAmount: 1000,
+};
 
 const go = (hash: string) =>
   act(() => {
@@ -101,7 +111,9 @@ it('offers to save once there is a plan, and only saves if asked', async () => {
     KEY,
     JSON.stringify({
       complaint: '',
-      answers: { [fixtureGuidedIssue.id]: { moveOutDate: moveOut(10) } },
+      answers: {
+        [fixtureGuidedIssue.id]: { ...REQUIRED, moveOutDate: moveOut(10) },
+      },
       fromLetter: {},
     }),
   );
@@ -154,7 +166,10 @@ it('answers a question on the plan for that case only', async () => {
     KEY,
     JSON.stringify({
       complaint: '',
-      answers: { [id]: first, [`${id}~2`]: { moveOutDate: moveOut(40) } },
+      answers: {
+        [id]: first,
+        [`${id}~2`]: { ...REQUIRED, moveOutDate: moveOut(40) },
+      },
       fromLetter: {},
       started: {},
     }),
@@ -164,7 +179,7 @@ it('answers a question on the plan for that case only', async () => {
   fireEvent.click(screen.getAllByRole('button', { name: 'No' })[0]!);
   const { answers } = JSON.parse(localStorage.getItem(KEY)!);
   expect(answers[id]).toEqual(first);
-  expect(Object.keys(answers[`${id}~2`])).toHaveLength(2);
+  expect(Object.keys(answers[`${id}~2`])).toHaveLength(5);
 });
 
 it('still shows a case saved before found answers had to be confirmed', async () => {
@@ -182,4 +197,26 @@ it('still shows a case saved before found answers had to be confirmed', async ()
   expect(screen.getByText('Oct 15, 2026')).toBeVisible();
   expect(screen.getByText('Change an answer')).toBeVisible();
   expect(screen.queryByText('Use this')).toBeNull();
+});
+
+it('opens a case missing a required answer on its questions', async () => {
+  const id = fixtureGuidedIssue.id;
+  save(10);
+  const { unmount } = render(<App issues={fixtureIssues} />);
+  await go(`#/issues/${id}/plan`);
+  expect(window.location.hash).toBe(`#/issues/${id}/intake`);
+  unmount();
+
+  localStorage.setItem(
+    KEY,
+    JSON.stringify({
+      complaint: '',
+      answers: { [`${id}~2`]: REQUIRED },
+      fromLetter: {},
+      started: {},
+    }),
+  );
+  render(<App issues={fixtureIssues} />);
+  await go(`#/issues/${id}~2/plan`);
+  expect(window.location.hash).toBe(`#/issues/${id}~2/intake`);
 });

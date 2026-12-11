@@ -10,6 +10,18 @@ describe('tenantIssues', () => {
     expect(validateIssues(tenantIssues)).toEqual([]);
   });
 
+  it('gives help, never a letter, for an eviction or a lockout', () => {
+    for (const id of ['eviction-notice', 'lockout-or-threats']) {
+      const issue = tenantIssues.find((i) => i.id === id)!;
+      expect(issue).toMatchObject({
+        urgent: true,
+        workflow: 'information',
+        questions: [],
+      });
+      expect(issue.letterTemplate).toBeUndefined();
+    }
+  });
+
   it('has no translations for unknown issues', () => {
     expect(orphanTranslationIds(tenantIssues)).toEqual([]);
   });

@@ -55,6 +55,7 @@ export function ActionPlanPage({
 }: ActionPlanPageProps) {
   const { t, locale } = useI18n();
   const lang = contentLang(contentStatus);
+  const urgent = plan.applicability === 'seek-legal-help';
   const [edited, setLetter] = useState<string>();
   const letter = edited ?? plan.letter ?? '';
   const [checked, setChecked] = useState<Set<string>>(() => new Set());
@@ -104,6 +105,7 @@ export function ActionPlanPage({
             <li key={e}>{e}</li>
           ))}
         </ul>
+        {urgent && <ResourceList resources={plan.escalationResources} />}
       </section>
 
       {plan.steps.length > 0 && (
@@ -188,10 +190,12 @@ export function ActionPlanPage({
         </section>
       )}
 
-      <section>
-        <h2 className="section-title">{t.plan.helpTitle}</h2>
-        <ResourceList resources={plan.escalationResources} />
-      </section>
+      {!urgent && (
+        <section>
+          <h2 className="section-title">{t.plan.helpTitle}</h2>
+          <ResourceList resources={plan.escalationResources} />
+        </section>
+      )}
 
       {aiPrompts}
 
@@ -226,20 +230,25 @@ export function planAsText(
   plan: ActionPlan,
   letter: string,
 ): string {
+  const urgent = plan.applicability === 'seek-legal-help';
+  const help = [
+    '',
+    t.plan.textHelp,
+    ...plan.escalationResources.map((r) => `- ${r.title}: ${r.url}`),
+  ];
   const lines = [
     t.plan.textHeading(issue.title),
     '',
     t.plan.applicability[plan.applicability],
     ...plan.explanation.map((e) => `- ${e}`),
+    ...(urgent ? help : []),
     '',
     t.plan.textSteps,
     ...plan.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.description}`),
     '',
     t.plan.textEvidence,
     ...plan.evidenceChecklist.map((e) => `- ${e}`),
-    '',
-    t.plan.textHelp,
-    ...plan.escalationResources.map((r) => `- ${r.title}: ${r.url}`),
+    ...(urgent ? [] : help),
     '',
     t.plan.textSources,
     ...groupSources(plan.sources).map((s) => `- ${s.citation}: ${s.url}`),

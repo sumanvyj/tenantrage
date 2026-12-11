@@ -101,6 +101,11 @@ export function validateIssues(issues: TenantIssue[]): string[] {
       for (const field of LETTER_FIELDS)
         if (!questionIds.has(field))
           errors.push(`${at}: guided issue is missing the "${field}" question`);
+    } else {
+      if (issue.questions.length > 0)
+        errors.push(`${at}: has questions but is not guided`);
+      if (issue.letterTemplate)
+        errors.push(`${at}: has a letterTemplate but is not guided`);
     }
 
     if (issue.sources.length === 0) errors.push(`${at}: no sources`);

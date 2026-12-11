@@ -9,8 +9,9 @@ describe('fixtures', () => {
 
   it('cover every workflow and question type', () => {
     expect(new Set(fixtureIssues.map((i) => i.workflow))).toEqual(
-      new Set(['guided', 'information', 'urgent']),
+      new Set(['guided', 'information']),
     );
+    expect(fixtureIssues.some((i) => i.urgent)).toBe(true);
     const types = new Set(
       fixtureIssues.flatMap((i) => i.questions.map((q) => q.type)),
     );
