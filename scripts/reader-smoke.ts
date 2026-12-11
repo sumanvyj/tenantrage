@@ -145,8 +145,6 @@ async function check(
     const values = await found(page).allTextContents();
     assert.ok(values.includes(MOVED_OUT), `${name}: ${values.join()}`);
     assert.ok(values.includes(DEPOSIT), `${name}: ${values.join()}`);
-    if (name === 'a PDF in scanner formats')
-      assert.ok(values.includes('$310.00'), `page 2: ${values.join()}`);
     // Nothing found is an answer until the tenant says so.
     assert.ok(!(await saved(page)).includes('2026-10-15'), name);
     const status = await page.getByRole('status').first().textContent();
@@ -154,6 +152,20 @@ async function check(
     await page.close();
     console.log(`  ${name}`);
   }
+
+  // Page 2 has nothing that's an answer, so look for its words in the box.
+  const box = await open();
+  await box.goto(`${SITE}/california/`);
+  await box
+    .locator('#letter-photo')
+    .setInputFiles(files['a PDF in scanner formats']);
+  await box.waitForFunction(
+    () => document.querySelector('textarea')?.value.includes('$310.00'),
+    undefined,
+    { timeout: 90_000 },
+  );
+  await box.close();
+  console.log('  page 2 of a PDF');
 
   // Confirming one answer uses that one and no other.
   const page = await open();
