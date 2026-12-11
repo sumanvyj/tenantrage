@@ -2,6 +2,7 @@ import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildTimeline,
   generateActionPlan,
+  inCity,
   tenantIssues,
   type Answers,
   type TenantIssue,
@@ -88,7 +89,13 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
   const [draft, setDraft] = useState<Draft>();
   const { t, locale } = useI18n();
   const localized = useMemo(
-    () => new Map(issues.map((i) => [i.id, localizeIssue(i, locale)])),
+    () =>
+      new Map(
+        issues.map((i) => {
+          const view = localizeIssue(i, locale);
+          return [i.id, { ...view, issue: inCity(view.issue, 'SF') }];
+        }),
+      ),
     [issues, locale],
   );
 
@@ -110,7 +117,7 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
   const local = issue && localized.get(issue.id);
   const view: LocalizedIssue | undefined =
     issue && local?.translation && !local.translation.summary
-      ? { issue, status: 'english-fallback' }
+      ? { issue: inCity(issue, 'SF'), status: 'english-fallback' }
       : local;
 
   // Each page's title, description, canonical URL and whether it may be
@@ -175,8 +182,8 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
   const aiPrompts = issue && emergency && hasPrompt(issue) && (
     <AiPrompts
       key={`${issue.id} ${locale}`}
-      issue={issue}
-      emergencyHelp={emergency.escalationResources}
+      issue={inCity(issue, 'SF')}
+      emergencyHelp={inCity(emergency, 'SF').escalationResources}
     />
   );
 

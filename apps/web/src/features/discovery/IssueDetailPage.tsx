@@ -1,5 +1,11 @@
 import type { ReactNode } from 'react';
-import type { LegalSource, Resource, TenantIssue } from '@tenantrage/shared';
+import {
+  placeOf,
+  type ActionStep,
+  type LegalSource,
+  type Resource,
+  type TenantIssue,
+} from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
 import { hrefFor } from '../../lib/routing.ts';
@@ -43,9 +49,7 @@ export function IssueDetailPage({
       <CheckedNotice issue={issue} />
 
       <header className="detail-header">
-        <span className={`badge badge-${issue.jurisdiction}`}>
-          {t.jurisdiction[issue.jurisdiction]}
-        </span>
+        <PlaceBadges issue={issue} />
         <h1 className="detail-title" lang={lang}>
           {issue.title}
         </h1>
@@ -97,18 +101,13 @@ export function IssueDetailPage({
         <>
           <section>
             <h2 className="section-title">{t.detail.stepsTitle}</h2>
-            <ol className="steps" lang={lang}>
-              {issue.actionSteps
-                // Steps with conditions depend on the tenant's answers.
-                .filter((step) => !step.when?.length)
-                .map((step) => (
-                  <li key={step.title}>
-                    <strong>{step.title}</strong>
-                    <p>{step.description}</p>
-                  </li>
-                ))}
-            </ol>
+            <StepList
+              // Steps with conditions depend on the tenant's answers.
+              steps={issue.actionSteps.filter((step) => !step.when?.length)}
+              lang={lang}
+            />
           </section>
+          <InYourCity issue={issue} lang={lang} />
           {issue.evidenceChecklist.length > 0 && (
             <section>
               <h2 className="section-title">{t.detail.evidenceTitle}</h2>
@@ -147,6 +146,63 @@ export function IssueDetailPage({
         <SourceList sources={issue.sources} />
       </section>
     </article>
+  );
+}
+
+/** Whose law a guide rests on: the state's, a city's, or both. */
+export function PlaceBadges({ issue }: { issue: TenantIssue }) {
+  const { t } = useI18n();
+  const places = [...new Set([issue.jurisdiction, placeOf(issue)])];
+  return places.map((place) => (
+    <span key={place} className={`badge badge-${place}`}>
+      {t.jurisdiction[place]}
+    </span>
+  ));
+}
+
+/** What the tenant's city adds to the steps above it. */
+export function InYourCity({
+  issue,
+  lang,
+}: {
+  issue: TenantIssue;
+  lang?: string;
+}) {
+  const { t } = useI18n();
+  const { local } = issue;
+  if (!local || (local.notes.length === 0 && local.steps.length === 0))
+    return null;
+  return (
+    <section>
+      <h2 className="section-title">{t.places.inCity[local.city]}</h2>
+      {local.notes.length > 0 && (
+        <ul className="bullets" lang={lang}>
+          {local.notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      )}
+      {local.steps.length > 0 && <StepList steps={local.steps} lang={lang} />}
+    </section>
+  );
+}
+
+export function StepList({
+  steps,
+  lang,
+}: {
+  steps: ActionStep[];
+  lang?: string;
+}) {
+  return (
+    <ol className="steps" lang={lang}>
+      {steps.map((step) => (
+        <li key={step.title}>
+          <strong>{step.title}</strong>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
   );
 }
 

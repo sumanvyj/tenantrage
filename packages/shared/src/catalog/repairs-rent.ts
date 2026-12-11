@@ -1,9 +1,8 @@
 import type { LegalSource, TenantIssue } from '../types.ts';
 import { repairLetter } from './repairLetter.ts';
+import { lawHelpCA } from './sources.ts';
 
 const OAG_TENANTS = 'https://oag.ca.gov/tenants';
-const SF_REPAIRS = 'https://www.sf.gov/information--handling-repair-problems';
-const SF_BUILDING_COMPLAINT = 'https://www.sf.gov/report-building-problem';
 const SF_RENT_INCREASES =
   'https://www.sf.gov/learn-about-rent-increases-san-francisco';
 const SF_RENT_PETITION =
@@ -14,7 +13,7 @@ const checked: Pick<LegalSource, 'checkedOn' | 'verifiedBy'> = {
   verifiedBy: 'ai-only',
 };
 
-const rentBoardCounselors = {
+export const rentBoardCounselors = {
   title: 'San Francisco Rent Board counselors',
   description:
     'Free information on San Francisco Rent Ordinance topics at 415-252-4600. Counselors cannot give legal advice.',
@@ -30,7 +29,7 @@ const repairsNotMade: TenantIssue = {
   shortDescription:
     'If your home has mold, leaks, no heat, or another serious repair problem, you can request repairs in writing and ask the city to inspect.',
   summary:
-    'If a repair problem threatens your health or safety, get medical or emergency help right away and contact a local building inspector. Under California Civil Code § 1941.1, your landlord must meet basic habitability (safe and livable housing) standards—including weather protection, working plumbing, and working heat. For leases entered into, amended, or extended on or after January 1, 2026, California law (AB 628) also requires a safe, working stove and refrigerator, though some housing types are excluded and you have a conditional option to supply your own refrigerator. For serious problems, ask your local housing or code enforcement agency to inspect—in San Francisco, contact the Department of Building Inspection. California Civil Code § 1942.4 provides additional protections when certain serious conditions are cited by an inspector and left unfixed, and an attorney can review whether its requirements apply to you.',
+    'If a repair problem threatens your health or safety, get medical or emergency help right away and contact a local building inspector. Under California Civil Code § 1941.1, your landlord must meet basic habitability (safe and livable housing) standards—including weather protection, working plumbing, and working heat. For leases entered into, amended, or extended on or after January 1, 2026, California law (AB 628) also requires a safe, working stove and refrigerator, though some housing types are excluded and you have a conditional option to supply your own refrigerator. For serious problems, ask your local housing or code enforcement agency to inspect. California Civil Code § 1942.4 provides additional protections when certain serious conditions are cited by an inspector and left unfixed, and an attorney can review whether its requirements apply to you.',
   keywords: [
     'repairs',
     'mold',
@@ -262,6 +261,30 @@ const repairsNotMade: TenantIssue = {
         'Landlords are required to keep residential units safe and well-maintained.',
     },
     {
+      id: 'oag-repairs-in-writing',
+      title: 'California Attorney General: Landlord-Tenant Issues',
+      citation:
+        'California Attorney General tenant summary (secondary guidance)',
+      url: OAG_TENANTS,
+      jurisdiction: 'CA',
+      ...checked,
+      checkedOn: '2026-12-10',
+      quote:
+        'Tenants should make repair requests and complaints about unsafe or unhealthy conditions in writing.',
+    },
+    {
+      id: 'oag-repair-report',
+      title: 'California Attorney General: Landlord-Tenant Issues',
+      citation:
+        'California Attorney General tenant summary (secondary guidance)',
+      url: OAG_TENANTS,
+      jurisdiction: 'CA',
+      ...checked,
+      checkedOn: '2026-12-10',
+      quote:
+        'If a landlord refuses to make repairs, tenants should contact their local code enforcement office or local health department.',
+    },
+    {
       id: 'oag-mold',
       title: 'California Attorney General: Know Your Rights, Habitability',
       citation: 'California Attorney General tenant guide',
@@ -271,27 +294,6 @@ const repairsNotMade: TenantIssue = {
       quote:
         'Repairs to prevent and fix health hazards, such as fire hazards, visible mold, or dampness.',
     },
-    {
-      id: 'sf-repair-steps',
-      title: 'San Francisco Rent Board: Handling Repair Problems',
-      citation: 'Rent Board Topics 260 and 261',
-      url: SF_REPAIRS,
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'Write a letter to the landlord and list the problems you want fixed.',
-    },
-    {
-      id: 'sf-building-complaint',
-      title:
-        'San Francisco Department of Building Inspection: Report a building problem',
-      citation: 'Department of Building Inspection complaint process',
-      url: SF_BUILDING_COMPLAINT,
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'After you file a complaint, we will send an inspector to investigate within 72 hours.',
-    },
   ],
   eligibilityRules: [],
   actionSteps: [
@@ -299,7 +301,7 @@ const repairsNotMade: TenantIssue = {
       title: 'Get help right away for dangerous conditions',
       description:
         'If a repair problem threatens your health or safety, contact your local housing or code enforcement agency right away and get medical or emergency help if needed. Ask a tenant counselor or attorney to help you with housing decisions.',
-      sourceIds: ['civ-1941.1-heat', 'sf-building-complaint'],
+      sourceIds: ['civ-1941.1-heat', 'oag-repair-report'],
     },
     {
       title: 'Ask for repairs in writing',
@@ -310,14 +312,14 @@ const repairsNotMade: TenantIssue = {
         'civ-1941.1-heat',
         'civ-1941.1-plumbing',
         'oag-mold',
-        'sf-repair-steps',
+        'oag-repairs-in-writing',
       ],
     },
     {
       title: 'Follow up if the problem is not fixed',
       description:
         'Follow up with your landlord in writing and ask for a city inspection if the repairs are not made. How long it is reasonable to wait depends on the problem—do not wait for a routine repair schedule if there is a health or safety danger.',
-      sourceIds: ['sf-repair-steps'],
+      sourceIds: ['oag-repair-report'],
     },
     {
       title: 'Check the stove and refrigerator rules',
@@ -341,8 +343,8 @@ const repairsNotMade: TenantIssue = {
     {
       title: 'Ask your local agency to inspect',
       description:
-        'Contact your local housing or code enforcement agency and ask for an inspection. In San Francisco, you can file a complaint with the Department of Building Inspection (DBI) online or by calling 311. You can file a San Francisco complaint anonymously, though complaint records are public.',
-      sourceIds: ['sf-building-complaint'],
+        'Contact your local housing or code enforcement agency and ask for an inspection.',
+      sourceIds: ['oag-repair-report'],
     },
     {
       title: 'Ask an attorney to review cited, unfixed problems',
@@ -358,8 +360,8 @@ const repairsNotMade: TenantIssue = {
     {
       title: 'Ask a tenant counselor about your options',
       description:
-        'Talk to a local tenant counselor or attorney about your repair options. In San Francisco, you can also ask a Rent Board counselor whether your unit is covered by the Rent Ordinance and whether you can file a decrease-in-services petition. Repair-and-deduct (under Civil Code § 1942) and withholding rent each have strict state-law rules—this guide does not recommend either one, and does not say they are illegal. Get advice for your specific situation before changing how much rent you pay.',
-      sourceIds: ['sf-repair-steps'],
+        'Talk to a local tenant counselor or attorney about your repair options. Repair-and-deduct (under Civil Code § 1942) and withholding rent each have strict state-law rules—this guide does not recommend either one, and does not say they are illegal. Get advice for your specific situation before changing how much rent you pay.',
+      sourceIds: [],
     },
   ],
   evidenceChecklist: [
@@ -375,12 +377,7 @@ const repairsNotMade: TenantIssue = {
         'Statewide information on safe housing conditions and links to legal help.',
       url: OAG_TENANTS,
     },
-    {
-      title: 'San Francisco Department of Building Inspection complaints',
-      description: 'Report unsafe living conditions online or by calling 311.',
-      url: SF_BUILDING_COMPLAINT,
-    },
-    rentBoardCounselors,
+    lawHelpCA,
   ],
 };
 

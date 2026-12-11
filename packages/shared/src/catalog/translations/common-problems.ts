@@ -32,17 +32,17 @@ export const translations: IssueTranslations = {
         'eviction',
       ],
       eligibility: [
-        'Usted renta su vivienda en San Francisco.',
+        'Usted renta su vivienda en California.',
         'Recibió un aviso por escrito para pagar, corregir algo o desocupar, o recibió documentos judiciales de desalojo.',
       ],
       exceptions: [
-        'No todas las viviendas tienen las mismas protecciones contra el desalojo. En San Francisco, S.F. Admin. Code § 37.9(b) establece una excepción al requisito de causa justa de § 37.9(a) cuando el propietario vive en la misma unidad de renta con el inquilino. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades, y no se aplica si una ley local de causa justa ya cubre su vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
+        'No todas las viviendas tienen las mismas protecciones contra el desalojo. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades. Algunas ciudades y condados tienen su propia ley de causa justa, que se aplica en lugar de la ley estatal si se adoptó a más tardar el 1 de septiembre de 2019 o si cumple los requisitos estatales para considerarse más protectora. Las dos leyes nunca se aplican a la misma vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
       ],
       actionSteps: [
         {
           title: 'Obtenga ayuda calificada hoy mismo',
           description:
-            'Llame a Colaborativo de Defensa contra Desalojos (Eviction Defense Collaborative) al 415-659-9184. Dígales la fecha en que recibió el aviso o los documentos judiciales.',
+            'Llame a una oficina de ayuda legal o a un abogado. Para encontrar ayuda legal gratuita o de bajo costo cerca de usted, visite www.LawHelpCA.org. Dígales la fecha en que recibió el aviso o los documentos judiciales.',
         },
         {
           title: 'Responda a tiempo si recibió documentos judiciales',
@@ -53,13 +53,7 @@ export const translations: IssueTranslations = {
           title:
             'Pregúntele a un abogado si el motivo del desalojo está permitido',
           description:
-            'Pregúntele a un abogado si la Ordenanza de Rentas de San Francisco (San Francisco Rent Ordinance) § 37.9 o California Civil Code § 1946.2 cubre su vivienda, y si el motivo y el aviso de su propietario cumplen con esa ley. La ley de California tiene reglas de ocupación y exime a algunas propiedades. Las leyes de causa justa de San Francisco y del estado no se aplican ambas a la misma propiedad.',
-        },
-        {
-          title:
-            'Pídale a un abogado que revise los montos de renta impaga y los cargos',
-          description:
-            'A partir del 29 de noviembre de 2026, la ley de San Francisco (S.F. Admin. Code § 37.9(a)(1)(D)) limita los desalojos por falta de pago a montos adeudados que superen un mes de renta justa de mercado para una unidad de su tamaño en el área metropolitana de San Francisco, fijada cada año por el Departamento de Vivienda y Desarrollo Urbano de EE. UU. (U.S. Department of Housing and Urban Development, HUD). El aviso por escrito exigido por § 37.9(c) debe indicar cuántas habitaciones tiene su unidad. Pregúntele a un abogado cómo se aplica esta regla y qué hacer si falta esa información. Esta regla no cancela la renta que usted debe ni impide que su propietario cobre la renta adeudada. La sección 37.9(a)(1)(A) tampoco permite el desalojo por cargos impagos cobrados en violación de § 37.9G(d) u otra ley; las nuevas divulgaciones de cargos de § 37.9G(d) se aplican a contratos de arrendamiento fechados el 1 de enero de 2027 o después. Cumpla con todos los plazos de respuesta.',
+            'Pregúntele a un abogado si California Civil Code § 1946.2 o una ley local de causa justa cubre su vivienda, y si el motivo y el aviso de su propietario cumplen con esa ley. La ley de California tiene reglas de ocupación y exime a algunas propiedades. La ley estatal y una ley local de causa justa no se aplican ambas a la misma propiedad.',
         },
       ],
       evidenceChecklist: [
@@ -95,17 +89,17 @@ export const translations: IssueTranslations = {
         '訴狀',
       ],
       eligibility: [
-        '您在三藩市租住住所。',
+        '您在加州租住住所。',
         '您收到一份書面通知，要求您付款、改正問題或搬走，或者您收到了迫遷法院文件。',
       ],
       exceptions: [
-        '並非所有住所都享有相同的迫遷保障。在三藩市，S.F. Admin. Code § 37.9(b) 對 § 37.9(a) 的正當理由要求設有例外，適用於房東與租客同住一個出租單位的情況。加州全州的正當理由迫遷法設有居住條件規定，並豁免部分物業，而且如果當地正當理由法例已涵蓋您的住所，州法便不適用。請諮詢律師哪項法律適用於您。',
+        '並非所有住所都享有相同的迫遷保障。加州全州的正當理由迫遷法設有居住條件規定，並豁免部分物業。部分城市和縣有自己的正當理由法例；如果該法例在 2019 年 9 月 1 日或之前通過，或符合州法所訂「保障更大」的條件，便會取代州法適用。兩者不會同時適用於同一住所。請諮詢律師哪項法律適用於您。',
       ],
       actionSteps: [
         {
           title: '今天就尋求合資格的協助',
           description:
-            '請致電反迫遷辯護協作組織 (Eviction Defense Collaborative)，電話 415-659-9184。告訴他們您收到通知或法院文件的日期。',
+            '請致電法律援助機構或律師。如要尋找您附近的免費或低收費法律援助，請瀏覽 www.LawHelpCA.org。告訴他們您收到通知或法院文件的日期。',
         },
         {
           title: '如收到法院文件，請準時回應',
@@ -115,12 +109,7 @@ export const translations: IssueTranslations = {
         {
           title: '諮詢律師該迫遷理由是否合法',
           description:
-            '請諮詢律師，了解三藩市《租務條例》(San Francisco Rent Ordinance) § 37.9 還是 California Civil Code § 1946.2 涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。三藩市和州的正當理由法律不會同時適用於同一物業。',
-        },
-        {
-          title: '請律師檢查欠租金額及相關費用',
-          description:
-            '自 2026 年 11 月 29 日起，三藩市法律（S.F. Admin. Code § 37.9(a)(1)(D)）將欠租迫遷限制於欠款超過三藩市都會區同類大小單位一個月公平市場租金的情況，該租金標準由美國住房及城市發展部 (U.S. Department of Housing and Urban Development, HUD) 每年訂定。根據 § 37.9(c) 規定發出的書面通知必須列明您單位的睡房數目。請向律師查詢這項規定如何適用，以及若缺少該資料應如何處理。此規定不會取消您所欠的租金，也不會阻止房東追討應付租金。S.F. Admin. Code § 37.9(a)(1)(A) 亦不容許房東因未繳付違反 § 37.9G(d) 或其他法律所收取的費用而迫遷租客；新的 § 37.9G(d) 費用披露規定適用於日期為 2027 年 1 月 1 日或之後的租約。請務必遵守所有回應期限。',
+            '請諮詢律師，了解 California Civil Code § 1946.2 還是當地的正當理由法例涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。州法和當地的正當理由法例不會同時適用於同一物業。',
         },
       ],
       evidenceChecklist: [
@@ -154,17 +143,17 @@ export const translations: IssueTranslations = {
         'korte',
       ],
       eligibility: [
-        'Nangungupahan kayo ng tirahan sa San Francisco.',
+        'Nangungupahan kayo ng tirahan sa California.',
         'Nakatanggap kayo ng nakasulat na abiso na magbayad, ayusin ang isang bagay o umalis, o nakatanggap kayo ng mga papeles ng korte para sa eviction.',
       ],
       exceptions: [
-        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa eviction. Sa San Francisco, may eksepsiyon ang S.F. Admin. Code § 37.9(b) sa kinakailangang makatwirang dahilan (just cause) ng § 37.9(a) kapag nakatira ang landlord sa parehong inuupahang unit kasama ng tenant. Ang batas ng estado ng California tungkol sa makatwirang dahilan ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito, at hindi ito naaangkop kung may lokal na batas sa makatwirang dahilan na nakakasakop na sa inyong tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
+        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa eviction. Ang batas ng estado ng California tungkol sa makatwirang dahilan (just cause) ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. May sariling batas sa makatwirang dahilan ang ilang lungsod at county; ito ang naaangkop sa halip na ang batas ng estado kung pinagtibay ito noong Setyembre 1, 2019 o mas maaga, o kung natutugunan nito ang mga kondisyon ng estado para ituring na mas nagbibigay-proteksyon. Hindi kailanman sabay na naaangkop ang dalawa sa iisang tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
       ],
       actionSteps: [
         {
           title: 'Humingi ng kwalipikadong tulong ngayong araw',
           description:
-            'Tawagan ang Eviction Defense Collaborative sa 415-659-9184. Sabihin sa kanila ang petsa kung kailan ninyo natanggap ang abiso o mga papeles ng korte.',
+            'Tumawag sa isang legal aid office o abogado. Para makahanap ng libre o murang legal na tulong na malapit sa inyo, pumunta sa www.LawHelpCA.org. Sabihin sa kanila ang petsa kung kailan ninyo natanggap ang abiso o mga papeles ng korte.',
         },
         {
           title:
@@ -176,13 +165,7 @@ export const translations: IssueTranslations = {
           title:
             'Magtanong sa abogado kung pinapayagan ang dahilan ng eviction',
           description:
-            'Magtanong sa abogado kung ang San Francisco Rent Ordinance § 37.9 o ang California Civil Code § 1946.2 ang sumasakop sa inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang mga batas sa makatwirang dahilan ng San Francisco at ng estado.',
-        },
-        {
-          title:
-            'Magpatingin sa abogado tungkol sa halaga ng hindi nabayarang upa at mga singil',
-          description:
-            'Simula Nobyembre 29, 2026, nililimitahan ng batas ng San Francisco (S.F. Admin. Code § 37.9(a)(1)(D)) ang eviction dahil sa hindi pagbabayad ng upa sa mga hindi nabayarang halaga na lampas sa isang buwang fair market rent para sa isang unit na kasinglaki ng sa inyo sa San Francisco metropolitan area, na itinatakda taon-taon ng U.S. Department of Housing and Urban Development (HUD). Ang nakasulat na abiso na kailangan sa ilalim ng § 37.9(c) ay dapat magsaad kung ilang silid-tulugan (bedrooms) mayroon ang inyong unit. Magtanong sa abogado kung paano naaangkop ang patakarang ito at kung ano ang gagawin kung kulang ang impormasyong iyon. Hindi binubura ng patakarang ito ang upa na utang ninyo at hindi nito pinipigilan ang inyong landlord na singilin ang dapat bayarang upa. Hindi rin pinapayagan ng Section 37.9(a)(1)(A) ang eviction dahil sa hindi nabayarang mga singil na ipinataw nang labag sa § 37.9G(d) o iba pang batas; ang mga bagong pagbubunyag ng singil sa § 37.9G(d) ay naaangkop sa mga kontrata ng upa na may petsang Enero 1, 2027 o mas bago. Huwag palampasin ang anumang deadline ng pagsagot.',
+            'Magtanong sa abogado kung ang California Civil Code § 1946.2 o isang lokal na batas sa makatwirang dahilan (just cause) ang sumasakop sa inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang batas ng estado at ang lokal na batas sa makatwirang dahilan.',
         },
       ],
       evidenceChecklist: [
@@ -216,17 +199,17 @@ export const translations: IssueTranslations = {
         'eviction',
       ],
       eligibility: [
-        'Quý vị đang thuê nhà ở tại San Francisco.',
+        'Quý vị đang thuê nhà ở tại California.',
         'Quý vị đã nhận được thông báo bằng văn bản yêu cầu trả tiền, khắc phục một vấn đề hoặc dọn ra ngoài, hoặc quý vị đã nhận được giấy tờ tòa án về việc trục xuất.',
       ],
       exceptions: [
-        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Tại San Francisco, S.F. Admin. Code § 37.9(b) quy định ngoại lệ đối với yêu cầu về lý do chính đáng của § 37.9(a) khi chủ nhà sống chung trong cùng căn hộ cho thuê với người thuê nhà. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản, đồng thời không áp dụng nếu luật lý do chính đáng của địa phương đã áp dụng cho căn nhà của quý vị. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
+        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản. Một số thành phố và quận có luật lý do chính đáng riêng; luật đó được áp dụng thay cho luật tiểu bang nếu được thông qua vào hoặc trước ngày 1 tháng 9 năm 2019, hoặc nếu đáp ứng các điều kiện của tiểu bang để được coi là có mức bảo vệ cao hơn. Hai luật không bao giờ cùng áp dụng cho một căn nhà. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
       ],
       actionSteps: [
         {
           title: 'Tìm trợ giúp có chuyên môn ngay hôm nay',
           description:
-            'Hãy gọi cho Tổ chức Bảo vệ Chống Trục xuất (Eviction Defense Collaborative) theo số 415-659-9184. Cho họ biết ngày quý vị nhận được thông báo hoặc giấy tờ tòa án.',
+            'Hãy gọi cho văn phòng trợ giúp pháp lý hoặc luật sư. Để tìm trợ giúp pháp lý miễn phí hoặc chi phí thấp gần quý vị, hãy vào www.LawHelpCA.org. Cho họ biết ngày quý vị nhận được thông báo hoặc giấy tờ tòa án.',
         },
         {
           title: 'Phản hồi đúng hạn nếu quý vị nhận được giấy tờ tòa án',
@@ -236,12 +219,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Hỏi luật sư xem lý do trục xuất có được phép không',
           description:
-            'Hãy hỏi luật sư xem Sắc lệnh Thuê nhà San Francisco (San Francisco Rent Ordinance) § 37.9 hay California Civil Code § 1946.2 áp dụng cho căn nhà của quý vị, và liệu lý do cùng thông báo của chủ nhà có tuân theo luật đó hay không. Luật của California có các quy định về cư trú và miễn trừ một số bất động sản. Hai luật về lý do chính đáng của San Francisco và của tiểu bang không cùng lúc áp dụng cho cùng một bất động sản.',
-        },
-        {
-          title: 'Nhờ luật sư kiểm tra số tiền thuê còn nợ và các khoản phí',
-          description:
-            'Bắt đầu từ ngày 29 tháng 11 năm 2026, luật San Francisco (S.F. Admin. Code § 37.9(a)(1)(D)) giới hạn việc trục xuất do không trả tiền thuê ở những khoản nợ vượt quá một tháng tiền thuê theo giá thị trường hợp lý cho căn hộ cùng cỡ tại khu vực đô thị San Francisco, do Bộ Gia cư và Phát triển Đô thị Hoa Kỳ (U.S. Department of Housing and Urban Development, HUD) ấn định hằng năm. Thông báo bằng văn bản theo quy định tại § 37.9(c) phải ghi rõ căn hộ của quý vị có bao nhiêu phòng ngủ. Hãy hỏi luật sư quy định này áp dụng thế nào và phải làm gì nếu thiếu thông tin đó. Quy định này không xóa bỏ tiền thuê mà quý vị còn nợ hay ngăn chủ nhà thu hồi tiền thuê đến hạn. Mục § 37.9(a)(1)(A) cũng không cho phép trục xuất vì chưa trả các khoản phí bị thu trái với § 37.9G(d) hoặc luật khác; các quy định công khai phí mới theo § 37.9G(d) áp dụng cho hợp đồng thuê nhà ghi ngày 1 tháng 1 năm 2027 trở về sau. Hãy tuân thủ mọi hạn chót phản hồi.',
+            'Hãy hỏi luật sư xem California Civil Code § 1946.2 hay luật lý do chính đáng của địa phương áp dụng cho căn nhà của quý vị, và liệu lý do cùng thông báo của chủ nhà có tuân theo luật đó hay không. Luật của California có các quy định về cư trú và miễn trừ một số bất động sản. Luật tiểu bang và luật lý do chính đáng của địa phương không cùng lúc áp dụng cho cùng một bất động sản.',
         },
       ],
       evidenceChecklist: [

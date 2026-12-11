@@ -1,6 +1,7 @@
 import { useRef, useState, type ReactNode } from 'react';
 import type {
   ActionPlan,
+  ActionStep,
   Applicability,
   TenantIssue,
 } from '@tenantrage/shared';
@@ -11,8 +12,10 @@ import { disclaimerText, oldestCheckedOn } from '../../lib/disclaimer.ts';
 import { groupSources } from '../../lib/sources.ts';
 import {
   contentLang,
+  InYourCity,
   ResourceList,
   SourceList,
+  StepList,
 } from '../discovery/IssueDetailPage.tsx';
 import { ContentNotice, CheckedNotice } from '../discovery/Layout.tsx';
 import { copyText } from './copy.ts';
@@ -111,16 +114,11 @@ export function ActionPlanPage({
       {plan.steps.length > 0 && (
         <section>
           <h2 className="section-title">{t.plan.stepsTitle}</h2>
-          <ol className="steps" lang={lang}>
-            {plan.steps.map((step) => (
-              <li key={step.title}>
-                <strong>{step.title}</strong>
-                <p>{step.description}</p>
-              </li>
-            ))}
-          </ol>
+          <StepList steps={plan.steps} lang={lang} />
         </section>
       )}
+
+      <InYourCity issue={issue} lang={lang} />
 
       {plan.evidenceChecklist.length > 0 && (
         <section>
@@ -236,6 +234,18 @@ export function planAsText(
     t.plan.textHelp,
     ...plan.escalationResources.map((r) => `- ${r.title}: ${r.url}`),
   ];
+  const numbered = (steps: ActionStep[]) =>
+    steps.map((s, i) => `${i + 1}. ${s.title}: ${s.description}`);
+  const { local } = issue;
+  const inYourCity =
+    local && local.notes.length + local.steps.length > 0
+      ? [
+          '',
+          t.places.inCity[local.city].toUpperCase(),
+          ...local.notes.map((note) => `- ${note}`),
+          ...numbered(local.steps),
+        ]
+      : [];
   const lines = [
     t.plan.textHeading(issue.title),
     '',
@@ -244,7 +254,8 @@ export function planAsText(
     ...(urgent ? help : []),
     '',
     t.plan.textSteps,
-    ...plan.steps.map((s, i) => `${i + 1}. ${s.title}: ${s.description}`),
+    ...numbered(plan.steps),
+    ...inYourCity,
     '',
     t.plan.textEvidence,
     ...plan.evidenceChecklist.map((e) => `- ${e}`),

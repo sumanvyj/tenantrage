@@ -221,7 +221,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'La Ley de Protección al Inquilino de California (Tenant Protection Act) limita los aumentos anuales de renta para muchas viviendas que no están cubiertas por el control de rentas local.',
       summary:
-        'Verifique primero si el control de rentas de San Francisco cubre su vivienda y pregúntele a un consejero de inquilinos si se aplica el límite estatal de California. Para las viviendas cubiertas, Civil Code § 1947.12 (AB 1482) limita los aumentos de renta durante cualquier período de 12 meses al 5% más el cambio porcentual en el costo de vida, o al 10%, lo que sea menor. Ese límite se calcula sobre la renta bruta más baja cobrada por su unidad en los 12 meses anteriores a la fecha en que entra en vigor el aumento. Existen exenciones detalladas, incluidas reglas estrictas sobre el tipo de propietario y avisos por escrito para propiedades que se pueden vender por separado (como casas y condominios). Las leyes locales de control de rentas más estrictas se aplican por separado. Esta guía no calcula su límite ni confirma si su vivienda está cubierta. La sección actual comenzó a aplicarse el 1 de abril de 2024 y está programada para ser derogada el 1 de enero de 2030.',
+        'Verifique primero si su ciudad o condado tiene su propio control de rentas que cubra su vivienda y pregúntele a un consejero de inquilinos si se aplica el límite estatal de California. Para las viviendas cubiertas, Civil Code § 1947.12 (AB 1482) limita los aumentos de renta durante cualquier período de 12 meses al 5% más el cambio porcentual en el costo de vida, o al 10%, lo que sea menor. Ese límite se calcula sobre la renta bruta más baja cobrada por su unidad en los 12 meses anteriores a la fecha en que entra en vigor el aumento. Existen exenciones detalladas, incluidas reglas estrictas sobre el tipo de propietario y avisos por escrito para propiedades que se pueden vender por separado (como casas y condominios). Las leyes locales de control de rentas más estrictas se aplican por separado. Esta guía no calcula su límite ni confirma si su vivienda está cubierta. La sección actual comenzó a aplicarse el 1 de abril de 2024 y está programada para ser derogada el 1 de enero de 2030.',
       keywords: [
         'AB 1482',
         'límite de renta',
@@ -249,9 +249,9 @@ export const translations: IssueTranslations = {
       ],
       actionSteps: [
         {
-          title: 'Verifique primero el control de rentas de San Francisco',
+          title: 'Verifique primero el control de rentas local',
           description:
-            'Pregúntele a la Junta de Rentas (Rent Board) si la ley de control de rentas de San Francisco —que puede ofrecerle límites más fuertes— cubre su vivienda.',
+            'Pregúntele a su ciudad o condado, o a un consejero de inquilinos, si una ley local de control de rentas —que puede ofrecerle límites más fuertes— cubre su vivienda.',
         },
         {
           title: 'Verifique si realmente se aplica una exención',
@@ -281,7 +281,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '加州《租客保護法》(Tenant Protection Act) 為許多不受地方租金管制涵蓋的住所設定了每年加租上限。',
       summary:
-        '請先確認您的住所是否受三藩市租金管制保障，並向租客輔導員查詢加州全州加租上限是否適用。對於受涵蓋的住所，Civil Code § 1947.12 (AB 1482) 將任何 12 個月內的加租上限限制在「5% 加上生活成本百分比變化，或 10%，以較低者為準」。該上限以加租生效前 12 個月內您的單位所收取的最低總租金為計算基準。此法律有詳細的豁免條款，包括對可單獨出售的物業（例如獨立屋和共管公寓）設下嚴格的業主資格及書面通知規定。保護力度更高的地方租金管制法律則另行適用。本指南不會計算您的加租上限，也無法確認您的住所是否受涵蓋。現行條文於 2024 年 4 月 1 日開始施行，並預定於 2030 年 1 月 1 日廢止。',
+        '請先確認您所在的城市或縣是否有涵蓋您住所的租金管制，並向租客輔導員查詢加州全州加租上限是否適用。對於受涵蓋的住所，Civil Code § 1947.12 (AB 1482) 將任何 12 個月內的加租上限限制在「5% 加上生活成本百分比變化，或 10%，以較低者為準」。該上限以加租生效前 12 個月內您的單位所收取的最低總租金為計算基準。此法律有詳細的豁免條款，包括對可單獨出售的物業（例如獨立屋和共管公寓）設下嚴格的業主資格及書面通知規定。保護力度更高的地方租金管制法律則另行適用。本指南不會計算您的加租上限，也無法確認您的住所是否受涵蓋。現行條文於 2024 年 4 月 1 日開始施行，並預定於 2030 年 1 月 1 日廢止。',
       keywords: [
         'AB 1482',
         '租客保護法',
@@ -309,9 +309,9 @@ export const translations: IssueTranslations = {
       ],
       actionSteps: [
         {
-          title: '先查核三藩市租金管制',
+          title: '先查核當地租金管制',
           description:
-            '詢問租務委員會 (Rent Board)，確認可能提供更強限制的三藩市租金管制法是否涵蓋您的住所。',
+            '向您所在的城市或縣政府，或向租客輔導員查詢，確認可能提供更強限制的當地租金管制法是否涵蓋您的住所。',
         },
         {
           title: '核對豁免條件是否真的適用',
@@ -342,7 +342,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Nililimitahan ng Tenant Protection Act ng California ang taunang pagtaas ng upa para sa maraming tirahan na hindi saklaw ng lokal na rent control.',
       summary:
-        'Suriin muna kung saklaw ng rent control ng San Francisco ang inyong tirahan, at magtanong sa isang tenant counselor kung naaangkop ang limitasyon ng buong estado ng California. Para sa mga saklaw na tirahan, nililimitahan ng Civil Code § 1947.12 (AB 1482) ang pagtaas ng upa sa loob ng anumang 12-buwang panahon sa 5% dagdag ang porsyentong pagbabago sa gastos sa pamumuhay (cost of living), o 10%, alinman ang mas mababa. Nakabatay ang limitasyong iyon sa pinakamababang kabuuang upa (gross rent) na siningil para sa inyong unit sa loob ng 12 buwan bago magkabisa ang pagtaas. May mga detalyadong eksepsiyon, kabilang ang mahigpit na patakaran sa may-ari at nakasulat na abiso para sa mga ari-ariang maaaring ibenta nang hiwalay (tulad ng mga bahay at condo). Hiwalay ang mas mahigpit na lokal na batas sa rent control. Hindi kinakalkula ng gabay na ito ang inyong limitasyon at hindi nito kinukumpirma kung saklaw ang inyong tirahan. Nagsimulang ipatupad ang kasalukuyang seksiyon noong Abril 1, 2024, at nakatakdang mapawalang-bisa sa Enero 1, 2030.',
+        'Suriin muna kung may sariling rent control ang inyong lungsod o county na sumasaklaw sa inyong tirahan, at magtanong sa isang tenant counselor kung naaangkop ang limitasyon ng buong estado ng California. Para sa mga saklaw na tirahan, nililimitahan ng Civil Code § 1947.12 (AB 1482) ang pagtaas ng upa sa loob ng anumang 12-buwang panahon sa 5% dagdag ang porsyentong pagbabago sa gastos sa pamumuhay (cost of living), o 10%, alinman ang mas mababa. Nakabatay ang limitasyong iyon sa pinakamababang kabuuang upa (gross rent) na siningil para sa inyong unit sa loob ng 12 buwan bago magkabisa ang pagtaas. May mga detalyadong eksepsiyon, kabilang ang mahigpit na patakaran sa may-ari at nakasulat na abiso para sa mga ari-ariang maaaring ibenta nang hiwalay (tulad ng mga bahay at condo). Hiwalay ang mas mahigpit na lokal na batas sa rent control. Hindi kinakalkula ng gabay na ito ang inyong limitasyon at hindi nito kinukumpirma kung saklaw ang inyong tirahan. Nagsimulang ipatupad ang kasalukuyang seksiyon noong Abril 1, 2024, at nakatakdang mapawalang-bisa sa Enero 1, 2030.',
       keywords: [
         'AB 1482',
         'tenant protection act',
@@ -370,9 +370,9 @@ export const translations: IssueTranslations = {
       ],
       actionSteps: [
         {
-          title: 'Suriin muna ang rent control ng San Francisco',
+          title: 'Suriin muna ang lokal na rent control',
           description:
-            'Magtanong sa Rent Board kung saklaw ng batas sa rent control ng San Francisco—na maaaring magbigay sa inyo ng mas mahigpit na limitasyon—ang inyong tirahan.',
+            'Magtanong sa inyong lungsod o county, o sa isang tenant counselor, kung saklaw ng isang lokal na batas sa rent control—na maaaring magbigay sa inyo ng mas mahigpit na limitasyon—ang inyong tirahan.',
         },
         {
           title: 'Suriin kung talagang naaangkop ang eksepsiyon',
@@ -404,7 +404,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act) giới hạn mức tăng tiền thuê nhà hằng năm đối với nhiều chỗ ở không thuộc diện kiểm soát tiền thuê nhà của địa phương.',
       summary:
-        'Trước tiên, hãy kiểm tra xem luật kiểm soát tiền thuê nhà của San Francisco có bảo vệ chỗ ở của quý vị không, và hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần toàn tiểu bang California có áp dụng không. Đối với các chỗ ở thuộc diện áp dụng, Civil Code § 1947.12 (AB 1482) giới hạn mức tăng tiền thuê nhà trong bất kỳ khoảng thời gian 12 tháng nào ở mức 5% cộng với tỷ lệ phần trăm thay đổi chi phí sinh hoạt, hoặc 10%, tùy mức nào thấp hơn. Giới hạn này được tính dựa trên mức tiền thuê gộp thấp nhất áp dụng cho căn hộ của quý vị trong 12 tháng trước ngày việc tăng tiền có hiệu lực. Luật có các trường hợp miễn trừ chi tiết, bao gồm quy định chặt chẽ về chủ sở hữu và thông báo bằng văn bản đối với những bất động sản có thể bán riêng lẻ (như nhà riêng và căn hộ chung cư condo). Các luật kiểm soát tiền thuê nhà của địa phương có mức bảo vệ cao hơn sẽ áp dụng riêng. Hướng dẫn này không tính mức trần cho quý vị và không xác nhận chỗ ở của quý vị có thuộc diện được bảo vệ hay không. Điều luật hiện hành bắt đầu được áp dụng từ ngày 1 tháng 4 năm 2024 và dự kiến bị bãi bỏ vào ngày 1 tháng 1 năm 2030.',
+        'Trước tiên, hãy kiểm tra xem thành phố hoặc quận của quý vị có luật kiểm soát tiền thuê nhà riêng bảo vệ chỗ ở của quý vị không, và hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần toàn tiểu bang California có áp dụng không. Đối với các chỗ ở thuộc diện áp dụng, Civil Code § 1947.12 (AB 1482) giới hạn mức tăng tiền thuê nhà trong bất kỳ khoảng thời gian 12 tháng nào ở mức 5% cộng với tỷ lệ phần trăm thay đổi chi phí sinh hoạt, hoặc 10%, tùy mức nào thấp hơn. Giới hạn này được tính dựa trên mức tiền thuê gộp thấp nhất áp dụng cho căn hộ của quý vị trong 12 tháng trước ngày việc tăng tiền có hiệu lực. Luật có các trường hợp miễn trừ chi tiết, bao gồm quy định chặt chẽ về chủ sở hữu và thông báo bằng văn bản đối với những bất động sản có thể bán riêng lẻ (như nhà riêng và căn hộ chung cư condo). Các luật kiểm soát tiền thuê nhà của địa phương có mức bảo vệ cao hơn sẽ áp dụng riêng. Hướng dẫn này không tính mức trần cho quý vị và không xác nhận chỗ ở của quý vị có thuộc diện được bảo vệ hay không. Điều luật hiện hành bắt đầu được áp dụng từ ngày 1 tháng 4 năm 2024 và dự kiến bị bãi bỏ vào ngày 1 tháng 1 năm 2030.',
       keywords: [
         'AB 1482',
         'giới hạn tăng tiền thuê',
@@ -432,10 +432,9 @@ export const translations: IssueTranslations = {
       ],
       actionSteps: [
         {
-          title:
-            'Kiểm tra luật kiểm soát tiền thuê nhà của San Francisco trước',
+          title: 'Kiểm tra luật kiểm soát tiền thuê nhà địa phương trước',
           description:
-            'Hỏi Ủy ban Thuê nhà (Rent Board) xem luật kiểm soát tiền thuê nhà của San Francisco—vốn có thể mang lại mức bảo vệ chặt chẽ hơn—có áp dụng cho chỗ ở của quý vị hay không.',
+            'Hỏi thành phố hoặc quận của quý vị, hoặc chuyên viên tư vấn cho người thuê nhà, xem luật kiểm soát tiền thuê nhà địa phương—vốn có thể mang lại mức bảo vệ chặt chẽ hơn—có áp dụng cho chỗ ở của quý vị hay không.',
         },
         {
           title: 'Kiểm tra xem trường hợp miễn trừ có thực sự áp dụng không',
@@ -686,7 +685,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Su propietario cambió las cerraduras, cortó los servicios públicos, sacó sus pertenencias o lo está amenazando. Busque ayuda legal hoy mismo.',
       summary:
-        'Busque ayuda legal local hoy mismo, y llame al 911 primero si está en peligro. Su propietario no puede obligarlo a salir por su cuenta; debe seguir el proceso legal de desalojo ante un tribunal. Según Civil Code § 789.3, un propietario no puede cortar intencionalmente sus servicios públicos, cerrarle el acceso a la vivienda, quitar puertas o ventanas exteriores con el fin de hacerlo desocupar. La ley también contempla retirar sus pertenencias sin su consentimiento previo por escrito con ese fin, sujeto a la excepción de los procedimientos sobre bienes personales que se indica abajo. La ley de San Francisco también prohíbe que los propietarios lo amenacen con daño físico de mala fe. Un tribunal puede otorgar una indemnización por daños y perjuicios si su propietario infringe estas leyes. Pregúntele de inmediato a un abogado cómo volver a su vivienda y cómo pedir protección urgente a un tribunal.',
+        'Busque ayuda legal local hoy mismo, y llame al 911 primero si está en peligro. Su propietario no puede obligarlo a salir por su cuenta; debe seguir el proceso legal de desalojo ante un tribunal. Según Civil Code § 789.3, un propietario no puede cortar intencionalmente sus servicios públicos, cerrarle el acceso a la vivienda, quitar puertas o ventanas exteriores con el fin de hacerlo desocupar. La ley también contempla retirar sus pertenencias sin su consentimiento previo por escrito con ese fin, sujeto a la excepción de los procedimientos sobre bienes personales que se indica abajo. Un tribunal puede otorgar una indemnización por daños y perjuicios si su propietario infringe esta ley. Pregúntele de inmediato a un abogado cómo volver a su vivienda y cómo pedir protección urgente a un tribunal.',
       keywords: [
         'cierre ilegal',
         'cambiaron las cerraduras',
@@ -701,29 +700,23 @@ export const translations: IssueTranslations = {
         'sacaron mis cosas',
       ],
       eligibility: [
-        'Usted alquila su vivienda en San Francisco.',
+        'Usted alquila su vivienda en California.',
         'Su propietario le cerró el acceso, le cortó los servicios públicos, retiró sus pertenencias o lo está amenazando.',
       ],
       exceptions: [
         'Un alguacil (sheriff) puede desalojar a un inquilino después de una sentencia judicial. Si usted recibió documentos judiciales o un aviso del sheriff, busque ayuda legal de inmediato.',
-        'Pregúntele a un consejero de inquilinos o a un abogado si la ley de acoso a inquilinos de San Francisco cubre su vivienda.',
         'Civil Code § 789.3 tiene reglas específicas sobre la intención del propietario de terminar su alquiler, una excepción para procedimientos legales sobre bienes personales y exclusiones para ciertas ocupaciones definidas en Civil Code § 1940(b). Pregúntele a un abogado cómo se aplican a su caso.',
       ],
       actionSteps: [
         {
           title: 'Busque ayuda legal hoy mismo',
           description:
-            'Si está en peligro inmediato, llame al 911 primero. Luego llame de inmediato a Colaborativo de Defensa contra Desalojos (Eviction Defense Collaborative) al 415-659-9184. Dígales que le cerraron el acceso, le cortaron los servicios o lo están amenazando.',
+            'Si está en peligro inmediato, llame al 911 primero. Luego llame de inmediato a una oficina de ayuda legal o a un abogado. Para encontrar ayuda legal gratuita o de bajo costo cerca de usted, visite www.LawHelpCA.org. Dígales que le cerraron el acceso, le cortaron los servicios o lo están amenazando.',
         },
         {
           title: 'Guarde pruebas, solo si es seguro hacerlo',
           description:
             'Si puede hacerlo de forma segura, tome fotos o videos de las cerraduras cambiadas, los cortes de servicios o los daños. Guarde cada mensaje de texto, correo electrónico o mensaje de voz, y anote qué ocurrió y cuándo.',
-        },
-        {
-          title: 'Repórtelo ante la Junta de Rentas (Rent Board)',
-          description:
-            'Puede presentar un Informe de Presunto Desalojo Injustificado (Report of Alleged Wrongful Eviction) ante la Junta de Rentas. Hágalo además de llamar a un abogado hoy mismo, no en lugar de hacerlo. Presentar un informe ante la Junta de Rentas no detiene ni retrasa un desalojo judicial.',
         },
       ],
       evidenceChecklist: [
@@ -740,7 +733,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '您的房東更換門鎖、切斷水電煤氣、搬走您的財物或威脅您。請今天就尋求法律協助。',
       summary:
-        '請今天就尋求當地法律協助——如果您處於危險之中，請先撥打 911。您的房東不能自行強迫您搬走，必須透過法院的合法迫遷程序辦理。根據 Civil Code § 789.3，房東不得為了迫使您搬走而故意中斷您的水電煤氣等公用事業服務、將您鎖在門外、拆除大門或外窗。法律也規範為此目的在未經您事先書面同意下搬走您的個人財物，但須注意下述個人財物程序的例外。三藩市法律也禁止房東惡意 (in bad faith) 威脅對您造成人身傷害。如果房東違反這些法律，法院可能會判處損害賠償。請立即詢問律師如何返回您的住所，以及如何向法院申請緊急保護令。',
+        '請今天就尋求當地法律協助——如果您處於危險之中，請先撥打 911。您的房東不能自行強迫您搬走，必須透過法院的合法迫遷程序辦理。根據 Civil Code § 789.3，房東不得為了迫使您搬走而故意中斷您的水電煤氣等公用事業服務、將您鎖在門外、拆除大門或外窗。法律也規範為此目的在未經您事先書面同意下搬走您的個人財物，但須注意下述個人財物程序的例外。如果房東違反這項法律，法院可能會判處損害賠償。請立即詢問律師如何返回您的住所，以及如何向法院申請緊急保護令。',
       keywords: [
         '被鎖在門外',
         '換鎖',
@@ -755,29 +748,23 @@ export const translations: IssueTranslations = {
         '騷擾',
       ],
       eligibility: [
-        '您在三藩市租住房屋。',
+        '您在加州租住房屋。',
         '您的房東把您鎖在門外、切斷您的水電等公用事業服務、搬走您的物品或正在威脅您。',
       ],
       exceptions: [
         '在法院作出判決後，治安官 (sheriff) 可以執行迫遷。如果您收到法院文件或治安官通知，請立即尋求法律協助。',
-        '請向租客輔導員或律師查詢三藩市的租客反騷擾法是否涵蓋您的住所。',
         'Civil Code § 789.3 對房東意圖終止租約有特定規定，並包含合法處理個人財物程序的例外條款，以及排除 Civil Code § 1940(b) 所界定的特定住宿類型。請詢問律師這些規定如何適用於您。',
       ],
       actionSteps: [
         {
           title: '今天就尋求法律協助',
           description:
-            '如果您有即時危險，請先打 911。然後立即致電反迫遷辯護協作組織 (Eviction Defense Collaborative)，電話 415-659-9184。告訴他們您被鎖在門外、被斷水電或正受到威脅。',
+            '如果您有即時危險，請先打 911。然後立即致電法律援助機構或律師。如要尋找您附近的免費或低收費法律援助，請瀏覽 www.LawHelpCA.org。告訴他們您被鎖在門外、被斷水電或正受到威脅。',
         },
         {
           title: '僅在安全的情況下保留證據',
           description:
             '如果情況安全，請拍下被更換的門鎖、斷水電或損壞情況的照片或影片。保存每一條短訊、電郵或語音留言，並寫下發生的事情和時間。',
-        },
-        {
-          title: '向租務委員會 (Rent Board) 舉報',
-          description:
-            '您可以向租務委員會提交「涉嫌不當迫遷報告」(Report of Alleged Wrongful Eviction)。請將此作為今天聯絡律師以外的額外步驟，而非替代方案。向租務委員會提交報告並不會停止或延緩法院的迫遷程序。',
         },
       ],
       evidenceChecklist: [
@@ -795,7 +782,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Pinalitan ng landlord ninyo ang mga kandado, pinutol ang inyong utilities, kinuha ang inyong mga gamit, o pinagbabantaan kayo. Humingi ng legal na tulong ngayong araw.',
       summary:
-        'Humingi ng lokal na legal na tulong ngayong araw—at tumawag muna sa 911 kung nasa panganib kayo. Hindi kayo maaaring pilitin ng landlord ninyo na umalis nang mag-isa; kailangan niyang sundin ang legal na proseso ng eviction sa korte. Sa ilalim ng Civil Code § 789.3, hindi maaaring sadyang putulin ng landlord ang inyong utilities, ikandado kayo sa labas, alisin ang mga panlabas na pinto o bintana, upang mapilitan kayong umalis. Saklaw din ng batas ang pagkuha ng inyong mga gamit nang walang paunang nakasulat na pahintulot ninyo para sa layuning iyon, na napapailalim sa eksepsiyon sa pamamaraan para sa personal na ari-arian sa ibaba. Ipinagbabawal din ng batas ng San Francisco ang mga landlord na pagbantaan kayo ng pisikal na pananakit nang may bad faith. Maaaring maggawad ang korte ng danyos kung nilabag ng landlord ninyo ang mga batas na ito. Magtanong agad sa isang abogado tungkol sa pagbalik sa inyong tirahan at paghingi sa korte ng agarang proteksiyon.',
+        'Humingi ng lokal na legal na tulong ngayong araw—at tumawag muna sa 911 kung nasa panganib kayo. Hindi kayo maaaring pilitin ng landlord ninyo na umalis nang mag-isa; kailangan niyang sundin ang legal na proseso ng eviction sa korte. Sa ilalim ng Civil Code § 789.3, hindi maaaring sadyang putulin ng landlord ang inyong utilities, ikandado kayo sa labas, alisin ang mga panlabas na pinto o bintana, upang mapilitan kayong umalis. Saklaw din ng batas ang pagkuha ng inyong mga gamit nang walang paunang nakasulat na pahintulot ninyo para sa layuning iyon, na napapailalim sa eksepsiyon sa pamamaraan para sa personal na ari-arian sa ibaba. Maaaring maggawad ang korte ng danyos kung nilabag ng landlord ninyo ang batas na ito. Magtanong agad sa isang abogado tungkol sa pagbalik sa inyong tirahan at paghingi sa korte ng agarang proteksiyon.',
       keywords: [
         'lockout',
         'ikinandado sa labas',
@@ -810,29 +797,23 @@ export const translations: IssueTranslations = {
         'kinuha ang gamit',
       ],
       eligibility: [
-        'Nangungupahan kayo sa San Francisco.',
+        'Nangungupahan kayo sa California.',
         'Ikinandado kayo ng landlord ninyo sa labas, pinutol ang inyong utilities, inalis ang inyong mga gamit, o pinagbabantaan kayo.',
       ],
       exceptions: [
         'Ang isang sheriff ay maaaring magpaalis sa tenant matapos ang hatol ng korte. Kung nakatanggap kayo ng mga papeles mula sa korte o abiso ng sheriff, humingi agad ng legal na tulong.',
-        'Magtanong sa isang tenant counselor o abogado kung saklaw ng batas laban sa panliligalig sa tenant ng San Francisco ang inyong tirahan.',
         'May mga tiyak na patakaran ang Civil Code § 789.3 tungkol sa layunin ng landlord na wakasan ang inyong pangungupahan, isang eksepsiyon para sa mga legal na pamamaraan sa personal na ari-arian, at mga hindi kasama para sa ilang paninirahan na tinukoy sa Civil Code § 1940(b). Magtanong sa isang abogado kung paano ito naaangkop sa inyo.',
       ],
       actionSteps: [
         {
           title: 'Humingi ng legal na tulong ngayong araw',
           description:
-            'Kung nasa agarang panganib kayo, tumawag muna sa 911. Pagkatapos ay tumawag agad sa Eviction Defense Collaborative sa 415-659-9184. Sabihin sa kanila na ikinandado kayo sa labas, walang utilities, o pinagbabantaan kayo.',
+            'Kung nasa agarang panganib kayo, tumawag muna sa 911. Pagkatapos ay tumawag agad sa isang legal aid office o abogado. Para makahanap ng libre o murang legal na tulong na malapit sa inyo, pumunta sa www.LawHelpCA.org. Sabihin sa kanila na ikinandado kayo sa labas, walang utilities, o pinagbabantaan kayo.',
         },
         {
           title: 'Magtago ng patunay, lamang kung ligtas ito',
           description:
             'Kung magagawa ninyo ito nang ligtas, kumuha ng mga litrato o video ng pinalitang kandado, pagkaputol ng utilities, o mga sira. Itago ang bawat text, email, o voicemail, at isulat kung ano ang nangyari at kailan.',
-        },
-        {
-          title: 'Iulat ito sa Rent Board',
-          description:
-            'Maaari kayong maghain ng Report of Alleged Wrongful Eviction sa Rent Board. Gawin ito bilang dagdag sa—hindi kapalit ng—pagtawag sa isang abogado ngayong araw. Ang paghahain ng ulat sa Rent Board ay hindi humihinto o nagpapabagal sa eviction sa korte.',
         },
       ],
       evidenceChecklist: [
@@ -850,7 +831,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Chủ nhà đã đổi ổ khóa, cắt điện nước, dọn đồ đạc của quý vị hoặc đang đe dọa quý vị. Hãy tìm trợ giúp pháp lý ngay hôm nay.',
       summary:
-        'Hãy tìm trợ giúp pháp lý tại địa phương ngay hôm nay—và gọi 911 trước nếu quý vị đang gặp nguy hiểm. Chủ nhà không được tự ý ép quý vị ra khỏi nhà; họ phải thực hiện quy trình trục xuất hợp pháp tại tòa án. Theo Civil Code § 789.3, chủ nhà không được cố ý cắt các dịch vụ tiện ích (điện, nước, gas), khóa cửa không cho quý vị vào nhà, tháo cửa ra vào hay cửa sổ bên ngoài nhằm mục đích buộc quý vị phải dọn đi. Luật cũng điều chỉnh việc lấy đi đồ đạc của quý vị mà không có sự đồng ý trước bằng văn bản vì mục đích đó, có ngoại lệ về thủ tục xử lý tài sản cá nhân nêu bên dưới. Luật San Francisco cũng cấm chủ nhà đe dọa gây hại thân thể cho quý vị một cách thiếu thiện chí (bad faith). Tòa án có thể tuyên bồi thường thiệt hại nếu chủ nhà vi phạm các luật này. Hãy hỏi luật sư ngay về việc quay lại chỗ ở và xin tòa án biện pháp bảo vệ khẩn cấp.',
+        'Hãy tìm trợ giúp pháp lý tại địa phương ngay hôm nay—và gọi 911 trước nếu quý vị đang gặp nguy hiểm. Chủ nhà không được tự ý ép quý vị ra khỏi nhà; họ phải thực hiện quy trình trục xuất hợp pháp tại tòa án. Theo Civil Code § 789.3, chủ nhà không được cố ý cắt các dịch vụ tiện ích (điện, nước, gas), khóa cửa không cho quý vị vào nhà, tháo cửa ra vào hay cửa sổ bên ngoài nhằm mục đích buộc quý vị phải dọn đi. Luật cũng điều chỉnh việc lấy đi đồ đạc của quý vị mà không có sự đồng ý trước bằng văn bản vì mục đích đó, có ngoại lệ về thủ tục xử lý tài sản cá nhân nêu bên dưới. Tòa án có thể tuyên bồi thường thiệt hại nếu chủ nhà vi phạm luật này. Hãy hỏi luật sư ngay về việc quay lại chỗ ở và xin tòa án biện pháp bảo vệ khẩn cấp.',
       keywords: [
         'khóa cửa không cho vào nhà',
         'đổi ổ khóa',
@@ -864,29 +845,23 @@ export const translations: IssueTranslations = {
         'quấy rối',
       ],
       eligibility: [
-        'Quý vị thuê nhà tại San Francisco.',
+        'Quý vị thuê nhà tại California.',
         'Chủ nhà đã khóa cửa không cho quý vị vào, cắt các dịch vụ tiện ích, lấy đi đồ đạc hoặc đang đe dọa quý vị.',
       ],
       exceptions: [
         'Cảnh sát trưởng (sheriff) có thể buộc người thuê nhà rời đi sau khi có phán quyết của tòa án. Nếu quý vị nhận được giấy tờ tòa án hoặc thông báo của cảnh sát trưởng, hãy tìm trợ giúp pháp lý ngay lập tức.',
-        'Hãy hỏi chuyên viên tư vấn cho người thuê nhà hoặc luật sư xem luật chống quấy rối người thuê nhà của San Francisco có áp dụng cho chỗ ở của quý vị không.',
         'Civil Code § 789.3 có các quy định cụ thể về ý định chấm dứt hợp đồng thuê nhà của chủ nhà, một ngoại lệ cho các thủ tục pháp lý đối với tài sản cá nhân, và loại trừ một số loại hình lưu trú được định nghĩa tại Civil Code § 1940(b). Hãy hỏi luật sư xem những quy định này áp dụng với trường hợp của quý vị như thế nào.',
       ],
       actionSteps: [
         {
           title: 'Tìm trợ giúp pháp lý ngay hôm nay',
           description:
-            'Nếu quý vị đang gặp nguy hiểm tức thì, hãy gọi 911 trước. Sau đó, gọi ngay cho Tổ chức Bảo vệ Chống Trục xuất (Eviction Defense Collaborative) theo số 415-659-9184. Cho họ biết quý vị đang bị khóa cửa không cho vào nhà, bị cắt điện nước hoặc đang bị đe dọa.',
+            'Nếu quý vị đang gặp nguy hiểm tức thì, hãy gọi 911 trước. Sau đó, gọi ngay cho văn phòng trợ giúp pháp lý hoặc luật sư. Để tìm trợ giúp pháp lý miễn phí hoặc chi phí thấp gần quý vị, hãy vào www.LawHelpCA.org. Cho họ biết quý vị đang bị khóa cửa không cho vào nhà, bị cắt điện nước hoặc đang bị đe dọa.',
         },
         {
           title: 'Lưu lại bằng chứng, nhưng chỉ khi an toàn',
           description:
             'Nếu quý vị có thể làm một cách an toàn, hãy chụp ảnh hoặc quay video ổ khóa bị đổi, tình trạng bị cắt điện nước hoặc hư hại. Lưu mọi tin nhắn, email, thư thoại và ghi lại chuyện gì đã xảy ra cùng thời gian cụ thể.',
-        },
-        {
-          title: 'Báo cáo lên Ủy ban Thuê nhà (Rent Board)',
-          description:
-            'Quý vị có thể nộp Báo cáo Nghi ngờ Trục xuất Trái luật (Report of Alleged Wrongful Eviction) lên Ủy ban Thuê nhà. Hãy làm việc này song song—chứ không thay thế—cho việc gọi luật sư ngay hôm nay. Việc nộp báo cáo lên Ủy ban Thuê nhà không ngăn chặn hay trì hoãn thủ tục trục xuất tại tòa án.',
         },
       ],
       evidenceChecklist: [

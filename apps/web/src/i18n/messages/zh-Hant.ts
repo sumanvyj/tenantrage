@@ -32,6 +32,10 @@ export const zhHant: Messages = {
     unreviewed:
       '本指南由 AI 翻譯，未經人手審閱。如有任何不清楚的地方，請查看英文原文。',
   },
+  places: {
+    inCity: { SF: '在三藩市' },
+  },
+
   jurisdiction: {
     SF: '三藩市法律',
     CA: '加州法律',

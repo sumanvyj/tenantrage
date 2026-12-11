@@ -2,6 +2,7 @@ import { useMemo, useState, type ReactNode } from 'react';
 import type { Category, TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { hrefFor } from '../../lib/routing.ts';
+import { PlaceBadges } from './IssueDetailPage.tsx';
 import { CATEGORIES, CATEGORY_ICONS, searchIssues } from './categories.ts';
 
 export interface DiscoveryPageProps {
@@ -153,9 +154,7 @@ function IssueList({ issues }: { issues: TenantIssue[] }) {
             href={hrefFor({ name: 'issue', id: issue.id })}
           >
             <span className="issue-meta">
-              <span className={`badge badge-${issue.jurisdiction}`}>
-                {t.jurisdiction[issue.jurisdiction]}
-              </span>
+              <PlaceBadges issue={issue} />
               {issue.urgent && (
                 <span className="badge badge-urgent">
                   {t.discovery.urgentBadge}

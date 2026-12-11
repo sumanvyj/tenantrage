@@ -33,6 +33,10 @@ export const fil: Messages = {
     unreviewed:
       'AI ang nagsalin ng gabay na ito at walang taong sumuri nito. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
   },
+  places: {
+    inCity: { SF: 'Sa San Francisco' },
+  },
+
   jurisdiction: {
     SF: 'Batas ng San Francisco',
     CA: 'Batas ng California',

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { LOCALES, tenantIssues } from '@tenantrage/shared';
+import { inCity, LOCALES, tenantIssues } from '@tenantrage/shared';
 import {
   buildTimelinePrompt,
   hasPrompt,
@@ -7,8 +7,10 @@ import {
 } from './buildPrompt.ts';
 
 const byId = (id: string) => tenantIssues.find((i) => i.id === id)!;
-const emergencyHelp = byId('eviction-notice').escalationResources;
-const enabled = tenantIssues.filter(hasPrompt);
+const emergencyHelp = inCity(byId('eviction-notice'), 'SF').escalationResources;
+const enabled = tenantIssues
+  .filter(hasPrompt)
+  .flatMap((i) => (i.cities ? [i, inCity(i, 'SF')] : [i]));
 
 describe('which guides have a prompt', () => {
   it('decides for every guide, and only for real ones', () => {

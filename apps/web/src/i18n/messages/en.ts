@@ -32,6 +32,10 @@ export const en = {
     unreviewed:
       'AI translated this guide, and no one has reviewed it. If anything seems unclear, check the English version.',
   },
+  places: {
+    inCity: { SF: 'In San Francisco' },
+  },
+
   jurisdiction: {
     SF: 'San Francisco law',
     CA: 'California law',

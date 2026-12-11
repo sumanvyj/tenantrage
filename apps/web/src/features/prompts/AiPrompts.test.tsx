@@ -1,6 +1,6 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LOCALES, tenantIssues } from '@tenantrage/shared';
+import { inCity, LOCALES, tenantIssues } from '@tenantrage/shared';
 import { App } from '../../App.tsx';
 import { I18nProvider, MESSAGES } from '../../i18n/I18nProvider.tsx';
 import { buildTimelinePrompt } from './buildPrompt.ts';
@@ -59,7 +59,7 @@ describe('AI prompts', () => {
       buildTimelinePrompt(
         byId('rent-increase'),
         'es',
-        byId('eviction-notice').escalationResources,
+        inCity(byId('eviction-notice'), 'SF').escalationResources,
       ),
     );
     expect(screen.getByText(es.copied)).toBeInTheDocument();
@@ -106,7 +106,7 @@ describe('AI prompts', () => {
       buildTimelinePrompt(
         byId('deposit-not-returned'),
         'en',
-        byId('eviction-notice').escalationResources,
+        inCity(byId('eviction-notice'), 'SF').escalationResources,
       ),
     );
     expect(textarea().value).not.toMatch(/Quill|98765|2026-10-15/);

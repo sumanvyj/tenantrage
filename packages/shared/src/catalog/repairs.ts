@@ -5,6 +5,8 @@
 import type { TenantIssue } from '../types.ts';
 import { repairLetter } from './repairLetter.ts';
 import {
+  agSource,
+  agTenantsResource,
   lawHelpCA,
   rentBoardCounseling,
   sfSource,
@@ -197,7 +199,7 @@ const mold: TenantIssue = {
   shortDescription:
     'Record mold, leaks, or dampness, ask your landlord in writing to fix them, and request a city inspection.',
   summary:
-    'You can ask your landlord in writing to fix mold, leaks, or dampness, and ask the city to inspect your home. Under California Health and Safety Code § 17920.3, dampness in habitable rooms and certain visible mold are substandard (unsafe or unlivable) building conditions when they endanger the health, safety, or welfare of residents or the public. A health officer or code enforcement officer decides whether visible mold meets this legal standard. Minor mold on surfaces that collect moisture during their normal, proper use does not count as a violation. In San Francisco, you can report the problem to the Department of Building Inspection and ask for an inspection. If the mold or dampness is dangerous or makes someone sick, get medical or emergency help right away and talk to a tenant counselor.',
+    'You can ask your landlord in writing to fix mold, leaks, or dampness, and ask the city to inspect your home. Under California Health and Safety Code § 17920.3, dampness in habitable rooms and certain visible mold are substandard (unsafe or unlivable) building conditions when they endanger the health, safety, or welfare of residents or the public. A health officer or code enforcement officer decides whether visible mold meets this legal standard. Minor mold on surfaces that collect moisture during their normal, proper use does not count as a violation. You can report the problem to your local code enforcement office or health department and ask for an inspection. If the mold or dampness is dangerous or makes someone sick, get medical or emergency help right away and talk to a tenant counselor.',
   keywords: [
     'mold',
     'mould',
@@ -262,24 +264,20 @@ const mold: TenantIssue = {
       '2026-12-08',
     ),
     rechecked(
-      sfSource(
-        'mold-dbi-complaint',
-        'report-building-problem',
-        'SF Department of Building Inspection: Report a building problem',
-        'DBI complaint process',
-        'File a complaint about construction, electrical, plumbing, living conditions, or disability access.',
+      agSource(
+        'oag-mold-in-writing',
+        'California tenant guidance',
+        'Tenants should make repair requests and complaints about unsafe or unhealthy conditions in writing.',
       ),
-      '2026-12-08',
+      '2026-12-10',
     ),
     rechecked(
-      sfSource(
-        'mold-written-request',
-        'information--handling-repair-problems',
-        'SF Rent Board: Handling Repair Problems',
-        'Rent Board Topic 260',
-        'Write a letter to the landlord and list the problems you want fixed.',
+      agSource(
+        'oag-mold-report',
+        'California tenant guidance',
+        'If a landlord refuses to make repairs, tenants should contact their local code enforcement office or local health department.',
       ),
-      '2026-12-08',
+      '2026-12-10',
     ),
   ],
   eligibilityRules: [],
@@ -294,17 +292,13 @@ const mold: TenantIssue = {
       title: 'Record the problem and ask for repairs in writing',
       description:
         'Take dated photos and keep notes about leaks and ongoing moisture. Write to your landlord listing the problems you want fixed, and ask them to fix both the moisture source and the visible mold or dampness. Keep copies of your messages and any replies.',
-      sourceIds: ['hsc-dampness', 'mold-written-request'],
+      sourceIds: ['hsc-dampness', 'oag-mold-in-writing'],
     },
     {
       title: 'Request a city inspection',
       description:
-        'Report the problem to the San Francisco Department of Building Inspection (DBI) online or by calling 311. A code enforcement or health officer can inspect and decide whether there is a code violation—a photo alone cannot establish the legal standard for mold.',
-      sourceIds: [
-        'mold-dbi-complaint',
-        'hsc-mold-standard',
-        'hsc-mold-exception',
-      ],
+        'Report the problem to your local code enforcement office or health department. A code enforcement or health officer can inspect and decide whether there is a code violation—a photo alone cannot establish the legal standard for mold.',
+      sourceIds: ['oag-mold-report', 'hsc-mold-standard', 'hsc-mold-exception'],
     },
   ],
   evidenceChecklist: [
@@ -312,16 +306,7 @@ const mold: TenantIssue = {
     'Copies of your written repair requests, your landlord’s replies, and notes on past leaks',
     'Any city inspection reports or notices of violation',
   ],
-  escalationResources: [
-    {
-      title: 'SF Department of Building Inspection complaints',
-      description:
-        'Ask for a city inspection of living conditions online or by calling 311.',
-      url: 'https://www.sf.gov/report-building-problem',
-    },
-    rentBoardCounseling,
-    lawHelpCA,
-  ],
+  escalationResources: [lawHelpCA, agTenantsResource],
 };
 
 export const repairsIssues: TenantIssue[] = [noHeat, mold];

@@ -1,8 +1,9 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { tenantIssues } from '../packages/shared/src/catalog/index.ts';
+import { inCity, tenantIssues } from '../packages/shared/src/catalog/index.ts';
 import {
   buildReport,
+  checkedEntries,
   checkVersion,
   collectPages,
   normalizeText,
@@ -202,4 +203,19 @@ test('retryFailures refetches only failed pages, after a growing cool-down', asy
   assert.equal(pages.get('https://b.gov')?.attempts, 3 + 3 + 1);
   assert.equal(pages.get('https://c.gov')?.error, 'crashed');
   assert.equal(pages.get('https://a.gov')?.attempts, 1);
+});
+
+test('every quote a reader can see is checked, city sections included', () => {
+  const entries = checkedEntries(tenantIssues);
+  assert.equal(new Set(entries.map((e) => e.id)).size, entries.length);
+  const checked = new Set(
+    entries.flatMap((e) => e.sources.map((s) => s.quote)),
+  );
+  for (const issue of tenantIssues)
+    for (const shown of [issue, inCity(issue, 'SF')])
+      for (const source of shown.sources) assert.ok(checked.has(source.quote));
+  const eviction = tenantIssues.find((i) => i.id === 'eviction-notice')!;
+  const local = eviction.cities!.SF!.sources;
+  assert.ok(local.length > 5);
+  for (const { quote } of local) assert.ok(checked.has(quote));
 });

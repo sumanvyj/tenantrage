@@ -14,6 +14,8 @@ export interface EnglishSnapshotEntry {
   eligibility: string[];
   exceptions: string[];
   evidenceChecklist: string[];
+  /** Each city section's notes and steps. */
+  cities?: string[];
 }
 export type EnglishSnapshot = Record<string, EnglishSnapshotEntry>;
 
@@ -23,6 +25,7 @@ const FIELDS: (keyof EnglishSnapshotEntry)[] = [
   'eligibility',
   'exceptions',
   'evidenceChecklist',
+  'cities',
 ];
 
 /** Snapshot of every issue that has at least one translation. */
@@ -37,6 +40,18 @@ export function englishSnapshot(issues: TenantIssue[]): EnglishSnapshot {
       exceptions: issue.exceptions,
       evidenceChecklist: issue.evidenceChecklist,
     };
+    const cities = Object.entries(issue.cities ?? {}).flatMap(
+      ([city, section]) =>
+        [
+          section.firstStep?.title,
+          section.firstStep?.description,
+          ...section.notes,
+          ...section.steps.flatMap((s) => [s.title, s.description]),
+        ]
+          .filter((text) => text !== undefined)
+          .map((text) => `${city}: ${text}`),
+    );
+    if (cities.length > 0) snapshot[issue.id]!.cities = cities;
   }
   return snapshot;
 }

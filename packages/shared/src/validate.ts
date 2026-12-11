@@ -108,6 +108,58 @@ export function validateIssues(issues: TenantIssue[]): string[] {
         errors.push(`${at}: has a letterTemplate but is not guided`);
     }
 
+    const cities = Object.entries(issue.cities ?? {});
+    if (issue.jurisdiction === 'CA') {
+      for (const s of issue.sources)
+        if (s.jurisdiction !== 'CA')
+          errors.push(`${at}: statewide, but source "${s.id}" is local`);
+    } else if (cities.length > 0)
+      errors.push(`${at}: only a statewide guide can have city sections`);
+    if (issue.local) errors.push(`${at}: local is for inCity to set`);
+
+    for (const [city, section] of cities) {
+      const where = `${at} city "${city}"`;
+      const ids = new Set(sourceIds);
+      for (const s of section.sources) {
+        if (ids.has(s.id))
+          errors.push(`${where}: duplicate source id "${s.id}"`);
+        ids.add(s.id);
+        if (s.jurisdiction !== city)
+          errors.push(`${where}: source "${s.id}" is not that city's`);
+        if (!ISO_DATE.test(s.checkedOn))
+          errors.push(`${where}: source "${s.id}" checkedOn is not YYYY-MM-DD`);
+        if (!s.url.startsWith('https://'))
+          errors.push(`${where}: source "${s.id}" url is not https`);
+        if (!s.quote.trim())
+          errors.push(`${where}: source "${s.id}" has no quote`);
+      }
+      for (const r of section.resources)
+        if (!r.url.startsWith('https://'))
+          errors.push(`${where}: resource "${r.title}" url is not https`);
+      const steps = section.firstStep
+        ? [section.firstStep, ...section.steps]
+        : section.steps;
+      for (const step of steps) {
+        for (const id of step.sourceIds)
+          if (!ids.has(id))
+            errors.push(
+              `${where}: step "${step.title}" references unknown source "${id}"`,
+            );
+        if (step.when)
+          errors.push(`${where}: step "${step.title}" can't have conditions`);
+      }
+      if (section.firstStep && issue.actionSteps[0]?.when)
+        errors.push(`${where}: replaces a step that has conditions`);
+      for (const [locale, tr] of Object.entries(section.translations ?? {})) {
+        if (
+          tr.notes.length !== section.notes.length ||
+          tr.steps.length !== section.steps.length ||
+          !tr.firstStep !== !section.firstStep
+        )
+          errors.push(`${where} translation "${locale}": not the same parts`);
+      }
+    }
+
     if (issue.sources.length === 0) errors.push(`${at}: no sources`);
 
     for (const r of issue.escalationResources)

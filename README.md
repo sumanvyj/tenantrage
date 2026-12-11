@@ -106,6 +106,7 @@ packages/shared/               Shared TypeScript (@tenantrage/shared), no build 
   src/validate.ts              validateIssues(): catches broken catalog references
   src/fixtures.ts              Fake data for tests
   src/catalog/                 The legal catalog
+  src/catalog/cities/          What each city adds to the statewide guides
   src/catalog/translations/    Catalog translations, one file per area
   src/engine/                  generateActionPlan(), timeline and renderTemplate()
   src/feedback.ts              How a feedback report becomes an issue (site and worker)
@@ -132,6 +133,7 @@ docs/translation-glossary.md   Key terms in all five languages
 
 Guides are data in [`packages/shared/src/catalog/`](packages/shared/src/catalog), shaped by [`types.ts`](packages/shared/src/types.ts) and checked by [`validate.ts`](packages/shared/src/validate.ts). Follow [docs/methodology.md](docs/methodology.md): fetch the official pages, quote them verbatim, have a second agent check the quotes, and record the result in [docs/verification/](docs/verification).
 
+- A guide is statewide (`jurisdiction: 'CA'`) or for one city. A statewide guide rests on state law alone and names no city (tests check). What a city adds (its help, its own steps and exceptions, and their sources) goes in [`catalog/cities/`](packages/shared/src/catalog/cities), and `inCity()` joins the two for that city's tenants, so state text is never copied.
 - Every guide must be fully translated into all five languages; a test lists anything missing. Use the [glossary](docs/translation-glossary.md) for legal terms.
 - `relatedIssueIds` links guides to each other. `featured` (a rank and a one-line hook) puts a guide under "Rights you might not know you have" on the home page; the hook must not say more than the sources support.
 - New source URLs on codelibrary.amlegal.com need a baseline in [`scripts/source-versions.json`](scripts/source-versions.json).

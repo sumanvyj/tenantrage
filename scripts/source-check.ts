@@ -1,4 +1,4 @@
-import type { TenantIssue } from '../packages/shared/src/types.ts';
+import type { LegalSource, TenantIssue } from '../packages/shared/src/types.ts';
 
 export type SourceStatus = 'ok' | 'quote-missing' | 'fetch-failed';
 export interface FetchedPage {
@@ -111,6 +111,20 @@ export async function retryFailures(
     }
   }
   return pages;
+}
+
+/** Everything with quotes to check: each guide, and each city's section of it. */
+export function checkedEntries(
+  issues: TenantIssue[],
+): { id: string; title: string; sources: LegalSource[] }[] {
+  return issues.flatMap(({ id, title, sources, cities }) => [
+    { id, title, sources },
+    ...Object.entries(cities ?? {}).map(([city, section]) => ({
+      id: `${id} (${city})`,
+      title: `${title} (${city})`,
+      sources: section.sources,
+    })),
+  ]);
 }
 
 export function buildReport(

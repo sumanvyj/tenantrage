@@ -33,6 +33,10 @@ export const vi: Messages = {
     unreviewed:
       'Hướng dẫn này do AI dịch và không có người kiểm tra lại. Nếu có chỗ nào chưa rõ, quý vị hãy xem bản tiếng Anh.',
   },
+  places: {
+    inCity: { SF: 'Tại San Francisco' },
+  },
+
   jurisdiction: {
     SF: 'Luật San Francisco',
     CA: 'Luật California',

@@ -2,7 +2,7 @@
   "ca-rent-cap": {
     "ruleExplanations": [],
     "actionSteps": [
-      "Check San Francisco rent control first",
+      "Check local rent control first",
       "Check whether an exemption really applies",
       "Gather your rent records from the past 12 months",
       "Talk to a counselor before you respond"
@@ -24,6 +24,10 @@
       "Every rent increase notice you got in the last 12 months",
       "Your lease and records of your rent payments",
       "Any details about who owns the property (an individual, an LLC, or a corporation)"
+    ],
+    "cities": [
+      "SF: Check San Francisco rent control first",
+      "SF: Ask the SF Rent Board whether San Francisco’s rent control law—which may give you stronger limits—covers your home."
     ]
   },
   "decreased-housing-services": {
@@ -269,37 +273,40 @@
     "actionSteps": [
       "Get qualified help today",
       "Respond on time if you got court papers",
-      "Ask a lawyer if the eviction reason is allowed",
-      "Ask a lawyer to check unpaid rent amounts and fees"
+      "Ask a lawyer if the eviction reason is allowed"
     ],
     "eligibility": [
-      "You rent your home in San Francisco.",
+      "You rent your home in California.",
       "You got a written notice to pay, fix something or move out, or you got eviction court papers."
     ],
     "exceptions": [
-      "Not every home has the same eviction protections. In San Francisco, S.F. Admin. Code § 37.9(b) has an exception to § 37.9(a)’s just-cause requirement when the landlord lives in the same rental unit with the tenant. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you."
+      "Not every home has the same eviction protections. California’s statewide just-cause law has occupancy rules and exempts some properties. Some cities and counties have their own just-cause law, which applies instead of the state law if it was adopted on or before September 1, 2019, or if it meets the state’s rules for being more protective. The two never apply to the same home. Ask a lawyer which law applies to you."
     ],
     "evidenceChecklist": [
       "Every page of the notice or court papers",
       "The date you got the papers and how they were delivered",
       "Your lease and proof of rent payments",
       "Messages with your landlord"
+    ],
+    "cities": [
+      "SF: Get qualified help today",
+      "SF: Call the Eviction Defense Collaborative at 415-659-9184. Tell them the date you got the notice or court papers.",
+      "SF: S.F. Admin. Code § 37.9(b) has an exception to § 37.9(a)’s just-cause requirement when the landlord lives in the same rental unit with the tenant.",
+      "SF: Ask a lawyer if San Francisco’s eviction law covers your home",
+      "SF: Ask whether San Francisco Rent Ordinance § 37.9 covers your home, and whether your landlord’s reason and notice follow that law. The San Francisco and state just-cause laws do not both apply to the same property.",
+      "SF: Ask a lawyer to check unpaid rent amounts and fees",
+      "SF: Starting November 29, 2026, San Francisco law (S.F. Admin. Code § 37.9(a)(1)(D)) limits nonpayment evictions to unpaid amounts over one month of fair market rent for a unit your size in the San Francisco metropolitan area, set each year by the U.S. Department of Housing and Urban Development (HUD). The written notice required under § 37.9(c) must state how many bedrooms your unit has. Ask a lawyer how this rule applies and what to do if that information is missing. This rule does not cancel rent you owe or stop your landlord from collecting rent that is due. Section 37.9(a)(1)(A) also does not allow eviction for unpaid fees charged in violation of § 37.9G(d) or other law; the new § 37.9G(d) fee disclosures apply to leases dated January 1, 2027 or later. Meet all response deadlines."
     ]
   },
   "lockout-or-threats": {
     "ruleExplanations": [],
-    "actionSteps": [
-      "Get legal help today",
-      "Save proof, only if it is safe",
-      "Report it to the Rent Board"
-    ],
+    "actionSteps": ["Get legal help today", "Save proof, only if it is safe"],
     "eligibility": [
-      "You rent your home in San Francisco.",
+      "You rent your home in California.",
       "Your landlord locked you out, shut off your utilities, removed your belongings, or is threatening you."
     ],
     "exceptions": [
       "A sheriff can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.",
-      "Ask a tenant counselor or lawyer whether San Francisco’s tenant harassment law covers your home.",
       "Civil Code § 789.3 has specific rules about the landlord’s intent to end your tenancy, an exception for legal personal-property procedures, and exclusions for certain occupancies defined in Civil Code § 1940(b). Ask a lawyer how they apply to you."
     ],
     "evidenceChecklist": [
@@ -308,6 +315,14 @@
       "Texts, emails, voicemails, or notices from your landlord",
       "Dates, times, and names of any witnesses",
       "Any court papers or sheriff’s notices you received"
+    ],
+    "cities": [
+      "SF: Get legal help today",
+      "SF: If you are in immediate danger, call 911 first. Then call the Eviction Defense Collaborative at 415-659-9184 right away. Tell them you are locked out, without utilities, or being threatened.",
+      "SF: San Francisco law bans landlords from threatening you with physical harm in bad faith. A court may award damages if your landlord breaks this law.",
+      "SF: Ask a tenant counselor or lawyer whether San Francisco’s tenant harassment law covers your home.",
+      "SF: Report it to the Rent Board",
+      "SF: You can file a Report of Alleged Wrongful Eviction with the SF Rent Board. Do this in addition to—not instead of—calling a lawyer today. Filing a Rent Board report does not stop or delay a court eviction."
     ]
   },
   "mold": {
@@ -327,6 +342,10 @@
       "Dated photos of visible mold, dampness, and water damage",
       "Copies of your written repair requests, your landlord’s replies, and notes on past leaks",
       "Any city inspection reports or notices of violation"
+    ],
+    "cities": [
+      "SF: Report it to the Department of Building Inspection",
+      "SF: Report the problem to the San Francisco Department of Building Inspection (DBI) online or by calling 311, and ask for an inspection."
     ]
   },
   "move-in-fees": {
@@ -438,6 +457,12 @@
       "Copies of your written repair requests and any replies from your landlord",
       "A log of phone calls, including dates and what was said",
       "Any city inspection report or Notice of Violation"
+    ],
+    "cities": [
+      "SF: Ask the Department of Building Inspection to inspect",
+      "SF: For serious problems, file a complaint with the Department of Building Inspection (DBI) online or by calling 311. You can file anonymously, though complaint records are public.",
+      "SF: Ask a Rent Board counselor about a petition",
+      "SF: Ask whether your unit is covered by the Rent Ordinance and whether you can file a decrease-in-services petition."
     ]
   },
   "retaliation": {

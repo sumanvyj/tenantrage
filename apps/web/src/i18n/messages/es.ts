@@ -32,6 +32,10 @@ export const es: Messages = {
     unreviewed:
       'Esta guía fue traducida con IA y ninguna persona la ha revisado. Si algo no le parece claro, consulte la versión en inglés.',
   },
+  places: {
+    inCity: { SF: 'En San Francisco' },
+  },
+
   jurisdiction: {
     SF: 'Ley de San Francisco',
     CA: 'Ley de California',

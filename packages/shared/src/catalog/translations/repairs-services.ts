@@ -971,7 +971,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Documente el moho, las filtraciones o la humedad, pida reparaciones por escrito a su propietario y solicite una inspección de la ciudad.',
       summary:
-        'Usted puede pedirle por escrito a su propietario que repare el moho, las filtraciones o la humedad, y solicitar a la ciudad que inspeccione su vivienda. Según el California Health and Safety Code § 17920.3, la humedad en habitaciones habitables y cierto crecimiento visible de moho son condiciones deficientes de vivienda (inseguras o inhabitables) cuando ponen en peligro la salud, la seguridad o el bienestar de los residentes o del público. Un oficial de salud o un inspector de cumplimiento de códigos decide si el moho visible cumple con este estándar legal. El moho menor en superficies que acumulan humedad durante su uso normal y adecuado no cuenta como una infracción. En San Francisco, puede reportar el problema al Departamento de Inspección de Edificios (Department of Building Inspection, DBI) y pedir una inspección. Si el moho o la humedad son peligrosos o enferman a alguien, busque ayuda médica o de emergencia de inmediato y hable con un consejero de inquilinos.',
+        'Usted puede pedirle por escrito a su propietario que repare el moho, las filtraciones o la humedad, y solicitar a la ciudad que inspeccione su vivienda. Según el California Health and Safety Code § 17920.3, la humedad en habitaciones habitables y cierto crecimiento visible de moho son condiciones deficientes de vivienda (inseguras o inhabitables) cuando ponen en peligro la salud, la seguridad o el bienestar de los residentes o del público. Un oficial de salud o un inspector de cumplimiento de códigos decide si el moho visible cumple con este estándar legal. El moho menor en superficies que acumulan humedad durante su uso normal y adecuado no cuenta como una infracción. Puede reportar el problema a la oficina local de cumplimiento de códigos o al departamento de salud local y pedir una inspección. Si el moho o la humedad son peligrosos o enferman a alguien, busque ayuda médica o de emergencia de inmediato y hable con un consejero de inquilinos.',
       keywords: [
         'moho',
         'hongo',
@@ -1010,7 +1010,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Solicite una inspección de la ciudad',
           description:
-            'Reporte el problema al Departamento de Inspección de Edificios en línea o llamando al 311. Un inspector de cumplimiento de códigos o un oficial de salud puede inspeccionar y decidir si existe una infracción; una foto por sí sola no establece el estándar legal del moho.',
+            'Reporte el problema a la oficina local de cumplimiento de códigos o al departamento de salud local. Un inspector de cumplimiento de códigos o un oficial de salud puede inspeccionar y decidir si existe una infracción; una foto por sí sola no establece el estándar legal del moho.',
         },
       ],
     },
@@ -1024,7 +1024,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '記錄發霉、漏水或潮濕情況，以書面要求房東維修，並申請市府派員檢驗。',
       summary:
-        '您可以以書面要求房東處理發霉、漏水或潮濕問題，並要求市府檢驗您的住所。根據 California Health and Safety Code § 17920.3，當可居住房間內的潮濕及特定肉眼可見的霉菌危及住戶或公眾的健康、安全或福祉時，便屬於不合標準（不安全或不適合居住）的樓宇狀況。肉眼可見的霉菌是否達到法定標準，須由衛生官員或執法檢驗官員判定。在正常且正確使用下原本就會積聚水氣的表面上出現輕微霉斑，不屬於違規。在三藩市，您可以向樓宇檢驗局 (Department of Building Inspection, DBI) 舉報問題並要求檢驗。如果發霉或潮濕構成危險或導致有人不適，請立即尋求醫療或緊急協助，並聯絡租客輔導員。',
+        '您可以以書面要求房東處理發霉、漏水或潮濕問題，並要求市府檢驗您的住所。根據 California Health and Safety Code § 17920.3，當可居住房間內的潮濕及特定肉眼可見的霉菌危及住戶或公眾的健康、安全或福祉時，便屬於不合標準（不安全或不適合居住）的樓宇狀況。肉眼可見的霉菌是否達到法定標準，須由衛生官員或執法檢驗官員判定。在正常且正確使用下原本就會積聚水氣的表面上出現輕微霉斑，不屬於違規。您可以向當地執法部門 (code enforcement) 或衛生部門舉報問題並要求檢驗。如果發霉或潮濕構成危險或導致有人不適，請立即尋求醫療或緊急協助，並聯絡租客輔導員。',
       keywords: [
         '發霉',
         '霉菌',
@@ -1061,7 +1061,7 @@ export const translations: IssueTranslations = {
         {
           title: '申請市府檢驗',
           description:
-            '透過網上或致電 311 向樓宇檢驗局舉報問題。執法檢驗官員或衛生官員可以到場檢驗並判定是否違反法規——單靠照片本身無法確立法律上的霉菌違規標準。',
+            '向當地執法部門 (code enforcement) 或衛生部門舉報問題。執法檢驗官員或衛生官員可以到場檢驗並判定是否違反法規——單靠照片本身無法確立法律上的霉菌違規標準。',
         },
       ],
     },
@@ -1075,7 +1075,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Idokumento ang amag, tagas, o pamamasa, sumulat sa landlord para ipagawa ang mga ito, at humiling ng inspeksiyon mula sa lungsod.',
       summary:
-        'Maaari kayong sumulat sa landlord ninyo para ipagawa ang amag (mold), tagas, o pamamasa, at humiling sa lungsod na inspeksiyunin ang inyong tirahan. Sa ilalim ng California Health and Safety Code § 17920.3, ang pamamasa sa mga tinitirhang silid at ang ilang nakikitang pagtubo ng amag ay itinuturing na substandard (hindi ligtas o hindi maayos tirahan) na kondisyon ng gusali kapag naglalagay ito sa panganib sa kalusugan, kaligtasan, o kapakanan ng mga nakatira o ng publiko. Isang health officer o code enforcement officer ang nagpapasya kung natutugunan ng nakikitang amag ang legal na pamantayang ito. Hindi itinuturing na paglabag ang kaunting amag sa mga ibabaw na karaniwang nag-iipon ng halumigmig habang maayos at tamang ginagamit. Sa San Francisco, maaari ninyong i-report ang problema sa Department of Building Inspection (DBI) at humiling ng inspeksiyon. Kung delikado ang amag o pamamasa o may nagkakasakit na, humingi agad ng tulong medikal o pang-emergency at makipag-usap sa isang tenant counselor.',
+        'Maaari kayong sumulat sa landlord ninyo para ipagawa ang amag (mold), tagas, o pamamasa, at humiling sa lungsod na inspeksiyunin ang inyong tirahan. Sa ilalim ng California Health and Safety Code § 17920.3, ang pamamasa sa mga tinitirhang silid at ang ilang nakikitang pagtubo ng amag ay itinuturing na substandard (hindi ligtas o hindi maayos tirahan) na kondisyon ng gusali kapag naglalagay ito sa panganib sa kalusugan, kaligtasan, o kapakanan ng mga nakatira o ng publiko. Isang health officer o code enforcement officer ang nagpapasya kung natutugunan ng nakikitang amag ang legal na pamantayang ito. Hindi itinuturing na paglabag ang kaunting amag sa mga ibabaw na karaniwang nag-iipon ng halumigmig habang maayos at tamang ginagamit. Maaari ninyong i-report ang problema sa inyong lokal na code enforcement office o health department at humiling ng inspeksiyon. Kung delikado ang amag o pamamasa o may nagkakasakit na, humingi agad ng tulong medikal o pang-emergency at makipag-usap sa isang tenant counselor.',
       keywords: [
         'amag',
         'mold',
@@ -1114,7 +1114,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humiling ng inspeksiyon mula sa lungsod',
           description:
-            'I-report ang problema sa Department of Building Inspection online o sa pagtawag sa 311. Maaaring mag-inspeksiyon ang isang code enforcement officer o health officer at magpasya kung may paglabag sa code—hindi sapat ang litrato lamang para matukoy ang legal na pamantayan para sa amag.',
+            'I-report ang problema sa inyong lokal na code enforcement office o health department. Maaaring mag-inspeksiyon ang isang code enforcement officer o health officer at magpasya kung may paglabag sa code—hindi sapat ang litrato lamang para matukoy ang legal na pamantayan para sa amag.',
         },
       ],
     },
@@ -1128,7 +1128,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Ghi lại bằng chứng về nấm mốc, rò rỉ nước hoặc ẩm ướt, yêu cầu chủ nhà sửa chữa bằng văn bản và đề nghị thành phố đến thanh tra.',
       summary:
-        'Quý vị có thể viết thư yêu cầu chủ nhà sửa chữa tình trạng nấm mốc, rò rỉ nước hoặc ẩm ướt, và yêu cầu thành phố đến kiểm tra nhà của quý vị. Theo California Health and Safety Code § 17920.3, tình trạng ẩm ướt trong phòng ở và một số dạng nấm mốc nhìn thấy được bị coi là tình trạng nhà ở dưới chuẩn (không an toàn hoặc không đủ điều kiện sinh sống) khi gây nguy hiểm cho sức khỏe, sự an toàn hoặc phúc lợi của cư dân hay công chúng. Thanh tra y tế hoặc thanh tra quy chuẩn xây dựng là người xác định liệu nấm mốc nhìn thấy được có đáp ứng tiêu chuẩn pháp lý này hay không. Nấm mốc nhẹ trên các bề mặt vốn thường đọng hơi ẩm khi hoạt động và sử dụng đúng chức năng không bị tính là vi phạm. Tại San Francisco, quý vị có thể báo cáo vấn đề cho Sở Thanh tra Xây dựng (Department of Building Inspection, DBI) và yêu cầu kiểm tra. Nếu nấm mốc hoặc ẩm ướt gây nguy hiểm hoặc làm ai đó bị ốm, hãy tìm trợ giúp y tế hoặc khẩn cấp ngay lập tức và trao đổi với chuyên viên tư vấn cho người thuê nhà.',
+        'Quý vị có thể viết thư yêu cầu chủ nhà sửa chữa tình trạng nấm mốc, rò rỉ nước hoặc ẩm ướt, và yêu cầu thành phố đến kiểm tra nhà của quý vị. Theo California Health and Safety Code § 17920.3, tình trạng ẩm ướt trong phòng ở và một số dạng nấm mốc nhìn thấy được bị coi là tình trạng nhà ở dưới chuẩn (không an toàn hoặc không đủ điều kiện sinh sống) khi gây nguy hiểm cho sức khỏe, sự an toàn hoặc phúc lợi của cư dân hay công chúng. Thanh tra y tế hoặc thanh tra quy chuẩn xây dựng là người xác định liệu nấm mốc nhìn thấy được có đáp ứng tiêu chuẩn pháp lý này hay không. Nấm mốc nhẹ trên các bề mặt vốn thường đọng hơi ẩm khi hoạt động và sử dụng đúng chức năng không bị tính là vi phạm. Quý vị có thể báo cáo vấn đề cho cơ quan thực thi quy chuẩn hoặc sở y tế địa phương và yêu cầu kiểm tra. Nếu nấm mốc hoặc ẩm ướt gây nguy hiểm hoặc làm ai đó bị ốm, hãy tìm trợ giúp y tế hoặc khẩn cấp ngay lập tức và trao đổi với chuyên viên tư vấn cho người thuê nhà.',
       keywords: [
         'nấm mốc',
         'mốc',
@@ -1167,7 +1167,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu thành phố đến thanh tra',
           description:
-            'Báo cáo vấn đề cho Sở Thanh tra Xây dựng trực tuyến hoặc gọi 311. Thanh tra quy chuẩn xây dựng hoặc thanh tra y tế có thể đến kiểm tra và xác định có vi phạm hay không—chỉ riêng ảnh chụp không đủ để xác lập tiêu chuẩn pháp lý về nấm mốc.',
+            'Báo cáo vấn đề cho cơ quan thực thi quy chuẩn hoặc sở y tế địa phương. Thanh tra quy chuẩn xây dựng hoặc thanh tra y tế có thể đến kiểm tra và xác định có vi phạm hay không—chỉ riêng ảnh chụp không đủ để xác lập tiêu chuẩn pháp lý về nấm mốc.',
         },
       ],
     },
@@ -1184,7 +1184,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Si su vivienda tiene moho, filtraciones, falta de calefacción u otro problema grave, puede pedir reparaciones por escrito y solicitar una inspección de la ciudad.',
       summary:
-        'Si un problema de reparación amenaza su salud o seguridad, busque ayuda médica o de emergencia de inmediato y comuníquese con un inspector de edificios local. Según el California Civil Code § 1941.1, su propietario debe cumplir con estándares básicos de habitabilidad (vivienda segura y habitable), que incluyen protección contra el clima, plomería en buen funcionamiento y calefacción en buen funcionamiento. Para contratos de arrendamiento firmados (celebrados), modificados o extendidos a partir del 1 de enero de 2026, la ley de California (AB 628) también exige una estufa y un refrigerador seguros y en buen funcionamiento, aunque ciertos tipos de vivienda están excluidos y usted tiene la opción condicional de proveer su propio refrigerador. Ante problemas graves, pida a su agencia local de vivienda o de cumplimiento de códigos que haga una inspección; en San Francisco, comuníquese con el Departamento de Inspección de Edificios (Department of Building Inspection, DBI). El California Civil Code § 1942.4 ofrece protecciones adicionales cuando ciertas condiciones graves han sido citadas por un inspector y siguen sin repararse, y un abogado puede revisar si sus requisitos se aplican a su caso.',
+        'Si un problema de reparación amenaza su salud o seguridad, busque ayuda médica o de emergencia de inmediato y comuníquese con un inspector de edificios local. Según el California Civil Code § 1941.1, su propietario debe cumplir con estándares básicos de habitabilidad (vivienda segura y habitable), que incluyen protección contra el clima, plomería en buen funcionamiento y calefacción en buen funcionamiento. Para contratos de arrendamiento firmados (celebrados), modificados o extendidos a partir del 1 de enero de 2026, la ley de California (AB 628) también exige una estufa y un refrigerador seguros y en buen funcionamiento, aunque ciertos tipos de vivienda están excluidos y usted tiene la opción condicional de proveer su propio refrigerador. Ante problemas graves, pida a su agencia local de vivienda o de cumplimiento de códigos que haga una inspección. El California Civil Code § 1942.4 ofrece protecciones adicionales cuando ciertas condiciones graves han sido citadas por un inspector y siguen sin repararse, y un abogado puede revisar si sus requisitos se aplican a su caso.',
       keywords: [
         'reparaciones',
         'arreglos',
@@ -1244,7 +1244,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida una inspección a su agencia local',
           description:
-            'Comuníquese con su agencia local de vivienda o de cumplimiento de códigos y solicite una inspección. En San Francisco, puede presentar una queja ante el Departamento de Inspección de Edificios en línea o llamando al 311. En San Francisco puede presentar una queja de forma anónima, aunque los registros de quejas son públicos.',
+            'Comuníquese con su agencia local de vivienda o de cumplimiento de códigos y solicite una inspección.',
         },
         {
           title:
@@ -1255,7 +1255,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Consulte sus opciones con un consejero de inquilinos',
           description:
-            'Hable con un consejero de inquilinos local o un abogado sobre sus opciones para lograr reparaciones. En San Francisco, también puede preguntar a un consejero de la Junta de Rentas (Rent Board) si su unidad está cubierta por la Ordenanza de Rentas (Rent Ordinance) y si puede presentar una petición por disminución de servicios. Reparar y descontar de la renta (repair-and-deduct, bajo el Civil Code § 1942) y retener la renta tienen reglas estrictas bajo la ley estatal; esta guía no recomienda ninguna de las dos opciones ni dice que sean ilegales. Obtenga asesoría para su situación específica antes de cambiar cuánto paga de renta.',
+            'Hable con un consejero de inquilinos local o un abogado sobre sus opciones para lograr reparaciones. Reparar y descontar de la renta (repair-and-deduct, bajo el Civil Code § 1942) y retener la renta tienen reglas estrictas bajo la ley estatal; esta guía no recomienda ninguna de las dos opciones ni dice que sean ilegales. Obtenga asesoría para su situación específica antes de cambiar cuánto paga de renta.',
         },
       ],
     },
@@ -1269,7 +1269,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '如果您的住所有發霉、漏水、沒暖氣或其他嚴重維修問題，您可以以書面要求維修，並請市府派員檢驗。',
       summary:
-        '如果維修問題威脅到您的健康或安全，請立即尋求醫療或緊急協助，並聯絡當地的樓宇檢驗員。根據 California Civil Code § 1941.1，您的房東必須符合基本的適居標準（安全且適合居住的住房要求），包括防風雨保護、正常運作的喉管設備及正常運作的暖氣。對於在 2026 年 1 月 1 日或之後簽訂、修訂或續期的租約，加州法律 (AB 628) 亦要求提供安全且運作正常的爐具和雪櫃（冰箱），但部分房屋類型除外，且您在符合法定條件下可選擇自備雪櫃。遇到嚴重問題時，請聯絡當地的房屋或執法部門安排檢驗；在三藩市，請聯絡樓宇檢驗局 (Department of Building Inspection, DBI)。當特定嚴重問題經檢驗員開出違規通知書 (Notice of Violation) 後仍未獲修復時，California Civil Code § 1942.4 提供額外保障，您可以請律師評估有關條件是否適用於您的個案。',
+        '如果維修問題威脅到您的健康或安全，請立即尋求醫療或緊急協助，並聯絡當地的樓宇檢驗員。根據 California Civil Code § 1941.1，您的房東必須符合基本的適居標準（安全且適合居住的住房要求），包括防風雨保護、正常運作的喉管設備及正常運作的暖氣。對於在 2026 年 1 月 1 日或之後簽訂、修訂或續期的租約，加州法律 (AB 628) 亦要求提供安全且運作正常的爐具和雪櫃（冰箱），但部分房屋類型除外，且您在符合法定條件下可選擇自備雪櫃。遇到嚴重問題時，請聯絡當地的房屋或執法部門安排檢驗。當特定嚴重問題經檢驗員開出違規通知書 (Notice of Violation) 後仍未獲修復時，California Civil Code § 1942.4 提供額外保障，您可以請律師評估有關條件是否適用於您的個案。',
       keywords: [
         '維修',
         '不維修',
@@ -1329,8 +1329,7 @@ export const translations: IssueTranslations = {
         },
         {
           title: '請當地部門派員檢驗',
-          description:
-            '聯絡您當地的房屋或執法部門並要求檢驗。在三藩市，您可以透過網上或致電 311 向樓宇檢驗局提交投訴。三藩市的投訴可以匿名提交，但投訴紀錄屬於公開資料。',
+          description: '聯絡您當地的房屋或執法部門並要求檢驗。',
         },
         {
           title: '請律師審視已獲發通知但仍未修復的問題',
@@ -1340,7 +1339,7 @@ export const translations: IssueTranslations = {
         {
           title: '向租客輔導員查詢您的選擇',
           description:
-            '向當地租客輔導員或律師查詢您的維修選項。在三藩市，您也可以向租務委員會 (Rent Board) 輔導員查詢您的單位是否受《租務條例》(Rent Ordinance) 保障，以及是否可以提交「服務減少」請願書。根據 Civil Code § 1942 自行維修並扣除租金（repair-and-deduct）以及扣起租金（withholding rent）均受嚴格的州法律規定約束；本指南既不建議採取這兩種做法，也不指稱它們違法。在改變您所繳租金金額之前，請先針對您的個別情況尋求專業意見。',
+            '向當地租客輔導員或律師查詢您的維修選項。根據 Civil Code § 1942 自行維修並扣除租金（repair-and-deduct）以及扣起租金（withholding rent）均受嚴格的州法律規定約束；本指南既不建議採取這兩種做法，也不指稱它們違法。在改變您所繳租金金額之前，請先針對您的個別情況尋求專業意見。',
         },
       ],
     },
@@ -1354,7 +1353,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Kung may amag, tagas, walang heat, o ibang seryosong sira ang inyong tirahan, maaari kayong humiling ng pagkukumpuni nang nakasulat at humingi ng inspeksiyon mula sa lungsod.',
       summary:
-        'Kung ang problema sa pagkukumpuni ay nagbabanta sa inyong kalusugan o kaligtasan, humingi agad ng tulong medikal o pang-emergency at makipag-ugnayan sa lokal na building inspector. Sa ilalim ng California Civil Code § 1941.1, kailangang tuparin ng landlord ninyo ang mga pangunahing pamantayan ng habitability (ligtas at maayos na tirahan)—kabilang ang proteksyon laban sa panahon, maayos na tubo (plumbing), at gumaganang heater. Para sa mga kontrata ng upa (lease) na pinasok, binago (amended), o pinalawig noong o pagkatapos ng January 1, 2026, iniaatas din ng batas ng California (AB 628) ang ligtas at gumaganang kalan (stove) at refrigerator, bagama’t may ilang uri ng pabahay na hindi sakop at may opsyon kayo sa ilalim ng mga kondisyon ng batas na magdala ng sarili ninyong refrigerator. Para sa mga seryosong problema, hilingin sa inyong lokal na ahensya sa pabahay o code enforcement na mag-inspeksiyon—sa San Francisco, makipag-ugnayan sa Department of Building Inspection (DBI). Nagbibigay ang California Civil Code § 1942.4 ng karagdagang proteksyon kapag ang ilang seryosong kondisyon ay binigyan na ng citation ng inspector at hindi pa rin inaayos, at maaaring suriin ng isang abogado kung naaangkop sa inyo ang lahat ng kinakailangan nito.',
+        'Kung ang problema sa pagkukumpuni ay nagbabanta sa inyong kalusugan o kaligtasan, humingi agad ng tulong medikal o pang-emergency at makipag-ugnayan sa lokal na building inspector. Sa ilalim ng California Civil Code § 1941.1, kailangang tuparin ng landlord ninyo ang mga pangunahing pamantayan ng habitability (ligtas at maayos na tirahan)—kabilang ang proteksyon laban sa panahon, maayos na tubo (plumbing), at gumaganang heater. Para sa mga kontrata ng upa (lease) na pinasok, binago (amended), o pinalawig noong o pagkatapos ng January 1, 2026, iniaatas din ng batas ng California (AB 628) ang ligtas at gumaganang kalan (stove) at refrigerator, bagama’t may ilang uri ng pabahay na hindi sakop at may opsyon kayo sa ilalim ng mga kondisyon ng batas na magdala ng sarili ninyong refrigerator. Para sa mga seryosong problema, hilingin sa inyong lokal na ahensya sa pabahay o code enforcement na mag-inspeksiyon. Nagbibigay ang California Civil Code § 1942.4 ng karagdagang proteksyon kapag ang ilang seryosong kondisyon ay binigyan na ng citation ng inspector at hindi pa rin inaayos, at maaaring suriin ng isang abogado kung naaangkop sa inyo ang lahat ng kinakailangan nito.',
       keywords: [
         'pagkukumpuni',
         'paayos',
@@ -1417,7 +1416,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi ng inspeksiyon sa inyong lokal na ahensya',
           description:
-            'Makipag-ugnayan sa inyong lokal na ahensya sa pabahay o code enforcement at humiling ng inspeksiyon. Sa San Francisco, maaari kayong maghain ng reklamo sa Department of Building Inspection online o sa pagtawag sa 311. Maaari kayong maghain ng reklamo sa San Francisco nang hindi nagpapakilala (anonymous), bagama’t pampubliko ang mga rekord ng reklamo.',
+            'Makipag-ugnayan sa inyong lokal na ahensya sa pabahay o code enforcement at humiling ng inspeksiyon.',
         },
         {
           title:
@@ -1429,7 +1428,7 @@ export const translations: IssueTranslations = {
           title:
             'Magtanong sa isang tenant counselor tungkol sa inyong mga opsyon',
           description:
-            'Kausapin ang isang lokal na tenant counselor o abogado tungkol sa mga opsyon ninyo sa pagkukumpuni. Sa San Francisco, maaari rin kayong magtanong sa isang counselor ng Rent Board kung sakop ng Rent Ordinance ang inyong unit at kung maaari kayong maghain ng decrease-in-services petition. May mahihigpit na patakaran sa batas ng estado ang repair-and-deduct (sa ilalim ng Civil Code § 1942) at ang hindi muna pagbabayad ng upa (withholding rent)—hindi inirerekomenda ng gabay na ito ang alinman sa dalawa, at hindi rin nito sinasabing ilegal ang mga ito. Humingi ng payo para sa partikular ninyong sitwasyon bago baguhin ang halagang ibinabayad ninyo sa upa.',
+            'Kausapin ang isang lokal na tenant counselor o abogado tungkol sa mga opsyon ninyo sa pagkukumpuni. May mahihigpit na patakaran sa batas ng estado ang repair-and-deduct (sa ilalim ng Civil Code § 1942) at ang hindi muna pagbabayad ng upa (withholding rent)—hindi inirerekomenda ng gabay na ito ang alinman sa dalawa, at hindi rin nito sinasabing ilegal ang mga ito. Humingi ng payo para sa partikular ninyong sitwasyon bago baguhin ang halagang ibinabayad ninyo sa upa.',
         },
       ],
     },
@@ -1443,7 +1442,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Nếu nhà của quý vị bị nấm mốc, rò rỉ nước, không có sưởi hoặc có hư hỏng nghiêm trọng khác, quý vị có thể yêu cầu sửa chữa bằng văn bản và đề nghị thành phố đến thanh tra.',
       summary:
-        'Nếu một vấn đề cần sửa chữa đe dọa đến sức khỏe hoặc sự an toàn của quý vị, hãy tìm trợ giúp y tế hoặc khẩn cấp ngay lập tức và liên hệ thanh tra xây dựng địa phương. Theo California Civil Code § 1941.1, chủ nhà của quý vị phải đáp ứng các tiêu chuẩn cơ bản về điều kiện sinh sống (nhà ở an toàn và ở được)—bao gồm chống chịu thời tiết, hệ thống ống nước hoạt động tốt và hệ thống sưởi hoạt động tốt. Đối với các hợp đồng thuê nhà được ký kết, sửa đổi hoặc gia hạn từ ngày 1 tháng 1 năm 2026 trở đi, luật California (AB 628) cũng yêu cầu phải có bếp nấu và tủ lạnh an toàn, hoạt động tốt, dù một số loại nhà ở được miễn trừ và quý vị có lựa chọn có điều kiện để tự trang bị tủ lạnh riêng. Với các vấn đề nghiêm trọng, hãy yêu cầu cơ quan nhà ở hoặc cơ quan thực thi quy chuẩn xây dựng địa phương đến kiểm tra—tại San Francisco, hãy liên hệ Sở Thanh tra Xây dựng (Department of Building Inspection, DBI). California Civil Code § 1942.4 cung cấp các biện pháp bảo vệ bổ sung khi một số tình trạng nghiêm trọng đã bị thanh tra lập biên bản nhưng vẫn chưa được sửa, và luật sư có thể xem xét liệu các điều kiện của luật có áp dụng cho trường hợp của quý vị hay không.',
+        'Nếu một vấn đề cần sửa chữa đe dọa đến sức khỏe hoặc sự an toàn của quý vị, hãy tìm trợ giúp y tế hoặc khẩn cấp ngay lập tức và liên hệ thanh tra xây dựng địa phương. Theo California Civil Code § 1941.1, chủ nhà của quý vị phải đáp ứng các tiêu chuẩn cơ bản về điều kiện sinh sống (nhà ở an toàn và ở được)—bao gồm chống chịu thời tiết, hệ thống ống nước hoạt động tốt và hệ thống sưởi hoạt động tốt. Đối với các hợp đồng thuê nhà được ký kết, sửa đổi hoặc gia hạn từ ngày 1 tháng 1 năm 2026 trở đi, luật California (AB 628) cũng yêu cầu phải có bếp nấu và tủ lạnh an toàn, hoạt động tốt, dù một số loại nhà ở được miễn trừ và quý vị có lựa chọn có điều kiện để tự trang bị tủ lạnh riêng. Với các vấn đề nghiêm trọng, hãy yêu cầu cơ quan nhà ở hoặc cơ quan thực thi quy chuẩn xây dựng địa phương đến kiểm tra. California Civil Code § 1942.4 cung cấp các biện pháp bảo vệ bổ sung khi một số tình trạng nghiêm trọng đã bị thanh tra lập biên bản nhưng vẫn chưa được sửa, và luật sư có thể xem xét liệu các điều kiện của luật có áp dụng cho trường hợp của quý vị hay không.',
       keywords: [
         'sửa chữa',
         'không sửa',
@@ -1502,7 +1501,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu cơ quan địa phương đến thanh tra',
           description:
-            'Liên hệ cơ quan nhà ở hoặc cơ quan thực thi quy chuẩn địa phương để yêu cầu kiểm tra. Tại San Francisco, quý vị có thể nộp đơn khiếu nại với Sở Thanh tra Xây dựng trực tuyến hoặc gọi 311. Quý vị có thể nộp khiếu nại ẩn danh tại San Francisco, tuy nhiên hồ sơ khiếu nại là thông tin công khai.',
+            'Liên hệ cơ quan nhà ở hoặc cơ quan thực thi quy chuẩn địa phương để yêu cầu kiểm tra.',
         },
         {
           title:
@@ -1514,7 +1513,7 @@ export const translations: IssueTranslations = {
           title:
             'Hỏi chuyên viên tư vấn cho người thuê nhà về các lựa chọn của quý vị',
           description:
-            'Trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư địa phương về các phương án sửa chữa. Tại San Francisco, quý vị cũng có thể hỏi chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board) xem căn hộ có thuộc Sắc lệnh Thuê nhà (Rent Ordinance) hay không và quý vị có thể nộp đơn kiến nghị giảm dịch vụ hay không. Tự sửa chữa rồi trừ vào tiền thuê nhà (repair-and-deduct theo Civil Code § 1942) và giữ lại tiền thuê nhà đều có những quy định nghiêm ngặt theo luật tiểu bang—hướng dẫn này không khuyến nghị bất kỳ cách nào trong hai cách đó, và cũng không nói rằng chúng là bất hợp pháp. Hãy nhận tư vấn riêng cho tình huống của quý vị trước khi thay đổi số tiền thuê nhà quý vị thanh toán.',
+            'Trao đổi với chuyên viên tư vấn cho người thuê nhà hoặc luật sư địa phương về các phương án sửa chữa. Tự sửa chữa rồi trừ vào tiền thuê nhà (repair-and-deduct theo Civil Code § 1942) và giữ lại tiền thuê nhà đều có những quy định nghiêm ngặt theo luật tiểu bang—hướng dẫn này không khuyến nghị bất kỳ cách nào trong hai cách đó, và cũng không nói rằng chúng là bất hợp pháp. Hãy nhận tư vấn riêng cho tình huống của quý vị trước khi thay đổi số tiền thuê nhà quý vị thanh toán.',
         },
       ],
     },

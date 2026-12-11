@@ -54,6 +54,12 @@ export function missingTranslations(issue: TenantIssue): string[] {
       for (const o of q.options ?? [])
         if (!qt?.options?.[o.value]) at(`questions.${q.id}.options.${o.value}`);
     }
+    for (const [city, section] of Object.entries(issue.cities ?? {}))
+      if (
+        (section.notes.length || section.steps.length || section.firstStep) &&
+        !section.translations?.[locale]
+      )
+        at(`cities.${city}`);
     if (issue.letterTemplate) {
       if (!tr.letterTemplate) at('letterTemplate');
       else if (
