@@ -17,6 +17,10 @@ describe('build-time pages', () => {
     }
   });
 
+  it('leaves the AI prompts out, so they are not indexed', () => {
+    for (const page of all) expect(page.body).not.toContain('AI chat');
+  });
+
   it('lists the featured guides on the home page', () => {
     const home = byFile.get('index.html')!;
     expect(home.head).toContain('"@type": "ItemList"');

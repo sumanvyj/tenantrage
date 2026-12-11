@@ -1,0 +1,54 @@
+.prompts h3 {
+  font-size: 1.3rem;
+}
+
+.prompts-warning,
+.prompt-card {
+  padding: var(--space-3);
+  border: var(--border);
+}
+
+.prompts-warning {
+  margin-bottom: var(--space-3);
+  background: var(--color-highlight);
+}
+
+.prompts-warning > :last-child {
+  margin-bottom: 0;
+}
+
+.prompts-warning a {
+  color: var(--color-ink);
+  font-weight: 700;
+}
+
+.prompt-card {
+  background: #fff;
+}
+
+.prompt-tells {
+  margin-bottom: var(--space-2);
+  font-weight: 700;
+}
+
+.prompts details {
+  margin-top: var(--space-3);
+}
+
+.prompts summary {
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.prompts textarea {
+  width: 100%;
+  margin-top: var(--space-2);
+  padding: var(--space-3);
+  border: var(--border);
+  border-radius: var(--radius);
+  background: #fff;
+  font-family: var(--font-mono);
+  font-size: 1rem;
+  line-height: 1.5;
+  resize: vertical;
+}
