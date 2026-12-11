@@ -1,6 +1,6 @@
 import { fixtureGuidedIssue, fixtureIssues } from '@tenantrage/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react';
-import { beforeEach, expect, it, vi } from 'vitest';
+import { afterAll, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
 import { hrefFor, todayLocal } from '../../lib/routing.ts';
 import { KEY } from './useSaved.ts';
@@ -12,6 +12,10 @@ beforeEach(() => {
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
+
+// "Add another case" focuses the complaint box 100 ms later. Let that happen
+// before the page is torn down, or it fails the run.
+afterAll(() => new Promise((done) => setTimeout(done, 150)));
 
 const box = () =>
   screen.getByLabelText<HTMLTextAreaElement>("What's your landlord doing?");

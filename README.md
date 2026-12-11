@@ -19,7 +19,7 @@ A tenant rights portal for San Francisco. It turns local and California tenant l
 3. **Build your case.** For guided issues (unreturned deposit, unpaid deposit interest, lost housing services, repairs, no heat, pests, mold), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
-It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below).
+It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. The AI prompts some guides offer to copy hold only the guide's own text, and copying one sends nothing; whatever a tenant then pastes into an AI chat goes to that service under its own terms. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below).
 
 **Analytics.** Cloudflare adds its [Web Analytics](https://developers.cloudflare.com/web-analytics/) beacon to each page. It counts page views and measures load speed, uses no cookies or browser storage, and Cloudflare discards visitors' IP addresses. It doesn't run for visitors in the EU, UK or Switzerland. It reports each page's address and the previous one, so on case pages it may record the part after the `#`: which guide, a case number and the step. It never sees answers, which are never in an address.
 
@@ -93,6 +93,7 @@ apps/web/                      Vite + React app (@tenantrage/web)
   src/features/discovery/      Homepage, search, issue pages, header/footer
   src/features/reader/         Complaint box, photo reader, timeline
   src/features/resolution/     Questionnaire and action plan
+  src/features/prompts/        Prompts to copy into an AI chat
   src/i18n/                    UI translations and catalog localization
   src/lib/                     Routing, page metadata, disclaimer, source-check status
   src/prerender.tsx            The build-time pages and sitemap

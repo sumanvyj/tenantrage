@@ -25,6 +25,8 @@ export interface ActionPlanPageProps {
   onBack: () => void;
   onRestart: () => void;
   timeline?: ReactNode;
+  /** Shown after the help list. */
+  aiPrompts?: ReactNode;
   /** Read-only translated copy of the letter, when one exists. */
   letterTranslation?: string;
   /** Whether the issue text is translated; defaults to the English source. */
@@ -47,6 +49,7 @@ export function ActionPlanPage({
   onBack,
   onRestart,
   timeline,
+  aiPrompts,
   letterTranslation,
   contentStatus = 'source',
 }: ActionPlanPageProps) {
@@ -193,6 +196,8 @@ export function ActionPlanPage({
           <ResourceList resources={plan.escalationResources} />
         </section>
       )}
+
+      {aiPrompts}
 
       <section>
         <h2 className="section-title">{t.plan.lawTitle}</h2>

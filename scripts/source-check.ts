@@ -114,7 +114,7 @@ export async function retryFailures(
 }
 
 export function buildReport(
-  issues: TenantIssue[],
+  issues: Pick<TenantIssue, 'id' | 'title' | 'sources'>[],
   pages: Map<string, FetchedPage>,
   baseline: Record<string, string>,
 ) {

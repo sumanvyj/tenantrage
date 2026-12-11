@@ -2,7 +2,10 @@ import { mkdir, readFile, writeFile } from 'node:fs/promises';
 import { setTimeout as delay } from 'node:timers/promises';
 import { chromium } from 'playwright';
 import type { BrowserContext } from 'playwright';
-import { tenantIssues } from '../packages/shared/src/catalog/index.ts';
+import {
+  AI_CHAT_SOURCES,
+  tenantIssues,
+} from '../packages/shared/src/catalog/index.ts';
 import {
   buildReport,
   collectPages,
@@ -116,7 +119,11 @@ async function main() {
     await readFile(baselineUrl, 'utf8'),
   );
   let pages: Map<string, FetchedPage>;
-  const urls = tenantIssues.flatMap((issue) => issue.sources.map((s) => s.url));
+  const checked = [
+    ...tenantIssues,
+    { id: 'ai-prompts', title: 'AI chat warning', sources: AI_CHAT_SOURCES },
+  ];
+  const urls = checked.flatMap((entry) => entry.sources.map((s) => s.url));
   try {
     const browser = await chromium.launch({
       headless: true,
@@ -135,7 +142,7 @@ async function main() {
       throw error;
     });
   }
-  const report = buildReport(tenantIssues, pages, baseline);
+  const report = buildReport(checked, pages, baseline);
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(
     new URL('report.json', outputDirectory),

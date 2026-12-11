@@ -12,6 +12,8 @@ import { withTranslations } from './translations/index.ts';
 import { repairsIssues } from './repairs.ts';
 import { repairsRentIssues } from './repairs-rent.ts';
 
+export { AI_CHAT_SOURCES } from './ai-chat-sources.ts';
+
 export const tenantIssues: TenantIssue[] = withTranslations([
   ...depositIssues,
   ...housingServicesIssues,
