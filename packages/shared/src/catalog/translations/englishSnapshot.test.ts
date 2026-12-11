@@ -51,7 +51,27 @@ describe('English snapshot for translations', () => {
     ]);
     const drift = snapshotDrift(before, inserted);
     expect(drift[0]).toMatch(/actionSteps\[0\]: was ".*", now "New step"/);
-    expect(drift.at(-1)).toMatch(/actionSteps\[3\]: added/);
+    expect(drift.join('\n')).toMatch(/actionSteps\[3\]: added/);
     expect(snapshotDrift(before, englishSnapshot([issue]))).toEqual([]);
+  });
+
+  it('catches a reworded question or letter', () => {
+    const issue = {
+      ...fixtureGuidedIssue,
+      translations: { es: { reviewedBy: 'ai-only' as const } },
+    };
+    const [first, ...rest] = issue.questions;
+    const drift = snapshotDrift(
+      englishSnapshot([issue]),
+      englishSnapshot([
+        {
+          ...issue,
+          questions: [{ ...first!, label: 'New label' }, ...rest],
+          letterTemplate: `Hello\n${issue.letterTemplate}`,
+        },
+      ]),
+    ).join('\n');
+    expect(drift).toContain(`now "${first!.id}: New label"`);
+    expect(drift).toContain('now "Hello"');
   });
 });

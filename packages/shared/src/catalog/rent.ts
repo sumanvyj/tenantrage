@@ -1,11 +1,13 @@
 // AI-rechecked legal information; every source still requires human verification.
 import type { TenantIssue } from '../types.ts';
+import { rentCheckSources } from './rentCheck.ts';
 import { pageSource, rechecked } from './sources.ts';
 
 const rentIncreaseNotice: TenantIssue = {
   id: 'rent-increase-notice',
   relatedIssueIds: ['rent-increase', 'ca-rent-cap'],
   category: 'rent',
+  tool: 'rent-check',
   jurisdiction: 'CA',
   title: 'My landlord raised my rent by text, or without enough notice',
   shortDescription:
@@ -31,129 +33,7 @@ const rentIncreaseNotice: TenantIssue = {
     'Another law, regulation, recorded regulatory agreement, or contract (such as your lease) may require a longer notice period.',
     'Even if the notice is proper and on time, your landlord still cannot raise your rent above any rent limit that applies to your home.',
   ],
-  sources: [
-    rechecked(
-      pageSource(
-        'oag-rent-increase-written',
-        'CA',
-        'https://oag.ca.gov/tenants',
-        'California Attorney General: Tenants’ Rights',
-        'Cal. Civ. Code § 827 (as summarized by the Attorney General)',
-        'When raising a tenant’s rent, landlords must deliver the tenant a formal written notice of the change. It is not enough for a landlord to call, text, or email that they plan on raising the rent.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'oag-rent-increase-timing',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(2)',
-        'the notice shall be delivered at least 30 days before the effective date of the increase, and subject to Section 1013 of the Code of Civil Procedure if served by mail.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-scope',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(1)',
-        'from week to week, month to month, or other period less than a month',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-service',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(1)',
-        '(A) By delivering a copy to the tenant personally.\n\n(B) By serving a copy by mail under the procedures prescribed in Section 1013 of the Code of Civil Procedure.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-ten-percent',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(2)',
-        'If the proposed rent increase for that tenant is 10 percent or less of the rental amount charged to that tenant at any time during the 12 months before the effective date of the increase',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-combined',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(2)–(3)',
-        'either in and of itself or when combined with any other rent increases for the 12 months before the effective date of the increase',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-over-ten',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(3)(A)',
-        'If the proposed rent increase for that tenant is greater than 10 percent of the rental amount charged to that tenant at any time during the 12 months before the effective date of the increase',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-ninety',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(3)(A)',
-        'the notice shall be delivered at least 90 days before the effective date of the increase, and subject to Section 1013 of the Code of Civil Procedure if served by mail.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-recertification',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(3)(B)',
-        'caused by a change in a tenant’s income or family composition as determined by a recertification required by statute or regulation',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-recertification-thirty',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(b)(3)(B)',
-        'the notice shall be delivered at least 30 days before the effective date of the increase as described in paragraph (2), and subparagraph (A) of this paragraph shall not apply.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-827-longer',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
-        'Cal. Civ. Code § 827',
-        'Cal. Civ. Code § 827(c)',
-        'the personal service or mailing of the notice shall be in accordance with the longer period.',
-      ),
-      '2026-12-08',
-    ),
-  ],
+  sources: rentCheckSources.CA,
   questions: [],
   eligibilityRules: [],
   actionSteps: [
@@ -210,6 +90,7 @@ const statewideRentCap: TenantIssue = {
   slug: 'rent-cap',
   relatedIssueIds: ['rent-increase', 'rent-increase-notice'],
   category: 'rent',
+  tool: 'rent-check',
   jurisdiction: 'CA',
   title: 'My unit isn’t rent-controlled. Is there any limit on rent increases?',
   shortDescription:
@@ -241,17 +122,7 @@ const statewideRentCap: TenantIssue = {
     'People who own their mobilehome (Civil Code § 1947.12 does not cover mobilehome owners, though renting a mobilehome is different).',
   ],
   sources: [
-    rechecked(
-      pageSource(
-        'oag-rent-cap',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
-        'Cal. Civ. Code § 1947.12',
-        'Cal. Civ. Code § 1947.12(a)(1)',
-        '5 percent plus the percentage change in the cost of living, or 10 percent, whichever is lower, of the lowest gross rental rate charged for that dwelling or unit',
-      ),
-      '2026-12-08',
-    ),
+    ...rentCheckSources.CA,
     rechecked(
       pageSource(
         'oag-rent-cap-new-tenant',
@@ -282,28 +153,6 @@ const statewideRentCap: TenantIssue = {
         'Cal. Civ. Code § 1947.12',
         'Cal. Civ. Code § 1947.12(d)(4)',
         'Housing that has been issued a certificate of occupancy within the previous 15 years, unless the housing is a mobilehome.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-cap-period',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
-        'Cal. Civ. Code § 1947.12',
-        'Cal. Civ. Code § 1947.12(a)(1)',
-        'over the course of any 12-month period',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-cap-baseline',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
-        'Cal. Civ. Code § 1947.12',
-        'Cal. Civ. Code § 1947.12(a)(1)',
-        'at any time during the 12 months prior to the effective date of the increase.',
       ),
       '2026-12-08',
     ),
@@ -359,17 +208,6 @@ const statewideRentCap: TenantIssue = {
         'Cal. Civ. Code § 1947.12',
         'Cal. Civ. Code § 1947.12(d)(5)(B)(iii)',
         'the notice required under clause (i) must be provided in the rental agreement.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-cap-local',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
-        'Cal. Civ. Code § 1947.12',
-        'Cal. Civ. Code § 1947.12(d)(3)',
-        'that restricts annual increases in the rental rate to an amount less than that provided in subdivision (a).',
       ),
       '2026-12-08',
     ),
@@ -436,28 +274,6 @@ const statewideRentCap: TenantIssue = {
         'Cal. Civ. Code § 1947.12',
         'Cal. Civ. Code § 1947.12(j)',
         'This section shall not apply to a homeowner of a mobilehome, as defined in Section 798.9.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-cap-operative',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
-        'Cal. Civ. Code § 1947.12',
-        'Cal. Civ. Code § 1947.12(n)',
-        'This section shall become operative on April 1, 2024.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'civ-cap-sunset',
-        'CA',
-        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
-        'Cal. Civ. Code § 1947.12',
-        'Cal. Civ. Code § 1947.12(o)',
-        'This section shall remain in effect until January 1, 2030, and as of that date is repealed.',
       ),
       '2026-12-08',
     ),

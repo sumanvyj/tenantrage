@@ -144,6 +144,8 @@ export const RULES: Record<string, Rule> = {
     other: OTHER_MONEY_ANY,
     unless: IN_PARTS,
   },
+  // The date printed on a list of charges isn't the day it arrived.
+  statementDate: { cues: [] },
   depositDate: {
     cues: each({
       en: 'deposit|moved in|move-in',

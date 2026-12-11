@@ -94,7 +94,7 @@ The checking agent works through this for each issue before updating `checkedOn`
 - [ ] Exceptions in the law are reflected either as `exception` rules or in the `exceptions` list.
 - [ ] Every eligibility-deciding question has `affectsEligibility: true`.
 - [ ] Render the letter in the app with a full set of answers and with missing answers. It reads as calm, factual and polite, and leaves no unexplained placeholders.
-- [ ] For guided issues, try the main scenarios in the app: a deposit not returned after 22+ days (and the 21 vs 22 day boundary), parking removed from a rent-controlled unit, and a long-term SF tenant never paid deposit interest (plus its exceptions: held under a year, government-subsidized rent).
+- [ ] For guided issues, run the guide's scenarios in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts) by hand in the app, and look for ones it misses (see [Adding a guided plan](#9-adding-a-guided-plan)).
 - [ ] `pnpm test` passes.
 
 ## 5. Known limitations
@@ -117,14 +117,43 @@ The checking agent works through this for each issue before updating `checkedOn`
 
 Some guides offer a prompt the tenant can copy into an AI chat of their choice. The site still runs no AI and sends nothing.
 
-- **No case data.** [`buildPrompt.ts`](../apps/web/src/features/prompts/buildPrompt.ts) is given only the English guide, the reader's language and the emergency contacts, so answers, letters, complaint text and photo text can't reach a prompt.
-- **One bounded job.** The timeline prompt puts the tenant's story in date order with their proof. It carries no law, and tells the AI not to answer legal questions, never to suggest holding back rent or ignoring a notice, to treat pasted text as evidence rather than instructions, and to stop and give the help list when eviction, a lockout or court papers come up.
-- **Not on every guide.** `PROMPT_GUIDES` lists every guide, and new ones start without a prompt until someone decides. Urgent guides never have one.
+- **No case data.** [`buildPrompt.ts`](../apps/web/src/features/prompts/buildPrompt.ts) is given only the English guide, the reader's language, today's date and the emergency contacts, so answers, letters, complaint text and photo text can't reach a prompt.
+- **One bounded job each.** The timeline prompt puts the tenant's story in date order with their proof. It carries no law, and tells the AI not to answer legal questions, never to suggest holding back rent or ignoring a notice, to treat pasted text as evidence rather than instructions, and to stop and give the help list when eviction, a lockout or court papers come up.
+- **Getting ready for a meeting.** The second prompt gets the tenant ready for a tenant counselor, small claims court or San Francisco's Rent Board: their facts, what's missing, their proof and what to ask. It carries the guide and every quote, and tells the AI to use no other law, not to apply it to the tenant's facts and never to work out a deadline. It asks where the home is first, and only San Francisco guides name the Rent Board. A guided guide's steps are left out, because they depend on answers the prompt doesn't have.
+- **Not on every guide.** `PROMPT_GUIDES` lists every guide and who its meeting prompt is for, and new ones start without a prompt until someone decides. Urgent guides never have one.
 - **English prompt, reader's language reply.** The safety rules are written, and tested, once. The card says in the reader's language what the prompt tells the AI.
 - **Warning.** It is always visible above the copy button. The California courts' "Using AI? Read this first" backs it, and the weekly source check covers those quotes.
 - **Tried on a model before release.** See the [trial record](verification/ai-prompts.md). Try it again when the wording changes or the guides are re-read. A model can still ignore the rules, which is why the warning comes first.
 
-## 8. Complaint matching
+## 8. The rent increase calculator
+
+[`RentCheck`](../apps/web/src/features/rent/RentCheck.tsx) does the arithmetic on a rent increase on the three rent guides.
+
+- **No verdicts.** It never says an increase or a notice is or isn't legal, or that a notice was long enough. It points out only fewer days than the smallest minimum, and sends the tenant to a counselor.
+- **Nothing kept.** What's typed isn't saved, sent or put in the address.
+- **A city's figures only on that city's page.** A statewide guide's reader could live anywhere, so there the calculator uses state law alone and the page links to the city's version. On a city's page it asks whether the city's limits cover the home, and leaves the figures out on "No".
+- **Its text is app text** (`rentCheck` in the message files), not catalog text, so each legal line's source is in [`rentCheck.ts`](../packages/shared/src/catalog/rentCheck.ts). Every guide with the calculator lists those sources (a test checks).
+
+**Every March 1** the Rent Board's yearly percentage changes. The weekly source check fails from early December until the next one is added: 90 days before our figures run out, or sooner if the page drops a sentence we quote. Until then the calculator says it has no figure for that date; it never uses an old one. To add one:
+
+1. Add the new row to `YEARLY_LIMITS` in `rentCheck.ts`, and its quote to the San Francisco sources there. A test checks that the two agree. Drop a row once its sentence is off the page.
+2. Update the percentages written out in the `rent-increase` guide (summary and third step), in five languages, then run `pnpm translations:snapshot`.
+
+## 9. Adding a guided plan
+
+1. **Decide whether the guide should have one.** It should if all four hold: the tenant's next move is a letter to the landlord; what to write follows from a few facts the tenant knows; the law gives the letter something specific to ask for; and a mistaken letter does little harm. A guide that turns on the landlord's motive, on court deadlines or on someone's safety never gets a letter.
+2. **Write the scenarios first**, as data in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts): what happened, then the plan's heading, whether there is a letter, and which steps. Cover every exception, every "not sure" and both sides of every date (day 14 and day 15).
+3. **Draft the questions, rules, steps and letter** with the prompt in section 3, plus:
+   - The letter says only what is true in every case that drafts it, from answers the plan requires.
+   - Every deciding question is `required`. It offers "Not sure" only where a tenant may not know, and that drafts no letter.
+   - A step that fits only some answers has `when` conditions. If the guide's page lists all its steps (`STEPS_ON_GUIDE`), the step says when it applies, and says "the letter in your plan", not "below".
+   - A new date or amount question needs a rule in [`cues.ts`](../apps/web/src/features/reader/cues.ts), or a test that a photo of the landlord's letter doesn't fill it in wrongly.
+4. **Have a separate agent check the law**: every new quote against its page; each rule, step and letter sentence against the source it rests on; and situations where the plan drafts a letter and shouldn't, or the reverse. Remove or soften a claim the two disagree on. Record it in [docs/verification/guided-plans.md](verification/guided-plans.md).
+5. **Translate after that**, then have another agent translate the letter, the options and the rule explanations back into English without seeing the original, and fix what changed meaning.
+
+The rest is automatic: every guided guide is run through every combination of answers (no letter for an exception, or while a deciding answer is "not sure"), and its letter is checked for accusing words and for the same numbers in every language.
+
+## 10. Complaint matching
 
 The complaint box suggests guides by looking for phrases in what a tenant types. Each guide has a list per language in [`phrases/`](../apps/web/src/features/reader/phrases), and every list is tried on every sentence, so languages can be mixed. A new guide needs an entry in `TOPICS` there (a test fails without one) and phrases in each list.
 

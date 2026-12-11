@@ -9,6 +9,7 @@ import {
 import { describe, expect, it } from 'vitest';
 import { MESSAGES } from './i18n/I18nProvider.tsx';
 import { localizeIssue } from './i18n/localizeIssue.ts';
+import { STEPS_ON_GUIDE } from './features/discovery/IssueDetailPage.tsx';
 import { pages, sitemap } from './prerender.tsx';
 
 const DIR = { CA: 'california/', SF: 'california/san-francisco/' };
@@ -49,8 +50,15 @@ describe('build-time pages', () => {
       );
       expect(body).toContain(shown.summary);
       for (const r of shown.escalationResources)
-        if (issue.workflow !== 'guided' || issue.urgent)
+        if (
+          issue.workflow !== 'guided' ||
+          issue.urgent ||
+          STEPS_ON_GUIDE.includes(issue.id)
+        )
           expect(body).toContain(r.title);
+      if (STEPS_ON_GUIDE.includes(issue.id))
+        for (const step of shown.actionSteps)
+          expect(body).toContain(step.description);
       for (const s of shown.local?.steps ?? [])
         expect(body).toContain(s.description);
       const url = `https://tenantrage.org/${file.replace('index.html', '')}`;

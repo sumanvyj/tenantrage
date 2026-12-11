@@ -819,12 +819,14 @@ export const translations: IssueTranslations = {
   'move-in-fees': {
     es: {
       reviewedBy: 'ai-only',
-      title: 'Me cobraron cargos de mudanza o de verificación de solicitud',
+      title:
+        'Me cobraron cargos de entrada (move-in fees) o de verificación de solicitud',
       shortDescription:
-        'Un propietario le está cobrando cargos de mudanza, por mascotas, de limpieza o de verificación de solicitud.',
+        'Un propietario le está cobrando cargos de entrada, por mascotas, de limpieza o de verificación de solicitud.',
       summary:
-        'Pregunte qué cubre cada cargo de mudanza. Aunque un propietario llame a un cobro cargo de mudanza, de mascota o de limpieza, aún puede contar como depósito de seguridad ("security" según la ley de California) dependiendo de su propósito. Consulte nuestra guía relacionada sobre depósitos de seguridad excesivos para conocer los límites de depósito. Un contrato de arrendamiento no puede calificar un depósito de seguridad como "no reembolsable" ("nonrefundable"). Los cargos de verificación de solicitud (application screening fees) no se consideran depósitos de seguridad; siguen reglas separadas bajo California Civil Code § 1950.6.',
+        'Pregunte qué cubre cada cargo de entrada. Aunque un propietario llame a un cobro cargo de entrada, de mascota o de limpieza, aún puede contar como depósito de seguridad ("security" según la ley de California) dependiendo de su propósito. Consulte nuestra guía relacionada sobre depósitos de seguridad excesivos para conocer los límites de depósito. Un contrato de arrendamiento no puede calificar un depósito de seguridad como "no reembolsable" ("nonrefundable"). Los cargos de verificación de solicitud (application screening fees) no se consideran depósitos de seguridad; siguen reglas separadas bajo California Civil Code § 1950.6.',
       keywords: [
+        'cargo de entrada',
         'cargo de mudanza',
         'tarifa de mudanza',
         'cargo de limpieza',
@@ -840,7 +842,7 @@ export const translations: IssueTranslations = {
       ],
       eligibility: [
         'Usted renta, o está por rentar, una vivienda en California.',
-        'Un propietario le pidió pagar un cargo de mudanza, de mascota o de limpieza, o un cargo de verificación de solicitud.',
+        'Un propietario le pidió pagar un cargo de entrada, de mascota o de limpieza, o un cargo de verificación de solicitud.',
       ],
       exceptions: [
         'Si un cargo cuenta como depósito de seguridad depende de qué paga, no solo de cómo lo llame el propietario. Consulte nuestra guía relacionada sobre depósitos de seguridad excesivos para ver los límites del depósito y sus excepciones. Pídale a un consejero de inquilinos que revise cómo se clasifica cada cargo y que verifique el proceso de verificación de solicitud.',
@@ -849,7 +851,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Haga una lista de todos los cargos que le cobraron',
           description:
-            'Anote cada cargo de mudanza, de mascota o de limpieza, junto con su fecha y qué paga. Pregúntele a un consejero de inquilinos qué cargos cuentan como depósito de seguridad y luego consulte nuestra guía relacionada sobre depósitos de seguridad excesivos para ver el límite legal. Anote los cargos de verificación de solicitud en una lista aparte, porque siguen California Civil Code § 1950.6.',
+            'Anote cada cargo de entrada, de mascota o de limpieza, junto con su fecha y qué paga. Pregúntele a un consejero de inquilinos qué cargos cuentan como depósito de seguridad y luego consulte nuestra guía relacionada sobre depósitos de seguridad excesivos para ver el límite legal. Anote los cargos de verificación de solicitud en una lista aparte, porque siguen California Civil Code § 1950.6.',
         },
         {
           title: 'Pida una explicación por escrito y un recibo',
@@ -858,7 +860,7 @@ export const translations: IssueTranslations = {
         },
       ],
       evidenceChecklist: [
-        'Su contrato de arrendamiento y la lista de cargos de mudanza',
+        'Su contrato de arrendamiento y la lista de cargos de entrada',
         'Recibos o estados de cuenta bancarios que muestren lo que pagó',
         'Mensajes sobre los cargos',
       ],

@@ -31,6 +31,7 @@ import { hasPrompt } from './features/prompts/buildPrompt.ts';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { IntakePage } from './features/resolution/IntakePage.tsx';
 import { PlaceQuestion } from './features/resolution/PlaceQuestion.tsx';
+import { RentCheck } from './features/rent/RentCheck.tsx';
 import { SavedBar } from './features/saved/SavedBar.tsx';
 import { SavePrompt } from './features/saved/SavePrompt.tsx';
 import { CaseNav, SavedCases } from './features/saved/SavedCases.tsx';
@@ -107,6 +108,12 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
   /** A guide in the reader's language, as a place's tenants read it. */
   const shown = (i: TenantIssue, place: Jurisdiction) =>
     inPlace(localized.get(i.id)?.issue ?? i, placeFor(i, place));
+
+  const relatedTo = (i: TenantIssue, place: Jurisdiction) =>
+    (i.relatedIssueIds ?? []).flatMap((id) => {
+      const related = issues.find((r) => r.id === id);
+      return related ? [shown(related, place)] : [];
+    });
 
   const step = 'slug' in route ? route : undefined;
   const place = 'place' in route ? route.place : undefined;
@@ -279,11 +286,13 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
       <IssueDetailPage
         issue={view.issue}
         contentStatus={view.status}
-        related={(issue.relatedIssueIds ?? []).flatMap((id) => {
-          const related = issues.find((i) => i.id === id);
-          return related ? [shown(related, place)] : [];
-        })}
+        related={relatedTo(issue, place)}
         aiPrompts={aiPrompts}
+        tool={
+          issue.tool && (
+            <RentCheck key={`${place} ${issue.id}`} issue={view.issue} />
+          )
+        }
         onStart={() =>
           navigate(
             caseRoute('intake', newCaseId(issue.id, store.saved), issue, place),
@@ -368,7 +377,9 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
             />
           </>
         }
-        aiPrompts={aiPrompts}
+        // Court papers or a 3-day notice: they should be calling for help.
+        aiPrompts={answers.endReason !== 'three-day' && aiPrompts}
+        related={relatedTo(issue, place)}
         issue={view.issue}
         plan={ready ? plan.plan : { ...plan.plan, letter: undefined }}
         letterTranslation={plan.translatedLetter}
