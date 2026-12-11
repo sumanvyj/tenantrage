@@ -265,19 +265,33 @@ export const en = {
     timelineTitle: 'Put your evidence in order',
     timelineText:
       'Copy this prompt into an AI chat you already use. It asks you what happened, then lists it by date with the proof you have, ready to show a tenant counselor.',
-    /** Must match what buildTimelinePrompt says. */
-    tellsTitle: 'What this prompt tells the AI:',
-    tells: [
+    /** This and the other `tells` must match what buildPrompt.ts says. */
+    timelineTells: [
       "Only put your story in order. Don't answer legal questions.",
+    ],
+    prepareTitle: {
+      counselor: 'Get ready to talk to a counselor',
+      'small-claims': 'Get ready for small claims court',
+      'rent-board': 'Get ready to talk to the Rent Board',
+    },
+    prepareText:
+      'Copy this prompt into an AI chat you already use. It asks about your situation, then gives you a short summary, the proof to bring and questions to ask.',
+    prepareTells: [
+      "Collect your facts and turn legal points into questions. Don't say whether you'd win.",
+      'Use only this guide for the law, and never work out a deadline.',
+    ],
+    tellsTitle: 'What this prompt tells the AI:',
+    /** What every prompt tells the AI. */
+    tells: [
       'Never suggest holding back rent or ignoring a notice.',
       "Don't ask for your name or address.",
       'If you mention an eviction, a lockout or court papers, stop and send you to legal help.',
     ],
     noInfo:
-      'This prompt has none of your information. It is the same for everyone who uses this guide.',
+      'These prompts have none of your information. They are the same for everyone who uses this guide.',
     /** Not shown in English. */
     englishNote:
-      'The prompt is in English. It asks the AI to answer in your language.',
+      'The prompts are in English. They ask the AI to answer in your language.',
     copy: 'Copy prompt',
     copied: 'Copied. Paste it into your AI chat.',
     copyFailed:

@@ -270,17 +270,30 @@ export const fil: Messages = {
     timelineTitle: 'Ayusin ang inyong ebidensiya',
     timelineText:
       'Kopyahin ang prompt na ito sa AI chat na ginagamit na ninyo. Tatanungin kayo nito kung ano ang nangyari, saka ililista ang mga iyon ayon sa petsa kasama ang ebidensiyang mayroon kayo, para maipakita sa isang tenant counselor.',
+    timelineTells: [
+      'Ayusin lang ang inyong kuwento ayon sa petsa. Huwag sumagot ng mga legal na tanong.',
+    ],
+    prepareTitle: {
+      counselor: 'Maghanda sa pakikipag-usap sa isang tenant counselor',
+      'small-claims': 'Maghanda para sa Small Claims Court',
+      'rent-board': 'Maghanda sa pakikipag-usap sa Rent Board',
+    },
+    prepareText:
+      'Kopyahin ang prompt na ito sa AI chat na ginagamit na ninyo. Magtatanong ito tungkol sa inyong sitwasyon, saka ibibigay sa inyo ang maikling buod, ang ebidensiyang dapat dalhin at ang mga puwede ninyong itanong.',
+    prepareTells: [
+      'Alamin ang mga nangyari sa inyo at gawing mga tanong ang mga usaping legal. Huwag sabihin kung mananalo kayo.',
+      'Gamitin lang ang gabay na ito tungkol sa batas, at huwag kailanman magkalkula ng deadline.',
+    ],
     tellsTitle: 'Ang sinasabi ng prompt na ito sa AI:',
     tells: [
-      'Ayusin lang ang inyong kuwento ayon sa petsa. Huwag sumagot ng mga legal na tanong.',
       'Huwag kailanman magmungkahing huwag bayaran ang upa o balewalain ang isang abiso.',
       'Huwag hingin ang inyong pangalan o address.',
       'Kung mabanggit ninyo ang eviction, lockout o mga papeles ng korte, huminto at ituro kayo sa legal na tulong.',
     ],
     noInfo:
-      'Walang impormasyon ninyo ang prompt na ito. Pareho ito para sa lahat ng gumagamit ng gabay na ito.',
+      'Walang impormasyon ninyo ang mga prompt na ito. Pareho ang mga ito para sa lahat ng gumagamit ng gabay na ito.',
     englishNote:
-      'Nasa Ingles ang prompt. Hinihiling nito sa AI na sumagot sa Filipino.',
+      'Nasa Ingles ang mga prompt. Hinihiling ng mga ito sa AI na sumagot sa Filipino.',
     copy: 'Kopyahin ang prompt',
     copied: 'Nakopya na. I-paste ito sa inyong AI chat.',
     copyFailed:

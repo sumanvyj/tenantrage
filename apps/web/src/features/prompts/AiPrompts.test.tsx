@@ -8,8 +8,8 @@ import {
 } from '@tenantrage/shared';
 import { App } from '../../App.tsx';
 import { I18nProvider, MESSAGES } from '../../i18n/I18nProvider.tsx';
-import { buildTimelinePrompt } from './buildPrompt.ts';
-import { inLocale } from '../../lib/routing.ts';
+import { buildPreparePrompt, buildTimelinePrompt } from './buildPrompt.ts';
+import { inLocale, todayLocal } from '../../lib/routing.ts';
 import { at } from '../../testing.ts';
 
 const t = MESSAGES.en.prompts;
@@ -36,7 +36,8 @@ function clipboard(writeText: (text: string) => Promise<void>) {
   });
 }
 
-const textarea = () => screen.getByLabelText<HTMLTextAreaElement>(t.textLabel);
+const textarea = (title = t.timelineTitle) =>
+  screen.getByLabelText<HTMLTextAreaElement>(`${t.textLabel}: ${title}`);
 
 beforeEach(() => {
   window.localStorage.clear();
@@ -65,7 +66,9 @@ describe('AI prompts', () => {
     show(byId('rent-increase'), 'issue', 'es');
     const es = MESSAGES.es.prompts;
     await act(async () =>
-      fireEvent.click(screen.getByRole('button', { name: es.copy })),
+      fireEvent.click(
+        screen.getByRole('button', { name: `${es.copy}: ${es.timelineTitle}` }),
+      ),
     );
     expect(writeText).toHaveBeenCalledWith(
       buildTimelinePrompt(
@@ -77,11 +80,45 @@ describe('AI prompts', () => {
     expect(screen.getByText(es.copied)).toBeInTheDocument();
   });
 
+  it('copies the meeting prompt for the place the page is for', async () => {
+    const writeText = vi.fn(async () => {});
+    clipboard(writeText);
+    const guide = byId('ca-rent-cap');
+    window.history.replaceState(
+      null,
+      '',
+      '/california/san-francisco/rent-cap/',
+    );
+    render(
+      <I18nProvider>
+        <App />
+      </I18nProvider>,
+    );
+    await act(async () =>
+      fireEvent.click(
+        screen.getByRole('button', {
+          name: `${t.copy}: ${t.prepareTitle.counselor}`,
+        }),
+      ),
+    );
+    expect(writeText).toHaveBeenCalledWith(
+      buildPreparePrompt(
+        inPlace(guide, 'SF'),
+        'en',
+        todayLocal(),
+        inPlace(byId('eviction-notice'), 'SF').escalationResources,
+      ),
+    );
+    expect(screen.getAllByText(t.copied)).toHaveLength(1);
+  });
+
   it('opens and selects the text when the browser refuses to copy', async () => {
     clipboard(() => Promise.reject(new Error('denied')));
     show(byId('rent-increase'));
     await act(async () =>
-      fireEvent.click(screen.getByRole('button', { name: t.copy })),
+      fireEvent.click(
+        screen.getByRole('button', { name: `${t.copy}: ${t.timelineTitle}` }),
+      ),
     );
     expect(screen.getByText(t.copyFailed)).toBeInTheDocument();
     expect(textarea().closest('details')).toHaveAttribute('open');
@@ -121,6 +158,7 @@ describe('AI prompts', () => {
         inPlace(byId('eviction-notice'), 'SF').escalationResources,
       ),
     );
-    expect(textarea().value).not.toMatch(/Quill|98765|2026-10-15/);
+    for (const title of [t.timelineTitle, t.prepareTitle['small-claims']])
+      expect(textarea(title).value).not.toMatch(/Quill|98765|2026-10-15/);
   });
 });
