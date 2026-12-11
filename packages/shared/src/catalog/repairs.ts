@@ -5,6 +5,7 @@
 import type { TenantIssue } from '../types.ts';
 import { repairLetter } from './repairLetter.ts';
 import {
+  lawHelpCA,
   rentBoardCounseling,
   sfSource,
   SF_GOV,
@@ -319,6 +320,7 @@ const mold: TenantIssue = {
       url: 'https://www.sf.gov/report-building-problem',
     },
     rentBoardCounseling,
+    lawHelpCA,
   ],
 };
 
