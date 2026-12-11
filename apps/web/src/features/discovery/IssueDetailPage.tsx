@@ -15,6 +15,7 @@ import {
 } from '../../i18n/localizeIssue.ts';
 import { guideRoute } from '../../lib/routing.ts';
 import { groupSources } from '../../lib/sources.ts';
+import { IncidentLog } from '../log/IncidentLog.tsx';
 import { ContentNotice, CheckedNotice } from './Layout.tsx';
 
 export interface IssueDetailPageProps {
@@ -26,7 +27,20 @@ export interface IssueDetailPageProps {
   related?: TenantIssue[];
   /** Shown after the help list, which guided guides don't have here. */
   aiPrompts?: ReactNode;
+  /** The guide's calculator. */
+  tool?: ReactNode;
 }
+
+/**
+ * Guided guides whose page lists every step, to read without answering
+ * anything. Each of their steps has to say when it applies: a plan leaves out
+ * the ones that don't fit. The older guided guides aren't worded that way.
+ */
+export const STEPS_ON_GUIDE: readonly string[] = [
+  'deposit-unfair-deductions',
+  'deposit-pre-move-out-inspection',
+  'entry-without-notice',
+];
 
 /** lang attribute for catalog text shown in English inside another language. */
 export const contentLang = (status: ContentStatus | undefined) =>
@@ -38,12 +52,14 @@ export function IssueDetailPage({
   contentStatus = 'source',
   related = [],
   aiPrompts,
+  tool,
 }: IssueDetailPageProps) {
   const { t } = useI18n();
   const href = useHref();
   const { urgent } = issue;
   const place = placeOf(issue);
   const guided = issue.workflow === 'guided';
+  const allSteps = STEPS_ON_GUIDE.includes(issue.id);
   const lang = contentLang(contentStatus);
 
   return (
@@ -68,6 +84,8 @@ export function IssueDetailPage({
       {urgent && <UrgentHelp issue={issue} lang={lang} />}
 
       <CityNote issue={issue} />
+
+      {tool}
 
       {guided && (
         <section className="callout">
@@ -106,17 +124,21 @@ export function IssueDetailPage({
         )}
       </div>
 
-      {(!guided || urgent) && (
+      {(!guided || urgent || allSteps) && (
         <>
           <section>
             <h2 className="section-title">{t.detail.stepsTitle}</h2>
+            {allSteps && <p>{t.detail.planSteps}</p>}
             <StepList
               // Steps with conditions depend on the tenant's answers.
-              steps={issue.actionSteps.filter((step) => !step.when?.length)}
+              steps={issue.actionSteps.filter(
+                (step) => allSteps || !step.when?.length,
+              )}
               lang={lang}
             />
           </section>
           <InYourCity issue={issue} lang={lang} />
+          <IncidentLog guideId={issue.id} />
           {issue.evidenceChecklist.length > 0 && (
             <section>
               <h2 className="section-title">{t.detail.evidenceTitle}</h2>
@@ -133,28 +155,37 @@ export function IssueDetailPage({
               <ResourceList resources={issue.escalationResources} />
             </section>
           )}
-          {aiPrompts}
+          {/* A guided guide's are on its plan. */}
+          {!guided && aiPrompts}
         </>
       )}
 
-      {related.length > 0 && (
-        <section>
-          <h2 className="section-title">{t.detail.relatedTitle}</h2>
-          <ul className="bullets">
-            {related.map((r) => (
-              <li key={r.id}>
-                <a href={href(guideRoute(r))}>{titleWithPlace(r, t)}</a>
-              </li>
-            ))}
-          </ul>
-        </section>
-      )}
+      <RelatedGuides related={related} />
 
       <section>
         <h2 className="section-title">{t.detail.lawTitle}</h2>
         <SourceList sources={issue.sources} />
       </section>
     </article>
+  );
+}
+
+/** Other guides worth reading with this one. */
+export function RelatedGuides({ related }: { related: TenantIssue[] }) {
+  const { t } = useI18n();
+  const href = useHref();
+  if (related.length === 0) return null;
+  return (
+    <section>
+      <h2 className="section-title">{t.detail.relatedTitle}</h2>
+      <ul className="bullets">
+        {related.map((r) => (
+          <li key={r.id}>
+            <a href={href(guideRoute(r))}>{titleWithPlace(r, t)}</a>
+          </li>
+        ))}
+      </ul>
+    </section>
   );
 }
 

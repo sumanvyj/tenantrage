@@ -1,3 +1,4 @@
+import type { RatePeriod } from '../packages/shared/src/catalog/rentCheck.ts';
 import type { LegalSource, TenantIssue } from '../packages/shared/src/types.ts';
 
 export type SourceStatus = 'ok' | 'quote-missing' | 'fetch-failed';
@@ -127,10 +128,32 @@ export function checkedEntries(
   ]);
 }
 
+/** Tables of yearly figures that run out within 90 days of `today`. */
+export function ratesRunningOut(
+  tables: Record<string, RatePeriod[]>,
+  today: string,
+): string[] {
+  const soon = new Date(`${today}T00:00:00Z`);
+  soon.setUTCDate(soon.getUTCDate() + 90);
+  const date = soon.toISOString().slice(0, 10);
+  return Object.entries(tables)
+    .filter(([, rows]) => !rows.some((r) => r.from <= date && date <= r.to))
+    .map(
+      ([place, rows]) =>
+        `${place}: add the yearly rent increase after ${rows
+          .map((r) => r.to)
+          .sort()
+          .at(
+            -1,
+          )} to packages/shared/src/catalog/rentCheck.ts (see "Every March" in docs/methodology.md)`,
+    );
+}
+
 export function buildReport(
   issues: Pick<TenantIssue, 'id' | 'title' | 'sources'>[],
   pages: Map<string, FetchedPage>,
   baseline: Record<string, string>,
+  rateAlerts: string[] = [],
 ) {
   const results = issues.map((issue) => ({
     id: issue.id,
@@ -175,8 +198,10 @@ export function buildReport(
     passed:
       summary.quoteMissing === 0 &&
       summary.fetchFailed === 0 &&
-      summary.versionAlerts === 0,
+      summary.versionAlerts === 0 &&
+      rateAlerts.length === 0,
     summary,
+    rateAlerts,
     issues: results,
   };
 }
@@ -217,6 +242,8 @@ export function renderMarkdown(report: ReturnType<typeof buildReport>): string {
     '',
     'Quotes are matched using whitespace and curly/straight quote normalization only. Dates remain manual. A matching excerpt does not establish that the law or its interpretation is unchanged.',
   ];
+  for (const alert of report.rateAlerts)
+    lines.push('', `**Figure needed** — ${markdown(alert)}`);
   for (const issue of report.issues) {
     lines.push('', `## ${markdown(issue.title)} (${markdown(issue.id)})`, '');
     for (const source of issue.sources) {
