@@ -1,4 +1,5 @@
 import type { LegalSource, TenantIssue } from '../types.ts';
+import { rentCheckSources } from './rentCheck.ts';
 import { repairLetter } from './repairLetter.ts';
 import { courtsSelfHelp, lawHelpCA } from './sources.ts';
 
@@ -386,6 +387,7 @@ const rentIncrease: TenantIssue = {
   id: 'rent-increase',
   relatedIssueIds: ['ca-rent-cap', 'rent-increase-notice'],
   category: 'rent',
+  tool: 'rent-check',
   jurisdiction: 'SF',
   title: 'My rent increase seems too high',
   shortDescription:
@@ -414,16 +416,7 @@ const rentIncrease: TenantIssue = {
     'An increase above the yearly limit can sometimes be allowed—for example, if your landlord adds increases saved from earlier years (“banked” increases) or passes on certain costs.',
   ],
   sources: [
-    {
-      id: 'sf-allowed-increase',
-      title: 'San Francisco Rent Board: Learn about rent increases',
-      citation: 'San Francisco Rent Ordinance; Rent Board Topic 050',
-      url: SF_RENT_INCREASES,
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'Effective March 1, 2026, the allowed rent increase percentage is 1.6%. The percentage is effective through February 28, 2027.',
-    },
+    ...rentCheckSources.SF,
     {
       id: 'sf-increase-notice',
       title: 'San Francisco Rent Board: Giving notice of a rent increase',
@@ -432,37 +425,6 @@ const rentIncrease: TenantIssue = {
       jurisdiction: 'SF',
       ...checked,
       quote: '30-day written notice of the proposed rent increase',
-    },
-    {
-      id: 'sf-rent-ordinance',
-      title: 'S.F. Administrative Code: Rent limitations',
-      citation: 'S.F. Admin. Code § 37.3(b)(1)',
-      url: 'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-70881',
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'Which portion of the rent increase reflects the annual increase, and/or a banked amount, if any;',
-    },
-    {
-      id: 'sf-allowed-increase-2027',
-      title: 'San Francisco Rent Board: Learn about rent increases',
-      citation:
-        'Rent Board annual allowable increase, March 2027–February 2028',
-      url: SF_RENT_INCREASES,
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'Effective March 1, 2027, the allowed rent increase percentage is 2.3%. The percentage is effective through February 29, 2028.',
-    },
-    {
-      id: 'sf-increase-license',
-      title: 'San Francisco Rent Board: Rent increase license',
-      citation: 'Rent Board Topic 050',
-      url: 'https://www.sf.gov/learn-about-rent-increases-san-francisco',
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'A landlord must get a rent increase license before imposing annual allowable and/or banked rent increases on a tenant.',
     },
     {
       id: 'sf-inventory-reporting',
@@ -484,15 +446,7 @@ const rentIncrease: TenantIssue = {
       quote:
         'the landlord shall receive a license to impose rent increases on tenants in that unit under Sections 37.3(a)(1)-(2).',
     },
-    {
-      id: 'sf-rent-petition',
-      title: 'San Francisco Rent Board: Report an unlawful rent increase',
-      citation: 'Rent Board Tenant Petition, Form C',
-      url: SF_RENT_PETITION,
-      jurisdiction: 'SF',
-      ...checked,
-      quote: 'There is no charge for filing the petition',
-    },
+    ...rentCheckSources.CA,
   ],
   questions: [],
   eligibilityRules: [],

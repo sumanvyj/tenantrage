@@ -247,6 +247,94 @@ export const en = {
     ifLeft: (n: number) =>
       `If this deadline applies, your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
   },
+  rentCheck: {
+    title: 'Do the math on your rent increase',
+    intro:
+      "Type in the numbers from your notice. Nothing you type here is saved or sent, so it's gone if you leave or reload this page.",
+    rentNow: 'Monthly rent now, before the increase',
+    rentNowHelp:
+      'In dollars. Use the full rent, before any temporary discount. Leave out charges billed separately, like utilities.',
+    rentAfter: 'Monthly rent after the increase',
+    rentAfterHelp: 'Count it the same way.',
+    wasLower:
+      'Was your rent lower at any time in the 12 months before the new rent starts?',
+    wasLowerHelp: "Don't count a temporary discount.",
+    lowestRent: 'Lowest monthly rent in those 12 months',
+    startDate: 'Date the new rent starts',
+    noticeDate: 'Date the notice was handed to you or mailed',
+    noticeDateHelp:
+      "Leave this blank if you don't know. If it came by mail, use the postmark, and keep the envelope.",
+    mailed: 'Did the notice come by mail?',
+    submit: 'Do the math',
+    amountError: 'Enter an amount of more than $0.',
+    higherError: 'This has to be more than your rent now.',
+    lowestError: 'This has to be less than your rent now.',
+    startError: 'This tool covers rent that starts on April 1, 2024 or later.',
+    resultsTitle: 'Your numbers',
+    change: (from: string, to: string, by: string, percent: string) =>
+      `Your rent goes from ${from} to ${to} a month. That is ${by} more, an increase of ${percent}.`,
+    change12: (lowest: string, percent: string) =>
+      `Counted from your lowest rent in the 12 months before (${lowest}), the increase is ${percent}. The notice rule and California's rent cap count this way.`,
+    unknown12:
+      "The notice rule and California's rent cap count from your lowest rent in the 12 months before the new rent starts. Look for old rent receipts or ask a tenant counselor.",
+    noticeTitle: 'Notice',
+    noticeRule:
+      "For month-to-month and other periodic rentals, Civil Code § 827 sets a minimum of 30 days' written notice when the increase is 10% or less, and 90 days when it is more than 10%. It counts every increase in the 12 months before the new rent starts.",
+    minimum: {
+      30: 'Counted that way, your increase is 10% or less, so that minimum is 30 days.',
+      90: 'Counted that way, your increase is more than 10%, so that minimum is 90 days. If the rent changed because of a required review of your income or household (recertification), it is 30 days instead.',
+    },
+    minimumUnknown:
+      "Without your rent history, we can't tell which minimum applies.",
+    noticeMailed:
+      'A mailed notice needs more days: 5 more by regular mail inside California. Overnight and out-of-state mail count differently.',
+    mailedMinimum: (days: number) => `With 5 more, that is ${days} days.`,
+    noticeDays: (days: number) =>
+      `By the dates you entered, the notice came ${days === 1 ? '1 day' : `${days} days`} before the new rent starts.`,
+    fewer: (days: number, minimum: number) =>
+      `${days} is fewer than ${minimum}. Take the notice to a tenant counselor before you decide what to do.`,
+    noticeLate:
+      'By the dates you entered, the notice came after the new rent starts. Check the dates. If they are right, talk to a tenant counselor.',
+    noticeOther:
+      'A lease with an end date, another law or an agreement can change these numbers.',
+    capTitle: "California's rent cap",
+    capRule:
+      "California's rent cap (Civil Code § 1947.12) covers many homes and exempts many others. For homes it covers, rent can go up by at most 5% plus the change in the cost of living, and never more than 10%, in any 12 months. It counts from the lowest rent in the 12 months before the increase.",
+    capYours: (percent: string) =>
+      `Counted that way, your increase is ${percent}.`,
+    capOverTen:
+      'Your increase is more than 10%. Ask a tenant counselor if the cap covers your home.',
+    capLink: 'The Attorney General lists the cap for each county:',
+    capLocal:
+      'Some cities and counties have lower limits of their own. Ask yours, or a tenant counselor.',
+    capEnds:
+      "California's rent cap (Civil Code § 1947.12) is set to end on January 1, 2030, before your new rent starts. Ask a tenant counselor what limits apply.",
+    foot: 'This is only arithmetic on the numbers you typed. It does not decide whether your increase or notice follows the law. Before you pay less than the notice asks, talk to a tenant counselor or lawyer.',
+    copy: 'Copy these numbers',
+    city: {
+      SF: {
+        rentNowHelp:
+          'In dollars. Use your base rent, before any temporary discount. Count anything you rent with your home, like parking or storage. Leave out passthroughs and charges that change from month to month.',
+        ask: "Is your home under San Francisco's yearly rent limits?",
+        askHelp:
+          'Many homes in buildings built on or before June 13, 1979 are. Most single-family homes and condos are not if the tenant moved in on or after January 1, 1996. A Rent Board counselor can tell you: 415-252-4600.',
+        yes: 'Yes',
+        no: 'No, or it is not in San Francisco',
+        title: "San Francisco's yearly rent limit",
+        ifCovered:
+          'This part is only for homes under San Francisco’s yearly rent limits. A Rent Board counselor can tell you if yours is: 415-252-4600.',
+        rate: (date: string, percent: string, rent: string, amount: string) =>
+          `For rent that starts on ${date}, the yearly increase is ${percent}. On rent of ${rent}, that is ${amount} a month.`,
+        over: (by: string, more: string) =>
+          `Your increase is ${by} a month, ${more} more than that.`,
+        above:
+          "A landlord can sometimes add more than the yearly increase, such as increases saved from earlier years (“banked”) or certain costs (“passthroughs”). We don't calculate those. Your landlord must tell you in writing how much is yearly and how much is banked. A Rent Board counselor can check it, and asking the Rent Board to review an increase is free.",
+        once: 'The Rent Board says a landlord can use the yearly increase only once every 12 months, and must get a rent increase license first.',
+        noRate:
+          "We don't have San Francisco's yearly figure for that date. The Rent Board lists them:",
+      },
+    },
+  },
   prompts: {
     title: 'Take it further with an AI chat',
     warningTitle: 'Before you use an AI chat',

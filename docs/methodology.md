@@ -123,3 +123,17 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
 - **English prompt, reader's language reply.** The safety rules are written, and tested, once. The card says in the reader's language what the prompt tells the AI.
 - **Warning.** It is always visible above the copy button. The California courts' "Using AI? Read this first" backs it, and the weekly source check covers those quotes.
 - **Tried on a model before release.** See the [trial record](verification/ai-prompts.md). Try it again when the wording changes or the guides are re-read. A model can still ignore the rules, which is why the warning comes first.
+
+## 8. The rent increase calculator
+
+[`RentCheck`](../apps/web/src/features/rent/RentCheck.tsx) does the arithmetic on a rent increase on the three rent guides.
+
+- **No verdicts.** It never says an increase or a notice is or isn't legal, or that a notice was long enough. It points out only fewer days than the smallest minimum, and sends the tenant to a counselor.
+- **Nothing kept.** What's typed isn't saved, sent or put in the address.
+- **A city's figures only on that city's page.** A statewide guide's reader could live anywhere, so there the calculator uses state law alone and the page links to the city's version. On a city's page it asks whether the city's limits cover the home, and leaves the figures out on "No".
+- **Its text is app text** (`rentCheck` in the message files), not catalog text, so each legal line's source is in [`rentCheck.ts`](../packages/shared/src/catalog/rentCheck.ts). Every guide with the calculator lists those sources (a test checks).
+
+**Every March 1** the Rent Board's yearly percentage changes. The weekly source check fails from early December until the next one is added: 90 days before our figures run out, or sooner if the page drops a sentence we quote. Until then the calculator says it has no figure for that date; it never uses an old one. To add one:
+
+1. Add the new row to `YEARLY_LIMITS` in `rentCheck.ts`, and its quote to the San Francisco sources there. A test checks that the two agree. Drop a row once its sentence is off the page.
+2. Update the percentages written out in the `rent-increase` guide (summary and third step), in five languages, then run `pnpm translations:snapshot`.

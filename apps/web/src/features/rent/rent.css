@@ -1,0 +1,17 @@
+.rent-check {
+  max-width: 640px;
+  margin-bottom: var(--space-5);
+  padding: var(--space-4);
+  border: var(--border);
+  background: #fff;
+}
+
+.rent-results {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: var(--border);
+}
+
+.rent-results h4 {
+  margin: var(--space-4) 0 var(--space-2);
+}

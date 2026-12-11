@@ -252,6 +252,95 @@ export const vi: Messages = {
     ifLeft: (n: number) =>
       `Nếu thời hạn này áp dụng, chủ nhà của quý vị còn ${n} ngày.`,
   },
+  rentCheck: {
+    title: 'Tính mức tăng tiền thuê nhà của quý vị',
+    intro:
+      'Nhập các con số trong thông báo. Những gì quý vị nhập ở đây không được lưu hay gửi đi, nên sẽ mất khi quý vị rời khỏi hoặc tải lại trang này.',
+    rentNow: 'Tiền thuê nhà mỗi tháng hiện nay, trước khi tăng',
+    rentNowHelp:
+      'Tính bằng đô la. Nhập toàn bộ tiền thuê nhà, trước khi trừ bất kỳ khoản giảm giá tạm thời nào. Không tính các khoản thu riêng, như điện nước.',
+    rentAfter: 'Tiền thuê nhà mỗi tháng sau khi tăng',
+    rentAfterHelp: 'Tính theo cùng một cách.',
+    wasLower:
+      'Trong 12 tháng trước khi tiền thuê mới bắt đầu, có lúc nào tiền thuê nhà của quý vị thấp hơn không?',
+    wasLowerHelp: 'Không tính khoản giảm giá tạm thời.',
+    lowestRent: 'Tiền thuê nhà mỗi tháng thấp nhất trong 12 tháng đó',
+    startDate: 'Ngày tiền thuê mới bắt đầu',
+    noticeDate: 'Ngày thông báo được trao tận tay quý vị hoặc gửi qua bưu điện',
+    noticeDateHelp:
+      'Để trống nếu quý vị không biết. Nếu thông báo đến qua bưu điện, hãy dùng ngày trên dấu bưu điện và giữ lại phong bì.',
+    mailed: 'Thông báo có được gửi qua bưu điện không?',
+    submit: 'Tính',
+    amountError: 'Vui lòng nhập số tiền lớn hơn $0.',
+    higherError: 'Số này phải cao hơn tiền thuê nhà hiện nay của quý vị.',
+    lowestError: 'Số này phải thấp hơn tiền thuê nhà hiện nay của quý vị.',
+    startError:
+      'Công cụ này chỉ dùng cho tiền thuê bắt đầu từ ngày 1 tháng 4 năm 2024 trở đi.',
+    resultsTitle: 'Các con số của quý vị',
+    change: (from: string, to: string, by: string, percent: string) =>
+      `Tiền thuê nhà của quý vị tăng từ ${from} lên ${to} mỗi tháng. Tức là thêm ${by}, mức tăng ${percent}.`,
+    change12: (lowest: string, percent: string) =>
+      `Tính từ tiền thuê nhà thấp nhất trong 12 tháng trước đó (${lowest}), mức tăng là ${percent}. Quy định về thông báo và mức trần tiền thuê nhà của California được tính theo cách này.`,
+    unknown12:
+      'Quy định về thông báo và mức trần tiền thuê nhà của California được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tiền thuê mới bắt đầu. Hãy tìm lại biên nhận tiền thuê nhà cũ hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
+    noticeTitle: 'Thông báo',
+    noticeRule:
+      'Đối với hợp đồng thuê theo tháng và các hợp đồng định kỳ khác, Civil Code § 827 quy định phải thông báo bằng văn bản ít nhất 30 ngày khi mức tăng từ 10% trở xuống, và ít nhất 90 ngày khi mức tăng trên 10%. Mọi lần tăng trong 12 tháng trước khi tiền thuê mới bắt đầu đều được tính.',
+    minimum: {
+      30: 'Tính theo cách đó, mức tăng của quý vị từ 10% trở xuống, nên mức tối thiểu đó là 30 ngày.',
+      90: 'Tính theo cách đó, mức tăng của quý vị trên 10%, nên mức tối thiểu đó là 90 ngày. Nếu tiền thuê nhà thay đổi do việc xét lại thu nhập hoặc thành phần gia đình theo luật định (recertification), thì là 30 ngày.',
+    },
+    minimumUnknown:
+      'Nếu không có lịch sử tiền thuê nhà, chúng tôi không thể biết mức tối thiểu nào được áp dụng.',
+    noticeMailed:
+      'Thông báo gửi qua bưu điện cần thêm ngày: thêm 5 ngày nếu gửi bằng thư thường trong California. Thư chuyển phát qua đêm và thư ngoài tiểu bang được tính khác.',
+    mailedMinimum: (days: number) => `Thêm 5 ngày thì thành ${days} ngày.`,
+    noticeDays: (days: number) =>
+      `Theo các ngày quý vị nhập, thông báo đến trước khi tiền thuê mới bắt đầu ${days} ngày.`,
+    fewer: (days: number, minimum: number) =>
+      `${days} ít hơn ${minimum}. Hãy đem thông báo đến chuyên viên tư vấn cho người thuê nhà trước khi quyết định phải làm gì.`,
+    noticeLate:
+      'Theo các ngày quý vị nhập, thông báo đến sau khi tiền thuê mới bắt đầu. Hãy kiểm tra lại các ngày. Nếu đúng, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà.',
+    noticeOther:
+      'Hợp đồng thuê nhà có ngày kết thúc, luật khác hoặc một thỏa thuận có thể làm thay đổi các con số này.',
+    capTitle: 'Mức trần tiền thuê nhà của California',
+    capRule:
+      'Mức trần tiền thuê nhà của California (Civil Code § 1947.12) áp dụng cho nhiều chỗ ở và miễn trừ nhiều chỗ ở khác. Đối với chỗ ở thuộc diện áp dụng, trong bất kỳ 12 tháng nào, tiền thuê nhà chỉ có thể tăng tối đa 5% cộng với thay đổi chi phí sinh hoạt, và không bao giờ quá 10%. Mức này được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tăng.',
+    capYours: (percent: string) =>
+      `Tính theo cách đó, mức tăng của quý vị là ${percent}.`,
+    capOverTen:
+      'Mức tăng của quý vị trên 10%. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần có áp dụng cho chỗ ở của quý vị không.',
+    capLink: 'Bộ trưởng Tư pháp tiểu bang liệt kê mức trần cho từng quận:',
+    capLocal:
+      'Một số thành phố và quận có giới hạn riêng thấp hơn. Hãy hỏi thành phố hoặc quận của quý vị, hoặc chuyên viên tư vấn cho người thuê nhà.',
+    capEnds:
+      'Mức trần tiền thuê nhà của California (Civil Code § 1947.12) dự kiến chấm dứt vào ngày 1 tháng 1 năm 2030, trước khi tiền thuê mới của quý vị bắt đầu. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem giới hạn nào được áp dụng.',
+    foot: 'Đây chỉ là phép tính trên các con số quý vị đã nhập. Nó không quyết định mức tăng hay thông báo có đúng luật hay không. Trước khi trả ít hơn số tiền thông báo yêu cầu, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà hoặc luật sư.',
+    copy: 'Sao chép các con số này',
+    city: {
+      SF: {
+        rentNowHelp:
+          'Tính bằng đô la. Nhập tiền thuê nhà cơ bản, trước khi trừ bất kỳ khoản giảm giá tạm thời nào. Tính cả những gì quý vị thuê cùng với nhà, như chỗ đậu xe hoặc kho chứa đồ. Không tính các khoản chuyển giao chi phí (passthroughs) và các khoản thay đổi theo từng tháng.',
+        ask: 'Nhà của quý vị có thuộc diện giới hạn tăng tiền thuê nhà hằng năm của San Francisco không?',
+        askHelp:
+          'Nhiều chỗ ở trong các tòa nhà được xây vào hoặc trước ngày 13 tháng 6 năm 1979 thuộc diện này. Hầu hết nhà riêng và căn hộ condo thì không, nếu người thuê dọn vào từ ngày 1 tháng 1 năm 1996 trở đi. Chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board) có thể cho quý vị biết: 415-252-4600.',
+        yes: 'Có',
+        no: 'Không, hoặc nhà không ở San Francisco',
+        title: 'Giới hạn tăng tiền thuê nhà hằng năm của San Francisco',
+        ifCovered:
+          'Phần này chỉ dành cho chỗ ở thuộc diện giới hạn tăng tiền thuê nhà hằng năm của San Francisco. Chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board) có thể cho biết nhà của quý vị có thuộc diện này không: 415-252-4600.',
+        rate: (date: string, percent: string, rent: string, amount: string) =>
+          `Đối với tiền thuê bắt đầu từ ${date}, mức tăng hằng năm là ${percent}. Với tiền thuê ${rent}, tức là ${amount} mỗi tháng.`,
+        over: (by: string, more: string) =>
+          `Mức tăng của quý vị là ${by} mỗi tháng, nhiều hơn mức đó ${more}.`,
+        above:
+          'Đôi khi chủ nhà có thể tăng nhiều hơn mức hằng năm, chẳng hạn như cộng các mức tăng để dành từ những năm trước (mức tăng tích lũy, hay banked) hoặc một số chi phí được chuyển giao (passthroughs). Chúng tôi không tính các khoản đó. Chủ nhà phải cho quý vị biết bằng văn bản bao nhiêu là mức tăng hằng năm và bao nhiêu là mức tăng tích lũy. Chuyên viên tư vấn của Ủy ban Thuê nhà có thể kiểm tra giúp, và việc yêu cầu Ủy ban Thuê nhà xem xét mức tăng là miễn phí.',
+        once: 'Ủy ban Thuê nhà cho biết chủ nhà chỉ được dùng mức tăng hằng năm một lần trong mỗi 12 tháng, và trước tiên phải có giấy phép tăng tiền thuê nhà.',
+        noRate:
+          'Chúng tôi không có mức tăng hằng năm của San Francisco cho ngày đó. Ủy ban Thuê nhà có liệt kê:',
+      },
+    },
+  },
   prompts: {
     title: 'Tiếp tục với công cụ trò chuyện AI',
     warningTitle: 'Trước khi dùng công cụ trò chuyện AI',

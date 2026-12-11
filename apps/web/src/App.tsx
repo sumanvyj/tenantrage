@@ -31,6 +31,7 @@ import { hasPrompt } from './features/prompts/buildPrompt.ts';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { IntakePage } from './features/resolution/IntakePage.tsx';
 import { PlaceQuestion } from './features/resolution/PlaceQuestion.tsx';
+import { RentCheck } from './features/rent/RentCheck.tsx';
 import { SavedBar } from './features/saved/SavedBar.tsx';
 import { SavePrompt } from './features/saved/SavePrompt.tsx';
 import { CaseNav, SavedCases } from './features/saved/SavedCases.tsx';
@@ -284,6 +285,11 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
           return related ? [shown(related, place)] : [];
         })}
         aiPrompts={aiPrompts}
+        tool={
+          issue.tool && (
+            <RentCheck key={`${place} ${issue.id}`} issue={view.issue} />
+          )
+        }
         onStart={() =>
           navigate(
             caseRoute('intake', newCaseId(issue.id, store.saved), issue, place),
