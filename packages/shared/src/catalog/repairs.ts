@@ -3,7 +3,9 @@
 // counselor instead.
 
 import type { TenantIssue } from '../types.ts';
+import { repairLetter } from './repairLetter.ts';
 import {
+  lawHelpCA,
   rentBoardCounseling,
   sfSource,
   SF_GOV,
@@ -64,8 +66,9 @@ const noHeat: TenantIssue = {
     'temperature',
     'radiator',
   ],
-  workflow: 'information',
-  urgent: true,
+  ...repairLetter(
+    'For example: The wall heater in the living room has not turned on since about November 20.',
+  ),
   eligibility: [
     'You rent a home in San Francisco, and the heat your landlord provides cannot keep it warm enough.',
   ],
@@ -119,7 +122,6 @@ const noHeat: TenantIssue = {
       'the tenant may file a Tenant Petition at the Rent Board for a rent reduction based on a substantial decrease in housing services.',
     ),
   ],
-  questions: [],
   eligibilityRules: [],
   actionSteps: [
     {
@@ -205,7 +207,9 @@ const mold: TenantIssue = {
     'SB 655',
     'inspection',
   ],
-  workflow: 'information',
+  ...repairLetter(
+    'For example: Mold on the bedroom wall by the window since about October. The window leaks when it rains.',
+  ),
   eligibility: [
     'You rent a home with mold, dampness, or an ongoing leak or moisture problem.',
   ],
@@ -278,7 +282,6 @@ const mold: TenantIssue = {
       '2026-12-08',
     ),
   ],
-  questions: [],
   eligibilityRules: [],
   actionSteps: [
     {
@@ -317,6 +320,7 @@ const mold: TenantIssue = {
       url: 'https://www.sf.gov/report-building-problem',
     },
     rentBoardCounseling,
+    lawHelpCA,
   ],
 };
 

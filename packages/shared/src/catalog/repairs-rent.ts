@@ -1,4 +1,5 @@
 import type { LegalSource, TenantIssue } from '../types.ts';
+import { repairLetter } from './repairLetter.ts';
 
 const OAG_TENANTS = 'https://oag.ca.gov/tenants';
 const SF_REPAIRS = 'https://www.sf.gov/information--handling-repair-problems';
@@ -45,8 +46,9 @@ const repairsNotMade: TenantIssue = {
     'habitability',
     'building inspection',
   ],
-  workflow: 'information',
-  urgent: true,
+  ...repairLetter(
+    'For example: The kitchen ceiling has been leaking since about November 20, and the bathroom sink does not drain.',
+  ),
   eligibility: [
     'You rent a home in California.',
     'Your home has a health or safety problem that needs repair.',
@@ -291,7 +293,6 @@ const repairsNotMade: TenantIssue = {
         'After you file a complaint, we will send an inspector to investigate within 72 hours.',
     },
   ],
-  questions: [],
   eligibilityRules: [],
   actionSteps: [
     {

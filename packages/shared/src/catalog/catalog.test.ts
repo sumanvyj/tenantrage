@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureGuidedIssue } from '../fixtures.ts';
+import { generateActionPlan } from '../engine/index.ts';
+import type { Question } from '../types.ts';
 import { validateIssues } from '../validate.ts';
 import { tenantIssues } from './index.ts';
 import { missingTranslations } from './translations/completeness.ts';
@@ -19,6 +21,60 @@ describe('tenantIssues', () => {
         questions: [],
       });
       expect(issue.letterTemplate).toBeUndefined();
+    }
+  });
+
+  it('drafts one repair letter for four guides, with help first', () => {
+    const ids = ['repairs-not-made', 'sf-no-heat', 'pests', 'mold'];
+    const guides = ids.map((id) => tenantIssues.find((i) => i.id === id)!);
+    const answers = {
+      tenantName: 'Pat Doe',
+      unitAddress: '1 Main St, Apt 2',
+      problemDescription: 'The heater does not turn on.',
+    };
+    for (const guide of guides) {
+      expect(guide).toMatchObject({ urgent: true, workflow: 'guided' });
+      const plan = generateActionPlan(guide, answers, '2026-12-10');
+      expect(plan.applicability).toBe('seek-legal-help');
+      expect(plan.letter).toBe(
+        `2026-12-10
+
+To: [Landlord or property manager name]
+Re: Request for repairs at 1 Main St, Apt 2
+
+Dear [Landlord or property manager name],
+
+I am your tenant at 1 Main St, Apt 2. I am writing to ask you to fix the following:
+
+The heater does not turn on.
+
+Please let me know in writing, as soon as you can, when it will be fixed.
+
+Sincerely,
+Pat Doe`,
+      );
+    }
+    // The guides differ only in the example of what to type.
+    const same = (questions: Question[]) =>
+      questions.map(({ helpText: _, ...q }) => q);
+    for (const guide of guides)
+      expect(same(guide.questions)).toEqual(same(guides[0]!.questions));
+  });
+
+  it('names no city, law or number of days in the repair letter', () => {
+    for (const id of ['repairs-not-made', 'sf-no-heat', 'pests', 'mold']) {
+      const guide = tenantIssues.find((i) => i.id === id)!;
+      const text = JSON.stringify([
+        guide.questions,
+        guide.letterTemplate,
+        ...Object.values(guide.translations!).map((tr) => [
+          tr.questions,
+          tr.letterTemplate,
+        ]),
+      ]);
+      expect(text).not.toMatch(
+        /San Francisco|三藩市|\bSF\b|Oakland|Rent Board|DBI|\b311\b|§|Code|Código|民法|Bộ luật|\bdays\b|días|天內|araw|ngày kể/i,
+      );
     }
   });
 
