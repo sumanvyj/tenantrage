@@ -1228,7 +1228,7 @@ export const translations: IssueTranslations = {
             'May 21 araw sa kalendaryo ang inyong landlord matapos kayong umalis upang ibalik ang anumang natitirang pera gamit ang pinapayagang paraan at padalhan kayo ng detalyadong listahan ng mga singil. Kung magpadala sila ng tseke sa first-class mail nang nasa oras, hindi ito kailangang dumating bago o sa ika-21 araw.',
         },
         {
-          title: 'Kung itinira ng landlord ang bayad pagkatapos ninyong umalis',
+          title: 'Kung kinuha ng landlord ang bayad pagkatapos ninyong umalis',
           description:
             'Kung nasa listahan ito ng mga singil, maaari ninyo itong kuwestiyunin. May sulat na maaari ninyong ipadala sa gabay na “Binawasan ng landlord ko ang deposito ko para sa normal na pagkasira o pagkaluma.” Kung wala kayong natanggap na listahan, gamitin ang gabay na “Hindi ibinalik ng landlord ko ang deposito ko.”',
         },
@@ -1613,8 +1613,8 @@ export const translations: IssueTranslations = {
       },
       ruleExplanations: [
         'Saklaw lamang ng gabay na ito ang mga inuupahang bahay sa California.',
-        'Ang planong ito ay para sa pagsusuri ng listahan ng mga singil. Kung may itinirang pera ang inyong landlord nang hindi nagpapadala ng listahan, gamitin ang gabay na “Hindi ibinalik ng landlord ko ang deposito ko.”',
-        'Nakatanggap kayo ng listahan ng mga singil. Ang maaari lamang itira ng inyong landlord ay mga halagang makatwirang kailangan para sa hindi nabayarang upa, pinsalang higit sa normal na pagkasira o pagkaluma, kinakailangang paglilinis, at ilang gamit na saklaw ng inyong kontrata. Maaari ninyong kuwestiyunin ang mga singil nang nakasulat at hingin ang mga dokumentong pinagbatayan ng mga ito.',
+        'Ang planong ito ay para sa pagsusuri ng listahan ng mga singil. Kung may hindi ibinalik na pera ang inyong landlord at hindi siya nagpadala ng listahan, gamitin ang gabay na “Hindi ibinalik ng landlord ko ang deposito ko.”',
+        'Nakatanggap kayo ng listahan ng mga singil. Ang maaari lamang ibawas ng inyong landlord ay mga halagang makatwirang kailangan para sa hindi nabayarang upa, pinsalang higit sa normal na pagkasira o pagkaluma, kinakailangang paglilinis, at ilang gamit na saklaw ng inyong kontrata. Maaari ninyong kuwestiyunin ang mga singil nang nakasulat at hingin ang mga dokumentong pinagbatayan ng mga ito.',
         '14 araw o mas kaunti pa lamang mula nang matanggap ninyo ang listahan. Kung hihingi kayo sa loob ng 14 araw sa kalendaryo matapos ninyo itong matanggap, dapat ipadala ng inyong landlord ang mga dokumentong itinatakda ng batas para sa mga singil sa pagkukumpuni at paglilinis sa loob ng 14 araw sa kalendaryo matapos matanggap ang inyong kahilingan, kahit $125 o mas mababa ang kabuuan ng mga singil na iyon o pumirma kayo ng waiver. Ipadala ang inyong kahilingan ngayon kung kaya ninyo.',
         'Mahigit 14 araw na mula nang matanggap ninyo ang listahan, kaya maaaring hindi na naaangkop ang 14-araw na tuntunin sa paghingi. Kung higit sa $125 ang kabuuan ng mga singil sa pagkukumpuni at paglilinis at hindi kayo pumirma ng waiver, karaniwang kailangang nagpadala ang inyong landlord ng mga dokumento kasama ng listahan. Maaari pa rin kayong humingi.',
         'Mahalaga ang petsa: kung hihingi kayo sa loob ng 14 araw sa kalendaryo matapos matanggap ang listahan, dapat ipadala ng inyong landlord ang mga dokumentong itinatakda ng batas para sa mga singil sa pagkukumpuni at paglilinis. Ipadala ang inyong kahilingan ngayon kung kaya ninyo.',
@@ -1641,7 +1641,7 @@ export const translations: IssueTranslations = {
           title:
             'Kung ang singil ay para sa “nonrefundable” na bayad: kuwestiyunin ito',
           description:
-            'Hindi maaaring tawagin ng kontrata na “nonrefundable” ang anumang bahagi ng deposito. Maaari lamang itira ng landlord ang perang iyon sa parehong mga dahilan gaya ng natitirang bahagi ng inyong deposito.',
+            'Hindi maaaring tawagin ng kontrata na “nonrefundable” ang anumang bahagi ng deposito. Maaari lamang ibawas ng landlord ang perang iyon sa parehong mga dahilan gaya ng natitirang bahagi ng inyong deposito.',
         },
         {
           title: 'Ipadala ang inyong sulat',
@@ -1651,7 +1651,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pag-isipan ang Small Claims Court',
           description:
-            'Kung hindi ninyo ito maayos, maaari kayong magsampa ng habol sa Small Claims Court. Karaniwang maaaring maghabol ang isang indibidwal nang hanggang $12,500 doon. Sa korte, kailangang patunayan ng landlord na makatwiran ang mga halagang itinira nila. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
+            'Kung hindi ninyo ito maayos, maaari kayong magsampa ng habol sa Small Claims Court. Karaniwang maaaring maghabol ang isang indibidwal nang hanggang $12,500 doon. Sa korte, kailangang patunayan ng landlord na makatwiran ang mga halagang ibinawas nila. Kung mapatunayan ng korte na itinago ng landlord ang deposito nang may bad faith, maaari itong maggawad ng hanggang doble ng deposito bukod pa sa aktwal na danyos.',
         },
       ],
       evidenceChecklist: [
@@ -1675,7 +1675,7 @@ export const translations: IssueTranslations = {
         '',
         '{{disputedCharges}}',
         '',
-        'Sa pagkakaunawa ko po, pinahihintulutan ng California Civil Code section 1950.5 ang landlord na itira lamang ang mga halagang makatwirang kailangan para sa mga layuning nakalista sa subdivision (b), at hindi nito pinahihintulutan ang mga singil para sa normal na pagkasira o pagkaluma o para sa pinsala o depektong naroon na bago nagsimula ang aking pangungupahan.',
+        'Sa pagkakaunawa ko po, pinahihintulutan ng California Civil Code section 1950.5 ang landlord na ibawas lamang ang mga halagang makatwirang kailangan para sa mga layuning nakalista sa subdivision (b), at hindi nito pinahihintulutan ang mga singil para sa normal na pagkasira o pagkaluma o para sa pinsala o depektong naroon na bago nagsimula ang aking pangungupahan.',
         '',
         'Kung hindi pa po ninyo naipadala, pakipadala po sa akin ang mga dokumento at litratong inilalarawan ng section 1950.5(h)(2) para sa mga singil na ito.',
         '',
@@ -2027,7 +2027,7 @@ export const translations: IssueTranslations = {
         '本指南僅適用於加州的租住住所。',
         '這項檢查是在您搬走之前進行的。如果您已經搬走，請使用指南「房東扣留了我的押金」或「房東因正常損耗從我的押金中扣款」。',
         '3 天通知十分緊急：請今天就尋求法律協助，不要等待檢查。如果租約是因 3 天通知所針對的理由（欠租、違反租約等）而終止，這些檢查規定可能不適用。律師可以告訴您。',
-        '在您或房東發出終止租約的通知後，或在租約到期之前，房東才有責任告知您可以要求檢查。請在那之後再回來。',
+        '房東提供這項檢查的責任，從您或房東發出終止租約的通知時開始，或在租約到期之前開始。請在那之後再回來。',
         '您能否要求這項檢查，取決於您的租約如何結束。租客輔導員可以協助您了解。',
         '如果您不想搬走，或不確定是否必須搬走，請先諮詢租客輔導員，再寄出任何東西。要求搬出前檢查，可能看起來像是您同意搬走。',
         '如果您不想搬走，或不確定是否必須搬走，請先諮詢租客輔導員，再寄出任何東西。要求搬出前檢查，可能看起來像是您同意搬走。',
@@ -2296,7 +2296,7 @@ export const translations: IssueTranslations = {
         'Hướng dẫn này chỉ áp dụng cho nhà thuê tại California.',
         'Buổi kiểm tra này diễn ra trước khi quý vị dọn ra. Nếu quý vị đã dọn ra, hãy dùng hướng dẫn “Chủ nhà giữ tiền đặt cọc của tôi” hoặc “Chủ nhà trừ tiền đặt cọc của tôi vì hao mòn tự nhiên”.',
         'Thông báo 3 ngày là việc khẩn cấp: hãy tìm trợ giúp pháp lý ngay hôm nay và đừng chờ buổi kiểm tra. Các quy định kiểm tra này có thể không áp dụng khi việc thuê nhà bị chấm dứt vì những lý do dùng thông báo 3 ngày (không trả tiền thuê, vi phạm hợp đồng và tương tự). Luật sư có thể cho quý vị biết.',
-        'Chủ nhà chỉ có nghĩa vụ báo về buổi kiểm tra sau khi quý vị hoặc chủ nhà gửi thông báo chấm dứt việc thuê nhà, hoặc trước khi hợp đồng hết hạn. Hãy quay lại khi điều đó đã xảy ra.',
+        'Nghĩa vụ của chủ nhà về việc đề nghị buổi kiểm tra bắt đầu khi quý vị hoặc chủ nhà gửi thông báo chấm dứt việc thuê nhà, hoặc trước khi hợp đồng hết hạn. Hãy quay lại khi điều đó đã xảy ra.',
         'Việc quý vị có thể yêu cầu buổi kiểm tra này hay không tùy thuộc vào cách việc thuê nhà kết thúc. Chuyên viên tư vấn cho người thuê nhà có thể giúp quý vị tìm hiểu.',
         'Nếu quý vị không muốn dọn đi, hoặc không chắc mình có phải dọn đi hay không, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà trước khi gửi bất cứ điều gì. Yêu cầu kiểm tra trước khi dọn ra có thể bị xem như đồng ý dọn đi.',
         'Nếu quý vị không muốn dọn đi, hoặc không chắc mình có phải dọn đi hay không, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà trước khi gửi bất cứ điều gì. Yêu cầu kiểm tra trước khi dọn ra có thể bị xem như đồng ý dọn đi.',
