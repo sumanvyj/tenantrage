@@ -156,7 +156,7 @@ function IssueList({ issues }: { issues: TenantIssue[] }) {
               <span className={`badge badge-${issue.jurisdiction}`}>
                 {t.jurisdiction[issue.jurisdiction]}
               </span>
-              {issue.workflow === 'urgent' && (
+              {issue.urgent && (
                 <span className="badge badge-urgent">
                   {t.discovery.urgentBadge}
                 </span>

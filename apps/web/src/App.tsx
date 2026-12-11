@@ -122,8 +122,14 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
   // (after any redirect) has rendered, move focus to its heading.
   const routeKey = 'id' in route ? `${route.name}/${route.id}` : route.name;
   // Once the tenant leaves the questions, its case id may go to another case.
+  // An urgent guide's own page comes before its questions.
   useEffect(() => {
-    if (draft && routeKey !== `intake/${draft.caseId}`) setDraft(undefined);
+    if (
+      draft &&
+      routeKey !== `intake/${draft.caseId}` &&
+      routeKey !== `issue/${issueIdOf(draft.caseId)}`
+    )
+      setDraft(undefined);
   }, [draft, routeKey]);
   // undefined before the first page; null while a redirect replaces the page.
   const shownRoute = useRef<string | null | undefined>(undefined);
@@ -185,7 +191,7 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
               text={complaint}
               setText={(change) => store.setPart('complaint', change)}
               titleOf={(i) => localized.get(i.id)?.issue.title ?? i.title}
-              onChoose={({ id, workflow }, found) => {
+              onChoose={({ id, workflow, urgent }, found) => {
                 if (workflow !== 'guided')
                   return navigate({ name: 'issue', id });
                 const existing = sameCase(id, store.saved);
@@ -194,7 +200,10 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
                 // tenant confirms each one on the questions page first.
                 const next = newCaseId(id, store.saved);
                 setDraft({ caseId: next, found, complaint });
-                navigate({ name: 'intake', id: next });
+                // Nobody skips the help on an urgent guide.
+                navigate(
+                  urgent ? { name: 'issue', id } : { name: 'intake', id: next },
+                );
               }}
             />
             {!store.isEmpty && <SavedBar store={store} />}
@@ -299,15 +308,15 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
     <Layout>
       {route.name !== 'home' && <CaseNav store={store} />}
       {page}
-      {plan && <SavePrompt store={store} />}
+      {plan && !redirect && <SavePrompt store={store} />}
       {route.name !== 'home' && <SavedBar store={store} />}
     </Layout>
   );
 }
 
 /**
- * Intake and plan routes exist only for guided issues, and a plan needs
- * answers, so send the user back a step.
+ * Intake and plan routes exist only for guided issues, and a plan needs its
+ * required answers, so send the user back a step.
  */
 function redirectFor(
   route: Route,
@@ -316,7 +325,10 @@ function redirectFor(
 ): Route | undefined {
   if (!issue || (route.name !== 'intake' && route.name !== 'plan')) return;
   if (issue.workflow !== 'guided') return { name: 'issue', id: issue.id };
-  if (route.name === 'plan' && !answers)
+  const complete =
+    answers &&
+    issue.questions.every((q) => !q.required || answers[q.id] !== undefined);
+  if (route.name === 'plan' && !complete)
     return { name: 'intake', id: route.id };
   return;
 }

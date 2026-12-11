@@ -22,7 +22,7 @@ describe('focus ring', () => {
 
   it('stands out on the red urgent callout and timeline', () => {
     const accent = token('color-accent');
-    for (const selector of ['.callout-urgent', '.timeline']) {
+    for (const selector of ['.callout-urgent', '.status-urgent', '.timeline']) {
       const rule = new RegExp(
         `${selector.replace('.', '\\.')} :focus-visible[^{]*\\{[^}]*outline-color:\\s*var\\(--([\\w-]+)\\)`,
       ).exec(global);

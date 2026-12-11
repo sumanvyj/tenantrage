@@ -10,7 +10,11 @@ import {
 import type { Answer, Answers, Question, TenantIssue } from '../types.ts';
 import { UNSURE } from '../types.ts';
 import { tenantIssues } from '../catalog/index.ts';
-import { generateActionPlan, NO_MATCH_EXPLANATION } from './index.ts';
+import {
+  generateActionPlan,
+  NO_MATCH_EXPLANATION,
+  URGENT_EXPLANATION,
+} from './index.ts';
 
 const TODAY = '2026-02-01';
 const titles = (issue: TenantIssue, answers: Answers, today = TODAY) =>
@@ -362,22 +366,37 @@ describe('generateActionPlan', () => {
     expect(titles(fixtureGuidedIssue, {})).toEqual(['Gather your records']);
   });
 
-  it('urgent workflows always route to legal help with no letter', () => {
+  it('urgent guides always route to legal help', () => {
     const plan = generateActionPlan(fixtureUrgentIssue, {}, TODAY);
     expect(plan.applicability).toBe('seek-legal-help');
     expect(plan.steps).toEqual(fixtureUrgentIssue.actionSteps);
     expect(plan.escalationResources).toEqual(
       fixtureUrgentIssue.escalationResources,
     );
-    expect(plan.explanation.length).toBeGreaterThan(0);
+    expect(plan.explanation).toEqual([URGENT_EXPLANATION]);
+    expect(plan.letter).toBeUndefined();
+  });
 
-    const urgentGuided: TenantIssue = {
-      ...fixtureGuidedIssue,
-      workflow: 'urgent',
-    };
-    const urgentPlan = generateActionPlan(urgentGuided, fixtureAnswers, TODAY);
-    expect(urgentPlan.applicability).toBe('seek-legal-help');
-    expect(urgentPlan.letter).toBeUndefined();
+  it('urgent guides with a letter draft it, whatever their rules say', () => {
+    const urgent: TenantIssue = { ...fixtureGuidedIssue, urgent: true };
+    for (const answers of [
+      fixtureAnswers,
+      {},
+      { ...fixtureAnswers, depositAppliedToRent: 'yes' },
+    ]) {
+      const plan = generateActionPlan(urgent, answers, TODAY);
+      expect(plan.applicability).toBe('seek-legal-help');
+      expect(plan.explanation).toEqual([URGENT_EXPLANATION]);
+      expect(plan.letter).toBeDefined();
+    }
+    // But not when the tenant isn't sure of a deciding fact.
+    expect(
+      generateActionPlan(
+        urgent,
+        { ...fixtureAnswers, receivedAnything: UNSURE },
+        TODAY,
+      ).letter,
+    ).toBeUndefined();
   });
 
   it('is deterministic', () => {

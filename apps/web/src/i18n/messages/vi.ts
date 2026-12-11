@@ -67,7 +67,7 @@ export const vi: Messages = {
     back: '← Tất cả vấn đề',
     urgentTitle: 'Tìm trợ giúp ngay',
     urgentText:
-      'Tình huống này có thể diễn biến rất nhanh. Hãy liên hệ với luật sư hoặc một trong các nhóm hỗ trợ tại địa phương bên dưới ngay hôm nay, trước khi làm bất cứ việc gì khác.',
+      'Tình huống này có thể diễn biến rất nhanh. Nếu có người đang gặp nguy hiểm, trước hết hãy gọi trợ giúp khẩn cấp. Sau đó, hãy liên hệ với luật sư hoặc một trong các nhóm hỗ trợ tại địa phương bên dưới ngay hôm nay.',
     buildTitle: 'Xây dựng hồ sơ của quý vị.',
     buildText:
       'Hãy trả lời vài câu hỏi và chúng tôi sẽ soạn các bước tiếp theo cùng một lá thư gửi chủ nhà của quý vị.',
@@ -143,7 +143,7 @@ export const vi: Messages = {
   },
   engine: {
     urgent:
-      'Tình huống này có thể cần trợ giúp pháp lý ngay. Hãy liên hệ với một trong các nhóm hỗ trợ bên dưới càng sớm càng tốt.',
+      'Nếu có người đang gặp nguy hiểm, trước hết hãy gọi trợ giúp khẩn cấp. Tình huống này cũng có thể cần trợ giúp pháp lý ngay: hãy liên hệ với một trong các nhóm hỗ trợ bên dưới càng sớm càng tốt.',
     noMatch:
       'Từ câu trả lời của quý vị, chúng tôi chưa thể chắc chắn quyền bảo vệ này có áp dụng hay không. Một chuyên viên tư vấn cho người thuê nhà có thể giúp quý vị xem xét tình huống của mình.',
     missingInfo: (labels: string[]) =>

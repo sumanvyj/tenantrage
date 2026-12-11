@@ -68,7 +68,7 @@ export const fil: Messages = {
     back: '← Lahat ng isyu',
     urgentTitle: 'Humingi ng tulong ngayon',
     urgentText:
-      'Maaaring mabilis ang takbo nito. Makipag-ugnayan ngayon sa isang abogado o sa isa sa mga lokal na grupong makakatulong sa ibaba bago kayo gumawa ng kahit ano.',
+      'Maaaring mabilis ang takbo nito. Kung may taong nasa panganib, humingi muna ng emergency na tulong. Pagkatapos, makipag-ugnayan ngayong araw sa isang abogado o sa isa sa mga lokal na grupong makakatulong sa ibaba.',
     buildTitle: 'Buuin ang inyong kaso.',
     buildText:
       'Sagutin ang ilang tanong at ihahanda namin ang inyong mga susunod na hakbang at isang sulat para sa inyong landlord.',
@@ -145,7 +145,7 @@ export const fil: Messages = {
   },
   engine: {
     urgent:
-      'Maaaring kailanganin agad ng sitwasyong ito ang legal na tulong. Makipag-ugnayan sa isa sa mga grupong makakatulong sa ibaba sa lalong madaling panahon.',
+      'Kung may taong nasa panganib, humingi muna ng emergency na tulong. Maaaring kailanganin din agad ng sitwasyong ito ang legal na tulong: makipag-ugnayan sa isa sa mga grupong makakatulong sa ibaba sa lalong madaling panahon.',
     noMatch:
       'Batay sa inyong mga sagot, hindi namin matiyak kung sakop kayo ng proteksyong ito. Matutulungan kayo ng isang tenant counselor na suriin ang inyong sitwasyon.',
     missingInfo: (labels: string[]) =>

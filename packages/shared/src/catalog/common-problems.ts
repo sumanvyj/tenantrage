@@ -56,7 +56,8 @@ const evictionNotice: TenantIssue = {
     'summons',
     'unlawful detainer',
   ],
-  workflow: 'urgent',
+  workflow: 'information',
+  urgent: true,
   eligibility: [
     'You rent your home in San Francisco.',
     'You got a written notice to pay, fix something or move out, or you got eviction court papers.',
@@ -520,7 +521,8 @@ const pests: TenantIssue = {
     'infested',
     'exterminator',
   ],
-  workflow: 'urgent',
+  workflow: 'information',
+  urgent: true,
   eligibility: [
     'You rent a home in California.',
     'Your home has rats, mice, roaches or other pests.',

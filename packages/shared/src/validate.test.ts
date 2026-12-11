@@ -27,6 +27,17 @@ describe('validateIssues unused questions', () => {
   });
 });
 
+describe('validateIssues guided', () => {
+  it('flags questions or a letter on a guide that is not guided', () => {
+    expect(
+      validateIssues([{ ...fixtureGuidedIssue, workflow: 'information' }]),
+    ).toEqual([
+      `issue "${fixtureGuidedIssue.id}": has questions but is not guided`,
+      `issue "${fixtureGuidedIssue.id}": has a letterTemplate but is not guided`,
+    ]);
+  });
+});
+
 describe('validateIssues featured', () => {
   it('flags two featured issues with the same rank, and an empty hook', () => {
     const errors = validateIssues([

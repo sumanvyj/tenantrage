@@ -25,7 +25,7 @@ export function IssueDetailPage({
   related = [],
 }: IssueDetailPageProps) {
   const { t } = useI18n();
-  const urgent = issue.workflow === 'urgent';
+  const { urgent } = issue;
   const guided = issue.workflow === 'guided';
   const lang = contentLang(contentStatus);
 
@@ -50,13 +50,7 @@ export function IssueDetailPage({
         </p>
       </header>
 
-      {urgent && (
-        <section className="callout callout-urgent">
-          <h2>{t.detail.urgentTitle}</h2>
-          <p>{t.detail.urgentText}</p>
-          <ResourceList resources={issue.escalationResources} />
-        </section>
-      )}
+      {urgent && <UrgentHelp resources={issue.escalationResources} />}
 
       {guided && (
         <section className="callout">
@@ -95,17 +89,20 @@ export function IssueDetailPage({
         )}
       </div>
 
-      {!guided && (
+      {(!guided || urgent) && (
         <>
           <section>
             <h2 className="section-title">{t.detail.stepsTitle}</h2>
             <ol className="steps" lang={lang}>
-              {issue.actionSteps.map((step) => (
-                <li key={step.title}>
-                  <strong>{step.title}</strong>
-                  <p>{step.description}</p>
-                </li>
-              ))}
+              {issue.actionSteps
+                // Steps with conditions depend on the tenant's answers.
+                .filter((step) => !step.when?.length)
+                .map((step) => (
+                  <li key={step.title}>
+                    <strong>{step.title}</strong>
+                    <p>{step.description}</p>
+                  </li>
+                ))}
             </ol>
           </section>
           {issue.evidenceChecklist.length > 0 && (
@@ -145,6 +142,18 @@ export function IssueDetailPage({
         <SourceList sources={issue.sources} />
       </section>
     </article>
+  );
+}
+
+/** Free help, above everything else the guide has to say. */
+export function UrgentHelp({ resources }: { resources: Resource[] }) {
+  const { t } = useI18n();
+  return (
+    <section className="callout callout-urgent">
+      <h2>{t.detail.urgentTitle}</h2>
+      <p>{t.detail.urgentText}</p>
+      <ResourceList resources={resources} />
+    </section>
   );
 }
 

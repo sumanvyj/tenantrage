@@ -290,7 +290,8 @@ export const lockoutOrThreats: TenantIssue = {
     'illegal eviction',
     'belongings',
   ],
-  workflow: 'urgent',
+  workflow: 'information',
+  urgent: true,
   eligibility: [
     'You rent your home in San Francisco.',
     'Your landlord locked you out, shut off your utilities, removed your belongings, or is threatening you.',
