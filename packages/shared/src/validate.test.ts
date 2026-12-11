@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { fixtureGuidedIssue } from './fixtures.ts';
+import type { TenantIssue } from './types.ts';
 import { validateIssues } from './validate.ts';
 
 describe('validateIssues unused questions', () => {
@@ -28,6 +29,41 @@ describe('validateIssues unused questions', () => {
 });
 
 describe('validateIssues guided', () => {
+  // A plan without a letter: its steps depend on one answer.
+  const letterless: TenantIssue = {
+    ...fixtureGuidedIssue,
+    letterTemplate: undefined,
+    translations: undefined,
+    questions: [
+      { id: 'served', label: 'Got papers?', type: 'boolean', required: true },
+    ],
+    eligibilityRules: [],
+    actionSteps: [
+      {
+        ...fixtureGuidedIssue.actionSteps[0]!,
+        when: [{ questionId: 'served', operator: 'eq', value: true }],
+      },
+    ],
+  };
+
+  it('accepts one without a letter, which need not ask for names', () => {
+    expect(validateIssues([letterless])).toEqual([]);
+  });
+
+  it('flags names asked for without a letter, or a letter without them', () => {
+    const name = { id: 'tenantName', label: 'Name', type: 'text' } as const;
+    expect(
+      validateIssues([
+        { ...letterless, questions: [...letterless.questions, name] },
+      ]),
+    ).toEqual([
+      `issue "${letterless.id}": question "tenantName" is not used by any rule, step or letter`,
+    ]);
+    expect(
+      validateIssues([{ ...letterless, letterTemplate: 'Hello' }]),
+    ).toHaveLength(3);
+  });
+
   it('flags questions or a letter on a guide that is not guided', () => {
     expect(
       validateIssues([{ ...fixtureGuidedIssue, workflow: 'information' }]),

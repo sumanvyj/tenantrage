@@ -138,7 +138,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Presente una petición gratuita por disminución de servicios',
           description:
-            'Si su propietario no restablece el servicio, puede presentar una Petición de Inquilino (Tenant Petition) ante la Junta de Rentas (Form 516A, más el Form A para enumerar cada servicio perdido). Presentarla es gratis. Incluya una declaración describiendo cada servicio, cuánto cree que vale y la fecha en que comenzó la pérdida (y cuándo terminó, si ya terminó). Por lo general, su caso pasa primero a mediación (una reunión para intentar llegar a un acuerdo) y luego a una audiencia de arbitraje si es necesario.',
+            'Si su vivienda está bajo control de rentas, la pérdida es sustancial y su propietario no restablece el servicio ni le baja la renta, puede presentar una Petición de Inquilino (Tenant Petition) ante la Junta de Rentas (Form 516A, más el Form A para enumerar cada servicio perdido). Presentarla es gratis. Incluya una declaración describiendo cada servicio, cuánto cree que vale y la fecha en que comenzó la pérdida (y cuándo terminó, si ya terminó). Por lo general, su caso pasa primero a mediación (una reunión para intentar llegar a un acuerdo) y luego a una audiencia de arbitraje si es necesario.',
         },
         {
           title: 'No espere demasiado para presentar la petición',
@@ -306,7 +306,7 @@ export const translations: IssueTranslations = {
         {
           title: '免費提交「服務減少」請願書',
           description:
-            '如果房東不恢復服務，您可以向租務委員會提交租客請願書（Tenant Petition，Form 516A，並附上列出各項受損服務的 Form A）。提交請願書完全免費。請附上說明，列明每項服務的性質、您認為的價值，以及服務減少的開始日期（如已結束，亦請註明結束日期）。您的個案通常會先進入調解程序（雙方開會嘗試和解），如有需要再進行仲裁聆訊。',
+            '如果您的單位受租金管制，服務損失相當重大，而房東既不恢復服務也不降低租金，您可以向租務委員會提交租客請願書（Tenant Petition，Form 516A，並附上列出各項受損服務的 Form A）。提交請願書完全免費。請附上說明，列明每項服務的性質、您認為的價值，以及服務減少的開始日期（如已結束，亦請註明結束日期）。您的個案通常會先進入調解程序（雙方開會嘗試和解），如有需要再進行仲裁聆訊。',
         },
         {
           title: '不要拖太久才提交',
@@ -480,7 +480,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Maghain ng libreng decrease-in-services petition',
           description:
-            'Kung hindi ibinalik ng landlord ninyo ang serbisyo, maaari kayong maghain ng Tenant Petition sa Rent Board (Form 516A, kasama ang Form A na naglilista ng bawat nawalang serbisyo). Libre ang paghahain. Magsama ng salaysay na naglalarawan sa bawat serbisyo, kung magkano sa tingin ninyo ang halaga nito, at ang petsa kung kailan nagsimula ang pagkawala (at kailan natapos, kung natapos na). Karaniwang dumadaan muna ang kaso sa mediation (pagpupulong para subukang magkasundo), at pagkatapos ay sa arbitration hearing kung kinakailangan.',
+            'Kung rent-controlled ang inyong unit, malaki ang nawala, at hindi ibinalik ng landlord ninyo ang serbisyo o ibinaba ang upa, maaari kayong maghain ng Tenant Petition sa Rent Board (Form 516A, kasama ang Form A na naglilista ng bawat nawalang serbisyo). Libre ang paghahain. Magsama ng salaysay na naglalarawan sa bawat serbisyo, kung magkano sa tingin ninyo ang halaga nito, at ang petsa kung kailan nagsimula ang pagkawala (at kailan natapos, kung natapos na). Karaniwang dumadaan muna ang kaso sa mediation (pagpupulong para subukang magkasundo), at pagkatapos ay sa arbitration hearing kung kinakailangan.',
         },
         {
           title: 'Huwag maghintay nang masyadong matagal bago maghain',
@@ -652,7 +652,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Nộp đơn kiến nghị miễn phí vì bị giảm dịch vụ',
           description:
-            'Nếu chủ nhà không khôi phục dịch vụ, quý vị có thể nộp Đơn Kiến nghị của Người thuê nhà (Tenant Petition) lên Ủy ban Thuê nhà (Form 516A, kèm Form A liệt kê từng dịch vụ bị mất). Nộp đơn hoàn toàn miễn phí. Đính kèm bản trình bày mô tả từng dịch vụ, giá trị mà quý vị cho là tương ứng, và ngày bắt đầu mất dịch vụ (cũng như ngày kết thúc, nếu đã kết thúc). Hồ sơ của quý vị thường sẽ qua bước hòa giải (buổi gặp để tìm cách thỏa thuận) trước, rồi mới đến phiên điều trần trọng tài nếu cần.',
+            'Nếu căn hộ của quý vị thuộc diện kiểm soát tiền thuê, mức mất dịch vụ là đáng kể, và chủ nhà không khôi phục dịch vụ cũng không giảm tiền thuê, quý vị có thể nộp Đơn Kiến nghị của Người thuê nhà (Tenant Petition) lên Ủy ban Thuê nhà (Form 516A, kèm Form A liệt kê từng dịch vụ bị mất). Nộp đơn hoàn toàn miễn phí. Đính kèm bản trình bày mô tả từng dịch vụ, giá trị mà quý vị cho là tương ứng, và ngày bắt đầu mất dịch vụ (cũng như ngày kết thúc, nếu đã kết thúc). Hồ sơ của quý vị thường sẽ qua bước hòa giải (buổi gặp để tìm cách thỏa thuận) trước, rồi mới đến phiên điều trần trọng tài nếu cần.',
         },
         {
           title: 'Đừng chờ quá lâu mới nộp đơn',

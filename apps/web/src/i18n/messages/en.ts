@@ -82,9 +82,10 @@ export const en = {
     urgentTitle: 'Get help now',
     urgentText:
       'This can move fast. If anyone is in danger, get emergency help first. Then contact a lawyer or one of the help groups below today.',
-    buildTitle: 'Make your plan.',
+    buildTitle: 'Get a plan for your situation.',
     buildText:
-      "Answer a few questions and we'll put together your next steps and a letter to your landlord.",
+      'Answer a few questions to see which steps fit you, and get a letter to your landlord when one could help.',
+    buildTextNoLetter: 'Answer a few questions to see which steps fit you.',
     buildButton: 'Make your plan',
     eligibilityTitle: 'When this may apply',
     exceptionsTitle: 'Exceptions',

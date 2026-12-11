@@ -84,9 +84,11 @@ export const vi: Messages = {
     urgentTitle: 'Tìm trợ giúp ngay',
     urgentText:
       'Tình huống này có thể diễn biến rất nhanh. Nếu có người đang gặp nguy hiểm, trước hết hãy gọi trợ giúp khẩn cấp. Sau đó, hãy liên hệ với luật sư hoặc một trong các nhóm hỗ trợ bên dưới ngay hôm nay.',
-    buildTitle: 'Lập kế hoạch của quý vị.',
+    buildTitle: 'Nhận kế hoạch cho hoàn cảnh của quý vị.',
     buildText:
-      'Hãy trả lời vài câu hỏi và chúng tôi sẽ soạn các bước tiếp theo cùng một lá thư gửi chủ nhà của quý vị.',
+      'Trả lời vài câu hỏi để xem những bước nào phù hợp với quý vị, và nhận thư gửi chủ nhà khi thư có thể giúp ích.',
+    buildTextNoLetter:
+      'Trả lời vài câu hỏi để xem những bước nào phù hợp với quý vị.',
     buildButton: 'Lập kế hoạch',
     eligibilityTitle: 'Khi nào điều này có thể áp dụng',
     exceptionsTitle: 'Các trường hợp ngoại lệ',

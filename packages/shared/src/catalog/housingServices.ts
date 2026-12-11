@@ -377,7 +377,7 @@ const decreasedHousingServices: TenantIssue = {
     {
       title: 'File a free decrease-in-services petition',
       description:
-        'If your landlord does not bring the service back, you can file a Tenant Petition with the Rent Board (Form 516A, plus Form A to list each lost service). Filing is free. Include a statement describing each service, what you believe it is worth, and the date the loss started (and ended, if it has). Your case usually goes to mediation (a meeting to try to settle) first, and then to an arbitration hearing if needed.',
+        'If your unit is rent-controlled, the loss is substantial, and your landlord does not bring the service back or lower your rent, you can file a Tenant Petition with the Rent Board (Form 516A, plus Form A to list each lost service). Filing is free. Include a statement describing each service, what you believe it is worth, and the date the loss started (and ended, if it has). Your case usually goes to mediation (a meeting to try to settle) first, and then to an arbitration hearing if needed.',
       sourceIds: [
         'sf-rules-10.10a',
         'sf-rules-10.10b',

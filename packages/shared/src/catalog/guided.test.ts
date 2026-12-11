@@ -335,16 +335,30 @@ describe.each(guided.map((i) => [i.id, i] as const))('%s', (id, issue) => {
       expect(step.sourceIds, step.title).not.toEqual([]);
   });
 
-  it('has a letter that asks, the same in every language', () => {
-    const letter = issue.letterTemplate!;
-    expect(letter).toContain('{{today}}');
-    expect(letter).toContain('{{tenantName}}');
-    expect(letter).not.toMatch(
-      /withhold|repair and deduct|illegal|unlawful|violat|bad faith|penalt|twice/i,
-    );
-    const numbers = letter.match(/\d[\d.]*\d|\d/g) ?? [];
-    for (const [locale, tr] of Object.entries(issue.translations!))
-      for (const n of numbers)
-        expect(tr.letterTemplate, `${locale}: ${n}`).toContain(n);
+  // The guide's page lists every step, and only the plan has the letter.
+  it('never says a letter is below', () => {
+    for (const step of issue.actionSteps)
+      expect(step.description).not.toMatch(/letter below/i);
+    for (const tr of Object.values(issue.translations!))
+      for (const step of tr.actionSteps!)
+        expect(step!.description).not.toMatch(
+          /carta de abajo|下方的信|sulat sa ibaba|thư dưới đây/i,
+        );
   });
+
+  it.runIf(issue.letterTemplate)(
+    'has a letter that asks, the same in every language',
+    () => {
+      const letter = issue.letterTemplate!;
+      expect(letter).toContain('{{today}}');
+      expect(letter).toContain('{{tenantName}}');
+      expect(letter).not.toMatch(
+        /withhold|repair and deduct|illegal|unlawful|violat|bad faith|penalt|twice/i,
+      );
+      const numbers = letter.match(/\d[\d.]*\d|\d/g) ?? [];
+      for (const [locale, tr] of Object.entries(issue.translations!))
+        for (const n of numbers)
+          expect(tr.letterTemplate, `${locale}: ${n}`).toContain(n);
+    },
+  );
 });

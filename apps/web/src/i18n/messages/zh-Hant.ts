@@ -76,8 +76,10 @@ export const zhHant: Messages = {
     urgentTitle: '立即求助',
     urgentText:
       '這類情況可能發展得很快。如果有人身處危險，請先尋求緊急救助。然後，請今天就聯絡律師或以下其中一個協助機構。',
-    buildTitle: '制定您的計劃。',
-    buildText: '回答幾個問題，我們會為您整理下一步行動，以及一封寫給房東的信。',
+    buildTitle: '取得適合您情況的計劃。',
+    buildText:
+      '回答幾個問題，看看哪些步驟適合您；如果寫信會有幫助，我們也會為您準備一封寫給房東的信。',
+    buildTextNoLetter: '回答幾個問題，看看哪些步驟適合您。',
     buildButton: '制定您的計劃',
     eligibilityTitle: '何時可能適用',
     exceptionsTitle: '例外情況',

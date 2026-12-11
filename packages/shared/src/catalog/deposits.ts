@@ -461,7 +461,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Wait for the 21-day deadline',
       description:
-        'Your landlord has 21 calendar days after you move out to send a list of charges and return any remaining deposit using an allowed method. If they mail a check by first-class mail on time, it does not have to arrive by day 21. If you paid rent or your deposit electronically, give your landlord a bank account in writing or agree in writing on another way to get your refund. Give them your current mailing address in writing; if you do not, mailings go to the home you just left.',
+        'If you moved out 21 days ago or less, your landlord may still be on time. They have 21 calendar days after you move out to send a list of charges and return any remaining deposit using an allowed method. If they mail a check by first-class mail on time, it does not have to arrive by day 21. If you paid rent or your deposit electronically, give your landlord a bank account in writing or agree in writing on another way to get your refund. Give them your current mailing address in writing; if you do not, mailings go to the home you just left.',
       sourceIds: [
         'civ-1950.5-h1',
         'civ-1950.5-h6',
@@ -483,7 +483,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Send a written request',
       description:
-        'Ask your landlord if and when they sent your refund and list of charges, and save the envelope and postmark if they arrive. Send the letter below to ask for your remaining deposit or an itemized statement. Keep a copy and write down the date you sent it. The 14-day reply time in the letter is a polite request, not a legal deadline.',
+        'If you moved out more than 21 days ago and haven’t gotten a list of charges or a full refund, ask your landlord if and when they sent them, and save the envelope and postmark if they arrive. Send the letter in your plan to ask for your remaining deposit or an itemized statement. Keep a copy and write down the date you sent it. The 14-day reply time in the letter is a polite request, not a legal deadline.',
       sourceIds: [
         'civ-1950.5-h1',
         'civ-1950.5-h6',
@@ -505,7 +505,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Check each charge',
       description:
-        'Compare every charge on the statement with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in. The guide “My landlord took money from my deposit for normal wear and tear” has a letter you can send.',
+        'If you got a list of charges, compare every charge on it with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in. The guide “My landlord took money from my deposit for normal wear and tear” has a letter you can send.',
       sourceIds: ['civ-1950.5-e2'],
       when: [
         { questionId: 'inCalifornia', operator: 'eq', value: true },
@@ -533,7 +533,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Consider small claims court',
       description:
-        'If your landlord does not respond, you can file a claim in small claims court. Individuals can generally sue for up to $12,500 there. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages.',
+        'If you moved out more than 21 days ago and your landlord does not respond, you can file a claim in small claims court. Individuals can generally sue for up to $12,500 there. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages.',
       sourceIds: ['civ-1950.5-o', 'courts-small-claims', 'civ-1950.5-m'],
       when: [
         { questionId: 'moveOutDate', operator: 'daysSinceGt', value: 21 },
@@ -883,7 +883,7 @@ const depositInterestUnpaid: TenantIssue = {
     {
       title: 'Ask for a written breakdown',
       description:
-        'Send the letter below asking your landlord for a written breakdown (an accounting) of the interest owed on your deposit and payment of any unpaid interest. The Rent Board publishes each year’s rate; the letter does not name a dollar amount.',
+        'If your landlord has held your deposit for at least a year, your rent is not government-subsidized, and you haven’t gotten interest every year, send the letter in your plan asking your landlord for a written breakdown (an accounting) of the interest owed on your deposit and payment of any unpaid interest. The Rent Board publishes each year’s rate; the letter does not name a dollar amount.',
       sourceIds: ['sf-admin-49.2a', 'sf-admin-49.2e'],
       when: [
         { questionId: 'subsidized', operator: 'eq', value: false },

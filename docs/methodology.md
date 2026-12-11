@@ -141,17 +141,19 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
 
 ## 9. Adding a guided plan
 
-1. **Decide whether the guide should have one.** It should if all four hold: the tenant's next move is a letter to the landlord; what to write follows from a few facts the tenant knows; the law gives the letter something specific to ask for; and a mistaken letter does little harm. A guide that turns on the landlord's motive, on court deadlines or on someone's safety never gets a letter.
+Every issue has a guide, complete on its own: steps, evidence, help and law, with no questions to answer. Some also have a plan, which fits the steps to the tenant's answers.
+
+1. **Decide whether the guide should have a plan, then whether the plan should have a letter.** It should have a plan if the answers would change what the tenant should do. A plan should have a letter (`letterTemplate`) only if all four hold: the tenant's next move is a letter to the landlord; what to write follows from a few facts the tenant knows; the law gives the letter something specific to ask for; and a mistaken letter does little harm. A guide that turns on the landlord's motive, on court deadlines or on someone's safety never gets a letter.
 2. **Write the scenarios first**, as data in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts): what happened, then the plan's heading, whether there is a letter, and which steps. Cover every exception, every "not sure" and both sides of every date (day 14 and day 15).
-3. **Draft the questions, rules, steps and letter** with the prompt in section 3, plus:
+3. **Draft the questions, rules, steps and any letter** with the prompt in section 3, plus:
    - The letter says only what is true in every case that drafts it, from answers the plan requires.
    - Every deciding question is `required`. It offers "Not sure" only where a tenant may not know, and that drafts no letter.
-   - A step that fits only some answers has `when` conditions. If the guide's page lists all its steps (`STEPS_ON_GUIDE`), the step says when it applies, and says "the letter in your plan", not "below".
+   - A step that fits only some answers has `when` conditions. The guide's page lists every step, so the step also says in words when it applies, and says "the letter in your plan", not "below".
    - A new date or amount question needs a rule in [`cues.ts`](../apps/web/src/features/reader/cues.ts), or a test that a photo of the landlord's letter doesn't fill it in wrongly.
 4. **Have a separate agent check the law**: every new quote against its page; each rule, step and letter sentence against the source it rests on; and situations where the plan drafts a letter and shouldn't, or the reverse. Remove or soften a claim the two disagree on. Record it in [docs/verification/guided-plans.md](verification/guided-plans.md).
 5. **Translate after that**, then have another agent translate the letter, the options and the rule explanations back into English without seeing the original, and fix what changed meaning.
 
-The rest is automatic: every guided guide is run through every combination of answers (no letter for an exception, or while a deciding answer is "not sure"), and its letter is checked for accusing words and for the same numbers in every language.
+The rest is automatic: every guided guide is run through every combination of answers (no letter for an exception, or while a deciding answer is "not sure"), and its letter, if it has one, is checked for accusing words and for the same numbers in every language.
 
 ## 10. Complaint matching
 

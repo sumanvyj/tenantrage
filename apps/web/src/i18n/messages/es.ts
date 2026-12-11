@@ -85,9 +85,11 @@ export const es: Messages = {
     urgentTitle: 'Obtenga ayuda ahora',
     urgentText:
       'Esto puede avanzar rápido. Si alguien está en peligro, busque primero ayuda de emergencia. Después, comuníquese hoy mismo con un abogado o con uno de los grupos de ayuda de abajo.',
-    buildTitle: 'Arme su plan.',
+    buildTitle: 'Obtenga un plan para su situación.',
     buildText:
-      'Responda algunas preguntas y prepararemos sus próximos pasos y una carta para su propietario.',
+      'Responda algunas preguntas para ver qué pasos le corresponden y obtener una carta para su propietario cuando pueda ayudar.',
+    buildTextNoLetter:
+      'Responda algunas preguntas para ver qué pasos le corresponden.',
     buildButton: 'Arme su plan',
     eligibilityTitle: 'Cuándo puede aplicarse',
     exceptionsTitle: 'Excepciones',

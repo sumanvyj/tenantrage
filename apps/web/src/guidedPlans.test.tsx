@@ -2,7 +2,6 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { LOCALES, tenantIssues, type Answers } from '@tenantrage/shared';
 import { App } from './App.tsx';
-import { STEPS_ON_GUIDE } from './features/discovery/IssueDetailPage.tsx';
 import { I18nProvider, MESSAGES } from './i18n/I18nProvider.tsx';
 import { inLocale, todayLocal } from './lib/routing.ts';
 import { at, go } from './testing.ts';
@@ -173,12 +172,10 @@ describe('an entry plan', () => {
   });
 });
 
-describe('guides that list every step and have a plan too', () => {
-  it.each(STEPS_ON_GUIDE)('%s', async (id) => {
-    const issue = byId(id);
-    expect(issue.workflow).toBe('guided');
-    for (const step of issue.actionSteps)
-      expect(step.description).not.toMatch(/\bbelow\b/);
+describe('guides with a plan list every step too', () => {
+  const guided = tenantIssues.filter((i) => i.workflow === 'guided');
+  it.each(guided.map((i) => [i.id, i] as const))('%s', async (_, issue) => {
+    const conditional = issue.actionSteps.some((s) => s.when?.length);
     for (const locale of LOCALES) {
       const t = MESSAGES[locale];
       const path = inLocale(at(issue), locale);
@@ -191,8 +188,16 @@ describe('guides that list every step and have a plan too', () => {
       const steps = issue.translations![locale as 'es']?.actionSteps;
       for (const [i, step] of issue.actionSteps.entries())
         expect(screen.getByText(steps?.[i]?.title ?? step.title)).toBeVisible();
-      expect(screen.getByText(t.detail.planSteps)).toBeVisible();
-      expect(screen.getByText(t.detail.helpTitle)).toBeVisible();
+      expect(screen.queryAllByText(t.detail.planSteps)).toHaveLength(
+        conditional ? 1 : 0,
+      );
+      expect(screen.getByText(t.detail.evidenceTitle)).toBeVisible();
+      for (const r of issue.escalationResources)
+        expect(
+          document.querySelector(`main a[href="${r.url}"]`),
+          r.title,
+        ).toBeVisible();
+      expect(screen.getByText(t.detail.buildText)).toBeVisible();
       // The prompts are on the plan.
       expect(screen.queryByText(t.prompts.title)).toBeNull();
       unmount();

@@ -25,22 +25,11 @@ export interface IssueDetailPageProps {
   contentStatus?: ContentStatus;
   /** Other published issues this one links to, already localized. */
   related?: TenantIssue[];
-  /** Shown after the help list, which guided guides don't have here. */
+  /** Shown after the help list. A guided guide's are on its plan. */
   aiPrompts?: ReactNode;
   /** The guide's calculator. */
   tool?: ReactNode;
 }
-
-/**
- * Guided guides whose page lists every step, to read without answering
- * anything. Each of their steps has to say when it applies: a plan leaves out
- * the ones that don't fit. The older guided guides aren't worded that way.
- */
-export const STEPS_ON_GUIDE: readonly string[] = [
-  'deposit-unfair-deductions',
-  'deposit-pre-move-out-inspection',
-  'entry-without-notice',
-];
 
 /** lang attribute for catalog text shown in English inside another language. */
 export const contentLang = (status: ContentStatus | undefined) =>
@@ -59,7 +48,7 @@ export function IssueDetailPage({
   const { urgent } = issue;
   const place = placeOf(issue);
   const guided = issue.workflow === 'guided';
-  const allSteps = STEPS_ON_GUIDE.includes(issue.id);
+  const conditional = issue.actionSteps.some((step) => step.when?.length);
   const lang = contentLang(contentStatus);
 
   return (
@@ -90,7 +79,11 @@ export function IssueDetailPage({
       {guided && (
         <section className="callout">
           <h2>{t.detail.buildTitle}</h2>
-          <p>{t.detail.buildText}</p>
+          <p>
+            {issue.letterTemplate
+              ? t.detail.buildText
+              : t.detail.buildTextNoLetter}
+          </p>
           <button
             type="button"
             className="button button-primary"
@@ -124,41 +117,34 @@ export function IssueDetailPage({
         )}
       </div>
 
-      {(!guided || urgent || allSteps) && (
-        <>
-          <section>
-            <h2 className="section-title">{t.detail.stepsTitle}</h2>
-            {allSteps && <p>{t.detail.planSteps}</p>}
-            <StepList
-              // Steps with conditions depend on the tenant's answers.
-              steps={issue.actionSteps.filter(
-                (step) => allSteps || !step.when?.length,
-              )}
-              lang={lang}
-            />
-          </section>
-          <InYourCity issue={issue} lang={lang} />
-          <IncidentLog guideId={issue.id} />
-          {issue.evidenceChecklist.length > 0 && (
-            <section>
-              <h2 className="section-title">{t.detail.evidenceTitle}</h2>
-              <ul className="bullets" lang={lang}>
-                {issue.evidenceChecklist.map((e) => (
-                  <li key={e}>{e}</li>
-                ))}
-              </ul>
-            </section>
-          )}
-          {!urgent && (
-            <section>
-              <h2 className="section-title">{t.detail.helpTitle}</h2>
-              <ResourceList resources={issue.escalationResources} />
-            </section>
-          )}
-          {/* A guided guide's are on its plan. */}
-          {!guided && aiPrompts}
-        </>
+      <section>
+        <h2 className="section-title">{t.detail.stepsTitle}</h2>
+        {conditional && <p>{t.detail.planSteps}</p>}
+        <StepList
+          // All of them: each says in words when it applies.
+          steps={issue.actionSteps}
+          lang={lang}
+        />
+      </section>
+      <InYourCity issue={issue} lang={lang} />
+      <IncidentLog guideId={issue.id} />
+      {issue.evidenceChecklist.length > 0 && (
+        <section>
+          <h2 className="section-title">{t.detail.evidenceTitle}</h2>
+          <ul className="bullets" lang={lang}>
+            {issue.evidenceChecklist.map((e) => (
+              <li key={e}>{e}</li>
+            ))}
+          </ul>
+        </section>
       )}
+      {!urgent && (
+        <section>
+          <h2 className="section-title">{t.detail.helpTitle}</h2>
+          <ResourceList resources={issue.escalationResources} />
+        </section>
+      )}
+      {!guided && aiPrompts}
 
       <RelatedGuides related={related} />
 
