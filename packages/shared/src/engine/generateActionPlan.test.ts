@@ -7,7 +7,7 @@ import {
   fixturePlans,
   fixtureUrgentIssue,
 } from '../fixtures.ts';
-import type { Answers, TenantIssue } from '../types.ts';
+import type { Answer, Answers, Question, TenantIssue } from '../types.ts';
 import { UNSURE } from '../types.ts';
 import { tenantIssues } from '../catalog/index.ts';
 import { generateActionPlan, NO_MATCH_EXPLANATION } from './index.ts';
@@ -230,6 +230,67 @@ describe('generateActionPlan', () => {
     const plan = generateActionPlan(fixtureGuidedIssue, {}, TODAY);
     expect(plan.applicability).toBe('needs-more-information');
     expect(plan.letter).toBeDefined();
+  });
+
+  describe('"Not sure" on a deciding question drafts no letter', () => {
+    const values = (q: Question): (Answer | undefined)[] => [
+      undefined,
+      UNSURE,
+      ...(q.type === 'select'
+        ? (q.options ?? []).map((o) => o.value)
+        : q.type === 'date'
+          ? ['2020-01-01', TODAY]
+          : [true, false]),
+    ];
+    /** Every mix of answers to the questions that decide eligibility. */
+    const everyMix = (questions: Question[]): Answers[] =>
+      questions
+        .filter((q) => q.affectsEligibility)
+        .reduce<Answers[]>(
+          (mixes, q) =>
+            mixes.flatMap((mix) =>
+              values(q).map((v) =>
+                v === undefined ? mix : { ...mix, [q.id]: v },
+              ),
+            ),
+          [{}],
+        );
+
+    it.each(tenantIssues.filter((i) => i.workflow === 'guided'))(
+      '$id',
+      (issue) => {
+        for (const answers of everyMix(issue.questions)) {
+          if (!Object.values(answers).includes(UNSURE)) continue;
+          const plan = generateActionPlan(issue, answers, TODAY);
+          const context = JSON.stringify(answers);
+          expect(plan.letter, context).toBeUndefined();
+          expect(
+            [
+              'needs-more-information',
+              'exception-identified',
+              'seek-legal-help',
+            ],
+            context,
+          ).toContain(plan.applicability);
+          // No step may point to a letter that isn't there.
+          for (const step of plan.steps)
+            expect(step.description, context).not.toMatch(/letter below/i);
+        }
+      },
+    );
+
+    it('but a question not answered yet, or one that decides nothing, still does', () => {
+      const real = tenantIssues.find((i) => i.id === 'deposit-not-returned')!;
+      const answers: Answers = {
+        moveOutDate: '2025-12-01',
+        inCalifornia: true,
+      };
+      const letter = (more: Answers) =>
+        generateActionPlan(real, { ...answers, ...more }, TODAY).letter;
+      expect(letter({})).toBeDefined();
+      expect(letter({ depositAmount: UNSURE })).toBeDefined();
+      expect(letter({ receivedSoFar: UNSURE })).toBeUndefined();
+    });
   });
 
   it('issue with no rules is not treated as applicable', () => {

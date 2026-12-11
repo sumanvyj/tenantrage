@@ -5,6 +5,7 @@ import type {
   GenerateActionPlan,
   TenantIssue,
 } from '../types.ts';
+import { UNSURE } from '../types.ts';
 import { evaluateConditions, isAnswered } from './conditions.ts';
 import { renderTemplate } from './renderTemplate.ts';
 
@@ -20,17 +21,20 @@ export function missingInfoExplanation(labels: string[]): string {
 /**
  * A letter is drafted when the protection may apply, or when answers are
  * still missing (its placeholders show what to fill in). It is not drafted
- * when the answers point the other way, e.g. a deadline that hasn't passed.
+ * when the answers point the other way, e.g. a deadline that hasn't passed, or
+ * when the tenant isn't sure of a deciding fact: the letter would assert it.
  */
 function wantsLetter(
   applicability: Applicability,
   matched: EligibilityRule[],
   missingLabels: string[],
+  unsure: boolean,
 ): boolean {
   if (applicability === 'potentially-applicable') return true;
   return (
     applicability === 'needs-more-information' &&
     missingLabels.length > 0 &&
+    !unsure &&
     !matched.some((r) => r.outcome === 'uncertain')
   );
 }
@@ -92,6 +96,9 @@ export const generateActionPlan: GenerateActionPlan = (
   const missingLabels = issue.questions
     .filter((q) => q.affectsEligibility && !isAnswered(answers, q.id))
     .map((q) => q.label);
+  const unsure = issue.questions.some(
+    (q) => q.affectsEligibility && answers[q.id] === UNSURE,
+  );
 
   const { applicability, explanation } = decide(issue, matched, missingLabels);
 
@@ -109,7 +116,7 @@ export const generateActionPlan: GenerateActionPlan = (
   };
   if (
     issue.letterTemplate !== undefined &&
-    wantsLetter(applicability, matched, missingLabels)
+    wantsLetter(applicability, matched, missingLabels, unsure)
   ) {
     plan.letter = renderTemplate(
       issue.letterTemplate,
