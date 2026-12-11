@@ -1,6 +1,7 @@
 // Translations for the common-problems slice, keyed by issue id. Merged into the
 // issues in ../index.ts. English in the issue itself is the source of truth.
 
+import { repairLetter } from './repairLetter.ts';
 import type { IssueTranslations } from './types.ts';
 
 export const translations: IssueTranslations = {
@@ -630,6 +631,10 @@ export const translations: IssueTranslations = {
   pests: {
     es: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'es',
+        'Por ejemplo: Hay excremento de ratón debajo del fregadero de la cocina desde principios de octubre. Hay cucarachas en el baño.',
+      ),
       title: 'Mi vivienda tiene ratas, cucarachas u otras plagas',
       shortDescription:
         'Hay plagas en su vivienda y su propietario no ha resuelto el problema.',
@@ -679,6 +684,10 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'zh-Hant',
+        '例如：從 10 月初起，廚房洗碗盆下面有老鼠糞便。浴室有蟑螂。',
+      ),
       title: '我的住所有老鼠、蟑螂或其他害蟲',
       shortDescription: '您的住所有害蟲，而房東沒有處理這個問題。',
       summary:
@@ -725,6 +734,10 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'fil',
+        'Halimbawa: May dumi ng daga sa ilalim ng lababo sa kusina mula noong unang bahagi ng Oktubre. May mga ipis sa banyo.',
+      ),
       title: 'May mga daga, ipis o ibang peste sa tirahan ko',
       shortDescription:
         'May mga peste sa inyong tirahan at hindi pa inaayos ng inyong landlord ang problema.',
@@ -773,6 +786,10 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'vi',
+        'Ví dụ: Có phân chuột dưới bồn rửa bếp từ đầu tháng 10. Có gián trong phòng tắm.',
+      ),
       title: 'Nhà tôi có chuột, gián hoặc các loài gây hại khác',
       shortDescription:
         'Nhà của quý vị có sâu bọ, chuột bọ gây hại và chủ nhà chưa xử lý vấn đề này.',

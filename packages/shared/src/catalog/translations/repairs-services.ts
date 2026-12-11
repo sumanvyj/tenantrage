@@ -1,6 +1,7 @@
 // Translations for the repairs-services slice, keyed by issue id. Merged into the
 // issues in ../index.ts. English in the issue itself is the source of truth.
 
+import { repairLetter } from './repairLetter.ts';
 import type { IssueTranslations } from './types.ts';
 
 export const translations: IssueTranslations = {
@@ -699,6 +700,10 @@ export const translations: IssueTranslations = {
   'sf-no-heat': {
     es: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'es',
+        'Por ejemplo: El calentador de pared de la sala no enciende desde el 20 de noviembre, más o menos.',
+      ),
       featuredHook:
         'En San Francisco, su propietario debe proveer calefacción permanente. Un calentador portátil no cuenta.',
       title: 'Mi apartamento no tiene suficiente calefacción (San Francisco)',
@@ -761,6 +766,10 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'zh-Hant',
+        '例如：客廳的壁掛暖氣大約從 11 月 20 日起就開不了。',
+      ),
       featuredHook: '三藩市房東必須提供固定式暖氣設備，手提式電暖爐並不算數。',
       title: '我的住所暖氣不足（三藩市）',
       shortDescription:
@@ -822,6 +831,10 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'fil',
+        'Halimbawa: Hindi na umaandar ang wall heater sa sala mula bandang Nobyembre 20.',
+      ),
       featuredHook:
         'Dapat magbigay ng permanenteng heater ang landlord ninyo sa San Francisco. Hindi sapat ang portable space heater.',
       title: 'Walang sapat na init (heat) sa apartment ko (San Francisco)',
@@ -883,6 +896,10 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'vi',
+        'Ví dụ: Máy sưởi gắn tường trong phòng khách không bật lên được từ khoảng ngày 20 tháng 11.',
+      ),
       featuredHook:
         'Chủ nhà tại San Francisco phải cung cấp thiết bị sưởi cố định. Máy sưởi di động không được tính.',
       title: 'Căn hộ của tôi không có đủ hệ thống sưởi (San Francisco)',
@@ -946,6 +963,10 @@ export const translations: IssueTranslations = {
   mold: {
     es: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'es',
+        'Por ejemplo: Hay moho en la pared del dormitorio, junto a la ventana, desde octubre, más o menos. La ventana gotea cuando llueve.',
+      ),
       title: 'Hay moho o humedad en mi vivienda',
       shortDescription:
         'Documente el moho, las filtraciones o la humedad, pida reparaciones por escrito a su propietario y solicite una inspección de la ciudad.',
@@ -995,6 +1016,10 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'zh-Hant',
+        '例如：睡房窗邊的牆壁大約從 10 月起發霉。下雨時窗戶會漏水。',
+      ),
       title: '我的住所有發霉或潮濕問題',
       shortDescription:
         '記錄發霉、漏水或潮濕情況，以書面要求房東維修，並申請市府派員檢驗。',
@@ -1042,6 +1067,10 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'fil',
+        'Halimbawa: May amag sa dingding ng kuwarto sa tabi ng bintana mula bandang Oktubre. Tumutulo ang bintana kapag umuulan.',
+      ),
       title: 'May amag (mold) o pamamasa sa tirahan ko',
       shortDescription:
         'Idokumento ang amag, tagas, o pamamasa, sumulat sa landlord para ipagawa ang mga ito, at humiling ng inspeksiyon mula sa lungsod.',
@@ -1091,6 +1120,10 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'vi',
+        'Ví dụ: Tường phòng ngủ cạnh cửa sổ bị mốc từ khoảng tháng 10. Cửa sổ bị dột khi trời mưa.',
+      ),
       title: 'Nhà của tôi bị nấm mốc hoặc ẩm ướt',
       shortDescription:
         'Ghi lại bằng chứng về nấm mốc, rò rỉ nước hoặc ẩm ướt, yêu cầu chủ nhà sửa chữa bằng văn bản và đề nghị thành phố đến thanh tra.',
@@ -1143,6 +1176,10 @@ export const translations: IssueTranslations = {
   'repairs-not-made': {
     es: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'es',
+        'Por ejemplo: El techo de la cocina gotea desde el 20 de noviembre, más o menos, y el lavamanos del baño no desagua.',
+      ),
       title: 'Mi propietario no quiere hacer reparaciones',
       shortDescription:
         'Si su vivienda tiene moho, filtraciones, falta de calefacción u otro problema grave, puede pedir reparaciones por escrito y solicitar una inspección de la ciudad.',
@@ -1224,6 +1261,10 @@ export const translations: IssueTranslations = {
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'zh-Hant',
+        '例如：廚房天花板大約從 11 月 20 日起漏水，浴室洗手盆的水也排不走。',
+      ),
       title: '房東不肯維修',
       shortDescription:
         '如果您的住所有發霉、漏水、沒暖氣或其他嚴重維修問題，您可以以書面要求維修，並請市府派員檢驗。',
@@ -1305,6 +1346,10 @@ export const translations: IssueTranslations = {
     },
     fil: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'fil',
+        'Halimbawa: Tumutulo ang kisame ng kusina mula bandang Nobyembre 20, at barado ang lababo sa banyo.',
+      ),
       title: 'Ayaw magpaayos ng landlord ko',
       shortDescription:
         'Kung may amag, tagas, walang heat, o ibang seryosong sira ang inyong tirahan, maaari kayong humiling ng pagkukumpuni nang nakasulat at humingi ng inspeksiyon mula sa lungsod.',
@@ -1390,6 +1435,10 @@ export const translations: IssueTranslations = {
     },
     vi: {
       reviewedBy: 'ai-only',
+      ...repairLetter(
+        'vi',
+        'Ví dụ: Trần bếp bị dột từ khoảng ngày 20 tháng 11, và bồn rửa trong phòng tắm không thoát nước.',
+      ),
       title: 'Chủ nhà của tôi không chịu sửa chữa',
       shortDescription:
         'Nếu nhà của quý vị bị nấm mốc, rò rỉ nước, không có sưởi hoặc có hư hỏng nghiêm trọng khác, quý vị có thể yêu cầu sửa chữa bằng văn bản và đề nghị thành phố đến thanh tra.',

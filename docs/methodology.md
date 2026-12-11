@@ -32,7 +32,7 @@ official source  ──►  AI-assisted extraction  ──►  TenantIssue (Type
 - Every material legal claim has an official source with a verbatim quote.
 - No invented deadlines, remedies, citations or dollar amounts. If a claim cannot be verified, it is left out.
 - Keep the jurisdiction, who is covered, start dates and exceptions. A rule that only applies to rent-controlled units, or only from a certain date, says so.
-- A statutory deadline is never confused with a suggested response date. Letters ask for a reply "within 14 days" as a courtesy and say nothing about that being the law.
+- A statutory deadline is never confused with a suggested response date. Letters ask for a reply "within 14 days" as a courtesy and say nothing about that being the law. The repair letter leaves it out: a number of days reads as permission to wait.
 - Penalties are described as what a court _may_ award, never as an entitlement.
 - No eligibility is assumed. If a fact decides eligibility, the intake asks for it (`affectsEligibility: true`) and "Not sure" leads to "needs more information" and no letter, not a guess.
 - We never recommend withholding rent, repair-and-deduct, or ignoring an eviction notice, and we don't call the first two illegal (both are lawful in narrow cases). We refer tenants to a tenant counselor.

@@ -1,4 +1,5 @@
 import type { LegalSource, TenantIssue } from '../types.ts';
+import { repairLetter } from './repairLetter.ts';
 import {
   agTenantsResource,
   evictionNoticeHelp,
@@ -521,8 +522,9 @@ const pests: TenantIssue = {
     'infested',
     'exterminator',
   ],
-  workflow: 'information',
-  urgent: true,
+  ...repairLetter(
+    'For example: Mouse droppings under the kitchen sink since early October. Roaches in the bathroom.',
+  ),
   eligibility: [
     'You rent a home in California.',
     'Your home has rats, mice, roaches or other pests.',
@@ -582,7 +584,6 @@ const pests: TenantIssue = {
       quote: 'keeping the property free from roaches, rats, and other vermin',
     },
   ],
-  questions: [],
   eligibilityRules: [],
   actionSteps: [
     {
