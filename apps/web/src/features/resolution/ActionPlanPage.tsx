@@ -19,6 +19,7 @@ import {
   StepList,
 } from '../discovery/IssueDetailPage.tsx';
 import { ContentNotice, CheckedNotice } from '../discovery/Layout.tsx';
+import { IncidentLog } from '../log/IncidentLog.tsx';
 import { copyText } from './copy.ts';
 import './resolution.css';
 
@@ -123,6 +124,8 @@ export function ActionPlanPage({
       )}
 
       <InYourCity issue={issue} lang={lang} />
+
+      <IncidentLog guideId={issue.id} />
 
       {plan.evidenceChecklist.length > 0 && (
         <section>

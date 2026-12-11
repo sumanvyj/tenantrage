@@ -56,6 +56,16 @@ const leaving = [
   'Once you have decided to move',
 ];
 
+const ENTRY = { inCalifornia: true, emergency: false, consented: false };
+const entrySteps = {
+  log: 'Keep a log',
+  ask: 'If you did not get proper notice',
+  hours: 'If entries come outside business hours',
+  counselor: 'Talk to a tenant counselor',
+  harassment: 'If entries feel like harassment',
+};
+const { log, ask, hours, counselor, harassment } = entrySteps;
+
 const SCENARIOS: Record<string, Scenario[]> = {
   'deposit-unfair-deductions': [
     {
@@ -168,6 +178,68 @@ const SCENARIOS: Record<string, Scenario[]> = {
       steps: [],
     },
   ],
+  'entry-without-notice': [
+    ...['none', 'informal', 'written-short'].map((noticeGiven) => ({
+      name: `${noticeGiven}: asks for written notice`,
+      answers: { ...ENTRY, noticeGiven, outsideHours: false },
+      plan: 'potentially-applicable' as const,
+      letter: true,
+      steps: [log, ask, counselor, harassment],
+    })),
+    {
+      name: 'no notice, at night',
+      answers: { ...ENTRY, noticeGiven: 'none', outsideHours: true },
+      plan: 'potentially-applicable',
+      letter: true,
+      steps: [log, ask, hours, counselor, harassment],
+      says: 'needs your agreement at the time',
+    },
+    ...['written-ok', 'agreed', 'sale-call'].flatMap((noticeGiven) => [
+      {
+        name: `${noticeGiven}: no letter`,
+        answers: { ...ENTRY, noticeGiven, outsideHours: false },
+        plan: 'not-confirmed' as const,
+        letter: false,
+        steps: [log, counselor, harassment],
+      },
+      {
+        name: `${noticeGiven}, but at night: asks about the hours`,
+        answers: { ...ENTRY, noticeGiven, outsideHours: true },
+        plan: 'potentially-applicable' as const,
+        letter: true,
+        steps: [log, hours, counselor, harassment],
+        says: 'needs your agreement at the time',
+      },
+    ]),
+    {
+      name: 'emergency',
+      answers: { ...ENTRY, emergency: true, noticeGiven: 'none' },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [log, counselor, harassment],
+    },
+    {
+      name: 'not sure it was an emergency',
+      answers: { ...ENTRY, emergency: UNSURE, noticeGiven: 'none' },
+      plan: 'needs-more-information',
+      letter: false,
+      steps: [log, counselor, harassment],
+    },
+    {
+      name: 'let them in',
+      answers: { ...ENTRY, consented: true, noticeGiven: 'none' },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [log, counselor, harassment],
+    },
+    {
+      name: 'home outside California',
+      answers: { ...ENTRY, inCalifornia: false, noticeGiven: 'none' },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [],
+    },
+  ],
 };
 
 describe.each(Object.entries(SCENARIOS))('%s', (id, scenarios) => {
@@ -181,6 +253,17 @@ describe.each(Object.entries(SCENARIOS))('%s', (id, scenarios) => {
     );
     if (s.says) expect(plan.explanation.join(' ')).toContain(s.says);
   });
+});
+
+it('asks for written notice before entry only when the law does', () => {
+  const entry = byId('entry-without-notice');
+  expect(entry.letterTemplate).toContain(
+    'written notice whenever section 1954 requires it',
+  );
+  // The advice on recording, in every language, and its source.
+  expect(entry.sources.map((s) => s.id)).toContain('pen-recording');
+  for (const tr of Object.values(entry.translations!))
+    expect(tr.evidenceChecklist!.at(-1)).toMatch(/California|加州/);
 });
 
 /** Every guide's answers that change its plan, in every combination. */

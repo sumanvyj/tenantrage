@@ -256,6 +256,29 @@ export const fil: Messages = {
     ifLeft: (n: number) =>
       `Kung naaangkop ang deadline na ito, may ${n} araw pa ang landlord ninyo.`,
   },
+  log: {
+    title: 'Magtago ng talaan',
+    intro: 'Tuwing may mangyayari, isulat ang:',
+    fields: [
+      'Petsa',
+      'Oras',
+      'Ano ang nangyari, sa sarili ninyong salita',
+      'Sino ang naroon',
+      'Katibayang itinago ninyo (mga litrato, mensahe, sulat)',
+      'Sino ang sinabihan ninyo o hiningan ng tulong',
+    ],
+    only: 'Isulat lamang ang nakita at narinig ninyo. Huwag isulat ang sinasabi sa inyo ng isang abogado. Maaari itong makita ng iba sa isang kaso sa korte.',
+    keep: 'Itago ito kung saan kayo lang ang makakabukas, at magtago ng pangalawang kopya.',
+    sheetTitle: 'Aking talaan',
+    copy: 'Kopyahin ang blangkong talaan',
+    copied:
+      'Nakopya na. I-paste ito sa inyong notes o sa email para sa sarili ninyo.',
+    copyFailed:
+      'Hindi namin ito nakopya nang awtomatiko. Naka-select na ang talaan: pindutin ang Ctrl+C (Cmd+C sa Mac).',
+    see: 'Tingnan ang blangkong talaan',
+    textLabel: 'Blangkong talaan na kokopyahin',
+  },
+
   rentCheck: {
     title: 'Kuwentahin ang pagtaas ng inyong upa',
     intro:

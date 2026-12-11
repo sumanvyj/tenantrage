@@ -501,19 +501,64 @@
     ]
   },
   "entry-without-notice": {
-    "ruleExplanations": [],
+    "ruleExplanations": [
+      "This guide only covers homes rented in California.",
+      "No notice is required to respond to an emergency. If “emergencies” keep happening that don’t look like one, keep a log and talk to a tenant counselor.",
+      "No notice is required when you are home and agree to the entry at that time.",
+      "Written notice 24 hours ahead (or mailed 6 days ahead) is presumed reasonable. The entry must still be for a reason the law allows and during normal business hours, unless you agree otherwise at the time.",
+      "You and your landlord can agree out loud to an entry for agreed repairs or services, if you agree on the date and approximate time and it is within one week. No written notice is required then.",
+      "To show the home to buyers, notice by phone or in person is allowed if your landlord told you in writing, in the 120 days before it, that the home is for sale and that you may be contacted this way. Twenty-four hours is presumed reasonable. They must leave written proof of the entry inside your home.",
+      "Outside the exceptions, your landlord must give you reasonable written notice before entering, with the date, approximate time and purpose.",
+      "Outside the exceptions, the law asks for notice in writing. It lists handing it to you, leaving it with a suitable person at your home, leaving it at your door, or mailing it. It does not mention text or email.",
+      "A notice should give the date, approximate time and purpose. Twenty-four hours is presumed to be reasonable notice. Shorter notice is not automatically improper, but you can ask for 24 hours.",
+      "Unless it is an emergency or you have moved out, entry outside normal business hours needs your agreement at the time."
+    ],
     "actionSteps": [
       "Keep a log of each entry",
-      "Ask in writing for proper notice",
-      "Talk to a tenant counselor before refusing entry"
+      "If you did not get proper notice: ask for it in writing",
+      "If entries come outside business hours: ask for that to stop",
+      "Talk to a tenant counselor before refusing entry",
+      "If entries feel like harassment: get help"
     ],
     "stepDescriptions": [
       "Write down the date, time, who came in, the reason they gave, and what notice (if any) you got.",
-      "Send your landlord a short message asking for reasonable written notice with the date, approximate time, and legal reason before entering. Twenty-four hours is presumed reasonable unless evidence shows otherwise, though exceptions apply. Save a copy of your message.",
-      "Get advice before you refuse entry. Refusing an entry the law allows could be a reason for eviction, even if your refusal seems reasonable to you."
+      "Ask your landlord for reasonable written notice with the date, approximate time, and legal reason before entering. Twenty-four hours is presumed reasonable unless evidence shows otherwise, though exceptions apply. You can use the letter in your plan. Save a copy.",
+      "Ask your landlord in writing to keep entries to normal business hours unless you agree otherwise at the time. The letter in your plan asks for this. Emergencies are an exception.",
+      "Get advice before you refuse entry. Refusing an entry the law allows could be a reason for eviction, even if your refusal seems reasonable to you.",
+      "Your landlord may not abuse the right to enter or use it to harass you. Keep your log and talk to a tenant counselor. If you are being threatened or locked out, get help today: see the guide “My landlord locked me out, cut my utilities, or is threatening me.”"
     ],
-    "questions": [],
-    "letter": [],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "inCalifornia: Is the rental home in California?",
+      "emergency: Think of the most recent entry you want to write about. Was it to deal with an emergency, such as a fire, flood or gas leak?",
+      "consented: For that entry, were you home, and did you agree to let them in at that moment?",
+      "noticeGiven: For that entry, what notice did you get beforehand?",
+      "noticeGiven help: A proper notice gives the date, the approximate time and the reason.",
+      "noticeGiven=none: None that I know of",
+      "noticeGiven=informal: Only a text, email, call or conversation",
+      "noticeGiven=sale-call: A call or visit to arrange a showing to buyers, after a written notice that the home is for sale",
+      "noticeGiven=written-short: A written notice that came late, or left out the date, time or reason",
+      "noticeGiven=written-ok: A written notice with the date, time and reason, given at least 24 hours before or mailed at least 6 days before",
+      "noticeGiven=agreed: We agreed on the date and time, for a repair or service, no more than a week ahead",
+      "outsideHours: Was that entry outside normal business hours, without your agreement at the time?",
+      "entryDetails: Describe that entry and any earlier ones: the date, about what time, who came in, and what notice you got.",
+      "entryDetails help: Separate them with semicolons; you can tidy the list in the letter."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Notice before entering {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. I am writing about entry into my home:",
+      "{{entryDetails}}",
+      "My understanding is that California Civil Code section 1954 generally calls for reasonable written notice before a landlord enters, giving the date, approximate time and purpose, with exceptions the section lists, and says that 24 hours’ notice, or mailing the notice six days ahead, is presumed reasonable.",
+      "From now on, please give me written notice whenever section 1954 requires it, before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.",
+      "I would appreciate a written reply.",
+      "Sincerely,",
+      "{{tenantName}}"
+    ],
     "eligibility": [
       "You rent your home in California.",
       "Your landlord, or someone acting for them, came into your home without proper notice."
@@ -529,7 +574,7 @@
       "A log of every entry, with dates and times",
       "Any entry notices your landlord gave you",
       "Texts, emails, or letters with your landlord about entering your unit",
-      "Photos or video of the entry, if you have them"
+      "Photos or video of the entry, if you have them. Don’t secretly record conversations: California law generally requires everyone’s consent to record a private one."
     ],
     "cities": [
       "SF: Know San Francisco’s rule on refusing entry",

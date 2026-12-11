@@ -15,6 +15,7 @@ import {
 } from '../../i18n/localizeIssue.ts';
 import { guideRoute } from '../../lib/routing.ts';
 import { groupSources } from '../../lib/sources.ts';
+import { IncidentLog } from '../log/IncidentLog.tsx';
 import { ContentNotice, CheckedNotice } from './Layout.tsx';
 
 export interface IssueDetailPageProps {
@@ -38,6 +39,7 @@ export interface IssueDetailPageProps {
 export const STEPS_ON_GUIDE: readonly string[] = [
   'deposit-unfair-deductions',
   'deposit-pre-move-out-inspection',
+  'entry-without-notice',
 ];
 
 /** lang attribute for catalog text shown in English inside another language. */
@@ -136,6 +138,7 @@ export function IssueDetailPage({
             />
           </section>
           <InYourCity issue={issue} lang={lang} />
+          <IncidentLog guideId={issue.id} />
           {issue.evidenceChecklist.length > 0 && (
             <section>
               <h2 className="section-title">{t.detail.evidenceTitle}</h2>

@@ -256,6 +256,29 @@ export const es: Messages = {
     ifLeft: (n: number) =>
       `Si este plazo se aplica, a su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
   },
+  log: {
+    title: 'Lleve un registro',
+    intro: 'Cada vez que pase algo, anote:',
+    fields: [
+      'Fecha',
+      'Hora',
+      'Qué pasó, en sus propias palabras',
+      'Quién estaba presente',
+      'Pruebas que guardó (fotos, mensajes, cartas)',
+      'A quién se lo contó o a quién le pidió ayuda',
+    ],
+    only: 'Anote solo lo que vio y oyó. No anote lo que le diga un abogado. Otras personas podrían ver esto en un caso judicial.',
+    keep: 'Guárdelo donde solo usted pueda abrirlo, y guarde una segunda copia.',
+    sheetTitle: 'Mi registro',
+    copy: 'Copiar registro en blanco',
+    copied:
+      'Copiado. Péguelo en sus notas o en un correo electrónico para usted.',
+    copyFailed:
+      'No pudimos copiarlo automáticamente. El registro está seleccionado: presione Ctrl+C (Cmd+C en Mac).',
+    see: 'Ver el registro en blanco',
+    textLabel: 'Registro en blanco para copiar',
+  },
+
   rentCheck: {
     title: 'Haga las cuentas de su aumento de renta',
     intro:
