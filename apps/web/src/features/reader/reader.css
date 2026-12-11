@@ -124,3 +124,15 @@
   padding-left: var(--space-3);
   border-left: var(--border-width) solid var(--color-accent);
 }
+
+.complaint-urgent {
+  list-style: none;
+  margin: var(--space-3) 0;
+  padding: 0;
+}
+
+.complaint-urgent a {
+  display: inline-block;
+  padding-block: var(--space-2);
+  font-weight: 700;
+}
