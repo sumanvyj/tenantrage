@@ -1195,6 +1195,8 @@ const deductionsWearAndTear: TenantIssue = {
     civDocuments,
     civInspectionLimit,
     civNonrefundable,
+    civDeadline,
+    civStatement,
     courtsSmallClaims,
   ],
   questions: [
@@ -1306,7 +1308,7 @@ const deductionsWearAndTear: TenantIssue = {
       title:
         'If you got the list 14 days ago or less: ask for receipts and photos now',
       description:
-        'Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. The letter in your plan asks for them. Your landlord must send them within 14 calendar days after receiving your request. If the list gives an estimate because work or bills were not finished, your landlord has 14 calendar days after finishing the work or getting the bills to send the final documents.',
+        'Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. The letter in your plan asks for them. Hand it over or email it as well as mailing it, so that it arrives within the 14 days. Your landlord must send them within 14 calendar days after receiving your request. If the list gives an estimate because work or bills were not finished, your landlord has 14 calendar days after finishing the work or getting the bills to send the final documents.',
       sourceIds: [
         'civ-1950.5-h5',
         'civ-1950.5-h5-response',
@@ -1319,6 +1321,24 @@ const deductionsWearAndTear: TenantIssue = {
         ...gotList,
         { questionId: 'statementDate', operator: 'daysSinceLte', value: 14 },
       ],
+    },
+    {
+      title:
+        'If you are not sure when you got the list: ask for receipts and photos now',
+      description:
+        'You may still be within the 14 calendar days after you got it, when asking in writing means your landlord must send the required documents and photos for repairs and cleaning. The letter in your plan asks for them. Hand it over or email it as well as mailing it.',
+      sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h2', 'civ-1950.5-h2d'],
+      when: [
+        ...gotList,
+        { questionId: 'statementDate', operator: 'unanswered' },
+      ],
+    },
+    {
+      title: 'If the list came more than 21 days after you moved out: say so',
+      description:
+        'Your landlord had to send the list within 21 calendar days after you moved out. If it came later, keep proof of the day you moved out and the day it came (such as the envelope), and add both dates to your letter. Ask a tenant counselor what a late list means for you.',
+      sourceIds: ['civ-1950.5-h1', 'civ-1950.5-h1-statement'],
+      when: gotList,
     },
     {
       title: 'Check every charge on the list',
@@ -1398,6 +1418,29 @@ const deductionsWearAndTear: TenantIssue = {
   escalationResources: [smallClaimsResource, agTenantsResource, lawHelpCA],
 };
 
+const courtDeadline = rechecked(
+  pageSource(
+    'ccp-1167',
+    'CA',
+    'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CCP&sectionNum=1167.',
+    'Cal. Code of Civil Procedure § 1167',
+    'Cal. Code of Civ. Proc. § 1167(a)',
+    'the defendant’s response shall be filed within 10 days, excluding Saturdays and Sundays and other judicial holidays, after the complaint is served upon the defendant.',
+  ),
+  CHECKED_FOR_PLANS,
+);
+const justCause = rechecked(
+  pageSource(
+    'civ-1946.2-a',
+    'CA',
+    'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+    'Cal. Civ. Code § 1946.2',
+    'Cal. Civ. Code § 1946.2(a)',
+    'the owner of the residential real property shall not terminate a tenancy without just cause, which shall be stated in the written notice to terminate tenancy.',
+  ),
+  CHECKED_FOR_PLANS,
+);
+
 const stillThere: Condition[] = [
   { questionId: 'inCalifornia', operator: 'eq', value: true },
   { questionId: 'movedOut', operator: 'eq', value: false },
@@ -1418,7 +1461,7 @@ const canInspect: Condition[] = [
   })),
 ];
 const MIGHT_NOT_WANT_TO_MOVE =
-  'If you do not want to move, or are not sure you have to, talk to a tenant counselor before you send anything. Asking for a move-out inspection may look like agreeing to move out.';
+  'A notice, or your lease ending, does not always mean you have to move. Talk to a tenant counselor before you send anything, unless you are sure you want to leave. Asking for a move-out inspection may look like agreeing to move out. See the guide “I got an eviction notice or court papers.”';
 
 const preMoveOutInspection: TenantIssue = {
   id: 'deposit-pre-move-out-inspection',
@@ -1477,6 +1520,8 @@ const preMoveOutInspection: TenantIssue = {
     civInspectionLeft,
     civMailingAddress,
     civNoAddress,
+    courtDeadline,
+    justCause,
   ],
   questions: [
     { id: 'tenantName', label: 'Your full name', type: 'text', required: true },
@@ -1509,16 +1554,19 @@ const preMoveOutInspection: TenantIssue = {
       id: 'endReason',
       label: 'How is your tenancy ending?',
       helpText:
-        'If you got a 3-day notice or court papers, get legal help today: see the guide “I got an eviction notice or court papers.”',
+        'If you got a 3-day notice or court papers, choose that answer even if you got another notice too, and get legal help today: see the guide “I got an eviction notice or court papers.”',
       type: 'select',
       options: [
         { label: 'I gave notice', value: 'tenant-notice' },
         { label: 'My lease is ending', value: 'lease-end' },
         {
+          label: 'I got a 3-day notice or court papers',
+          value: 'three-day',
+        },
+        {
           label: 'My landlord gave me a 30-, 60- or 90-day notice',
           value: 'landlord-notice',
         },
-        { label: 'My landlord gave me a 3-day notice', value: 'three-day' },
         { label: 'Nobody has given notice yet', value: 'none-yet' },
         { label: 'Something else, or I’m not sure', value: 'other' },
       ],
@@ -1553,7 +1601,7 @@ const preMoveOutInspection: TenantIssue = {
       ],
       outcome: 'exception',
       explanation:
-        'A 3-day notice is urgent: get legal help today, and do not wait for an inspection. These inspection rules may not apply when a tenancy is ended for the reasons a 3-day notice is used for (unpaid rent, breaking the lease, and similar). A lawyer can tell you.',
+        'A 3-day notice or court papers are urgent: get legal help today, and do not wait for an inspection. Court papers have a short deadline to respond. These inspection rules may not apply when a tenancy is ended for the reasons a 3-day notice is used for (unpaid rent, breaking the lease, and similar). A lawyer can tell you.',
     },
     {
       conditions: [
@@ -1642,7 +1690,7 @@ const preMoveOutInspection: TenantIssue = {
       when: [...stillThere, notThreeDay],
     },
     {
-      title: 'Give your new address in writing',
+      title: 'Once you have decided to move: give your new address in writing',
       description:
         'Mailings about your deposit go to the address you give your landlord. If you give none, they go to the home you left.',
       sourceIds: ['civ-1950.5-h6', 'civ-1950.5-h6-none'],
@@ -1676,7 +1724,7 @@ const preMoveOutInspection: TenantIssue = {
     '',
     'After the inspection, please give me the itemized statement of any repairs or cleaning you plan to deduct for.',
     '',
-    'This letter is only a request for the inspection. Please reply as soon as you can so that we can schedule it in time.',
+    'This letter is only a request for the inspection. It is not an agreement to move out, and I am not giving up any rights. Please reply as soon as you can so that we can schedule it in time.',
     '',
     'Sincerely,',
     '{{tenantName}}',

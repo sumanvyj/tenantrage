@@ -33,6 +33,7 @@ interface Scenario {
 
 const DEDUCTIONS = { inCalifornia: true, statementReceived: true };
 const deductionSteps = [
+  'If the list came more than 21 days',
   'Check every charge',
   'If you were charged for professional',
   'If a charge is for a “nonrefundable”',
@@ -48,9 +49,12 @@ const inspectionSteps = [
   'Get the written list',
   'Save the list',
   'Take your own move-out photos',
-  'Give your new address',
+  'Once you have decided to move',
 ];
-const leaving = ['Take your own move-out photos', 'Give your new address'];
+const leaving = [
+  'Take your own move-out photos',
+  'Once you have decided to move',
+];
 
 const ENTRY = { inCalifornia: true, emergency: false, consented: false };
 const entrySteps = {
@@ -93,7 +97,7 @@ const SCENARIOS: Record<string, Scenario[]> = {
       answers: { ...DEDUCTIONS, statementDate: UNSURE },
       plan: 'potentially-applicable',
       letter: true,
-      steps: deductionSteps,
+      steps: ['If you are not sure when you got the list', ...deductionSteps],
       says: 'The date matters',
     },
     {
@@ -126,15 +130,15 @@ const SCENARIOS: Record<string, Scenario[]> = {
       plan: 'potentially-applicable' as const,
       letter: true,
       steps: inspectionSteps,
-      says: 'If you do not want to move',
+      says: 'does not always mean you have to move',
     })),
     {
-      name: '3-day notice: eviction help, no inspection',
+      name: '3-day notice or court papers: eviction help, no inspection',
       answers: { ...INSPECTION, endReason: 'three-day' },
       plan: 'exception-identified',
       letter: false,
       steps: [],
-      says: 'get legal help today',
+      says: 'Court papers have a short deadline',
     },
     {
       name: 'nobody has given notice',
@@ -160,7 +164,7 @@ const SCENARIOS: Record<string, Scenario[]> = {
       },
       plan: 'exception-identified',
       letter: false,
-      steps: ['Give your new address'],
+      steps: ['Once you have decided to move'],
     },
     {
       name: 'home outside California',

@@ -1109,13 +1109,14 @@ export const translations: IssueTranslations = {
       shortDescription:
         'En California, un contrato no puede llamar “no reembolsable” a ningún depósito de seguridad, sin importar cómo le llame al cargo.',
       summary:
-        'Aun si su contrato dice que un depósito o cargo es “no reembolsable”, usted puede esperar una lista de cargos y cualquier saldo sobrante al mudarse. En California, un contrato de arrendamiento o acuerdo de renta no puede etiquetar ninguna parte de un depósito de seguridad como “no reembolsable”. Un depósito de seguridad incluye cualquier pago, tarifa o cargo cobrado al inicio del arrendamiento para cubrir cosas como renta sin pagar, daños o limpieza, incluso si su propietario le llama “cargo de limpieza”, “depósito por mascota” o “cargo de mudanza”. Después de que usted se mude, su propietario solo puede quedarse con ese dinero por motivos permitidos por la ley y debe entregarle una lista de cargos (un estado detallado).',
+        'Aun si su contrato dice que un depósito o cargo es “no reembolsable”, usted puede esperar una lista de cargos y cualquier saldo sobrante al mudarse. En California, un contrato de arrendamiento o acuerdo de renta no puede etiquetar ninguna parte de un depósito de seguridad como “no reembolsable”. Un depósito de seguridad incluye cualquier pago, tarifa o cargo cobrado al inicio del arrendamiento para cubrir cosas como renta sin pagar, daños o limpieza, incluso si su propietario le llama “cargo de limpieza”, “depósito por mascota” o “cargo de entrada”. Después de que usted se mude, su propietario solo puede quedarse con ese dinero por motivos permitidos por la ley y debe entregarle una lista de cargos (un estado detallado).',
       keywords: [
         'no reembolsable',
         'nonrefundable',
         'cargo de limpieza',
         'depósito por mascota',
         'pet deposit',
+        'cargo de entrada',
         'cargo de mudanza',
         'move-in fee',
         'depósito',
@@ -1131,7 +1132,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Sepa que una cláusula de “no reembolsable” no aplica',
           description:
-            'Un contrato no puede hacer que ningún depósito de seguridad sea no reembolsable. Esto incluye los pagos iniciales que funcionan como depósito de seguridad, como cargos de limpieza, depósitos por mascota o cargos de mudanza.',
+            'Un contrato no puede hacer que ningún depósito de seguridad sea no reembolsable. Esto incluye los pagos iniciales que funcionan como depósito de seguridad, como cargos de limpieza, depósitos por mascota o cargos de entrada.',
         },
         {
           title: 'Espere una lista de cargos cuando se mude',
@@ -1339,7 +1340,7 @@ export const translations: IssueTranslations = {
           label:
             '¿Con qué cargos no está de acuerdo, o de cuáles quiere comprobantes, y por qué?',
           helpText:
-            'Indique el monto y su motivo para cada uno. Por ejemplo: $300 por limpieza de alfombra, la alfombra estaba limpia cuando me fui; $150 por pintura, desgaste normal después de cuatro años; $200 por un cargo de mudanza que mi contrato llamaba no reembolsable. Sepárelos con punto y coma; puede ordenar la lista en la carta. La carta se envía en inglés, así que escriba esto en inglés si puede.',
+            'Indique el monto y su motivo para cada uno. Por ejemplo: $300 por limpieza de alfombra, la alfombra estaba limpia cuando me fui; $150 por pintura, desgaste normal después de cuatro años; $200 por un cargo de entrada (move-in fee) que mi contrato llamaba no reembolsable. Sepárelos con punto y coma; puede ordenar la lista en la carta. La carta se envía en inglés, así que escriba esto en inglés si puede.',
         },
         forwardingAddress: {
           label: 'Su dirección postal actual',
@@ -1358,7 +1359,19 @@ export const translations: IssueTranslations = {
           title:
             'Si recibió la lista hace 14 días o menos: pida recibos y fotos ahora',
           description:
-            'Dentro de los 14 días calendario después de recibir la lista de cargos, escríbale a su propietario pidiendo los documentos y fotos requeridos de reparaciones y limpieza. La carta de su plan los pide. Su propietario debe enviarlos dentro de los 14 días calendario después de recibir su solicitud. Si la lista da un presupuesto porque el trabajo no estaba terminado o faltaban las facturas, su propietario tiene 14 días calendario después de terminar el trabajo o recibir las facturas para enviar los documentos finales.',
+            'Dentro de los 14 días calendario después de recibir la lista de cargos, escríbale a su propietario pidiendo los documentos y fotos requeridos de reparaciones y limpieza. La carta de su plan los pide. Entréguela en persona o envíela por correo electrónico, además de por correo postal, para que llegue dentro de los 14 días. Su propietario debe enviarlos dentro de los 14 días calendario después de recibir su solicitud. Si la lista da un presupuesto porque el trabajo no estaba terminado o faltaban las facturas, su propietario tiene 14 días calendario después de terminar el trabajo o recibir las facturas para enviar los documentos finales.',
+        },
+        {
+          title:
+            'Si no está seguro/a de cuándo recibió la lista: pida recibos y fotos ahora',
+          description:
+            'Es posible que todavía esté dentro de los 14 días calendario después de recibirla. Si los pide por escrito en ese plazo, su propietario debe enviarle los documentos y fotos requeridos de reparaciones y limpieza. La carta de su plan los pide. Entréguela en persona o envíela por correo electrónico, además de por correo postal.',
+        },
+        {
+          title:
+            'Si la lista llegó más de 21 días después de que se mudó: dígalo',
+          description:
+            'Su propietario debía enviarle la lista dentro de los 21 días calendario después de que usted se mudó. Si llegó más tarde, guarde pruebas del día en que se mudó y del día en que llegó (como el sobre), y agregue ambas fechas a su carta. Pregúntele a un consejero de inquilinos qué significa para usted una lista tardía.',
         },
         {
           title: 'Revise cada cargo de la lista',
@@ -1489,7 +1502,17 @@ export const translations: IssueTranslations = {
         {
           title: '如果您收到清單不超過 14 天：現在就索取收據和照片',
           description:
-            '在收到扣款清單後的 14 個日曆日內，寫信向房東索取規定的維修與清潔文件及照片。您計劃中的信會提出這項要求。房東必須在收到您的要求後 14 個日曆日內寄出。如果清單因工程未完成或帳單未齊而只列出估價，房東須在完工或收到帳單後的 14 個日曆日內寄出最終文件。',
+            '在收到扣款清單後的 14 個日曆日內，寫信向房東索取規定的維修與清潔文件及照片。您計劃中的信會提出這項要求。除郵寄外，請同時當面交付或以電郵發送，確保在 14 天內送達。房東必須在收到您的要求後 14 個日曆日內寄出。如果清單因工程未完成或帳單未齊而只列出估價，房東須在完工或收到帳單後的 14 個日曆日內寄出最終文件。',
+        },
+        {
+          title: '如果您不確定何時收到清單：現在就索取收據和照片',
+          description:
+            '您可能仍在收到清單後的 14 個日曆日內。在這段時間內以書面提出要求，房東就必須寄出規定的維修與清潔文件及照片。您計劃中的信會提出這項要求。除郵寄外，請同時當面交付或以電郵發送。',
+        },
+        {
+          title: '如果清單在您搬走超過 21 天後才到：請說明',
+          description:
+            '房東必須在您搬走後 21 個日曆日內寄出清單。如果清單較遲才到，請保留您搬走日期和清單到達日期的證明（例如信封），並在信中加上這兩個日期。請向租客輔導員查詢清單遲到對您有什麼影響。',
         },
         {
           title: '逐項核對清單上的每筆收費',
@@ -1624,7 +1647,19 @@ export const translations: IssueTranslations = {
           title:
             'Kung 14 araw o mas kaunti mula nang matanggap ninyo ang listahan: humingi na ng mga resibo at litrato',
           description:
-            'Sa loob ng 14 araw sa kalendaryo matapos matanggap ang listahan ng mga singil, sumulat sa landlord upang hingin ang kinakailangang mga dokumento at litrato ng pagkukumpuni at paglilinis. Hinihingi ang mga ito ng sulat sa inyong plano. Dapat itong ipadala ng landlord sa loob ng 14 araw sa kalendaryo matapos matanggap ang inyong kahilingan. Kung pagtataya lamang ang nasa listahan dahil hindi pa tapos ang trabaho o wala pa ang mga bill, may 14 araw sa kalendaryo ang landlord matapos matapos ang trabaho o makuha ang mga bill upang ipadala ang mga pinal na dokumento.',
+            'Sa loob ng 14 araw sa kalendaryo matapos matanggap ang listahan ng mga singil, sumulat sa landlord upang hingin ang kinakailangang mga dokumento at litrato ng pagkukumpuni at paglilinis. Hinihingi ang mga ito ng sulat sa inyong plano. Iabot ito nang personal o i-email, bukod sa pagpapadala sa koreo, upang dumating ito sa loob ng 14 na araw. Dapat itong ipadala ng landlord sa loob ng 14 araw sa kalendaryo matapos matanggap ang inyong kahilingan. Kung pagtataya lamang ang nasa listahan dahil hindi pa tapos ang trabaho o wala pa ang mga bill, may 14 araw sa kalendaryo ang landlord matapos matapos ang trabaho o makuha ang mga bill upang ipadala ang mga pinal na dokumento.',
+        },
+        {
+          title:
+            'Kung hindi kayo sigurado kung kailan ninyo natanggap ang listahan: humingi na ng mga resibo at litrato',
+          description:
+            'Maaaring nasa loob pa kayo ng 14 araw sa kalendaryo matapos ninyo itong matanggap. Kapag humingi kayo nang nakasulat sa loob ng panahong iyon, kailangang ipadala ng landlord ang kinakailangang mga dokumento at litrato ng pagkukumpuni at paglilinis. Hinihingi ang mga ito ng sulat sa inyong plano. Iabot ito nang personal o i-email, bukod sa pagpapadala sa koreo.',
+        },
+        {
+          title:
+            'Kung dumating ang listahan nang mahigit 21 araw matapos kayong umalis: sabihin ito',
+          description:
+            'Kailangang ipadala ng landlord ang listahan sa loob ng 21 araw sa kalendaryo matapos kayong umalis. Kung mas huli itong dumating, magtago ng katibayan ng araw na umalis kayo at ng araw na dumating ito (gaya ng sobre), at idagdag ang dalawang petsa sa inyong sulat. Itanong sa isang tenant counselor kung ano ang kahulugan sa inyo ng huling listahan.',
         },
         {
           title: 'Suriin ang bawat singil sa listahan',
@@ -1760,7 +1795,19 @@ export const translations: IssueTranslations = {
           title:
             'Nếu quý vị nhận bảng kê cách đây 14 ngày hoặc ít hơn: yêu cầu biên lai và ảnh chụp ngay',
           description:
-            'Trong vòng 14 ngày theo lịch sau khi nhận bảng kê các khoản khấu trừ, hãy viết thư cho chủ nhà yêu cầu gửi chứng từ sửa chữa, dọn dẹp và ảnh chụp theo quy định. Lá thư trong kế hoạch của quý vị có yêu cầu này. Chủ nhà phải gửi trong vòng 14 ngày theo lịch sau khi nhận yêu cầu của quý vị. Nếu bảng kê chỉ ghi ước tính vì công việc chưa xong hoặc chưa có hóa đơn, chủ nhà có 14 ngày theo lịch sau khi hoàn tất công việc hoặc nhận được hóa đơn để gửi chứng từ chính thức.',
+            'Trong vòng 14 ngày theo lịch sau khi nhận bảng kê các khoản khấu trừ, hãy viết thư cho chủ nhà yêu cầu gửi chứng từ sửa chữa, dọn dẹp và ảnh chụp theo quy định. Lá thư trong kế hoạch của quý vị có yêu cầu này. Ngoài việc gửi bưu điện, hãy đưa tận tay hoặc gửi email để thư đến nơi trong vòng 14 ngày. Chủ nhà phải gửi trong vòng 14 ngày theo lịch sau khi nhận yêu cầu của quý vị. Nếu bảng kê chỉ ghi ước tính vì công việc chưa xong hoặc chưa có hóa đơn, chủ nhà có 14 ngày theo lịch sau khi hoàn tất công việc hoặc nhận được hóa đơn để gửi chứng từ chính thức.',
+        },
+        {
+          title:
+            'Nếu quý vị không chắc đã nhận bảng kê khi nào: yêu cầu biên lai và ảnh chụp ngay',
+          description:
+            'Có thể quý vị vẫn còn trong vòng 14 ngày theo lịch sau khi nhận bảng kê. Nếu quý vị yêu cầu bằng văn bản trong thời gian đó, chủ nhà phải gửi chứng từ sửa chữa, dọn dẹp và ảnh chụp theo quy định. Lá thư trong kế hoạch của quý vị có yêu cầu này. Ngoài việc gửi bưu điện, hãy đưa tận tay hoặc gửi email.',
+        },
+        {
+          title:
+            'Nếu bảng kê đến sau hơn 21 ngày kể từ khi quý vị dọn ra: hãy nêu rõ',
+          description:
+            'Chủ nhà phải gửi bảng kê trong vòng 21 ngày theo lịch sau khi quý vị dọn ra. Nếu bảng kê đến trễ hơn, hãy giữ bằng chứng về ngày quý vị dọn ra và ngày bảng kê đến (chẳng hạn như phong bì), và ghi thêm cả hai ngày vào thư. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem bảng kê trễ có ý nghĩa gì đối với quý vị.',
         },
         {
           title: 'Kiểm tra từng khoản trên bảng kê',
@@ -1871,13 +1918,13 @@ export const translations: IssueTranslations = {
         endReason: {
           label: '¿Cómo va a terminar su arrendamiento?',
           helpText:
-            'Si recibió un aviso de 3 días o documentos judiciales, busque ayuda legal hoy: vea la guía “Recibí un aviso de desalojo o documentos judiciales”.',
+            'Si recibió un aviso de 3 días o documentos judiciales, elija esa respuesta aunque también haya recibido otro aviso, y busque ayuda legal hoy: vea la guía “Recibí un aviso de desalojo o documentos judiciales”.',
           options: {
             'tenant-notice': 'Yo di aviso',
             'lease-end': 'Mi contrato está por terminar',
             'landlord-notice':
               'Mi propietario me dio un aviso de 30, 60 o 90 días',
-            'three-day': 'Mi propietario me dio un aviso de 3 días',
+            'three-day': 'Recibí un aviso de 3 días o documentos judiciales',
             'none-yet': 'Nadie ha dado aviso todavía',
             other: 'Otra situación, o no estoy seguro/a',
           },
@@ -1892,11 +1939,11 @@ export const translations: IssueTranslations = {
       ruleExplanations: [
         'Esta guía solo cubre viviendas rentadas en California.',
         'Esta inspección se hace antes de mudarse. Si ya se mudó, use la guía “Mi propietario se quedó con mi depósito de seguridad” o “Mi propietario descontó dinero de mi depósito por desgaste normal”.',
-        'Un aviso de 3 días es urgente: busque ayuda legal hoy y no espere a una inspección. Es posible que estas reglas de inspección no se apliquen cuando el arrendamiento termina por los motivos de un aviso de 3 días (falta de pago de la renta, incumplimiento del contrato y similares). Un abogado puede decírselo.',
+        'Un aviso de 3 días o los documentos judiciales son urgentes: busque ayuda legal hoy y no espere a una inspección. Los documentos judiciales tienen un plazo corto para responder. Es posible que estas reglas de inspección no se apliquen cuando el arrendamiento termina por los motivos de un aviso de 3 días (falta de pago de la renta, incumplimiento del contrato y similares). Un abogado puede decírselo.',
         'La obligación de su propietario de ofrecer la inspección comienza cuando usted o su propietario da aviso para terminar el arrendamiento, o antes de que termine su contrato. Vuelva cuando eso haya ocurrido.',
         'Si usted puede pedir esta inspección depende de cómo termina su arrendamiento. Un consejero de inquilinos puede ayudarle a averiguarlo.',
-        'Si no quiere mudarse, o no está seguro/a de que tenga que hacerlo, hable con un consejero de inquilinos antes de enviar nada. Pedir una inspección de salida puede parecer que usted acepta irse.',
-        'Si no quiere mudarse, o no está seguro/a de que tenga que hacerlo, hable con un consejero de inquilinos antes de enviar nada. Pedir una inspección de salida puede parecer que usted acepta irse.',
+        'Recibir un aviso, o que termine su contrato, no siempre significa que tenga que mudarse. Hable con un consejero de inquilinos antes de enviar nada, a menos que esté seguro/a de que quiere irse. Pedir una inspección de salida puede parecer que usted acepta irse. Vea la guía “Recibí un aviso de desalojo o documentos judiciales”.',
+        'Recibir un aviso, o que termine su contrato, no siempre significa que tenga que mudarse. Hable con un consejero de inquilinos antes de enviar nada, a menos que esté seguro/a de que quiere irse. Pedir una inspección de salida puede parecer que usted acepta irse. Vea la guía “Recibí un aviso de desalojo o documentos judiciales”.',
         'Usted puede pedir una inspección antes de mudarse y estar presente. Puede hacerse, como muy pronto, dos semanas antes de que termine su arrendamiento o contrato. Después, su propietario le da una lista de lo que planea cobrarle, y usted puede encargarse de esas cosas antes de irse, según lo permita su contrato.',
       ],
       actionSteps: [
@@ -1926,7 +1973,8 @@ export const translations: IssueTranslations = {
             'Tome fotos o video de cada habitación cuando devuelva las llaves. Para arrendamientos que comiencen a partir del 1 de julio de 2025, los propietarios deben tomar fotos al inicio. A partir del 1 de abril de 2025, deben tomar fotos después de que usted devuelva la vivienda, antes de cualquier reparación o limpieza cobrada al depósito y después de terminar ese trabajo. Salvo que se aplique una excepción legal de documentación, su propietario debe enviar las fotos requeridas junto con la lista de cargos.',
         },
         {
-          title: 'Dé su nueva dirección por escrito',
+          title:
+            'Cuando haya decidido mudarse: dé su nueva dirección por escrito',
           description:
             'El correo sobre su depósito se envía a la dirección que usted le dé a su propietario. Si no le da ninguna, se envía a la vivienda que dejó.',
         },
@@ -1955,7 +2003,7 @@ export const translations: IssueTranslations = {
         '',
         'Después de la inspección, por favor entrégueme el estado detallado de las reparaciones o la limpieza que planea descontar.',
         '',
-        'Esta carta es solo una solicitud de la inspección. Por favor responda lo antes posible para que podamos programarla a tiempo.',
+        'Esta carta es solo una solicitud de la inspección. No es un acuerdo para mudarme, y no renuncio a ningún derecho. Por favor responda lo antes posible para que podamos programarla a tiempo.',
         '',
         'Atentamente,',
         '{{tenantName}}',
@@ -2007,12 +2055,12 @@ export const translations: IssueTranslations = {
         endReason: {
           label: '您的租約會怎樣結束？',
           helpText:
-            '如果您收到 3 天通知或法院文件，請今天就尋求法律協助：請看指南「我收到迫遷通知或法院文件」。',
+            '如果您收到 3 天通知或法院文件，即使也收到其他通知，也請選這一項，並在今天就尋求法律協助：請看指南「我收到迫遷通知或法院文件」。',
           options: {
             'tenant-notice': '我已發出通知',
             'lease-end': '我的租約快到期',
             'landlord-notice': '房東給了我 30、60 或 90 天通知',
-            'three-day': '房東給了我 3 天通知',
+            'three-day': '我收到 3 天通知或法院文件',
             'none-yet': '還沒有人發出通知',
             other: '其他情況，或我不確定',
           },
@@ -2026,11 +2074,11 @@ export const translations: IssueTranslations = {
       ruleExplanations: [
         '本指南僅適用於加州的租住住所。',
         '這項檢查是在您搬走之前進行的。如果您已經搬走，請使用指南「房東扣留了我的押金」或「房東因正常損耗從我的押金中扣款」。',
-        '3 天通知十分緊急：請今天就尋求法律協助，不要等待檢查。如果租約是因 3 天通知所針對的理由（欠租、違反租約等）而終止，這些檢查規定可能不適用。律師可以告訴您。',
+        '3 天通知或法院文件十分緊急：請今天就尋求法律協助，不要等待檢查。法院文件的回應期限很短。如果租約是因 3 天通知所針對的理由（欠租、違反租約等）而終止，這些檢查規定可能不適用。律師可以告訴您。',
         '房東提供這項檢查的責任，從您或房東發出終止租約的通知時開始，或在租約到期之前開始。請在那之後再回來。',
         '您能否要求這項檢查，取決於您的租約如何結束。租客輔導員可以協助您了解。',
-        '如果您不想搬走，或不確定是否必須搬走，請先諮詢租客輔導員，再寄出任何東西。要求搬出前檢查，可能看起來像是您同意搬走。',
-        '如果您不想搬走，或不確定是否必須搬走，請先諮詢租客輔導員，再寄出任何東西。要求搬出前檢查，可能看起來像是您同意搬走。',
+        '收到通知，或租約到期，並不一定表示您必須搬走。除非您確定想搬走，否則請先諮詢租客輔導員，再寄出任何東西。要求搬出前檢查，可能看起來像是您同意搬走。請看指南「我收到迫遷通知或法院文件」。',
+        '收到通知，或租約到期，並不一定表示您必須搬走。除非您確定想搬走，否則請先諮詢租客輔導員，再寄出任何東西。要求搬出前檢查，可能看起來像是您同意搬走。請看指南「我收到迫遷通知或法院文件」。',
         '您可以要求在搬走前進行檢查，並親自到場。檢查最早可在租期或租約結束前兩星期進行。之後，房東會給您一份預計扣款項目的清單，您可以在租約容許的範圍內，於搬走前處理這些項目。',
       ],
       actionSteps: [
@@ -2060,7 +2108,7 @@ export const translations: IssueTranslations = {
             '交還鑰匙時，為每個房間拍照或錄影。對於 2025 年 7 月 1 日或之後開始的租約，房東必須拍攝入住照片。自 2025 年 4 月 1 日起，房東必須在您交還住所後、在進行從押金扣款的維修或清潔之前，以及完工之後拍攝照片。除非適用法定的文件例外規定，否則房東必須隨扣款清單附上規定拍攝的照片。',
         },
         {
-          title: '以書面提供您的新地址',
+          title: '決定搬走之後：以書面提供您的新地址',
           description:
             '有關押金的郵件會寄到您給房東的地址。如果您沒有提供，郵件會寄到您搬離的住所。',
         },
@@ -2089,7 +2137,7 @@ export const translations: IssueTranslations = {
         '',
         '檢查後，請給我一份費用明細表，列出您打算扣款的任何維修或清潔項目。',
         '',
-        '本信僅為要求進行檢查。請盡快回覆，以便我們及時安排。',
+        '本信僅為要求進行檢查，並不表示我同意搬走，我也沒有放棄任何權利。請盡快回覆，以便我們及時安排。',
         '',
         '此致',
         '{{tenantName}}',
@@ -2140,13 +2188,14 @@ export const translations: IssueTranslations = {
         endReason: {
           label: 'Paano magtatapos ang inyong pangungupahan?',
           helpText:
-            'Kung nakatanggap kayo ng 3-day notice o mga papeles ng korte, humingi ng legal na tulong ngayon: tingnan ang gabay na “Nakatanggap ako ng abiso ng eviction o mga papeles ng korte.”',
+            'Kung nakatanggap kayo ng 3-day notice o mga papeles ng korte, piliin ang sagot na iyon kahit may natanggap din kayong ibang abiso, at humingi ng legal na tulong ngayon: tingnan ang gabay na “Nakatanggap ako ng abiso ng eviction o mga papeles ng korte.”',
           options: {
             'tenant-notice': 'Nagbigay ako ng abiso',
             'lease-end': 'Malapit nang magtapos ang kontrata ko',
             'landlord-notice':
               'Binigyan ako ng landlord ko ng 30-, 60- o 90-day notice',
-            'three-day': 'Binigyan ako ng landlord ko ng 3-day notice',
+            'three-day':
+              'Nakatanggap ako ng 3-day notice o mga papeles ng korte',
             'none-yet': 'Wala pang nagbibigay ng abiso',
             other: 'Iba pa, o hindi ako sigurado',
           },
@@ -2161,11 +2210,11 @@ export const translations: IssueTranslations = {
       ruleExplanations: [
         'Saklaw lamang ng gabay na ito ang mga inuupahang bahay sa California.',
         'Ginagawa ang inspeksiyong ito bago kayo umalis. Kung nakaalis na kayo, gamitin ang gabay na “Hindi ibinalik ng landlord ko ang deposito ko” o “Binawasan ng landlord ko ang deposito ko para sa normal na pagkasira o pagkaluma.”',
-        'Madalian ang 3-day notice: humingi ng legal na tulong ngayon, at huwag nang maghintay ng inspeksiyon. Maaaring hindi naaangkop ang mga tuntuning ito sa inspeksiyon kapag tinapos ang pangungupahan dahil sa mga dahilang ginagamitan ng 3-day notice (hindi nabayarang upa, paglabag sa kontrata, at mga katulad nito). Masasabi ito sa inyo ng isang abogado.',
+        'Madalian ang 3-day notice o mga papeles ng korte: humingi ng legal na tulong ngayon, at huwag nang maghintay ng inspeksiyon. Maikli ang deadline sa pagsagot sa mga papeles ng korte. Maaaring hindi naaangkop ang mga tuntuning ito sa inspeksiyon kapag tinapos ang pangungupahan dahil sa mga dahilang ginagamitan ng 3-day notice (hindi nabayarang upa, paglabag sa kontrata, at mga katulad nito). Masasabi ito sa inyo ng isang abogado.',
         'Nagsisimula ang tungkulin ng inyong landlord na ialok ang inspeksiyon kapag nagbigay na kayo o ang inyong landlord ng abiso upang tapusin ang pangungupahan, o bago magtapos ang inyong kontrata. Bumalik kayo rito kapag nangyari na iyon.',
         'Kung maaari ninyong hilingin ang inspeksiyong ito ay depende sa kung paano magtatapos ang inyong pangungupahan. Matutulungan kayo ng isang tenant counselor na alamin ito.',
-        'Kung ayaw ninyong umalis, o hindi kayo sigurado kung kailangan ninyong umalis, kausapin muna ang isang tenant counselor bago magpadala ng anuman. Maaaring magmukhang pumapayag kayong umalis kapag humiling kayo ng inspeksiyon sa pag-alis.',
-        'Kung ayaw ninyong umalis, o hindi kayo sigurado kung kailangan ninyong umalis, kausapin muna ang isang tenant counselor bago magpadala ng anuman. Maaaring magmukhang pumapayag kayong umalis kapag humiling kayo ng inspeksiyon sa pag-alis.',
+        'Hindi laging nangangahulugan ang isang abiso, o ang pagtatapos ng inyong kontrata, na kailangan ninyong umalis. Kausapin muna ang isang tenant counselor bago magpadala ng anuman, maliban kung sigurado kayong gusto ninyong umalis. Maaaring magmukhang pumapayag kayong umalis kapag humiling kayo ng inspeksiyon sa pag-alis. Tingnan ang gabay na “Nakatanggap ako ng abiso ng eviction o mga papeles ng korte.”',
+        'Hindi laging nangangahulugan ang isang abiso, o ang pagtatapos ng inyong kontrata, na kailangan ninyong umalis. Kausapin muna ang isang tenant counselor bago magpadala ng anuman, maliban kung sigurado kayong gusto ninyong umalis. Maaaring magmukhang pumapayag kayong umalis kapag humiling kayo ng inspeksiyon sa pag-alis. Tingnan ang gabay na “Nakatanggap ako ng abiso ng eviction o mga papeles ng korte.”',
         'Maaari kayong humiling ng inspeksiyon bago kayo umalis at naroon kayo sa araw na iyon. Magagawa ito nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata. Pagkatapos, bibigyan kayo ng inyong landlord ng listahan ng balak nilang singilin, at maaari ninyong asikasuhin ang mga iyon bago kayo umalis, ayon sa pinapayagan ng inyong kontrata.',
       ],
       actionSteps: [
@@ -2195,7 +2244,8 @@ export const translations: IssueTranslations = {
             'Kumuha ng litrato o video ng bawat kuwarto kapag ibinalik ninyo ang mga susi. Para sa mga pag-upang nagsimula noong o pagkatapos ng Hulyo 1, 2025, kailangang kumuha ng landlord ng mga litrato sa paglipat. Simula Abril 1, 2025, kailangan nilang kumuha ng litrato matapos ninyong ibalik ang bahay, bago ang anumang pagkukumpuni o paglilinis na ibabawas sa deposito, at matapos gawin ang trabahong iyon. Maliban kung may naaangkop na legal na eksepsiyon sa dokumentasyon, dapat ipadala ng landlord ang mga kinakailangang litrato kasama ng listahan ng mga singil.',
         },
         {
-          title: 'Ibigay nang nakasulat ang bago ninyong address',
+          title:
+            'Kapag nagpasya na kayong umalis: ibigay nang nakasulat ang bago ninyong address',
           description:
             'Ipinapadala ang mga sulat tungkol sa inyong deposito sa address na ibinigay ninyo sa landlord. Kung wala kayong ibinigay, ipinapadala ang mga ito sa bahay na inalisan ninyo.',
         },
@@ -2224,7 +2274,7 @@ export const translations: IssueTranslations = {
         '',
         'Pagkatapos ng inspeksiyon, pakibigay po sa akin ang detalyadong listahan ng anumang pagkukumpuni o paglilinis na balak ninyong ibawas.',
         '',
-        'Ang sulat na ito ay kahilingan lamang para sa inspeksiyon. Pakisagot po sa lalong madaling panahon upang maitakda natin ito sa tamang oras.',
+        'Ang sulat na ito ay kahilingan lamang para sa inspeksiyon. Hindi po ito pagpayag na umalis, at wala po akong isinusukong karapatan. Pakisagot po sa lalong madaling panahon upang maitakda natin ito sa tamang oras.',
         '',
         'Lubos na gumagalang,',
         '{{tenantName}}',
@@ -2274,13 +2324,13 @@ export const translations: IssueTranslations = {
         endReason: {
           label: 'Việc thuê nhà của quý vị sẽ kết thúc như thế nào?',
           helpText:
-            'Nếu quý vị nhận được thông báo 3 ngày hoặc giấy tờ tòa án, hãy tìm trợ giúp pháp lý ngay hôm nay: xem hướng dẫn “Tôi nhận được thông báo trục xuất hoặc giấy tờ tòa án”.',
+            'Nếu quý vị nhận được thông báo 3 ngày hoặc giấy tờ tòa án, hãy chọn câu trả lời đó ngay cả khi quý vị cũng nhận được thông báo khác, và tìm trợ giúp pháp lý ngay hôm nay: xem hướng dẫn “Tôi nhận được thông báo trục xuất hoặc giấy tờ tòa án”.',
           options: {
             'tenant-notice': 'Tôi đã gửi thông báo',
             'lease-end': 'Hợp đồng của tôi sắp hết hạn',
             'landlord-notice':
               'Chủ nhà đã gửi cho tôi thông báo 30, 60 hoặc 90 ngày',
-            'three-day': 'Chủ nhà đã gửi cho tôi thông báo 3 ngày',
+            'three-day': 'Tôi nhận được thông báo 3 ngày hoặc giấy tờ tòa án',
             'none-yet': 'Chưa ai gửi thông báo',
             other: 'Trường hợp khác, hoặc tôi không chắc',
           },
@@ -2295,11 +2345,11 @@ export const translations: IssueTranslations = {
       ruleExplanations: [
         'Hướng dẫn này chỉ áp dụng cho nhà thuê tại California.',
         'Buổi kiểm tra này diễn ra trước khi quý vị dọn ra. Nếu quý vị đã dọn ra, hãy dùng hướng dẫn “Chủ nhà giữ tiền đặt cọc của tôi” hoặc “Chủ nhà trừ tiền đặt cọc của tôi vì hao mòn tự nhiên”.',
-        'Thông báo 3 ngày là việc khẩn cấp: hãy tìm trợ giúp pháp lý ngay hôm nay và đừng chờ buổi kiểm tra. Các quy định kiểm tra này có thể không áp dụng khi việc thuê nhà bị chấm dứt vì những lý do dùng thông báo 3 ngày (không trả tiền thuê, vi phạm hợp đồng và tương tự). Luật sư có thể cho quý vị biết.',
+        'Thông báo 3 ngày hoặc giấy tờ tòa án là việc khẩn cấp: hãy tìm trợ giúp pháp lý ngay hôm nay và đừng chờ buổi kiểm tra. Thời hạn phản hồi giấy tờ tòa án rất ngắn. Các quy định kiểm tra này có thể không áp dụng khi việc thuê nhà bị chấm dứt vì những lý do dùng thông báo 3 ngày (không trả tiền thuê, vi phạm hợp đồng và tương tự). Luật sư có thể cho quý vị biết.',
         'Nghĩa vụ của chủ nhà về việc đề nghị buổi kiểm tra bắt đầu khi quý vị hoặc chủ nhà gửi thông báo chấm dứt việc thuê nhà, hoặc trước khi hợp đồng hết hạn. Hãy quay lại khi điều đó đã xảy ra.',
         'Việc quý vị có thể yêu cầu buổi kiểm tra này hay không tùy thuộc vào cách việc thuê nhà kết thúc. Chuyên viên tư vấn cho người thuê nhà có thể giúp quý vị tìm hiểu.',
-        'Nếu quý vị không muốn dọn đi, hoặc không chắc mình có phải dọn đi hay không, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà trước khi gửi bất cứ điều gì. Yêu cầu kiểm tra trước khi dọn ra có thể bị xem như đồng ý dọn đi.',
-        'Nếu quý vị không muốn dọn đi, hoặc không chắc mình có phải dọn đi hay không, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà trước khi gửi bất cứ điều gì. Yêu cầu kiểm tra trước khi dọn ra có thể bị xem như đồng ý dọn đi.',
+        'Nhận được thông báo, hoặc hợp đồng hết hạn, không phải lúc nào cũng có nghĩa là quý vị phải dọn đi. Hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà trước khi gửi bất cứ điều gì, trừ khi quý vị chắc chắn muốn dọn đi. Yêu cầu kiểm tra trước khi dọn ra có thể trông giống như quý vị đồng ý dọn đi. Xem hướng dẫn “Tôi nhận được thông báo trục xuất hoặc giấy tờ tòa án”.',
+        'Nhận được thông báo, hoặc hợp đồng hết hạn, không phải lúc nào cũng có nghĩa là quý vị phải dọn đi. Hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà trước khi gửi bất cứ điều gì, trừ khi quý vị chắc chắn muốn dọn đi. Yêu cầu kiểm tra trước khi dọn ra có thể trông giống như quý vị đồng ý dọn đi. Xem hướng dẫn “Tôi nhận được thông báo trục xuất hoặc giấy tờ tòa án”.',
         'Quý vị có thể yêu cầu kiểm tra nhà trước khi dọn ra và có mặt tại đó. Buổi kiểm tra có thể diễn ra sớm nhất là hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng. Sau đó, chủ nhà sẽ đưa cho quý vị danh sách những khoản họ dự kiến tính phí, và quý vị có thể xử lý những việc đó trước khi dọn đi, theo những gì hợp đồng cho phép.',
       ],
       actionSteps: [
@@ -2329,7 +2379,8 @@ export const translations: IssueTranslations = {
             'Chụp ảnh hoặc quay video mọi phòng khi quý vị trả chìa khóa. Đối với các hợp đồng thuê nhà bắt đầu từ ngày 1 tháng 7 năm 2025 trở đi, chủ nhà phải chụp ảnh lúc dọn vào. Từ ngày 1 tháng 4 năm 2025 trở đi, họ phải chụp ảnh sau khi quý vị bàn giao nhà, trước khi thực hiện việc sửa chữa hoặc dọn dẹp bị trừ vào tiền đặt cọc và sau khi hoàn tất công việc đó. Trừ khi có ngoại lệ pháp lý về chứng từ, chủ nhà phải gửi các ảnh bắt buộc kèm theo bảng kê các khoản khấu trừ.',
         },
         {
-          title: 'Cung cấp địa chỉ mới bằng văn bản',
+          title:
+            'Khi quý vị đã quyết định dọn đi: cung cấp địa chỉ mới bằng văn bản',
           description:
             'Thư từ về tiền đặt cọc được gửi đến địa chỉ quý vị cung cấp cho chủ nhà. Nếu quý vị không cung cấp, thư sẽ được gửi đến nơi quý vị vừa dọn đi.',
         },
@@ -2358,7 +2409,7 @@ export const translations: IssueTranslations = {
         '',
         'Sau buổi kiểm tra, xin vui lòng đưa cho tôi bảng kê chi tiết các khoản sửa chữa hoặc dọn dẹp mà quý vị dự kiến trừ vào tiền đặt cọc.',
         '',
-        'Lá thư này chỉ là yêu cầu kiểm tra. Xin vui lòng phản hồi sớm nhất có thể để chúng ta kịp sắp xếp.',
+        'Lá thư này chỉ là yêu cầu kiểm tra. Đây không phải là sự đồng ý dọn đi, và tôi không từ bỏ bất kỳ quyền nào. Xin vui lòng phản hồi sớm nhất có thể để chúng ta kịp sắp xếp.',
         '',
         'Trân trọng,',
         '{{tenantName}}',

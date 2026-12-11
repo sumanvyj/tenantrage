@@ -304,11 +304,11 @@
     "ruleExplanations": [
       "This guide only covers homes rented in California.",
       "This inspection happens before you move out. If you have moved out, use the guide “My landlord kept my security deposit” or “My landlord took money from my deposit for normal wear and tear.”",
-      "A 3-day notice is urgent: get legal help today, and do not wait for an inspection. These inspection rules may not apply when a tenancy is ended for the reasons a 3-day notice is used for (unpaid rent, breaking the lease, and similar). A lawyer can tell you.",
+      "A 3-day notice or court papers are urgent: get legal help today, and do not wait for an inspection. Court papers have a short deadline to respond. These inspection rules may not apply when a tenancy is ended for the reasons a 3-day notice is used for (unpaid rent, breaking the lease, and similar). A lawyer can tell you.",
       "Your landlord’s duty to offer the inspection starts once you or your landlord gives notice to end the tenancy, or before your lease ends. Come back when that has happened.",
       "Whether you can ask for this inspection depends on how your tenancy is ending. A tenant counselor can help you check.",
-      "If you do not want to move, or are not sure you have to, talk to a tenant counselor before you send anything. Asking for a move-out inspection may look like agreeing to move out.",
-      "If you do not want to move, or are not sure you have to, talk to a tenant counselor before you send anything. Asking for a move-out inspection may look like agreeing to move out.",
+      "A notice, or your lease ending, does not always mean you have to move. Talk to a tenant counselor before you send anything, unless you are sure you want to leave. Asking for a move-out inspection may look like agreeing to move out. See the guide “I got an eviction notice or court papers.”",
+      "A notice, or your lease ending, does not always mean you have to move. Talk to a tenant counselor before you send anything, unless you are sure you want to leave. Asking for a move-out inspection may look like agreeing to move out. See the guide “I got an eviction notice or court papers.”",
       "You can ask for an inspection before you move out and be there for it. It can take place no earlier than two weeks before your tenancy or lease ends. Afterwards your landlord gives you a list of what they plan to charge for, and you can take care of those things before you leave, as your lease allows."
     ],
     "actionSteps": [
@@ -317,7 +317,7 @@
       "Get the written list and fix what you can",
       "Save the list",
       "Take your own move-out photos",
-      "Give your new address in writing"
+      "Once you have decided to move: give your new address in writing"
     ],
     "stepDescriptions": [
       "Once you or your landlord has given notice, or before your lease ends, write to your landlord to ask for an initial inspection and say you want to be there. You can use the letter in your plan. The inspection can happen no earlier than two weeks before your tenancy or lease ends.",
@@ -334,11 +334,11 @@
       "inCalifornia: Is the rental home in California?",
       "movedOut: Have you already moved out?",
       "endReason: How is your tenancy ending?",
-      "endReason help: If you got a 3-day notice or court papers, get legal help today: see the guide “I got an eviction notice or court papers.”",
+      "endReason help: If you got a 3-day notice or court papers, choose that answer even if you got another notice too, and get legal help today: see the guide “I got an eviction notice or court papers.”",
       "endReason=tenant-notice: I gave notice",
       "endReason=lease-end: My lease is ending",
+      "endReason=three-day: I got a 3-day notice or court papers",
       "endReason=landlord-notice: My landlord gave me a 30-, 60- or 90-day notice",
-      "endReason=three-day: My landlord gave me a 3-day notice",
       "endReason=none-yet: Nobody has given notice yet",
       "endReason=other: Something else, or I’m not sure",
       "availability: Days and times that work for you, and a phone number or email to arrange it",
@@ -353,7 +353,7 @@
       "My understanding is that the inspection can take place no earlier than two weeks before the tenancy ends, that we try to agree on a date and time, and that you give me at least 48 hours’ written notice of the date and time.",
       "These are the times that work for me and how to reach me: {{availability}}",
       "After the inspection, please give me the itemized statement of any repairs or cleaning you plan to deduct for.",
-      "This letter is only a request for the inspection. Please reply as soon as you can so that we can schedule it in time.",
+      "This letter is only a request for the inspection. It is not an agreement to move out, and I am not giving up any rights. Please reply as soon as you can so that we can schedule it in time.",
       "Sincerely,",
       "{{tenantName}}"
     ],
@@ -413,6 +413,8 @@
     ],
     "actionSteps": [
       "If you got the list 14 days ago or less: ask for receipts and photos now",
+      "If you are not sure when you got the list: ask for receipts and photos now",
+      "If the list came more than 21 days after you moved out: say so",
       "Check every charge on the list",
       "If you were charged for professional cleaning: question it",
       "If a charge is for a “nonrefundable” fee: question it",
@@ -420,7 +422,9 @@
       "Consider small claims court"
     ],
     "stepDescriptions": [
-      "Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. The letter in your plan asks for them. Your landlord must send them within 14 calendar days after receiving your request. If the list gives an estimate because work or bills were not finished, your landlord has 14 calendar days after finishing the work or getting the bills to send the final documents.",
+      "Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. The letter in your plan asks for them. Hand it over or email it as well as mailing it, so that it arrives within the 14 days. Your landlord must send them within 14 calendar days after receiving your request. If the list gives an estimate because work or bills were not finished, your landlord has 14 calendar days after finishing the work or getting the bills to send the final documents.",
+      "You may still be within the 14 calendar days after you got it, when asking in writing means your landlord must send the required documents and photos for repairs and cleaning. The letter in your plan asks for them. Hand it over or email it as well as mailing it.",
+      "Your landlord had to send the list within 21 calendar days after you moved out. If it came later, keep proof of the day you moved out and the day it came (such as the envelope), and add both dates to your letter. Ask a tenant counselor what a late list means for you.",
       "Mark any charge for normal wear and tear (such as light scuffs or worn carpet from everyday use) or for damage that was already there when you moved in. Your landlord cannot charge you for those. Charges for repair work and materials must be a reasonable amount to return the home to its move-in condition, not counting normal wear and tear. If you had an inspection before moving out, compare with that list too.",
       "Your landlord can only charge for professional carpet or other cleaning if it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear.",
       "A lease cannot call any part of a security deposit “nonrefundable.” Your landlord can keep that money only for the same reasons as the rest of your deposit.",

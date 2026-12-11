@@ -148,17 +148,20 @@ export function IntakePage({
   const otherQuestions = issue.questions.filter(
     (q) => !fromLetter.includes(q.id),
   );
-  const renderField = (q: Question) => (
-    <Field
-      key={q.id}
-      question={q}
-      value={answers[q.id]}
-      onChange={(v) => setAnswer(q.id, v)}
-      error={showErrors ? errors.get(q.id) : undefined}
-      today={today}
-      lang={lang}
-    />
-  );
+  const renderField = (q: Question) => {
+    const error = showErrors ? errors.get(q.id) : undefined;
+    return (
+      <Field
+        key={q.id}
+        question={q}
+        value={answers[q.id]}
+        onChange={(v) => setAnswer(q.id, v)}
+        error={error && t.intake[ERROR_TEXT[error]]}
+        maxDate={today}
+        lang={lang}
+      />
+    );
+  };
 
   return (
     <form className="intake" onSubmit={handleSubmit} noValidate>
@@ -273,7 +276,7 @@ export function IntakePage({
   );
 }
 
-const fieldId = (q: Question) => `q-${q.id}`;
+export const fieldId = (q: Question) => `q-${q.id}`;
 
 function focusField(q: Question) {
   const field = document.getElementById(fieldId(q));
@@ -294,7 +297,7 @@ const ERROR_TEXT: Record<FieldError, keyof Messages['intake']> = {
 };
 
 /** Earliest year a date answer can plausibly have. */
-const MIN_DATE = '1900-01-01';
+export const MIN_DATE = '1900-01-01';
 
 /**
  * Why an answer can't be used, if it can't. Every date question in the
@@ -324,19 +327,19 @@ interface FieldProps {
   question: Question;
   value: Answer | undefined;
   onChange: (value: Answer | undefined) => void;
-  error: FieldError | undefined;
-  /** Latest allowed date, as YYYY-MM-DD. */
-  today: string;
+  error?: string;
+  /** Latest date to offer, as YYYY-MM-DD. */
+  maxDate?: string;
   /** Set to 'en' when question text is shown untranslated. */
   lang?: string;
 }
 
-function Field({
+export function Field({
   question: q,
   value,
   onChange,
   error,
-  today,
+  maxDate,
   lang,
 }: FieldProps) {
   const { t } = useI18n();
@@ -357,7 +360,7 @@ function Field({
   );
   const errorText = error && (
     <p id={errorId} className="field-error">
-      {t.intake[ERROR_TEXT[error]]}
+      {error}
     </p>
   );
   const a11y = {
@@ -439,7 +442,7 @@ function Field({
       <input
         {...common}
         type={q.type === 'date' ? 'date' : 'text'}
-        {...(q.type === 'date' && { min: MIN_DATE, max: today })}
+        {...(q.type === 'date' && { min: MIN_DATE, max: maxDate })}
         value={typeof value === 'string' && value !== UNSURE ? value : ''}
         onChange={(e) =>
           onChange(e.target.value.trim() ? e.target.value : undefined)

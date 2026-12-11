@@ -100,20 +100,29 @@ describe('a plan from the questions', () => {
       availability: 'Weekdays after 5; 555-0100',
     });
     expect(letter()).toContain('Weekdays after 5; 555-0100');
-    expect(letter()).toContain('only a request for the inspection');
+    expect(letter()).toContain('It is not an agreement to move out');
     expect(screen.getByText(MESSAGES.en.prompts.title)).toBeVisible();
     expect(await copiedPlan()).toContain(letter());
   });
 
-  it('sends someone with a 3-day notice for help instead', async () => {
+  it('sends someone with a 3-day notice or court papers for help instead', async () => {
     await makePlan('deposit-pre-move-out-inspection', {
       ...who,
       inCalifornia: true,
       movedOut: false,
       endReason: 'three-day',
     });
+    fireEvent.click(screen.getByRole('button', { name: 'Edit answers' }));
+    expect(
+      screen.getByRole('option', {
+        name: 'I got a 3-day notice or court papers',
+      }),
+    ).toHaveProperty('selected', true);
+    fireEvent.click(screen.getByRole('button', { name: 'Get my action plan' }));
     expect(letter()).toBeUndefined();
-    expect(screen.getByText(/^A 3-day notice is urgent/)).toBeVisible();
+    expect(
+      screen.getByText(/^A 3-day notice or court papers are urgent/),
+    ).toBeVisible();
     expect(
       screen.getByRole('link', {
         name: 'I got an eviction notice or court papers',

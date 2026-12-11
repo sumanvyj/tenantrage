@@ -94,7 +94,7 @@ The checking agent works through this for each issue before updating `checkedOn`
 - [ ] Exceptions in the law are reflected either as `exception` rules or in the `exceptions` list.
 - [ ] Every eligibility-deciding question has `affectsEligibility: true`.
 - [ ] Render the letter in the app with a full set of answers and with missing answers. It reads as calm, factual and polite, and leaves no unexplained placeholders.
-- [ ] For guided issues, run the guide's scenarios in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts) by hand in the app, and look for ones it misses (see [Adding a guided plan](#8-adding-a-guided-plan)).
+- [ ] For guided issues, run the guide's scenarios in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts) by hand in the app, and look for ones it misses (see [Adding a guided plan](#9-adding-a-guided-plan)).
 - [ ] `pnpm test` passes.
 
 ## 5. Known limitations
@@ -125,7 +125,21 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
 - **Warning.** It is always visible above the copy button. The California courts' "Using AI? Read this first" backs it, and the weekly source check covers those quotes.
 - **Tried on a model before release.** See the [trial record](verification/ai-prompts.md). Try it again when the wording changes or the guides are re-read. A model can still ignore the rules, which is why the warning comes first.
 
-## 8. Adding a guided plan
+## 8. The rent increase calculator
+
+[`RentCheck`](../apps/web/src/features/rent/RentCheck.tsx) does the arithmetic on a rent increase on the three rent guides.
+
+- **No verdicts.** It never says an increase or a notice is or isn't legal, or that a notice was long enough. It points out only fewer days than the smallest minimum, and sends the tenant to a counselor.
+- **Nothing kept.** What's typed isn't saved, sent or put in the address.
+- **A city's figures only on that city's page.** A statewide guide's reader could live anywhere, so there the calculator uses state law alone and the page links to the city's version. On a city's page it asks whether the city's limits cover the home, and leaves the figures out on "No".
+- **Its text is app text** (`rentCheck` in the message files), not catalog text, so each legal line's source is in [`rentCheck.ts`](../packages/shared/src/catalog/rentCheck.ts). Every guide with the calculator lists those sources (a test checks).
+
+**Every March 1** the Rent Board's yearly percentage changes. The weekly source check fails from early December until the next one is added: 90 days before our figures run out, or sooner if the page drops a sentence we quote. Until then the calculator says it has no figure for that date; it never uses an old one. To add one:
+
+1. Add the new row to `YEARLY_LIMITS` in `rentCheck.ts`, and its quote to the San Francisco sources there. A test checks that the two agree. Drop a row once its sentence is off the page.
+2. Update the percentages written out in the `rent-increase` guide (summary and third step), in five languages, then run `pnpm translations:snapshot`.
+
+## 9. Adding a guided plan
 
 1. **Decide whether the guide should have one.** It should if all four hold: the tenant's next move is a letter to the landlord; what to write follows from a few facts the tenant knows; the law gives the letter something specific to ask for; and a mistaken letter does little harm. A guide that turns on the landlord's motive, on court deadlines or on someone's safety never gets a letter.
 2. **Write the scenarios first**, as data in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts): what happened, then the plan's heading, whether there is a letter, and which steps. Cover every exception, every "not sure" and both sides of every date (day 14 and day 15).
