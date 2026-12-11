@@ -8,6 +8,13 @@ import {
   type ReactNode,
 } from 'react';
 import { LOCALES, type Locale } from '@tenantrage/shared';
+import {
+  hrefFor,
+  localeFromPath,
+  onRouteChange,
+  switchLocale,
+  type Route,
+} from '../lib/routing.ts';
 import { en, type Messages } from './messages/en.ts';
 import { es } from './messages/es.ts';
 import { fil } from './messages/fil.ts';
@@ -31,7 +38,7 @@ export const LOCALE_NAMES: Record<Locale, string> = {
   vi: 'Tiếng Việt',
 };
 
-// The language choice. Tenant answers are kept separately: see useSaved.
+// The language last chosen, which the home page opens in. Tenant answers are kept separately: see useSaved.
 const STORAGE_KEY = 'tenantrage.locale';
 
 const isLocale = (value: unknown): value is Locale =>
@@ -56,6 +63,7 @@ export function detectLocale(
 }
 
 interface I18n {
+  /** Set by the page's address. */
   locale: Locale;
   setLocale: (locale: Locale) => void;
   t: Messages;
@@ -69,7 +77,13 @@ const I18nContext = createContext<I18n>({
 
 export const useI18n = () => useContext(I18nContext);
 
-function readSaved(): string | null {
+/** Addresses in the reader's language. */
+export function useHref() {
+  const { locale } = useI18n();
+  return (route: Route) => hrefFor(route, locale);
+}
+
+export function readSaved(): string | null {
   try {
     return window.localStorage.getItem(STORAGE_KEY);
   } catch {
@@ -77,24 +91,34 @@ function readSaved(): string | null {
   }
 }
 
+/** The page's address decides the language, so a link always opens in its own. */
 export function I18nProvider({
   children,
   initialLocale,
 }: {
   children: ReactNode;
+  /** For rendering without an address: at build time, and in tests. */
   initialLocale?: Locale;
 }) {
   const [locale, setLocaleState] = useState<Locale>(
-    () => initialLocale ?? detectLocale(readSaved(), navigator.languages),
+    () => initialLocale ?? localeFromPath(window.location.pathname),
+  );
+
+  useEffect(
+    () =>
+      onRouteChange(() =>
+        setLocaleState(localeFromPath(window.location.pathname)),
+      ),
+    [],
   );
 
   const setLocale = useCallback((next: Locale) => {
-    setLocaleState(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
     } catch {
       // Storage can be unavailable (private mode); the choice just won't stick.
     }
+    switchLocale(next);
   }, []);
 
   useEffect(() => {

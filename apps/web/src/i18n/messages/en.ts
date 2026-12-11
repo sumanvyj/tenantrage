@@ -3,11 +3,11 @@
 
 export const en = {
   meta: {
-    documentTitle: 'Tenant Rage: San Francisco tenant rights',
+    documentTitle: 'Tenant Rage: California tenant rights',
     description:
-      'Free San Francisco tenant rights guides in five languages. Answer a few questions to get an action plan and a letter to your landlord.',
+      'Free California tenant rights guides in five languages. Answer a few questions to get an action plan and a letter to your landlord.',
     pageTitle: (page: string) => `${page} – Tenant Rage`,
-    intakeTitle: (issue: string) => `Build your case: ${issue}`,
+    intakeTitle: (issue: string) => `Make your plan: ${issue}`,
     planTitle: (issue: string) => `Your action plan: ${issue}`,
   },
   language: {
@@ -15,7 +15,6 @@ export const en = {
   },
   layout: {
     skipLink: 'Skip to main content',
-    brandTag: 'San Francisco',
     methodologyLink: 'How we research the law',
     disclaimer:
       'Tenant Rage gives AI-checked legal information, not legal advice. We are not your lawyer. Laws change, so check official sources or talk to a tenant counselor.',
@@ -32,6 +31,21 @@ export const en = {
     unreviewed:
       'AI translated this guide, and no one has reviewed it. If anything seems unclear, check the English version.',
   },
+  places: {
+    name: { CA: 'California', SF: 'San Francisco' },
+    title: {
+      CA: 'California tenant rights',
+      SF: 'San Francisco tenant rights',
+    },
+    inCity: { SF: 'In San Francisco' },
+    listTitle: 'Guides by place',
+    cityNote:
+      'This guide covers California law. Your city may have stronger rules.',
+    cityLink: { SF: 'See the San Francisco version' },
+    ask: { SF: 'Is your home in San Francisco?' },
+    askText: { SF: 'San Francisco has its own rules and help for tenants.' },
+  },
+
   jurisdiction: {
     SF: 'San Francisco law',
     CA: 'California law',
@@ -67,11 +81,11 @@ export const en = {
     back: '← All issues',
     urgentTitle: 'Get help now',
     urgentText:
-      'This can move fast. If anyone is in danger, get emergency help first. Then contact a lawyer or one of the local help groups below today.',
-    buildTitle: 'Build your case.',
+      'This can move fast. If anyone is in danger, get emergency help first. Then contact a lawyer or one of the help groups below today.',
+    buildTitle: 'Make your plan.',
     buildText:
       "Answer a few questions and we'll put together your next steps and a letter to your landlord.",
-    buildButton: 'Build your case',
+    buildButton: 'Make your plan',
     eligibilityTitle: 'When this may apply',
     exceptionsTitle: 'Exceptions',
     stepsTitle: 'What you can do',
@@ -85,7 +99,7 @@ export const en = {
   },
   intake: {
     back: '← Back to the issue',
-    title: 'Build your case.',
+    title: 'Make your plan.',
     privacy:
       'Your answers stay on this device and are never sent anywhere. You can delete them at the bottom of this page.',
     required: '(required)',
@@ -117,7 +131,7 @@ export const en = {
       "Fill in anything in [brackets] before you send it. Your edits aren't saved, so copy the letter before you leave.",
     letterLabel: 'Letter to your landlord',
     letterEnglishNote:
-      'The letter is in English because landlords, courts and the Rent Board work in English.',
+      'The letter is in English because landlords, courts and government agencies work in English.',
     translationTitle: 'What this letter says',
     translationNote:
       "This translation helps you read the letter. Send the English version above. Any edits you make above won't show up here.",
@@ -152,11 +166,11 @@ export const en = {
     openPlan: 'Open my plan',
     addToCalendar: 'Add deadline to calendar',
     unconfirmed: 'Not confirmed yet: finish your answers to check.',
-    myCases: 'Your cases',
-    addCase: 'Add another case',
-    deleteCase: 'Delete this case',
+    myCases: 'Your plans',
+    addCase: 'Start another plan',
+    deleteCase: 'Delete this plan',
     confirmCase:
-      "Delete this case? Your other cases stay. You can't undo this.",
+      "Delete this plan? Your other plans stay. You can't undo this.",
     ask: 'Coming back later? Save your plan, unless you share this device.',
     notNow: 'Not now',
     saved: 'Saved on this device.',
@@ -167,7 +181,7 @@ export const en = {
     blocked: "Your browser won't save your answers. A refresh will clear them.",
     keep: 'Save on this device',
     delete: 'Delete everything',
-    confirm: "Delete all your cases and answers? You can't undo this.",
+    confirm: "Delete all your plans and answers? You can't undo this.",
     deleted: 'Deleted. This site has none of your answers.',
     deleteFailed:
       "Your browser blocked deleting. Clear this site's data in your browser settings.",
@@ -193,6 +207,7 @@ export const en = {
     /** Short status read out by screen readers as the tenant types. */
     matched: (topics: string[]) => `Matched: ${topics.join(', ')}`,
     noGuide: "We don't have a guide for this yet.",
+    legalAidLink: 'Find free legal help at LawHelpCA',
     counselorLink: 'Talk to a Rent Board counselor',
     orSearch: 'Or search all issues',
     photoTitle: 'Got a letter from your landlord?',
@@ -286,13 +301,13 @@ export const en = {
     label: 'What went wrong, or what could be better?',
     placeholder: 'A mistake, something confusing, a broken page…',
     privacyGitHub:
-      "This opens a public issue on GitHub that anyone can read, and you need a free GitHub account. Don't include your name, address or details about your case.",
+      "This opens a public issue on GitHub that anyone can read, and you need a free GitHub account. Don't include your name, address or details about your situation.",
     includeInfo:
       'Include page info (address, language, browser) to help us fix problems',
     showInfo: "See what's included",
     submit: 'Continue on GitHub',
     privacy:
-      "We'll post this publicly on GitHub, where anyone can read it. You don't need an account. Don't include your name, address or details about your case.",
+      "We'll post this publicly on GitHub, where anyone can read it. You don't need an account. Don't include your name, address or details about your situation.",
     send: 'Send',
     sending: 'Sending…',
     checking: 'Checking…',

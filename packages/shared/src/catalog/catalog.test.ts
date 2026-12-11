@@ -3,7 +3,7 @@ import { fixtureGuidedIssue } from '../fixtures.ts';
 import { generateActionPlan } from '../engine/index.ts';
 import type { Question } from '../types.ts';
 import { validateIssues } from '../validate.ts';
-import { tenantIssues } from './index.ts';
+import { orphanSectionIds, tenantIssues } from './index.ts';
 import { missingTranslations } from './translations/completeness.ts';
 import { orphanTranslationIds } from './translations/index.ts';
 
@@ -80,6 +80,7 @@ Pat Doe`,
 
   it('has no translations for unknown issues', () => {
     expect(orphanTranslationIds(tenantIssues)).toEqual([]);
+    expect(orphanSectionIds).toEqual([]);
   });
 
   // An issue is either untranslated or translated completely, in every

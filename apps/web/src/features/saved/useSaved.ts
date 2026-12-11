@@ -1,6 +1,11 @@
 import { useCallback, useEffect, useState } from 'react';
-import type { Answers } from '@tenantrage/shared';
-import { navigate } from '../../lib/routing.ts';
+import {
+  isIn,
+  type Answers,
+  type Jurisdiction,
+  type TenantIssue,
+} from '@tenantrage/shared';
+import { guideRoute, navigate, type GuideRoute } from '../../lib/routing.ts';
 
 export const KEY = 'tenantrage-case';
 
@@ -12,14 +17,44 @@ export interface Saved {
   fromLetter: Record<string, string[]>;
   /** The complaint each case was started from, by case id. */
   started: Record<string, string>;
+  /** Which place's version of the guide each case is from, by case id. */
+  places: Record<string, Jurisdiction>;
 }
 
 export const issueIdOf = (caseId: string) => caseId.split('~')[0]!;
 
+export const caseIdFor = (issueId: string, n = 1) =>
+  n > 1 ? `${issueId}~${n}` : issueId;
+
+/**
+ * The place a case's plan is for. Answers saved before there were places came
+ * from a site that was only for San Francisco.
+ */
+export function placeOfCase(
+  saved: Saved,
+  caseId: string,
+  issue: TenantIssue,
+): Jurisdiction {
+  const place = saved.places[caseId] ?? 'SF';
+  return isIn(issue, place) ? place : issue.jurisdiction;
+}
+
+/** The address of one of a case's steps. */
+export const caseRoute = (
+  name: 'intake' | 'plan',
+  caseId: string,
+  issue: TenantIssue,
+  place: Jurisdiction,
+): GuideRoute => ({
+  ...guideRoute(issue, place),
+  name,
+  n: Number(caseId.split('~')[1] ?? 1),
+});
+
 export function newCaseId(issueId: string, saved: Saved): string {
-  let id = issueId;
-  for (let n = 2; saved.answers[id]; n++) id = `${issueId}~${n}`;
-  return id;
+  let n = 1;
+  while (saved.answers[caseIdFor(issueId, n)]) n++;
+  return caseIdFor(issueId, n);
 }
 
 /** The case already started from this same complaint, if there is one. */
@@ -46,6 +81,7 @@ export function removeCase(saved: Saved, id: string): Saved {
     answers: without(saved.answers, id),
     fromLetter: without(saved.fromLetter, id),
     started,
+    places: without(saved.places, id),
   };
 }
 
@@ -54,6 +90,7 @@ const EMPTY: Saved = {
   answers: {},
   fromLetter: {},
   started: {},
+  places: {},
 };
 
 type StoreName = 'localStorage' | 'sessionStorage';
@@ -78,7 +115,7 @@ function read(store: StoreName): Saved | undefined {
       : Object.fromEntries(
           Object.keys(v.answers).map((id) => [id, v.complaint]),
         );
-    return { ...v, started };
+    return { ...v, started, places: isRecord(v.places) ? v.places : {} };
   } catch {
     return undefined;
   }

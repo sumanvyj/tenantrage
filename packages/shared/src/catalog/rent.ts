@@ -197,12 +197,6 @@ const rentIncreaseNotice: TenantIssue = {
       url: 'https://oag.ca.gov/tenants',
     },
     {
-      title: 'SF Rent Board counseling',
-      description:
-        'Free general information from Rent Board counselors by phone at 415-252-4600, or in person at 25 Van Ness Avenue, Suite 700.',
-      url: 'https://www.sf.gov/departments--rent-board',
-    },
-    {
       title: 'LawHelpCA: find free legal aid',
       description:
         'Search for free or low-cost legal aid near you. Recommended by the California Attorney General.',
@@ -213,14 +207,15 @@ const rentIncreaseNotice: TenantIssue = {
 
 const statewideRentCap: TenantIssue = {
   id: 'ca-rent-cap',
+  slug: 'rent-cap',
   relatedIssueIds: ['rent-increase', 'rent-increase-notice'],
   category: 'rent',
   jurisdiction: 'CA',
   title: 'My unit isn’t rent-controlled. Is there any limit on rent increases?',
   shortDescription:
-    'California’s Tenant Protection Act limits yearly rent increases for many homes that are not covered by local rent control.',
+    'California’s Tenant Protection Act limits yearly rent increases for many homes that are not covered by stricter local rent control.',
   summary:
-    'Check first whether San Francisco rent control covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current section became operative on April 1, 2024, and is scheduled to be repealed on January 1, 2030.',
+    'Check first whether your city or county has its own rent control that covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current section became operative on April 1, 2024, and is scheduled to be repealed on January 1, 2030.',
   keywords: [
     'AB 1482',
     'tenant protection act',
@@ -482,9 +477,9 @@ const statewideRentCap: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Check San Francisco rent control first',
+      title: 'Check local rent control first',
       description:
-        'Ask the SF Rent Board whether San Francisco’s rent control law—which may give you stronger limits—covers your home.',
+        'Ask your city or county, or a tenant counselor, whether a local rent control law—which may give you stronger limits—covers your home.',
       sourceIds: ['civ-cap-local'],
     },
     {
@@ -524,12 +519,6 @@ const statewideRentCap: TenantIssue = {
       description:
         'Plain-language guide to statewide tenant protections, with links to Know Your Rights resources.',
       url: 'https://oag.ca.gov/tenants',
-    },
-    {
-      title: 'SF Rent Board counseling',
-      description:
-        'Free general information from Rent Board counselors by phone at 415-252-4600, or in person at 25 Van Ness Avenue, Suite 700.',
-      url: 'https://www.sf.gov/departments--rent-board',
     },
     {
       title: 'LawHelpCA: find free legal aid',

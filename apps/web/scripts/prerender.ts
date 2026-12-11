@@ -1,5 +1,6 @@
-// Writes the build-time pages: dist/index.html, one dist/issues/<id>/
-// index.html per guide, dist/case/index.html, dist/404.html and the sitemap.
+// Writes the build-time pages, one HTML file for each page in each language
+// (dist/california/mold/index.html, dist/es/california/mold/index.html, ...),
+// a 404.html per language, and the sitemap.
 // Runs after `vite build` (the app) and `vite build --ssr` (src/prerender.tsx).
 import { mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
@@ -15,13 +16,19 @@ const { pages, sitemap } = (await import(
 
 const template = readFileSync(join(dist, 'index.html'), 'utf8');
 const HEAD = /<!-- page-head -->[\s\S]*?<!-- \/page-head -->/;
+const LANG = '<html lang="en">';
 const ROOT = '<div id="root"></div>';
-if (!HEAD.test(template) || !template.includes(ROOT))
+if (
+  !HEAD.test(template) ||
+  !template.includes(ROOT) ||
+  !template.includes(LANG)
+)
   throw new Error('index.html is missing the page-head markers or #root');
 
 let count = 0;
 for (const page of pages()) {
   const html = template
+    .replace(LANG, `<html lang="${page.locale}">`)
     .replace(HEAD, () => page.head)
     .replace(ROOT, () => `<div id="root">${page.body}</div>`);
   const out = join(dist, page.file);

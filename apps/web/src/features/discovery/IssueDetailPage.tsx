@@ -1,8 +1,19 @@
-import type { ReactNode } from 'react';
-import type { LegalSource, Resource, TenantIssue } from '@tenantrage/shared';
-import { useI18n } from '../../i18n/I18nProvider.tsx';
-import type { ContentStatus } from '../../i18n/localizeIssue.ts';
-import { hrefFor } from '../../lib/routing.ts';
+import { Fragment, type ReactNode } from 'react';
+import {
+  CITIES,
+  placeOf,
+  type ActionStep,
+  type Jurisdiction,
+  type LegalSource,
+  type Resource,
+  type TenantIssue,
+} from '@tenantrage/shared';
+import { useHref, useI18n } from '../../i18n/I18nProvider.tsx';
+import {
+  titleWithPlace,
+  type ContentStatus,
+} from '../../i18n/localizeIssue.ts';
+import { guideRoute } from '../../lib/routing.ts';
 import { groupSources } from '../../lib/sources.ts';
 import { ContentNotice, CheckedNotice } from './Layout.tsx';
 
@@ -29,13 +40,15 @@ export function IssueDetailPage({
   aiPrompts,
 }: IssueDetailPageProps) {
   const { t } = useI18n();
+  const href = useHref();
   const { urgent } = issue;
+  const place = placeOf(issue);
   const guided = issue.workflow === 'guided';
   const lang = contentLang(contentStatus);
 
   return (
     <article className="detail">
-      <a className="link-button" href={hrefFor({ name: 'home' })}>
+      <a className="link-button" href={href({ name: 'place', place })}>
         {t.detail.back}
       </a>
 
@@ -43,9 +56,7 @@ export function IssueDetailPage({
       <CheckedNotice issue={issue} />
 
       <header className="detail-header">
-        <span className={`badge badge-${issue.jurisdiction}`}>
-          {t.jurisdiction[issue.jurisdiction]}
-        </span>
+        <PlaceBadges issue={issue} />
         <h1 className="detail-title" lang={lang}>
           {issue.title}
         </h1>
@@ -54,7 +65,9 @@ export function IssueDetailPage({
         </p>
       </header>
 
-      {urgent && <UrgentHelp resources={issue.escalationResources} />}
+      {urgent && <UrgentHelp issue={issue} lang={lang} />}
+
+      <CityNote issue={issue} />
 
       {guided && (
         <section className="callout">
@@ -97,18 +110,13 @@ export function IssueDetailPage({
         <>
           <section>
             <h2 className="section-title">{t.detail.stepsTitle}</h2>
-            <ol className="steps" lang={lang}>
-              {issue.actionSteps
-                // Steps with conditions depend on the tenant's answers.
-                .filter((step) => !step.when?.length)
-                .map((step) => (
-                  <li key={step.title}>
-                    <strong>{step.title}</strong>
-                    <p>{step.description}</p>
-                  </li>
-                ))}
-            </ol>
+            <StepList
+              // Steps with conditions depend on the tenant's answers.
+              steps={issue.actionSteps.filter((step) => !step.when?.length)}
+              lang={lang}
+            />
           </section>
+          <InYourCity issue={issue} lang={lang} />
           {issue.evidenceChecklist.length > 0 && (
             <section>
               <h2 className="section-title">{t.detail.evidenceTitle}</h2>
@@ -135,7 +143,7 @@ export function IssueDetailPage({
           <ul className="bullets">
             {related.map((r) => (
               <li key={r.id}>
-                <a href={hrefFor({ name: 'issue', id: r.id })}>{r.title}</a>
+                <a href={href(guideRoute(r))}>{titleWithPlace(r, t)}</a>
               </li>
             ))}
           </ul>
@@ -150,16 +158,130 @@ export function IssueDetailPage({
   );
 }
 
+/** Whose law a guide rests on: the state's, a city's, or both. */
+export function PlaceBadges({ issue }: { issue: TenantIssue }) {
+  const places = [...new Set([issue.jurisdiction, placeOf(issue)])];
+  return places.map((place) => <PlaceBadge key={place} place={place} />);
+}
+
+export function PlaceBadge({ place }: { place: Jurisdiction }) {
+  const { t } = useI18n();
+  return (
+    <span className={`badge badge-${place}`}>{t.jurisdiction[place]}</span>
+  );
+}
+
+/** On a statewide guide: that cities can add to it, and the one that does. */
+function CityNote({ issue }: { issue: TenantIssue }) {
+  const { t } = useI18n();
+  const href = useHref();
+  if (placeOf(issue) !== 'CA') return null;
+  return (
+    <p className="city-note">
+      {t.places.cityNote}
+      {CITIES.filter((city) => issue.cities?.[city]).map((city) => (
+        <Fragment key={city}>
+          {' '}
+          <a href={href(guideRoute(issue, city))}>{t.places.cityLink[city]}</a>
+        </Fragment>
+      ))}
+    </p>
+  );
+}
+
+/** What the tenant's city adds to the steps above it. */
+export function InYourCity({
+  issue,
+  lang,
+}: {
+  issue: TenantIssue;
+  lang?: string;
+}) {
+  const { t } = useI18n();
+  const { local } = issue;
+  if (!local || (local.notes.length === 0 && local.steps.length === 0))
+    return null;
+  return (
+    <section>
+      <h2 className="section-title">{t.places.inCity[local.city]}</h2>
+      {local.notes.length > 0 && (
+        <ul className="bullets" lang={lang}>
+          {local.notes.map((note) => (
+            <li key={note}>{note}</li>
+          ))}
+        </ul>
+      )}
+      {local.steps.length > 0 && <StepList steps={local.steps} lang={lang} />}
+    </section>
+  );
+}
+
+export function StepList({
+  steps,
+  lang,
+}: {
+  steps: ActionStep[];
+  lang?: string;
+}) {
+  return (
+    <ol className="steps" lang={lang}>
+      {steps.map((step) => (
+        <li key={step.title}>
+          <strong>{step.title}</strong>
+          <p>{step.description}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
+
 /** Free help, above everything else the guide has to say. */
-export function UrgentHelp({ resources }: { resources: Resource[] }) {
+export function UrgentHelp({
+  issue,
+  lang,
+}: {
+  issue: TenantIssue;
+  lang?: string;
+}) {
   const { t } = useI18n();
   return (
     <section className="callout callout-urgent">
       <h2>{t.detail.urgentTitle}</h2>
       <p>{t.detail.urgentText}</p>
-      <ResourceList resources={resources} />
+      <ResourceList resources={issue.escalationResources} />
+      <CityHelp issue={issue} lang={lang} />
     </section>
   );
+}
+
+/**
+ * On a statewide guide, each city's own help, so nobody has to find their
+ * city's version first. On a city's version it is already in the list.
+ */
+export function CityHelp({
+  issue,
+  lang,
+}: {
+  issue: TenantIssue;
+  lang?: string;
+}) {
+  const { t } = useI18n();
+  return CITIES.map((city) => {
+    const section = issue.cities?.[city];
+    if (!section) return null;
+    const listed = issue.escalationResources.map((r) => r.url);
+    return (
+      <div key={city} className="city-help">
+        <h3>{t.places.inCity[city]}</h3>
+        {section.firstStep && (
+          <p lang={lang}>{section.firstStep.description}</p>
+        )}
+        <ResourceList
+          resources={section.resources.filter((r) => !listed.includes(r.url))}
+        />
+      </div>
+    );
+  });
 }
 
 /** Resources and citations are official English-language material. */

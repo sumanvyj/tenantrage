@@ -3,11 +3,11 @@ import type { Messages } from './en.ts';
 // AI translation (Vietnamese), pending review by a native speaker.
 export const vi: Messages = {
   meta: {
-    documentTitle: 'Tenant Rage: quyền của người thuê nhà tại San Francisco',
+    documentTitle: 'Tenant Rage: quyền của người thuê nhà tại California',
     description:
-      'Hướng dẫn miễn phí về quyền của người thuê nhà tại San Francisco, bằng năm ngôn ngữ. Trả lời vài câu hỏi để nhận kế hoạch hành động và thư gửi chủ nhà.',
+      'Hướng dẫn miễn phí về quyền của người thuê nhà tại California, bằng năm ngôn ngữ. Trả lời vài câu hỏi để nhận kế hoạch hành động và thư gửi chủ nhà.',
     pageTitle: (page: string) => `${page} – Tenant Rage`,
-    intakeTitle: (issue: string) => `Xây dựng hồ sơ của quý vị: ${issue}`,
+    intakeTitle: (issue: string) => `Lập kế hoạch của quý vị: ${issue}`,
     planTitle: (issue: string) => `Kế hoạch hành động của quý vị: ${issue}`,
   },
   language: {
@@ -15,7 +15,6 @@ export const vi: Messages = {
   },
   layout: {
     skipLink: 'Chuyển đến nội dung chính',
-    brandTag: 'San Francisco',
     methodologyLink: 'Cách chúng tôi nghiên cứu luật',
     disclaimer:
       'Tenant Rage cung cấp thông tin pháp lý được AI kiểm tra, không phải tư vấn pháp lý. Chúng tôi không phải luật sư của quý vị. Luật pháp có thể thay đổi, vì vậy hãy kiểm tra các nguồn chính thức hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
@@ -33,6 +32,23 @@ export const vi: Messages = {
     unreviewed:
       'Hướng dẫn này do AI dịch và không có người kiểm tra lại. Nếu có chỗ nào chưa rõ, quý vị hãy xem bản tiếng Anh.',
   },
+  places: {
+    name: { CA: 'California', SF: 'San Francisco' },
+    title: {
+      CA: 'Quyền của người thuê nhà tại California',
+      SF: 'Quyền của người thuê nhà tại San Francisco',
+    },
+    inCity: { SF: 'Tại San Francisco' },
+    listTitle: 'Hướng dẫn theo địa phương',
+    cityNote:
+      'Hướng dẫn này nói về luật California. Thành phố của quý vị có thể có quy định mạnh hơn.',
+    cityLink: { SF: 'Xem phiên bản cho San Francisco' },
+    ask: { SF: 'Nhà của quý vị có ở San Francisco không?' },
+    askText: {
+      SF: 'San Francisco có quy định và nguồn trợ giúp riêng cho người thuê nhà.',
+    },
+  },
+
   jurisdiction: {
     SF: 'Luật San Francisco',
     CA: 'Luật California',
@@ -67,11 +83,11 @@ export const vi: Messages = {
     back: '← Tất cả vấn đề',
     urgentTitle: 'Tìm trợ giúp ngay',
     urgentText:
-      'Tình huống này có thể diễn biến rất nhanh. Nếu có người đang gặp nguy hiểm, trước hết hãy gọi trợ giúp khẩn cấp. Sau đó, hãy liên hệ với luật sư hoặc một trong các nhóm hỗ trợ tại địa phương bên dưới ngay hôm nay.',
-    buildTitle: 'Xây dựng hồ sơ của quý vị.',
+      'Tình huống này có thể diễn biến rất nhanh. Nếu có người đang gặp nguy hiểm, trước hết hãy gọi trợ giúp khẩn cấp. Sau đó, hãy liên hệ với luật sư hoặc một trong các nhóm hỗ trợ bên dưới ngay hôm nay.',
+    buildTitle: 'Lập kế hoạch của quý vị.',
     buildText:
       'Hãy trả lời vài câu hỏi và chúng tôi sẽ soạn các bước tiếp theo cùng một lá thư gửi chủ nhà của quý vị.',
-    buildButton: 'Xây dựng hồ sơ',
+    buildButton: 'Lập kế hoạch',
     eligibilityTitle: 'Khi nào điều này có thể áp dụng',
     exceptionsTitle: 'Các trường hợp ngoại lệ',
     stepsTitle: 'Những việc quý vị có thể làm',
@@ -84,7 +100,7 @@ export const vi: Messages = {
   },
   intake: {
     back: '← Quay lại vấn đề',
-    title: 'Xây dựng hồ sơ của quý vị.',
+    title: 'Lập kế hoạch của quý vị.',
     privacy:
       'Câu trả lời của quý vị chỉ nằm trên thiết bị này và không bao giờ được gửi đi bất cứ đâu. Quý vị có thể xóa ở cuối trang này.',
     required: '(bắt buộc)',
@@ -118,7 +134,7 @@ export const vi: Messages = {
       'Hãy điền mọi chỗ trong [ngoặc vuông] trước khi gửi. Các chỉnh sửa của quý vị sẽ không được lưu, nên hãy sao chép lá thư trước khi rời khỏi trang.',
     letterLabel: 'Thư gửi chủ nhà',
     letterEnglishNote:
-      'Lá thư viết bằng tiếng Anh vì chủ nhà, tòa án và Ủy ban Thuê nhà (Rent Board) đều làm việc bằng tiếng Anh.',
+      'Lá thư viết bằng tiếng Anh vì chủ nhà, tòa án và các cơ quan chính phủ đều làm việc bằng tiếng Anh.',
     translationTitle: 'Nội dung lá thư này',
     translationNote:
       'Bản dịch này giúp quý vị hiểu lá thư. Hãy gửi bản tiếng Anh ở trên. Mọi chỉnh sửa quý vị làm ở trên sẽ không hiện ở đây.',
@@ -153,11 +169,11 @@ export const vi: Messages = {
     openPlan: 'Mở kế hoạch của tôi',
     addToCalendar: 'Thêm hạn chót vào lịch',
     unconfirmed: 'Chưa được xác nhận: hãy trả lời hết các câu hỏi để kiểm tra.',
-    myCases: 'Các vụ việc của quý vị',
-    addCase: 'Thêm vụ việc khác',
-    deleteCase: 'Xóa vụ việc này',
+    myCases: 'Các kế hoạch của quý vị',
+    addCase: 'Lập kế hoạch khác',
+    deleteCase: 'Xóa kế hoạch này',
     confirmCase:
-      'Xóa vụ việc này? Các vụ việc khác vẫn được giữ lại. Không thể hoàn tác.',
+      'Xóa kế hoạch này? Các kế hoạch khác vẫn được giữ lại. Không thể hoàn tác.',
     ask: 'Quý vị sẽ quay lại sau? Hãy lưu kế hoạch, trừ khi dùng chung thiết bị này.',
     notNow: 'Để sau',
     saved: 'Đã lưu trên thiết bị này.',
@@ -170,7 +186,7 @@ export const vi: Messages = {
     keep: 'Lưu trên thiết bị này',
     delete: 'Xóa tất cả',
     confirm:
-      'Xóa tất cả vụ việc và câu trả lời của quý vị? Không thể hoàn tác.',
+      'Xóa tất cả kế hoạch và câu trả lời của quý vị? Không thể hoàn tác.',
     deleted: 'Đã xóa. Trang này không còn câu trả lời nào của quý vị.',
     deleteFailed:
       'Trình duyệt đã chặn việc xóa. Hãy xóa dữ liệu của trang này trong phần cài đặt trình duyệt.',
@@ -196,6 +212,7 @@ export const vi: Messages = {
       'Chúng tôi chưa tìm thấy hướng dẫn phù hợp. Quý vị hãy thêm vài chi tiết nữa, hoặc chọn chủ đề bên dưới.',
     matched: (topics: string[]) => `Chủ đề phù hợp: ${topics.join(', ')}`,
     noGuide: 'Chúng tôi chưa có hướng dẫn cho vấn đề này.',
+    legalAidLink: 'Tìm trợ giúp pháp lý miễn phí tại LawHelpCA',
     counselorLink:
       'Nói chuyện với chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board)',
     orSearch: 'Hoặc tìm trong tất cả vấn đề',
@@ -286,13 +303,13 @@ export const vi: Messages = {
     label: 'Có gì không ổn, hoặc có thể cải thiện điều gì?',
     placeholder: 'Một lỗi, điều gì khó hiểu, một trang không hoạt động…',
     privacyGitHub:
-      'Thao tác này sẽ mở một báo cáo công khai trên GitHub mà ai cũng có thể đọc, và quý vị cần có tài khoản GitHub miễn phí. Đừng ghi tên, địa chỉ hoặc chi tiết về vụ việc của quý vị.',
+      'Thao tác này sẽ mở một báo cáo công khai trên GitHub mà ai cũng có thể đọc, và quý vị cần có tài khoản GitHub miễn phí. Đừng ghi tên, địa chỉ hoặc chi tiết về tình huống của quý vị.',
     includeInfo:
       'Kèm thông tin trang (địa chỉ, ngôn ngữ, trình duyệt) để giúp chúng tôi sửa lỗi',
     showInfo: 'Xem những gì được kèm theo',
     submit: 'Tiếp tục trên GitHub',
     privacy:
-      'Chúng tôi sẽ đăng công khai nội dung này trên GitHub, nơi ai cũng có thể đọc. Quý vị không cần tài khoản. Đừng ghi tên, địa chỉ hoặc chi tiết về vụ việc của quý vị.',
+      'Chúng tôi sẽ đăng công khai nội dung này trên GitHub, nơi ai cũng có thể đọc. Quý vị không cần tài khoản. Đừng ghi tên, địa chỉ hoặc chi tiết về tình huống của quý vị.',
     send: 'Gửi',
     sending: 'Đang gửi…',
     checking: 'Đang kiểm tra…',

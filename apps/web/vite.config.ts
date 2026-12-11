@@ -47,7 +47,7 @@ export default defineConfig(({ mode }) => {
   const env = loadEnv(mode, process.cwd(), 'VITE_');
   return {
     // The site lives at the root of tenantrage.org. Pages
-    // are real paths (/issues/<id>/), so assets need absolute URLs.
+    // are real paths (/california/mold/), so assets need absolute URLs.
     base: '/',
     plugins: [react(), feedbackCsp(Boolean(env.VITE_TURNSTILE_SITE_KEY))],
     // The API is the site's Worker (apps/worker: `pnpm start` there).

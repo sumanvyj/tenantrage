@@ -1,10 +1,16 @@
 import { buildTimeline, type TenantIssue } from '@tenantrage/shared';
-import { useI18n } from '../../i18n/I18nProvider.tsx';
-import { hrefFor, navigate } from '../../lib/routing.ts';
+import { useHref, useI18n } from '../../i18n/I18nProvider.tsx';
+import { navigate } from '../../lib/routing.ts';
+import { PlaceBadge } from '../discovery/IssueDetailPage.tsx';
 import { deadlineText } from '../reader/CaseTimeline.tsx';
 import { formatDate } from '../reader/format.ts';
 import { calendarLink } from './calendar.ts';
-import { issueIdOf, type useSaved } from './useSaved.ts';
+import {
+  caseRoute,
+  issueIdOf,
+  placeOfCase,
+  type useSaved,
+} from './useSaved.ts';
 import './saved.css';
 
 type Store = ReturnType<typeof useSaved>;
@@ -30,11 +36,12 @@ function AddCase({ store }: { store: Store }) {
 /** The way back to every case, on all pages but the homepage. */
 export function CaseNav({ store }: { store: Store }) {
   const t = useI18n().t.saved;
+  const href = useHref();
   const count = Object.keys(store.saved.answers).length;
   if (count === 0) return null;
   return (
     <nav className="actions case-nav">
-      <a className="button" href={hrefFor({ name: 'home' })}>
+      <a className="button" href={href({ name: 'home' })}>
         {t.myCases} ({count})
       </a>
       <AddCase store={store} />
@@ -54,6 +61,7 @@ export function SavedCases({
 }) {
   const { t: messages, locale } = useI18n();
   const t = messages.saved;
+  const href = useHref();
   const { answers, started } = store.saved;
   const cases = Object.keys(answers).flatMap((id) => {
     const issue = issues.find((i) => i.id === issueIdOf(id));
@@ -71,6 +79,9 @@ export function SavedCases({
         const deadline = timeline?.events.at(-1);
         return (
           <article key={id} className="saved-case">
+            {issue.cities && (
+              <PlaceBadge place={placeOfCase(store.saved, id, issue)} />
+            )}
             <h3>{issue.title}</h3>
             {started[id] && <p className="saved-words">{started[id]}</p>}
             {timeline && deadline && (
@@ -83,7 +94,14 @@ export function SavedCases({
             <div className="actions">
               <a
                 className="button button-primary"
-                href={hrefFor({ name: 'plan', id })}
+                href={href(
+                  caseRoute(
+                    'plan',
+                    id,
+                    issue,
+                    placeOfCase(store.saved, id, issue),
+                  ),
+                )}
               >
                 {t.openPlan}
               </a>

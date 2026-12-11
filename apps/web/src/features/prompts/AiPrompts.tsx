@@ -1,11 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
 import {
   AI_CHAT_SOURCES,
-  type Resource,
+  inPlace,
+  placeFor,
+  type Jurisdiction,
   type TenantIssue,
 } from '@tenantrage/shared';
-import { useI18n } from '../../i18n/I18nProvider.tsx';
-import { hrefFor } from '../../lib/routing.ts';
+import { useHref, useI18n } from '../../i18n/I18nProvider.tsx';
+import { guideRoute } from '../../lib/routing.ts';
 import { copyText } from '../resolution/copy.ts';
 import { buildTimelinePrompt } from './buildPrompt.ts';
 import './prompts.css';
@@ -13,15 +15,18 @@ import './prompts.css';
 export interface AiPromptsProps {
   /** The English guide: prompts are always in English. */
   issue: TenantIssue;
-  emergencyHelp: Resource[];
+  /** The eviction guide. */
+  emergency: TenantIssue;
+  place: Jurisdiction;
 }
 
 /**
  * Text a tenant can copy into an AI chat they already use. Copying is all
  * it does: nothing is sent, and no AI product is named or linked.
  */
-export function AiPrompts({ issue, emergencyHelp }: AiPromptsProps) {
+export function AiPrompts({ issue, emergency, place }: AiPromptsProps) {
   const { t, locale } = useI18n();
+  const href = useHref();
   const [status, setStatus] = useState<'idle' | 'copied' | 'failed'>('idle');
   const [open, setOpen] = useState(false);
   const textRef = useRef<HTMLTextAreaElement>(null);
@@ -37,7 +42,12 @@ export function AiPrompts({ issue, emergencyHelp }: AiPromptsProps) {
 
   if (!mounted) return null;
 
-  const prompt = buildTimelinePrompt(issue, locale, emergencyHelp);
+  const prompt = buildTimelinePrompt(
+    issue,
+    locale,
+    // San Francisco's numbers too: the prompt says which those are.
+    inPlace(emergency, 'SF').escalationResources,
+  );
 
   const copy = async () => {
     const ok = await copyText(prompt);
@@ -57,7 +67,7 @@ export function AiPrompts({ issue, emergencyHelp }: AiPromptsProps) {
         <ul className="bullets">
           <li>
             {t.prompts.urgent}{' '}
-            <a href={hrefFor({ name: 'issue', id: 'eviction-notice' })}>
+            <a href={href(guideRoute(emergency, placeFor(emergency, place)))}>
               {t.prompts.urgentLink}
             </a>
           </li>

@@ -171,7 +171,7 @@ export function IntakePage({
       <p className="lede" lang={lang}>
         {issue.title}
       </p>
-      {issue.urgent && <UrgentHelp resources={issue.escalationResources} />}
+      {issue.urgent && <UrgentHelp issue={issue} lang={lang} />}
       <p className="notice">{t.intake.privacy}</p>
       <ContentNotice status={contentStatus} />
       <CheckedNotice issue={issue} />

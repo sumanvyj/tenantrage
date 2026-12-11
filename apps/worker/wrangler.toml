@@ -13,9 +13,10 @@ routes = [{ pattern = "tenantrage.org", custom_domain = true }]
 
 [assets]
 directory = "../web/dist"
-# /issues/foo serves /issues/foo/index.html, redirecting to /issues/foo/.
+# /california/mold redirects to /california/mold/, which serves its index.html.
 html_handling = "auto-trailing-slash"
-# Unknown addresses get dist/404.html with a 404 status.
+# Unknown addresses get the nearest 404.html up the path (so in their
+# language, if it has a prefix) with a 404 status.
 not_found_handling = "404-page"
 # Pages are served straight from the assets (free, never run code); only
 # the API runs the Worker.

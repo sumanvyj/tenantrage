@@ -1,7 +1,7 @@
 import { Component, useEffect, useRef, type ReactNode } from 'react';
 import { recordError } from './features/feedback/feedback.ts';
-import { useI18n } from './i18n/I18nProvider.tsx';
-import { hrefFor, onRouteChange } from './lib/routing.ts';
+import { useHref, useI18n } from './i18n/I18nProvider.tsx';
+import { onRouteChange } from './lib/routing.ts';
 
 interface ErrorBoundaryProps {
   children: ReactNode;
@@ -13,7 +13,7 @@ interface ErrorBoundaryState {
 
 /**
  * Catches render errors anywhere below it so a bug shows a message and a way
- * home instead of a blank page. Any hash change, or the home link, clears
+ * home instead of a blank page. Moving to any page, or the home link, clears
  * the error and renders the app again.
  */
 export class ErrorBoundary extends Component<
@@ -58,6 +58,7 @@ export class ErrorBoundary extends Component<
 
 function ErrorPage({ onHome }: { onHome: () => void }) {
   const { t } = useI18n();
+  const href = useHref();
   const heading = useRef<HTMLHeadingElement>(null);
 
   useEffect(() => {
@@ -72,7 +73,7 @@ function ErrorPage({ onHome }: { onHome: () => void }) {
       </h1>
       <p>{t.error.text}</p>
       {/* Already home means no route change, so reset directly too. */}
-      <a className="button" href={hrefFor({ name: 'home' })} onClick={onHome}>
+      <a className="button" href={href({ name: 'home' })} onClick={onHome}>
         {t.error.link}
       </a>
     </main>

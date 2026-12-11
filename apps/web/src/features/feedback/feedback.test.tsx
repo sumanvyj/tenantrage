@@ -21,7 +21,6 @@ import {
 const paramsOf = (url: string) => new URL(url).searchParams;
 
 beforeEach(() => {
-  window.location.hash = '#/';
   window.localStorage.clear();
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
@@ -32,13 +31,17 @@ afterEach(() => {
 });
 
 describe('collectDebugInfo', () => {
-  it('names the guide but leaves out the case id and the rest of the hash', () => {
-    window.location.hash = '#/issues/deposit-not-returned~2/plan';
+  it('names the guide but leaves out which plan, after the #', () => {
+    window.history.replaceState(
+      null,
+      '',
+      '/california/deposit-not-returned/#plan-2',
+    );
     const info = collectDebugInfo('es');
     expect(info.view).toBe('plan');
     expect(info.guide).toBe('deposit-not-returned');
     expect(info.language).toBe('es');
-    expect(JSON.stringify(info)).not.toContain('~2');
+    expect(JSON.stringify(info)).not.toContain('plan-2');
     expect(info.page).not.toContain('#');
   });
 
@@ -119,6 +122,7 @@ describe('feedback button', () => {
   it('is still there after a crash, and can report it', () => {
     vi.spyOn(console, 'error').mockImplementation(() => {});
     const broken = {
+      jurisdiction: 'CA',
       get title(): string {
         throw new Error('broken issue');
       },

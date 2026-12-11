@@ -21,7 +21,6 @@ const useAll = () => {
 
 beforeEach(() => {
   sessionStorage.clear();
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   // "Oct 15" has no year, so pin today: the deadline must not depend on
   // when the tests run.
@@ -82,7 +81,7 @@ it('keeps the complaint after opening a guide and coming back', async () => {
   act(() => navigate({ name: 'home' }));
   await screen.findByText(/kept my deposit.*→/);
   expect(complaintBox()).toHaveValue(COMPLAINT);
-  expect(window.location.hash).not.toMatch(/mold|deposit|2,400/i);
+  expect(window.location.href).not.toMatch(/mold|deposit|2,400/i);
 });
 
 it('announces a short summary once typing pauses, not the whole list', () => {

@@ -1,6 +1,26 @@
 // AI-rechecked legal information; every source still requires human verification.
 import type { TenantIssue } from '../types.ts';
-import { pageSource, rechecked } from './sources.ts';
+import {
+  agTenantsResource,
+  AG_TENANTS_URL,
+  courtsEvictionHelp,
+  lawHelpCA,
+  pageSource,
+  rechecked,
+} from './sources.ts';
+
+const agRechecked = (id: string, quote: string) =>
+  rechecked(
+    pageSource(
+      id,
+      'CA',
+      AG_TENANTS_URL,
+      'California Attorney General: Landlord-Tenant Issues',
+      'California Attorney General tenant guidance',
+      quote,
+    ),
+    '2026-12-10',
+  );
 
 const entryWithoutNotice: TenantIssue = {
   id: 'entry-without-notice',
@@ -40,23 +60,34 @@ const entryWithoutNotice: TenantIssue = {
   sources: [
     rechecked(
       pageSource(
+        'civ-entry-refusal',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'Cal. Civ. Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(b)(1)(H)',
+        'The tenant’s refusal to allow the owner to enter the residential real property as authorized by Sections 1101.5 and 1954 of this code',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-entry-local-law',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'Cal. Civ. Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(i)(1)(A)',
+        'Residential real property subject to a local ordinance requiring just cause for termination of a residential tenancy adopted on or before September 1, 2019, in which case the local ordinance shall apply.',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
         'sf-entry-notice',
         'CA',
         'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.',
         'Cal. Civ. Code § 1954',
         'Cal. Civ. Code § 1954(d)(1)',
         'Twenty-four hours shall be presumed to be reasonable notice in absence of evidence to the contrary.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-entry-refusal',
-        'SF',
-        'https://www.sf.gov/information--landlord-access-unit',
-        'San Francisco Rent Board: Landlord Access to a Unit',
-        'Cal. Civ. Code § 1954',
-        'If a tenant unreasonably refuses to give the landlord access to the unit, that could be the basis for a “just cause” eviction.',
       ),
       '2026-12-08',
     ),
@@ -238,8 +269,8 @@ const entryWithoutNotice: TenantIssue = {
     {
       title: 'Talk to a tenant counselor before refusing entry',
       description:
-        'Get advice before you refuse entry. Unreasonably refusing a lawful entry request could be a basis for eviction and put your housing at risk.',
-      sourceIds: ['sf-entry-refusal'],
+        'Get advice before you refuse entry. Refusing an entry the law allows could be a reason for eviction, even if your refusal seems reasonable to you.',
+      sourceIds: ['civ-entry-refusal'],
     },
   ],
   evidenceChecklist: [
@@ -248,32 +279,19 @@ const entryWithoutNotice: TenantIssue = {
     'Texts, emails, or letters with your landlord about entering your unit',
     'Photos or video of the entry, if you have them',
   ],
-  escalationResources: [
-    {
-      title: 'San Francisco Rent Board counselors',
-      description:
-        'Free counseling on San Francisco Rent Ordinance topics at 415-252-4600, weekdays 9 am to 12 pm and 1 pm to 4 pm. They cannot give legal advice.',
-      url: 'https://www.sf.gov/speak-rent-board-counselor',
-    },
-    {
-      title: 'Housing Rights Committee of San Francisco',
-      description:
-        'Tenant counseling at 415-703-8644. Check their page for current hours. They do not give legal advice.',
-      url: 'https://www.hrcsf.org/tenant-counseling-services',
-    },
-  ],
+  escalationResources: [lawHelpCA, agTenantsResource],
 };
 
 export const lockoutOrThreats: TenantIssue = {
   id: 'lockout-or-threats',
   relatedIssueIds: ['eviction-notice', 'sf-landlord-harassment'],
   category: 'harassment',
-  jurisdiction: 'SF',
+  jurisdiction: 'CA',
   title: 'My landlord locked me out, cut my utilities, or is threatening me',
   shortDescription:
     'Your landlord changed the locks, shut off your utilities, took your belongings, or is threatening you. Get legal help today.',
   summary:
-    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, or remove outside doors or windows in order to make you move out. The law also addresses taking your belongings without your prior written consent for that purpose, subject to the personal-property procedure exception below. San Francisco law also bans landlords from threatening you with physical harm in bad faith. A court may award damages if your landlord breaks these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
+    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, or remove outside doors or windows in order to make you move out. The law also addresses taking your belongings without your prior written consent for that purpose, subject to the personal-property procedure exception below. Under Civil Code § 1940.2, a landlord also may not try to make you move out with a pattern of force, threats or menacing behavior that interferes with your right to live peacefully in your home and would make a reasonable person fear harm. They also may not threaten, for that purpose, to reveal the immigration or citizenship status of you, another occupant or someone associated with you. A court may order your landlord to pay you money if they break these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
   keywords: [
     'locked out',
     'lockout',
@@ -293,15 +311,22 @@ export const lockoutOrThreats: TenantIssue = {
   workflow: 'information',
   urgent: true,
   eligibility: [
-    'You rent your home in San Francisco.',
+    'You rent your home in California.',
     'Your landlord locked you out, shut off your utilities, removed your belongings, or is threatening you.',
   ],
   exceptions: [
     'A sheriff can remove a tenant after a court judgment. If you received court papers or a sheriff’s notice, get legal help right away.',
-    'Ask a tenant counselor or lawyer whether San Francisco’s tenant harassment law covers your home.',
     'Civil Code § 789.3 has specific rules about the landlord’s intent to end your tenancy, an exception for legal personal-property procedures, and exclusions for certain occupancies defined in Civil Code § 1940(b). Ask a lawyer how they apply to you.',
   ],
   sources: [
+    agRechecked(
+      'oag-lawful-eviction',
+      'The only lawful way to evict a tenant is to file a case in court and go through the legal process.',
+    ),
+    agRechecked(
+      'oag-legal-aid',
+      'To find a legal aid office near where you live, please visit www.LawHelpCA.org.',
+    ),
     rechecked(
       pageSource(
         'oag-lockouts',
@@ -310,39 +335,6 @@ export const lockoutOrThreats: TenantIssue = {
         'California Attorney General: Landlord-Tenant Issues',
         'Cal. Civ. Code § 789.3',
         'A tenant who has been locked out should consult a lawyer about their rights, including returning to their unit and getting damages from the landlord.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-evictions',
-        'SF',
-        'https://www.sf.gov/evictions-san-francisco',
-        'San Francisco Rent Board: Evictions in San Francisco',
-        'San Francisco Rent Board guidance',
-        'shut off utilities, or engage in harassing behavior to remove a tenant. They must follow the legal process.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-harassment',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16480',
-        'S.F. Admin. Code § 37.10B',
-        'S.F. Admin. Code § 37.10B(a)(8)',
-        'Threaten the tenant, by word or gesture, with physical harm;',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-report',
-        'SF',
-        'https://www.sf.gov/report-wrongful-eviction',
-        'San Francisco Rent Board: Report a wrongful eviction',
-        'San Francisco Rent Board guidance',
-        'If a tenant believes an eviction or attempted eviction is unlawful, the tenant may file a Report of Alleged Wrongful Eviction',
       ),
       '2026-12-08',
     ),
@@ -447,14 +439,47 @@ export const lockoutOrThreats: TenantIssue = {
     ),
     rechecked(
       pageSource(
-        'sf-report-no-delay',
-        'SF',
-        'https://www.sf.gov/report-wrongful-eviction',
-        'SF Rent Board: Report a wrongful eviction',
-        'SF Rent Board reporting procedure',
-        'The filing of a Report of Alleged Wrongful Eviction with the Rent Board DOES NOT delay or prevent the landlord from pursuing an eviction through the courts.',
+        'civ-threats-purpose',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(a)',
+        'It is unlawful for a landlord to do any of the following for the purpose of influencing a tenant to vacate a dwelling:',
       ),
-      '2026-12-08',
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-threats-force',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(a)(3)',
+        'Use, or threaten to use, force, willful threats, or menacing conduct constituting a course of conduct that interferes with the tenant’s quiet enjoyment of the premises in violation of Section 1927 that would create an apprehension of harm in a reasonable person.',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-threats-immigration',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(a)(5)',
+        'Threaten to disclose information regarding or relating to the immigration or citizenship status of a tenant, occupant, or other person known to the landlord to be associated with a tenant or occupant.',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-threats-penalty',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(b)',
+        'is entitled to a civil penalty in an amount not to exceed two thousand dollars ($2,000) for each violation.',
+      ),
+      '2026-12-10',
     ),
   ],
   questions: [],
@@ -463,27 +488,26 @@ export const lockoutOrThreats: TenantIssue = {
     {
       title: 'Get legal help today',
       description:
-        'If you are in immediate danger, call 911 first. Then call the Eviction Defense Collaborative at 415-659-9184 right away. Tell them you are locked out, without utilities, or being threatened.',
+        'If you are in immediate danger, call 911 first. Then call a legal aid office or a lawyer right away. To find free or low-cost legal aid near you, go to www.LawHelpCA.org. Tell them you are locked out, without utilities, or being threatened.',
       sourceIds: [
         'oag-lockouts',
-        'sf-evictions',
+        'oag-legal-aid',
+        'oag-lawful-eviction',
         'civ-lockout-intent',
         'civ-lockout-utilities',
         'civ-lockout-access',
         'civ-lockout-injunction',
+        'civ-threats-purpose',
+        'civ-threats-force',
+        'civ-threats-immigration',
+        'civ-threats-penalty',
       ],
     },
     {
       title: 'Save proof, only if it is safe',
       description:
         'If you can do so safely, take photos or video of changed locks, utility shutoffs, or damage. Save every text, email, or voicemail, and write down what happened and when.',
-      sourceIds: ['sf-harassment'],
-    },
-    {
-      title: 'Report it to the Rent Board',
-      description:
-        'You can file a Report of Alleged Wrongful Eviction with the SF Rent Board. Do this in addition to—not instead of—calling a lawyer today. Filing a Rent Board report does not stop or delay a court eviction.',
-      sourceIds: ['sf-report', 'sf-report-no-delay'],
+      sourceIds: [],
     },
   ],
   evidenceChecklist: [
@@ -493,26 +517,7 @@ export const lockoutOrThreats: TenantIssue = {
     'Dates, times, and names of any witnesses',
     'Any court papers or sheriff’s notices you received',
   ],
-  escalationResources: [
-    {
-      title: 'Eviction Defense Collaborative',
-      description:
-        'Free legal help for San Francisco tenants facing eviction. Call 415-659-9184 or check their page for drop-in hours at 976 Mission Street.',
-      url: 'https://evictiondefense.org/legal-assistance-services/',
-    },
-    {
-      title: 'Housing Rights Committee of San Francisco',
-      description:
-        'Tenant counseling at 415-703-8644. Check their page for current hours. They do not give legal advice.',
-      url: 'https://www.hrcsf.org/tenant-counseling-services',
-    },
-    {
-      title: 'San Francisco Rent Board counselors',
-      description:
-        'Free counseling on San Francisco Rent Ordinance topics at 415-252-4600, weekdays 9 am to 12 pm and 1 pm to 4 pm. They cannot give legal advice.',
-      url: 'https://www.sf.gov/speak-rent-board-counselor',
-    },
-  ],
+  escalationResources: [lawHelpCA, agTenantsResource, courtsEvictionHelp],
 };
 
 export const entryLockoutIssues: TenantIssue[] = [

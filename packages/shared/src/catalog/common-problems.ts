@@ -2,6 +2,8 @@ import type { LegalSource, TenantIssue } from '../types.ts';
 import { repairLetter } from './repairLetter.ts';
 import {
   agTenantsResource,
+  courtsEvictionHelp,
+  courtsSelfHelp,
   evictionNoticeHelp,
   lawHelpCA,
   pageSource,
@@ -21,12 +23,7 @@ const oag = {
   ...checked,
 } as const;
 
-const escalationResources = [
-  evictionNoticeHelp,
-  rentBoardCounseling,
-  lawHelpCA,
-  agTenantsResource,
-];
+const escalationResources = [lawHelpCA, agTenantsResource];
 
 const evictionNotice: TenantIssue = {
   id: 'eviction-notice',
@@ -36,7 +33,7 @@ const evictionNotice: TenantIssue = {
     'sf-rental-fee-disclosures',
   ],
   category: 'harassment',
-  jurisdiction: 'SF',
+  jurisdiction: 'CA',
   title: 'I got an eviction notice or court papers',
   shortDescription:
     'Your landlord gave you a notice to pay or move out, or you got eviction court papers.',
@@ -60,89 +57,42 @@ const evictionNotice: TenantIssue = {
   workflow: 'information',
   urgent: true,
   eligibility: [
-    'You rent your home in San Francisco.',
+    'You rent your home in California.',
     'You got a written notice to pay, fix something or move out, or you got eviction court papers.',
   ],
   exceptions: [
-    'Not every home has the same eviction protections. In San Francisco, S.F. Admin. Code § 37.9(b) has an exception to § 37.9(a)’s just-cause requirement when the landlord lives in the same rental unit with the tenant. California’s statewide just-cause law has occupancy rules and exempts some properties, and it does not apply if a local just-cause law already covers your home. Ask a lawyer which law applies to you.',
+    'Not every home has the same eviction protections. California’s statewide just-cause law has occupancy rules and exempts some properties. If a local just-cause law covers your home, it applies instead of the state law if it was adopted on or before September 1, 2019, or if it was adopted or amended later and meets the state’s rules for being more protective. If no local just-cause law covers your home, the state law may. The two never apply to the same home. Ask a lawyer which law applies to you.',
   ],
   sources: [
+    {
+      id: 'oag-legal-aid',
+      citation: 'California Attorney General tenant guidance',
+      ...oag,
+      checkedOn: '2026-12-10',
+      quote:
+        'To find a legal aid office near where you live, please visit www.LawHelpCA.org.',
+    },
     rechecked(
       pageSource(
-        'sf-nonpayment-amendments',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco eviction amendments: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9 amendment history',
-        'Ord. 219-26, File No. 260680, App. 10/29/2026, Eff. 11/29/2026; Ord. 220-26, File No. 260962, App. 10/29/2026, Eff. 11/29/2026)',
+        'state-local-older',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'California Civil Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(i)(1)(A)',
+        'Residential real property subject to a local ordinance requiring just cause for termination of a residential tenancy adopted on or before September 1, 2019, in which case the local ordinance shall apply.',
       ),
-      '2026-12-08',
+      '2026-12-10',
     ),
     rechecked(
       pageSource(
-        'sf-fee-disclosure-start',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-74901',
-        'San Francisco fee disclosures: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9G(d)',
-        'Lease agreements dated January 1, 2027 or later shall disclose the Total Estimated Monthly Cost for the unit on the first page of the lease',
+        'state-local-protective',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'California Civil Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(i)(1)(B)',
+        'adopted or amended after September 1, 2019, that is more protective than this section, in which case the local ordinance shall apply.',
       ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-nonpayment-threshold',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9(a)(1)(D)',
-        'subsection (a)(1) is limited to defaults in payment where the amount due exceeds one month of fair market rent for the San Francisco metropolitan area',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-nonpayment-unit-size',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9(a)(1)(D)',
-        'set annually by the U.S. Department of Housing and Urban Development for an equivalent sized rental unit as that occupied by the tenant.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-nonpayment-bedrooms',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9(a)(1)(D)',
-        'The written notice to the tenant required under Section 37.9(c) shall state the number of bedrooms in the tenant’s rental unit.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-nonpayment-rent-owed',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9(a)(1)(D)',
-        'Nothing in this subsection (a)(1)(D) shall relieve a tenant of the obligation to pay rent, nor restrict a landlord’s ability to recover rent due.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-nonpayment-fees',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Evictions: 2026 S-97 (current)',
-        'S.F. Admin. Code § 37.9(a)(1)(A)',
-        'or to the nonpayment of fees or charges imposed in violation of Section 37.9G(d) or any other law.',
-      ),
-      '2026-12-08',
+      '2026-12-10',
     ),
     rechecked(
       pageSource(
@@ -152,28 +102,6 @@ const evictionNotice: TenantIssue = {
         'California Code of Civil Procedure § 1167',
         'Cal. Code Civ. Proc. § 1167(a)',
         'the defendant’s response shall be filed within 10 days, excluding Saturdays and Sundays and other judicial holidays, after the complaint is served upon the defendant.',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-just-cause-law',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Evictions',
-        'S.F. Admin. Code § 37.9(a)',
-        'A landlord shall not endeavor to recover possession of a rental unit unless:',
-      ),
-      '2026-12-08',
-    ),
-    rechecked(
-      pageSource(
-        'sf-shared-home',
-        'SF',
-        'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
-        'San Francisco Rent Ordinance: Shared-unit exception',
-        'S.F. Admin. Code § 37.9(b)',
-        'A landlord who resides in the same rental unit with his or her tenant may evict said tenant without just cause as required under Section 37.9(a) above.',
       ),
       '2026-12-08',
     ),
@@ -210,17 +138,6 @@ const evictionNotice: TenantIssue = {
       ),
       '2026-12-08',
     ),
-    rechecked(
-      pageSource(
-        'sf-eviction-help',
-        'SF',
-        'https://www.sf.gov/information--what-do-eviction-notice',
-        'SF Rent Board: What to do with an Eviction Notice',
-        'SF Rent Board referral guidance',
-        'If you receive an Unlawful Detainer you should immediately contact the Eviction Defense Collaborative at 415-659-9184.',
-      ),
-      '2026-12-08',
-    ),
     {
       id: 'courts-notice-days',
       title: 'California Courts Self-Help: Types of notices',
@@ -241,16 +158,6 @@ const evictionNotice: TenantIssue = {
       quote:
         'You must file your response papers within 10 days. If you don’t, the judge can decide the case without hearing from you.',
     },
-    {
-      id: 'sf-just-cause',
-      title: 'San Francisco Rent Board: Overview of Just Cause Evictions',
-      citation: 'S.F. Admin. Code § 37.9(a)',
-      url: 'https://www.sf.gov/information--overview-just-cause-evictions',
-      jurisdiction: 'SF',
-      ...checked,
-      quote:
-        'In order to evict a tenant from a rental unit covered by the Rent Ordinance, a landlord must have a "just cause" reason',
-    },
   ],
   questions: [],
   eligibilityRules: [],
@@ -258,8 +165,8 @@ const evictionNotice: TenantIssue = {
     {
       title: 'Get qualified help today',
       description:
-        'Call the Eviction Defense Collaborative at 415-659-9184. Tell them the date you got the notice or court papers.',
-      sourceIds: ['sf-eviction-help', 'courts-notice-days', 'ccp-answer-days'],
+        'Call a legal aid office or a lawyer. To find free or low-cost legal aid near you, go to www.LawHelpCA.org. Tell them the date you got the notice or court papers.',
+      sourceIds: ['oag-legal-aid', 'courts-notice-days', 'ccp-answer-days'],
     },
     {
       title: 'Respond on time if you got court papers',
@@ -270,26 +177,12 @@ const evictionNotice: TenantIssue = {
     {
       title: 'Ask a lawyer if the eviction reason is allowed',
       description:
-        'Ask a lawyer whether San Francisco Rent Ordinance § 37.9 or California Civil Code § 1946.2 covers your home, and whether your landlord’s reason and notice follow that law. California’s law has occupancy rules and exempts some properties. The San Francisco and state just-cause laws do not both apply to the same property.',
+        'Ask a lawyer whether California Civil Code § 1946.2 or a local just-cause law covers your home, and whether your landlord’s reason and notice follow that law. California’s law has occupancy rules and exempts some properties. The state law and a local just-cause law do not both apply to the same property.',
       sourceIds: [
-        'sf-just-cause-law',
-        'sf-shared-home',
         'state-just-cause',
         'state-local-relationship',
-      ],
-    },
-    {
-      title: 'Ask a lawyer to check unpaid rent amounts and fees',
-      description:
-        'Starting November 29, 2026, San Francisco law (S.F. Admin. Code § 37.9(a)(1)(D)) limits nonpayment evictions to unpaid amounts over one month of fair market rent for a unit your size in the San Francisco metropolitan area, set each year by the U.S. Department of Housing and Urban Development (HUD). The written notice required under § 37.9(c) must state how many bedrooms your unit has. Ask a lawyer how this rule applies and what to do if that information is missing. This rule does not cancel rent you owe or stop your landlord from collecting rent that is due. Section 37.9(a)(1)(A) also does not allow eviction for unpaid fees charged in violation of § 37.9G(d) or other law; the new § 37.9G(d) fee disclosures apply to leases dated January 1, 2027 or later. Meet all response deadlines.',
-      sourceIds: [
-        'sf-nonpayment-amendments',
-        'sf-fee-disclosure-start',
-        'sf-nonpayment-threshold',
-        'sf-nonpayment-unit-size',
-        'sf-nonpayment-bedrooms',
-        'sf-nonpayment-rent-owed',
-        'sf-nonpayment-fees',
+        'state-local-older',
+        'state-local-protective',
       ],
     },
   ],
@@ -299,7 +192,7 @@ const evictionNotice: TenantIssue = {
     'Your lease and proof of rent payments',
     'Messages with your landlord',
   ],
-  escalationResources,
+  escalationResources: [...escalationResources, courtsEvictionHelp],
 };
 
 const retaliation: TenantIssue = {
@@ -401,7 +294,7 @@ const retaliation: TenantIssue = {
   evidenceChecklist: [
     'Your repair requests or complaints, with dates',
     'Notices and messages your landlord sent afterward',
-    'Any city inspection reports',
+    'Any city or county inspection reports',
   ],
   escalationResources,
 };
@@ -603,7 +496,7 @@ const pests: TenantIssue = {
       ],
     },
     {
-      title: 'Ask the city for help',
+      title: 'Ask your city or county for help',
       description:
         'If your landlord does not act, contact your local health department or code enforcement office and ask how to request an inspection.',
       sourceIds: ['oag-repair-report'],
@@ -613,7 +506,7 @@ const pests: TenantIssue = {
     'Dated photos or videos of pests, droppings or damage',
     'Your messages to your landlord and any replies',
   ],
-  escalationResources: escalationResources.slice(1),
+  escalationResources: [...escalationResources, courtsSelfHelp],
 };
 
 const moveInFees: TenantIssue = {
@@ -714,11 +607,12 @@ const moveInFees: TenantIssue = {
     'Receipts or bank statements showing what you paid',
     'Messages about the fees',
   ],
-  escalationResources: escalationResources.slice(1),
+  escalationResources,
 };
 
 const sfRentalFeeDisclosures: TenantIssue = {
   id: 'sf-rental-fee-disclosures',
+  slug: 'rental-fee-disclosures',
   relatedIssueIds: ['move-in-fees', 'eviction-notice', 'deposit-too-high'],
   category: 'rent',
   jurisdiction: 'SF',
@@ -1004,7 +898,11 @@ const sfRentalFeeDisclosures: TenantIssue = {
     'Bills or demands for fees, payment records and messages about fee disclosures',
     'Any lease-ending notice, eviction notice or court papers, with the date and how they were delivered',
   ],
-  escalationResources,
+  escalationResources: [
+    evictionNoticeHelp,
+    rentBoardCounseling,
+    ...escalationResources,
+  ],
 };
 
 export const commonProblemIssues: TenantIssue[] = [

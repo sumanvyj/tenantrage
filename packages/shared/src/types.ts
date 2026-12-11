@@ -11,6 +11,9 @@ export type Category =
 
 export type Jurisdiction = 'SF' | 'CA';
 
+/** A place inside the state with its own sections on statewide guides. */
+export type City = Exclude<Jurisdiction, 'CA'>;
+
 /**
  * Languages the app supports: English plus San Francisco's required
  * languages under its Language Access Ordinance.
@@ -103,10 +106,38 @@ export interface Resource {
   url: string;
 }
 
+/**
+ * What one city adds to a statewide guide. `inPlace` (places.ts) puts
+ * the two together, so the state's text is never copied.
+ */
+export interface CitySection {
+  /** Listed before the statewide help. */
+  resources: Resource[];
+  /** Replaces the state guide's first step, which is to find help. */
+  firstStep?: ActionStep;
+  /** What the city's law adds, or an exception to it. */
+  notes: string[];
+  /** Shown to everyone in the city: `when` isn't read. */
+  steps: ActionStep[];
+  /** Steps here may cite these or the state guide's sources. */
+  sources: LegalSource[];
+  translations?: Partial<Record<TranslatedLocale, CitySectionTranslation>>;
+}
+
+/** `notes` and `steps` line up with the section's English by index. */
+export interface CitySectionTranslation {
+  firstStep?: { title: string; description: string };
+  notes: string[];
+  steps: { title: string; description: string }[];
+}
+
 export type Workflow = 'guided' | 'information';
 
 export interface TenantIssue {
+  /** Never shown, and never changed: saved answers are kept under it. */
   id: string;
+  /** The guide's name in its address, if not its id. See `slugOf`. */
+  slug?: string;
   category: Category;
   jurisdiction: Jurisdiction;
   title: string;
@@ -133,6 +164,12 @@ export interface TenantIssue {
   /** Uses {{questionId}} placeholders; {{today}} is reserved. */
   letterTemplate?: string;
   escalationResources: Resource[];
+
+  /** On statewide guides only: what each city adds. */
+  cities?: Partial<Record<City, CitySection>>;
+
+  /** Set by `inPlace`, never in the catalog: the city's own notes and steps. */
+  local?: { city: City; notes: string[]; steps: ActionStep[] };
 
   /** Ids of other catalog issues worth reading alongside this one. */
   relatedIssueIds?: string[];

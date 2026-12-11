@@ -1,17 +1,27 @@
 import { useMemo, useState, type ReactNode } from 'react';
-import type { Category, TenantIssue } from '@tenantrage/shared';
-import { useI18n } from '../../i18n/I18nProvider.tsx';
-import { hrefFor } from '../../lib/routing.ts';
+import {
+  PLACE_IDS,
+  placeOf,
+  type Category,
+  type Jurisdiction,
+  type TenantIssue,
+} from '@tenantrage/shared';
+import { useHref, useI18n } from '../../i18n/I18nProvider.tsx';
+import { guideRoute } from '../../lib/routing.ts';
+import { PlaceBadges } from './IssueDetailPage.tsx';
 import { CATEGORIES, CATEGORY_ICONS, searchIssues } from './categories.ts';
 
 export interface DiscoveryPageProps {
   issues: TenantIssue[];
+  /** The place this page is for; none on the front page. */
+  place?: Jurisdiction;
   /** The main way in, above the search box. */
   start?: ReactNode;
 }
 
-export function DiscoveryPage({ issues, start }: DiscoveryPageProps) {
+export function DiscoveryPage({ issues, place, start }: DiscoveryPageProps) {
   const { t } = useI18n();
+  const href = useHref();
   const [query, setQuery] = useState('');
   const [category, setCategory] = useState<Category | null>(null);
 
@@ -40,9 +50,15 @@ export function DiscoveryPage({ issues, start }: DiscoveryPageProps) {
   const hero = (
     <>
       <h1 className="hero-title">
-        {t.discovery.heroLine1}
-        <br />
-        <span className="accent">{t.discovery.heroLine2}</span>
+        {place ? (
+          t.places.title[place]
+        ) : (
+          <>
+            {t.discovery.heroLine1}
+            <br />
+            <span className="accent">{t.discovery.heroLine2}</span>
+          </>
+        )}
       </h1>
       <p className="hero-tagline">{t.discovery.tagline}</p>
     </>
@@ -104,8 +120,11 @@ export function DiscoveryPage({ issues, start }: DiscoveryPageProps) {
           <ul className="featured-list">
             {featured.map((issue) => (
               <li key={issue.id}>
-                <a href={hrefFor({ name: 'issue', id: issue.id })}>
+                <a href={href(guideRoute(issue))}>
                   {issue.featured!.hook}
+                  {placeOf(issue) !== 'CA' && place !== placeOf(issue) && (
+                    <> ({t.places.name[placeOf(issue)]})</>
+                  )}
                   <span aria-hidden="true"> →</span>
                 </a>
               </li>
@@ -138,24 +157,38 @@ export function DiscoveryPage({ issues, start }: DiscoveryPageProps) {
           <IssueList issues={results} />
         )}
       </section>
+
+      <nav className="places" aria-labelledby="places-title">
+        <h2 className="section-title" id="places-title">
+          {t.places.listTitle}
+        </h2>
+        <ul className="bullets">
+          {PLACE_IDS.map((id) => (
+            <li key={id}>
+              <a
+                href={href({ name: 'place', place: id })}
+                aria-current={id === place ? 'page' : undefined}
+              >
+                {t.places.title[id]}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </nav>
     </div>
   );
 }
 
 function IssueList({ issues }: { issues: TenantIssue[] }) {
   const { t } = useI18n();
+  const href = useHref();
   return (
     <ul className="issue-list">
       {issues.map((issue) => (
         <li key={issue.id}>
-          <a
-            className="issue-card"
-            href={hrefFor({ name: 'issue', id: issue.id })}
-          >
+          <a className="issue-card" href={href(guideRoute(issue))}>
             <span className="issue-meta">
-              <span className={`badge badge-${issue.jurisdiction}`}>
-                {t.jurisdiction[issue.jurisdiction]}
-              </span>
+              <PlaceBadges issue={issue} />
               {issue.urgent && (
                 <span className="badge badge-urgent">
                   {t.discovery.urgentBadge}

@@ -8,6 +8,7 @@ import {
 } from '../packages/shared/src/catalog/index.ts';
 import {
   buildReport,
+  checkedEntries,
   collectPages,
   renderMarkdown,
   retryFailures,
@@ -120,7 +121,7 @@ async function main() {
   );
   let pages: Map<string, FetchedPage>;
   const checked = [
-    ...tenantIssues,
+    ...checkedEntries(tenantIssues),
     { id: 'ai-prompts', title: 'AI chat warning', sources: AI_CHAT_SOURCES },
   ];
   const urls = checked.flatMap((entry) => entry.sources.map((s) => s.url));

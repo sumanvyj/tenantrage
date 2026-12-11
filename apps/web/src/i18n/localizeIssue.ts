@@ -1,9 +1,11 @@
 import {
   missingInfoExplanation,
   NO_MATCH_EXPLANATION,
+  placeOf,
   UNSURE,
   URGENT_EXPLANATION,
   type Answers,
+  type CitySection,
   type IssueTranslation,
   type Locale,
   type TenantIssue,
@@ -85,6 +87,14 @@ export function localizeIssue(
       description: tr.actionSteps?.[i]?.description ?? step.description,
     })),
     letterTemplate: tr.letterTemplate ?? issue.letterTemplate,
+    ...(issue.cities && {
+      cities: Object.fromEntries(
+        Object.entries(issue.cities).map(([city, section]) => [
+          city,
+          localizeSection(section, locale),
+        ]),
+      ),
+    }),
   };
 
   return {
@@ -92,6 +102,38 @@ export function localizeIssue(
     status: tr.reviewedBy === 'human' ? 'translated' : 'unreviewed',
     translation: tr,
   };
+}
+
+function localizeSection(
+  section: CitySection,
+  locale: Exclude<Locale, 'en'>,
+): CitySection {
+  const tr = section.translations?.[locale];
+  return tr
+    ? {
+        ...section,
+        firstStep: section.firstStep && {
+          ...section.firstStep,
+          ...tr.firstStep,
+        },
+        notes: tr.notes,
+        steps: section.steps.map((step, i) => ({ ...step, ...tr.steps[i] })),
+      }
+    : section;
+}
+
+/**
+ * A guide's title, with the city it is for. Guides whose own title says so
+ * are left alone.
+ */
+export function titleWithPlace(issue: TenantIssue, t: Messages): string {
+  const place = placeOf(issue);
+  const name = t.places.name[place];
+  return place === 'CA' ||
+    /\bSF\b/.test(issue.title) ||
+    issue.title.includes(name)
+    ? issue.title
+    : `${issue.title} (${name})`;
 }
 
 /**
