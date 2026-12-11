@@ -141,6 +141,28 @@ describe('addresses', () => {
     expect(
       slugErrors([mold, { ...mold, id: 'other', slug: 'mold' }]),
     ).toHaveLength(1);
+    // A city's guides share their state's names.
+    expect(
+      slugErrors([
+        mold,
+        { ...mold, id: 'other', jurisdiction: 'SF', slug: 'mold' },
+      ]),
+    ).toHaveLength(1);
+  });
+
+  it('lets another state use the same name', () => {
+    const mold = find('mold');
+    const places = { ...PLACES, NY: { slug: 'new-york' } };
+    const ny = {
+      ...mold,
+      id: 'ny-mold',
+      jurisdiction: 'NY' as 'CA',
+      slug: 'mold',
+    };
+    expect(slugErrors([mold, ny], places)).toEqual([]);
+    expect(slugErrors([mold, ny, { ...ny, id: 'ny-2' }], places)).toHaveLength(
+      1,
+    );
   });
 
   it('says which places have a page for a guide', () => {

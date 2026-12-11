@@ -2,6 +2,8 @@ import type { LegalSource, TenantIssue } from '../types.ts';
 import { repairLetter } from './repairLetter.ts';
 import {
   agTenantsResource,
+  courtsEvictionHelp,
+  courtsSelfHelp,
   evictionNoticeHelp,
   lawHelpCA,
   pageSource,
@@ -59,7 +61,7 @@ const evictionNotice: TenantIssue = {
     'You got a written notice to pay, fix something or move out, or you got eviction court papers.',
   ],
   exceptions: [
-    'Not every home has the same eviction protections. California’s statewide just-cause law has occupancy rules and exempts some properties. Some cities and counties have their own just-cause law, which applies instead of the state law if it was adopted on or before September 1, 2019, or if it meets the state’s rules for being more protective. The two never apply to the same home. Ask a lawyer which law applies to you.',
+    'Not every home has the same eviction protections. California’s statewide just-cause law has occupancy rules and exempts some properties. If a local just-cause law covers your home, it applies instead of the state law if it was adopted on or before September 1, 2019, or if it was adopted or amended later and meets the state’s rules for being more protective. If no local just-cause law covers your home, the state law may. The two never apply to the same home. Ask a lawyer which law applies to you.',
   ],
   sources: [
     {
@@ -190,7 +192,7 @@ const evictionNotice: TenantIssue = {
     'Your lease and proof of rent payments',
     'Messages with your landlord',
   ],
-  escalationResources,
+  escalationResources: [...escalationResources, courtsEvictionHelp],
 };
 
 const retaliation: TenantIssue = {
@@ -292,7 +294,7 @@ const retaliation: TenantIssue = {
   evidenceChecklist: [
     'Your repair requests or complaints, with dates',
     'Notices and messages your landlord sent afterward',
-    'Any city inspection reports',
+    'Any city or county inspection reports',
   ],
   escalationResources,
 };
@@ -494,7 +496,7 @@ const pests: TenantIssue = {
       ],
     },
     {
-      title: 'Ask the city for help',
+      title: 'Ask your city or county for help',
       description:
         'If your landlord does not act, contact your local health department or code enforcement office and ask how to request an inspection.',
       sourceIds: ['oag-repair-report'],
@@ -504,7 +506,7 @@ const pests: TenantIssue = {
     'Dated photos or videos of pests, droppings or damage',
     'Your messages to your landlord and any replies',
   ],
-  escalationResources,
+  escalationResources: [...escalationResources, courtsSelfHelp],
 };
 
 const moveInFees: TenantIssue = {

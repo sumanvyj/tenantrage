@@ -3,6 +3,7 @@ import type { TenantIssue } from '../types.ts';
 import {
   agTenantsResource,
   AG_TENANTS_URL,
+  courtsEvictionHelp,
   lawHelpCA,
   pageSource,
   rechecked,
@@ -65,6 +66,17 @@ const entryWithoutNotice: TenantIssue = {
         'Cal. Civ. Code § 1946.2',
         'Cal. Civ. Code § 1946.2(b)(1)(H)',
         'The tenant’s refusal to allow the owner to enter the residential real property as authorized by Sections 1101.5 and 1954 of this code',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-entry-local-law',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'Cal. Civ. Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(i)(1)(A)',
+        'Residential real property subject to a local ordinance requiring just cause for termination of a residential tenancy adopted on or before September 1, 2019, in which case the local ordinance shall apply.',
       ),
       '2026-12-10',
     ),
@@ -257,7 +269,7 @@ const entryWithoutNotice: TenantIssue = {
     {
       title: 'Talk to a tenant counselor before refusing entry',
       description:
-        'Get advice before you refuse entry. Unreasonably refusing a lawful entry request could be a basis for eviction and put your housing at risk.',
+        'Get advice before you refuse entry. Refusing an entry the law allows could be a reason for eviction, even if your refusal seems reasonable to you.',
       sourceIds: ['civ-entry-refusal'],
     },
   ],
@@ -279,7 +291,7 @@ export const lockoutOrThreats: TenantIssue = {
   shortDescription:
     'Your landlord changed the locks, shut off your utilities, took your belongings, or is threatening you. Get legal help today.',
   summary:
-    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, or remove outside doors or windows in order to make you move out. The law also addresses taking your belongings without your prior written consent for that purpose, subject to the personal-property procedure exception below. A court may award damages if your landlord breaks this law. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
+    'Get local legal help today—and call 911 first if you are in danger. Your landlord cannot force you out on their own; they must use the legal eviction process in court. Under Civil Code § 789.3, a landlord may not willfully shut off your utilities, lock you out, or remove outside doors or windows in order to make you move out. The law also addresses taking your belongings without your prior written consent for that purpose, subject to the personal-property procedure exception below. Under Civil Code § 1940.2, a landlord also may not try to make you move out with a pattern of force, threats or menacing behavior that interferes with your right to live peacefully in your home and would make a reasonable person fear harm. They also may not threaten, for that purpose, to reveal the immigration or citizenship status of you, another occupant or someone associated with you. A court may order your landlord to pay you money if they break these laws. Ask a lawyer right away about getting back into your home and asking a court for urgent protection.',
   keywords: [
     'locked out',
     'lockout',
@@ -425,6 +437,50 @@ export const lockoutOrThreats: TenantIssue = {
       ),
       '2026-12-08',
     ),
+    rechecked(
+      pageSource(
+        'civ-threats-purpose',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(a)',
+        'It is unlawful for a landlord to do any of the following for the purpose of influencing a tenant to vacate a dwelling:',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-threats-force',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(a)(3)',
+        'Use, or threaten to use, force, willful threats, or menacing conduct constituting a course of conduct that interferes with the tenant’s quiet enjoyment of the premises in violation of Section 1927 that would create an apprehension of harm in a reasonable person.',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-threats-immigration',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(a)(5)',
+        'Threaten to disclose information regarding or relating to the immigration or citizenship status of a tenant, occupant, or other person known to the landlord to be associated with a tenant or occupant.',
+      ),
+      '2026-12-10',
+    ),
+    rechecked(
+      pageSource(
+        'civ-threats-penalty',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1940.2.',
+        'Cal. Civ. Code § 1940.2',
+        'Cal. Civ. Code § 1940.2(b)',
+        'is entitled to a civil penalty in an amount not to exceed two thousand dollars ($2,000) for each violation.',
+      ),
+      '2026-12-10',
+    ),
   ],
   questions: [],
   eligibilityRules: [],
@@ -441,6 +497,10 @@ export const lockoutOrThreats: TenantIssue = {
         'civ-lockout-utilities',
         'civ-lockout-access',
         'civ-lockout-injunction',
+        'civ-threats-purpose',
+        'civ-threats-force',
+        'civ-threats-immigration',
+        'civ-threats-penalty',
       ],
     },
     {
@@ -457,7 +517,7 @@ export const lockoutOrThreats: TenantIssue = {
     'Dates, times, and names of any witnesses',
     'Any court papers or sheriff’s notices you received',
   ],
-  escalationResources: [lawHelpCA, agTenantsResource],
+  escalationResources: [lawHelpCA, agTenantsResource, courtsEvictionHelp],
 };
 
 export const entryLockoutIssues: TenantIssue[] = [

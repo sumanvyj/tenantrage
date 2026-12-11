@@ -80,6 +80,23 @@ export const lawHelpCA: Resource = {
   url: 'https://www.lawhelpca.org/',
 };
 
+// The Attorney General's own fallback (oag.ca.gov/tenants): "If you are unable
+// to find legal assistance, consult the California Courts' self-help resources
+// for tenants facing evictions."
+export const courtsEvictionHelp: Resource = {
+  title: 'California Courts: The eviction process for tenants',
+  description:
+    'If you cannot find legal help, read the courts’ self-help guide for tenants facing eviction.',
+  url: 'https://selfhelp.courts.ca.gov/eviction-tenant',
+};
+
+export const courtsSelfHelp: Resource = {
+  title: 'California Courts: Find your self-help center',
+  description:
+    'If you cannot find legal help, your local court’s self-help center can give you free legal information.',
+  url: 'https://selfhelp.courts.ca.gov/self-help/find-self-help',
+};
+
 export const agTenantsResource: Resource = {
   title: 'California Attorney General: Tenants’ Rights',
   description:

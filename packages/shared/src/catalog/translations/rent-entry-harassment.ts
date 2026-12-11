@@ -219,7 +219,7 @@ export const translations: IssueTranslations = {
       title:
         'Mi vivienda no tiene control de rentas. ¿Hay algún límite a los aumentos de renta?',
       shortDescription:
-        'La Ley de Protección al Inquilino de California (Tenant Protection Act) limita los aumentos anuales de renta para muchas viviendas que no están cubiertas por el control de rentas local.',
+        'La Ley de Protección al Inquilino de California (Tenant Protection Act) limita los aumentos anuales de renta para muchas viviendas que no están cubiertas por un control de rentas local más estricto.',
       summary:
         'Verifique primero si su ciudad o condado tiene su propio control de rentas que cubra su vivienda y pregúntele a un consejero de inquilinos si se aplica el límite estatal de California. Para las viviendas cubiertas, Civil Code § 1947.12 (AB 1482) limita los aumentos de renta durante cualquier período de 12 meses al 5% más el cambio porcentual en el costo de vida, o al 10%, lo que sea menor. Ese límite se calcula sobre la renta bruta más baja cobrada por su unidad en los 12 meses anteriores a la fecha en que entra en vigor el aumento. Existen exenciones detalladas, incluidas reglas estrictas sobre el tipo de propietario y avisos por escrito para propiedades que se pueden vender por separado (como casas y condominios). Las leyes locales de control de rentas más estrictas se aplican por separado. Esta guía no calcula su límite ni confirma si su vivienda está cubierta. La sección actual comenzó a aplicarse el 1 de abril de 2024 y está programada para ser derogada el 1 de enero de 2030.',
       keywords: [
@@ -279,7 +279,7 @@ export const translations: IssueTranslations = {
       reviewedBy: 'ai-only',
       title: '我的單位不受租金管制。加租有任何限制嗎？',
       shortDescription:
-        '加州《租客保護法》(Tenant Protection Act) 為許多不受地方租金管制涵蓋的住所設定了每年加租上限。',
+        '加州《租客保護法》(Tenant Protection Act) 為許多不受更嚴格的地方租金管制涵蓋的住所設定了每年加租上限。',
       summary:
         '請先確認您所在的城市或縣是否有涵蓋您住所的租金管制，並向租客輔導員查詢加州全州加租上限是否適用。對於受涵蓋的住所，Civil Code § 1947.12 (AB 1482) 將任何 12 個月內的加租上限限制在「5% 加上生活成本百分比變化，或 10%，以較低者為準」。該上限以加租生效前 12 個月內您的單位所收取的最低總租金為計算基準。此法律有詳細的豁免條款，包括對可單獨出售的物業（例如獨立屋和共管公寓）設下嚴格的業主資格及書面通知規定。保護力度更高的地方租金管制法律則另行適用。本指南不會計算您的加租上限，也無法確認您的住所是否受涵蓋。現行條文於 2024 年 4 月 1 日開始施行，並預定於 2030 年 1 月 1 日廢止。',
       keywords: [
@@ -340,7 +340,7 @@ export const translations: IssueTranslations = {
       title:
         'Hindi saklaw ng rent control ang unit ko. May limitasyon ba sa pagtaas ng upa?',
       shortDescription:
-        'Nililimitahan ng Tenant Protection Act ng California ang taunang pagtaas ng upa para sa maraming tirahan na hindi saklaw ng lokal na rent control.',
+        'Nililimitahan ng Tenant Protection Act ng California ang taunang pagtaas ng upa para sa maraming tirahan na hindi saklaw ng mas mahigpit na lokal na rent control.',
       summary:
         'Suriin muna kung may sariling rent control ang inyong lungsod o county na sumasaklaw sa inyong tirahan, at magtanong sa isang tenant counselor kung naaangkop ang limitasyon ng buong estado ng California. Para sa mga saklaw na tirahan, nililimitahan ng Civil Code § 1947.12 (AB 1482) ang pagtaas ng upa sa loob ng anumang 12-buwang panahon sa 5% dagdag ang porsyentong pagbabago sa gastos sa pamumuhay (cost of living), o 10%, alinman ang mas mababa. Nakabatay ang limitasyong iyon sa pinakamababang kabuuang upa (gross rent) na siningil para sa inyong unit sa loob ng 12 buwan bago magkabisa ang pagtaas. May mga detalyadong eksepsiyon, kabilang ang mahigpit na patakaran sa may-ari at nakasulat na abiso para sa mga ari-ariang maaaring ibenta nang hiwalay (tulad ng mga bahay at condo). Hiwalay ang mas mahigpit na lokal na batas sa rent control. Hindi kinakalkula ng gabay na ito ang inyong limitasyon at hindi nito kinukumpirma kung saklaw ang inyong tirahan. Nagsimulang ipatupad ang kasalukuyang seksiyon noong Abril 1, 2024, at nakatakdang mapawalang-bisa sa Enero 1, 2030.',
       keywords: [
@@ -402,7 +402,7 @@ export const translations: IssueTranslations = {
       title:
         'Nhà tôi không thuộc diện kiểm soát tiền thuê nhà. Có giới hạn tăng tiền thuê nhà không?',
       shortDescription:
-        'Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act) giới hạn mức tăng tiền thuê nhà hằng năm đối với nhiều chỗ ở không thuộc diện kiểm soát tiền thuê nhà của địa phương.',
+        'Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act) giới hạn mức tăng tiền thuê nhà hằng năm đối với nhiều chỗ ở không thuộc diện kiểm soát tiền thuê nhà chặt chẽ hơn của địa phương.',
       summary:
         'Trước tiên, hãy kiểm tra xem thành phố hoặc quận của quý vị có luật kiểm soát tiền thuê nhà riêng bảo vệ chỗ ở của quý vị không, và hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần toàn tiểu bang California có áp dụng không. Đối với các chỗ ở thuộc diện áp dụng, Civil Code § 1947.12 (AB 1482) giới hạn mức tăng tiền thuê nhà trong bất kỳ khoảng thời gian 12 tháng nào ở mức 5% cộng với tỷ lệ phần trăm thay đổi chi phí sinh hoạt, hoặc 10%, tùy mức nào thấp hơn. Giới hạn này được tính dựa trên mức tiền thuê gộp thấp nhất áp dụng cho căn hộ của quý vị trong 12 tháng trước ngày việc tăng tiền có hiệu lực. Luật có các trường hợp miễn trừ chi tiết, bao gồm quy định chặt chẽ về chủ sở hữu và thông báo bằng văn bản đối với những bất động sản có thể bán riêng lẻ (như nhà riêng và căn hộ chung cư condo). Các luật kiểm soát tiền thuê nhà của địa phương có mức bảo vệ cao hơn sẽ áp dụng riêng. Hướng dẫn này không tính mức trần cho quý vị và không xác nhận chỗ ở của quý vị có thuộc diện được bảo vệ hay không. Điều luật hiện hành bắt đầu được áp dụng từ ngày 1 tháng 4 năm 2024 và dự kiến bị bãi bỏ vào ngày 1 tháng 1 năm 2030.',
       keywords: [
@@ -505,7 +505,7 @@ export const translations: IssueTranslations = {
           title:
             'Hable con un consejero de inquilinos antes de negar la entrada',
           description:
-            'Busque orientación antes de negar la entrada. Negarse de manera irrazonable a una solicitud legal de entrada podría ser motivo de desalojo y poner en riesgo su vivienda.',
+            'Busque orientación antes de negar la entrada. Negarse a una entrada que la ley permite podría ser motivo de desalojo, aunque a usted su negativa le parezca razonable.',
         },
       ],
       evidenceChecklist: [
@@ -558,7 +558,7 @@ export const translations: IssueTranslations = {
         {
           title: '拒絕進入前先諮詢租客輔導員',
           description:
-            '拒絕對方進入前請先尋求意見。不合理地拒絕合法的進入要求可能成為迫遷理由，危及您的居住權。',
+            '拒絕對方進入前請先尋求意見。拒絕法律容許的進入可能成為迫遷理由，即使您認為自己的拒絕合理。',
         },
       ],
       evidenceChecklist: [
@@ -612,7 +612,7 @@ export const translations: IssueTranslations = {
           title:
             'Kausapin ang isang tenant counselor bago tumangging magpapasok',
           description:
-            'Humingi muna ng payo bago kayo tumangging magpapasok. Ang hindi makatwirang pagtanggi sa isang legal na kahilingan sa pagpasok ay maaaring maging batayan ng eviction at maglagay sa panganib sa inyong tirahan.',
+            'Humingi muna ng payo bago kayo tumangging magpapasok. Ang pagtanggi sa pagpasok na pinahihintulutan ng batas ay maaaring maging dahilan ng eviction, kahit sa tingin ninyo ay makatwiran ang inyong pagtanggi.',
         },
       ],
       evidenceChecklist: [
@@ -665,7 +665,7 @@ export const translations: IssueTranslations = {
           title:
             'Hỏi chuyên viên tư vấn cho người thuê nhà trước khi từ chối cho vào',
           description:
-            'Hãy xin lời khuyên trước khi từ chối cho vào nhà. Từ chối vô lý một yêu cầu vào nhà hợp pháp có thể trở thành căn cứ để trục xuất và khiến chỗ ở của quý vị gặp rủi ro.',
+            'Hãy xin lời khuyên trước khi từ chối cho vào nhà. Từ chối việc vào nhà mà luật cho phép có thể trở thành lý do trục xuất, ngay cả khi quý vị thấy việc từ chối của mình là hợp lý.',
         },
       ],
       evidenceChecklist: [
@@ -685,7 +685,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Su propietario cambió las cerraduras, cortó los servicios públicos, sacó sus pertenencias o lo está amenazando. Busque ayuda legal hoy mismo.',
       summary:
-        'Busque ayuda legal local hoy mismo, y llame al 911 primero si está en peligro. Su propietario no puede obligarlo a salir por su cuenta; debe seguir el proceso legal de desalojo ante un tribunal. Según Civil Code § 789.3, un propietario no puede cortar intencionalmente sus servicios públicos, cerrarle el acceso a la vivienda, quitar puertas o ventanas exteriores con el fin de hacerlo desocupar. La ley también contempla retirar sus pertenencias sin su consentimiento previo por escrito con ese fin, sujeto a la excepción de los procedimientos sobre bienes personales que se indica abajo. Un tribunal puede otorgar una indemnización por daños y perjuicios si su propietario infringe esta ley. Pregúntele de inmediato a un abogado cómo volver a su vivienda y cómo pedir protección urgente a un tribunal.',
+        'Busque ayuda legal local hoy mismo, y llame al 911 primero si está en peligro. Su propietario no puede obligarlo a salir por su cuenta; debe seguir el proceso legal de desalojo ante un tribunal. Según Civil Code § 789.3, un propietario no puede cortar intencionalmente sus servicios públicos, cerrarle el acceso a la vivienda, quitar puertas o ventanas exteriores con el fin de hacerlo desocupar. La ley también contempla retirar sus pertenencias sin su consentimiento previo por escrito con ese fin, sujeto a la excepción de los procedimientos sobre bienes personales que se indica abajo. Según Civil Code § 1940.2, un propietario tampoco puede intentar que usted se mude mediante un patrón de fuerza, amenazas o conducta intimidante que interfiera con su derecho a vivir tranquilo en su hogar y que haría que una persona razonable temiera sufrir daño. Tampoco puede, con ese fin, amenazar con revelar la situación migratoria o de ciudadanía de usted, de otro ocupante o de alguien relacionado con ustedes. Un tribunal puede ordenar que su propietario le pague dinero si infringe estas leyes. Pregúntele de inmediato a un abogado cómo volver a su vivienda y cómo pedir protección urgente a un tribunal.',
       keywords: [
         'cierre ilegal',
         'cambiaron las cerraduras',
@@ -733,7 +733,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         '您的房東更換門鎖、切斷水電煤氣、搬走您的財物或威脅您。請今天就尋求法律協助。',
       summary:
-        '請今天就尋求當地法律協助——如果您處於危險之中，請先撥打 911。您的房東不能自行強迫您搬走，必須透過法院的合法迫遷程序辦理。根據 Civil Code § 789.3，房東不得為了迫使您搬走而故意中斷您的水電煤氣等公用事業服務、將您鎖在門外、拆除大門或外窗。法律也規範為此目的在未經您事先書面同意下搬走您的個人財物，但須注意下述個人財物程序的例外。如果房東違反這項法律，法院可能會判處損害賠償。請立即詢問律師如何返回您的住所，以及如何向法院申請緊急保護令。',
+        '請今天就尋求當地法律協助——如果您處於危險之中，請先撥打 911。您的房東不能自行強迫您搬走，必須透過法院的合法迫遷程序辦理。根據 Civil Code § 789.3，房東不得為了迫使您搬走而故意中斷您的水電煤氣等公用事業服務、將您鎖在門外、拆除大門或外窗。法律也規範為此目的在未經您事先書面同意下搬走您的個人財物，但須注意下述個人財物程序的例外。根據 Civil Code § 1940.2，房東也不得為了讓您搬走而一再使用武力、威脅或恐嚇行為，干擾您安寧居住的權利，並足以令合理的人害怕受到傷害。房東也不得為此目的威脅披露您、其他住戶或與你們有關的人的移民或公民身份。如果房東違反這些法律，法院可能會判房東向您支付款項。請立即詢問律師如何返回您的住所，以及如何向法院申請緊急保護令。',
       keywords: [
         '被鎖在門外',
         '換鎖',
@@ -782,7 +782,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Pinalitan ng landlord ninyo ang mga kandado, pinutol ang inyong utilities, kinuha ang inyong mga gamit, o pinagbabantaan kayo. Humingi ng legal na tulong ngayong araw.',
       summary:
-        'Humingi ng lokal na legal na tulong ngayong araw—at tumawag muna sa 911 kung nasa panganib kayo. Hindi kayo maaaring pilitin ng landlord ninyo na umalis nang mag-isa; kailangan niyang sundin ang legal na proseso ng eviction sa korte. Sa ilalim ng Civil Code § 789.3, hindi maaaring sadyang putulin ng landlord ang inyong utilities, ikandado kayo sa labas, alisin ang mga panlabas na pinto o bintana, upang mapilitan kayong umalis. Saklaw din ng batas ang pagkuha ng inyong mga gamit nang walang paunang nakasulat na pahintulot ninyo para sa layuning iyon, na napapailalim sa eksepsiyon sa pamamaraan para sa personal na ari-arian sa ibaba. Maaaring maggawad ang korte ng danyos kung nilabag ng landlord ninyo ang batas na ito. Magtanong agad sa isang abogado tungkol sa pagbalik sa inyong tirahan at paghingi sa korte ng agarang proteksiyon.',
+        'Humingi ng lokal na legal na tulong ngayong araw—at tumawag muna sa 911 kung nasa panganib kayo. Hindi kayo maaaring paalisin ng landlord ninyo nang siya lang ang nagpapasya; kailangan niyang sundin ang legal na proseso ng eviction sa korte. Sa ilalim ng Civil Code § 789.3, hindi maaaring sadyang putulin ng landlord ang inyong utilities, ikandado kayo sa labas, alisin ang mga panlabas na pinto o bintana, upang mapilitan kayong umalis. Saklaw din ng batas ang pagkuha ng inyong mga gamit nang walang paunang nakasulat na pahintulot ninyo para sa layuning iyon, na napapailalim sa eksepsiyon sa pamamaraan para sa personal na ari-arian sa ibaba. Sa ilalim ng Civil Code § 1940.2, hindi rin maaaring subukan ng landlord na paalisin kayo sa pamamagitan ng paulit-ulit na paggamit ng dahas, pagbabanta, o pananakot na nakakaabala sa inyong karapatang manirahan nang payapa at magdudulot ng takot na masaktan sa isang makatwirang tao. Hindi rin niya maaaring ipagbanta, para sa layuning iyon, na ibubunyag ang immigration o citizenship status ninyo, ng ibang nakatira roon, o ng taong may kaugnayan sa inyo. Maaaring pagbayarin ng korte ng pera sa inyo ang landlord ninyo kung nilabag niya ang mga batas na ito. Magtanong agad sa isang abogado tungkol sa pagbalik sa inyong tirahan at paghingi sa korte ng agarang proteksiyon.',
       keywords: [
         'lockout',
         'ikinandado sa labas',
@@ -831,7 +831,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'Chủ nhà đã đổi ổ khóa, cắt điện nước, dọn đồ đạc của quý vị hoặc đang đe dọa quý vị. Hãy tìm trợ giúp pháp lý ngay hôm nay.',
       summary:
-        'Hãy tìm trợ giúp pháp lý tại địa phương ngay hôm nay—và gọi 911 trước nếu quý vị đang gặp nguy hiểm. Chủ nhà không được tự ý ép quý vị ra khỏi nhà; họ phải thực hiện quy trình trục xuất hợp pháp tại tòa án. Theo Civil Code § 789.3, chủ nhà không được cố ý cắt các dịch vụ tiện ích (điện, nước, gas), khóa cửa không cho quý vị vào nhà, tháo cửa ra vào hay cửa sổ bên ngoài nhằm mục đích buộc quý vị phải dọn đi. Luật cũng điều chỉnh việc lấy đi đồ đạc của quý vị mà không có sự đồng ý trước bằng văn bản vì mục đích đó, có ngoại lệ về thủ tục xử lý tài sản cá nhân nêu bên dưới. Tòa án có thể tuyên bồi thường thiệt hại nếu chủ nhà vi phạm luật này. Hãy hỏi luật sư ngay về việc quay lại chỗ ở và xin tòa án biện pháp bảo vệ khẩn cấp.',
+        'Hãy tìm trợ giúp pháp lý tại địa phương ngay hôm nay—và gọi 911 trước nếu quý vị đang gặp nguy hiểm. Chủ nhà không được tự ý ép quý vị ra khỏi nhà; họ phải thực hiện quy trình trục xuất hợp pháp tại tòa án. Theo Civil Code § 789.3, chủ nhà không được cố ý cắt các dịch vụ tiện ích (điện, nước, gas), khóa cửa không cho quý vị vào nhà, tháo cửa ra vào hay cửa sổ bên ngoài nhằm mục đích buộc quý vị phải dọn đi. Luật cũng điều chỉnh việc lấy đi đồ đạc của quý vị mà không có sự đồng ý trước bằng văn bản vì mục đích đó, có ngoại lệ về thủ tục xử lý tài sản cá nhân nêu bên dưới. Theo Civil Code § 1940.2, chủ nhà cũng không được tìm cách khiến quý vị dọn đi bằng hành vi lặp đi lặp lại dùng vũ lực, đe dọa hoặc hăm dọa, gây cản trở quyền sống yên ổn trong nhà của quý vị và khiến một người bình thường lo sợ bị hại. Chủ nhà cũng không được vì mục đích đó mà đe dọa tiết lộ tình trạng di trú hoặc quốc tịch của quý vị, của người khác sống trong nhà hoặc của người có liên hệ với quý vị. Tòa án có thể buộc chủ nhà trả tiền cho quý vị nếu họ vi phạm các luật này. Hãy hỏi luật sư ngay về việc quay lại chỗ ở và xin tòa án biện pháp bảo vệ khẩn cấp.',
       keywords: [
         'khóa cửa không cho vào nhà',
         'đổi ổ khóa',

@@ -1,6 +1,6 @@
 import type { LegalSource, TenantIssue } from '../types.ts';
 import { repairLetter } from './repairLetter.ts';
-import { lawHelpCA } from './sources.ts';
+import { courtsSelfHelp, lawHelpCA } from './sources.ts';
 
 const OAG_TENANTS = 'https://oag.ca.gov/tenants';
 const SF_RENT_INCREASES =
@@ -27,7 +27,7 @@ const repairsNotMade: TenantIssue = {
   jurisdiction: 'CA',
   title: "My landlord won't make repairs",
   shortDescription:
-    'If your home has mold, leaks, no heat, or another serious repair problem, you can request repairs in writing and ask the city to inspect.',
+    'If your home has mold, leaks, no heat, or another serious repair problem, you can request repairs in writing and ask your city or county to inspect.',
   summary:
     'If a repair problem threatens your health or safety, get medical or emergency help right away and contact a local building inspector. Under California Civil Code § 1941.1, your landlord must meet basic habitability (safe and livable housing) standards—including weather protection, working plumbing, and working heat. For leases entered into, amended, or extended on or after January 1, 2026, California law (AB 628) also requires a safe, working stove and refrigerator, though some housing types are excluded and you have a conditional option to supply your own refrigerator. For serious problems, ask your local housing or code enforcement agency to inspect. California Civil Code § 1942.4 provides additional protections when certain serious conditions are cited by an inspector and left unfixed, and an attorney can review whether its requirements apply to you.',
   keywords: [
@@ -318,7 +318,7 @@ const repairsNotMade: TenantIssue = {
     {
       title: 'Follow up if the problem is not fixed',
       description:
-        'Follow up with your landlord in writing and ask for a city inspection if the repairs are not made. How long it is reasonable to wait depends on the problem—do not wait for a routine repair schedule if there is a health or safety danger.',
+        'Follow up with your landlord in writing and ask for a city or county inspection if the repairs are not made. How long it is reasonable to wait depends on the problem—do not wait for a routine repair schedule if there is a health or safety danger.',
       sourceIds: ['oag-repair-report'],
     },
     {
@@ -368,7 +368,7 @@ const repairsNotMade: TenantIssue = {
     'Dated photos or videos of the repair problem',
     'Copies of your written repair requests and any replies from your landlord',
     'A log of phone calls, including dates and what was said',
-    'Any city inspection report or Notice of Violation',
+    'Any city or county inspection report or Notice of Violation',
   ],
   escalationResources: [
     {
@@ -378,6 +378,7 @@ const repairsNotMade: TenantIssue = {
       url: OAG_TENANTS,
     },
     lawHelpCA,
+    courtsSelfHelp,
   ],
 };
 

@@ -266,6 +266,10 @@
       "Any entry notices your landlord gave you",
       "Texts, emails, or letters with your landlord about entering your unit",
       "Photos or video of the entry, if you have them"
+    ],
+    "cities": [
+      "SF: Know San Francisco’s rule on refusing entry",
+      "SF: If San Francisco’s Rent Ordinance covers your home, its eviction rules apply instead of the state’s. Under S.F. Admin. Code § 37.9(a)(6), refusing your landlord access that state or local law requires, after a written notice to stop refusing, can be a reason for eviction. Do not wait for that notice to get advice."
     ]
   },
   "eviction-notice": {
@@ -280,7 +284,7 @@
       "You got a written notice to pay, fix something or move out, or you got eviction court papers."
     ],
     "exceptions": [
-      "Not every home has the same eviction protections. California’s statewide just-cause law has occupancy rules and exempts some properties. Some cities and counties have their own just-cause law, which applies instead of the state law if it was adopted on or before September 1, 2019, or if it meets the state’s rules for being more protective. The two never apply to the same home. Ask a lawyer which law applies to you."
+      "Not every home has the same eviction protections. California’s statewide just-cause law has occupancy rules and exempts some properties. If a local just-cause law covers your home, it applies instead of the state law if it was adopted on or before September 1, 2019, or if it was adopted or amended later and meets the state’s rules for being more protective. If no local just-cause law covers your home, the state law may. The two never apply to the same home. Ask a lawyer which law applies to you."
     ],
     "evidenceChecklist": [
       "Every page of the notice or court papers",
@@ -330,7 +334,7 @@
     "actionSteps": [
       "Get help right away if conditions are dangerous",
       "Record the problem and ask for repairs in writing",
-      "Request a city inspection"
+      "Request a city or county inspection"
     ],
     "eligibility": [
       "You rent a home with mold, dampness, or an ongoing leak or moisture problem."
@@ -341,7 +345,7 @@
     "evidenceChecklist": [
       "Dated photos of visible mold, dampness, and water damage",
       "Copies of your written repair requests, your landlord’s replies, and notes on past leaks",
-      "Any city inspection reports or notices of violation"
+      "Any city or county inspection reports or notices of violation"
     ],
     "cities": [
       "SF: Report it to the Department of Building Inspection",
@@ -372,7 +376,7 @@
     "actionSteps": [
       "Get qualified local help first",
       "Tell your landlord in writing",
-      "Ask the city for help"
+      "Ask your city or county for help"
     ],
     "eligibility": [
       "You rent a home in California.",
@@ -456,7 +460,7 @@
       "Dated photos or videos of the repair problem",
       "Copies of your written repair requests and any replies from your landlord",
       "A log of phone calls, including dates and what was said",
-      "Any city inspection report or Notice of Violation"
+      "Any city or county inspection report or Notice of Violation"
     ],
     "cities": [
       "SF: Ask the Department of Building Inspection to inspect",
@@ -482,7 +486,7 @@
     "evidenceChecklist": [
       "Your repair requests or complaints, with dates",
       "Notices and messages your landlord sent afterward",
-      "Any city inspection reports"
+      "Any city or county inspection reports"
     ]
   },
   "sf-buyout-offer": {

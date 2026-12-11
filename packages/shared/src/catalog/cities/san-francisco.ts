@@ -409,8 +409,30 @@ const sections: Record<string, Omit<CitySection, 'translations'>> = {
       },
     ],
     notes: [],
-    steps: [],
+    steps: [
+      {
+        title: 'Know San Francisco’s rule on refusing entry',
+        description:
+          'If San Francisco’s Rent Ordinance covers your home, its eviction rules apply instead of the state’s. Under S.F. Admin. Code § 37.9(a)(6), refusing your landlord access that state or local law requires, after a written notice to stop refusing, can be a reason for eviction. Do not wait for that notice to get advice.',
+        sourceIds: [
+          'sf-entry-just-cause',
+          'sf-entry-refusal',
+          'civ-entry-local-law',
+        ],
+      },
+    ],
     sources: [
+      rechecked(
+        pageSource(
+          'sf-entry-just-cause',
+          'SF',
+          'https://codelibrary.amlegal.com/codes/san_francisco/latest/sf_admin/0-0-0-16273',
+          'San Francisco Administrative Code § 37.9',
+          'S.F. Admin. Code § 37.9(a)(6)',
+          'The tenant has, after written notice to cease, refused the landlord access to the rental unit as required by State or local law;',
+        ),
+        '2026-12-10',
+      ),
       rechecked(
         pageSource(
           'sf-entry-refusal',

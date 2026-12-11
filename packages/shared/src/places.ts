@@ -72,21 +72,27 @@ export function inPlace(issue: TenantIssue, place: Jurisdiction): TenantIssue {
 const RESERVED = ['sf', 'issues', 'case', 'api', 'assets', 'ocr', 'index'];
 
 /** Addresses that would be ambiguous, or not work. */
-export function slugErrors(issues: TenantIssue[]): string[] {
-  const taken = new Set([
-    ...PLACE_IDS.map((id) => PLACES[id].slug),
+export function slugErrors(
+  issues: TenantIssue[],
+  places: Record<string, { slug: string; parent?: string }> = PLACES,
+): string[] {
+  const reserved = new Set([
+    ...Object.values(places).map((p) => p.slug),
     ...LOCALES.map((l) => l.toLowerCase()),
     ...RESERVED,
   ]);
+  const taken = new Set<string>();
   const errors: string[] = [];
   for (const issue of issues) {
     const slug = slugOf(issue);
     if (!/^[a-z0-9]+(-[a-z0-9]+)*$/.test(slug))
       errors.push(`issue "${issue.id}": "${slug}" can't be an address`);
-    if (taken.has(slug))
+    // Unique within a state and its cities, so a name in an address means one
+    // guide there. Another state can use the same name for its own guide.
+    const state = places[issue.jurisdiction]?.parent ?? issue.jurisdiction;
+    if (reserved.has(slug) || taken.has(`${state}/${slug}`))
       errors.push(`issue "${issue.id}": address "${slug}" is taken`);
-    // Unique everywhere, so a guide's name means one guide in every place.
-    taken.add(slug);
+    taken.add(`${state}/${slug}`);
   }
   return errors;
 }

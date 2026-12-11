@@ -280,6 +280,50 @@ export const translations: Record<string, CitySection['translations']> = {
       ],
     },
   },
+  'entry-without-notice': {
+    es: {
+      notes: [],
+      steps: [
+        {
+          title: 'Conozca la regla de San Francisco sobre negar la entrada',
+          description:
+            'Si la Ordenanza de Rentas de San Francisco (San Francisco Rent Ordinance) cubre su vivienda, sus reglas de desalojo se aplican en lugar de las del estado. Según S.F. Admin. Code § 37.9(a)(6), negarle al propietario el acceso que exige la ley estatal o local, después de un aviso por escrito para que deje de negarse, puede ser motivo de desalojo. No espere a recibir ese aviso para pedir orientación.',
+        },
+      ],
+    },
+    'zh-Hant': {
+      notes: [],
+      steps: [
+        {
+          title: '了解三藩市有關拒絕進入的規定',
+          description:
+            '如果三藩市《租務條例》(San Francisco Rent Ordinance) 涵蓋您的住所，便適用該條例的迫遷規定，而不是州法的規定。根據 S.F. Admin. Code § 37.9(a)(6)，如果您在收到要求停止拒絕的書面通知後，仍拒絕州法或地方法律規定的進入，可成為迫遷理由。請不要等到收到該通知才尋求意見。',
+        },
+      ],
+    },
+    fil: {
+      notes: [],
+      steps: [
+        {
+          title:
+            'Alamin ang patakaran ng San Francisco sa pagtangging magpapasok',
+          description:
+            'Kung sakop ng San Francisco Rent Ordinance ang inyong tirahan, ang mga patakaran nito sa eviction ang naaangkop sa halip na ang sa estado. Sa ilalim ng S.F. Admin. Code § 37.9(a)(6), maaaring maging dahilan ng eviction ang pagtangging papasukin ang landlord kapag iniaatas ito ng batas ng estado o lokal na batas, pagkatapos ng nakasulat na abisong itigil ang pagtanggi. Huwag nang hintayin ang abisong iyon bago humingi ng payo.',
+        },
+      ],
+    },
+    vi: {
+      notes: [],
+      steps: [
+        {
+          title:
+            'Tìm hiểu quy định của San Francisco về việc từ chối cho vào nhà',
+          description:
+            'Nếu Sắc lệnh Thuê nhà San Francisco (San Francisco Rent Ordinance) áp dụng cho chỗ ở của quý vị, các quy định trục xuất của sắc lệnh này được áp dụng thay cho quy định của tiểu bang. Theo S.F. Admin. Code § 37.9(a)(6), việc từ chối cho chủ nhà vào khi luật tiểu bang hoặc địa phương yêu cầu, sau khi đã có thông báo bằng văn bản yêu cầu ngừng từ chối, có thể là lý do trục xuất. Đừng đợi đến khi nhận thông báo đó mới xin lời khuyên.',
+        },
+      ],
+    },
+  },
   'ca-rent-cap': {
     es: {
       firstStep: {

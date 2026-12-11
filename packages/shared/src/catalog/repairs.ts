@@ -7,6 +7,7 @@ import { repairLetter } from './repairLetter.ts';
 import {
   agSource,
   agTenantsResource,
+  courtsSelfHelp,
   lawHelpCA,
   rentBoardCounseling,
   sfSource,
@@ -198,9 +199,9 @@ const mold: TenantIssue = {
   jurisdiction: 'CA',
   title: 'There is mold or dampness in my home',
   shortDescription:
-    'Record mold, leaks, or dampness, ask your landlord in writing to fix them, and request a city inspection.',
+    'Record mold, leaks, or dampness, ask your landlord in writing to fix them, and request a city or county inspection.',
   summary:
-    'You can ask your landlord in writing to fix mold, leaks, or dampness, and ask the city to inspect your home. Under California Health and Safety Code § 17920.3, dampness in habitable rooms and certain visible mold are substandard (unsafe or unlivable) building conditions when they endanger the health, safety, or welfare of residents or the public. A health officer or code enforcement officer decides whether visible mold meets this legal standard. Minor mold on surfaces that collect moisture during their normal, proper use does not count as a violation. You can report the problem to your local code enforcement office or health department and ask for an inspection. If the mold or dampness is dangerous or makes someone sick, get medical or emergency help right away and talk to a tenant counselor.',
+    'You can ask your landlord in writing to fix mold, leaks, or dampness, and ask your city or county to inspect your home. Under California Health and Safety Code § 17920.3, dampness in habitable rooms and certain visible mold are substandard (unsafe or unlivable) building conditions when they endanger the health, safety, or welfare of residents or the public. A health officer or code enforcement officer decides whether visible mold meets this legal standard. Minor mold on surfaces that collect moisture during their normal, proper use does not count as a violation. You can report the problem to your local code enforcement office or health department and ask for an inspection. If the mold or dampness is dangerous or makes someone sick, get medical or emergency help right away and talk to a tenant counselor.',
   keywords: [
     'mold',
     'mould',
@@ -296,7 +297,7 @@ const mold: TenantIssue = {
       sourceIds: ['hsc-dampness', 'oag-mold-in-writing'],
     },
     {
-      title: 'Request a city inspection',
+      title: 'Request a city or county inspection',
       description:
         'Report the problem to your local code enforcement office or health department. A code enforcement or health officer can inspect and decide whether there is a code violation—a photo alone cannot establish the legal standard for mold.',
       sourceIds: ['oag-mold-report', 'hsc-mold-standard', 'hsc-mold-exception'],
@@ -305,9 +306,9 @@ const mold: TenantIssue = {
   evidenceChecklist: [
     'Dated photos of visible mold, dampness, and water damage',
     'Copies of your written repair requests, your landlord’s replies, and notes on past leaks',
-    'Any city inspection reports or notices of violation',
+    'Any city or county inspection reports or notices of violation',
   ],
-  escalationResources: [lawHelpCA, agTenantsResource],
+  escalationResources: [lawHelpCA, agTenantsResource, courtsSelfHelp],
 };
 
 export const repairsIssues: TenantIssue[] = [noHeat, mold];

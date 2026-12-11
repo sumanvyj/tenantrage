@@ -36,7 +36,7 @@ export const translations: IssueTranslations = {
         'Recibió un aviso por escrito para pagar, corregir algo o desocupar, o recibió documentos judiciales de desalojo.',
       ],
       exceptions: [
-        'No todas las viviendas tienen las mismas protecciones contra el desalojo. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades. Algunas ciudades y condados tienen su propia ley de causa justa, que se aplica en lugar de la ley estatal si se adoptó a más tardar el 1 de septiembre de 2019 o si cumple los requisitos estatales para considerarse más protectora. Las dos leyes nunca se aplican a la misma vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
+        'No todas las viviendas tienen las mismas protecciones contra el desalojo. La ley estatal de causa justa de California tiene reglas de ocupación y exime a algunas propiedades. Si una ley local de causa justa cubre su vivienda, se aplica en lugar de la ley estatal si se adoptó a más tardar el 1 de septiembre de 2019, o si se adoptó o modificó después y cumple los requisitos estatales para considerarse más protectora. Si ninguna ley local de causa justa cubre su vivienda, es posible que la ley estatal sí la cubra. Las dos leyes nunca se aplican a la misma vivienda. Pregúntele a un abogado qué ley se aplica a usted.',
       ],
       actionSteps: [
         {
@@ -93,7 +93,7 @@ export const translations: IssueTranslations = {
         '您收到一份書面通知，要求您付款、改正問題或搬走，或者您收到了迫遷法院文件。',
       ],
       exceptions: [
-        '並非所有住所都享有相同的迫遷保障。加州全州的正當理由迫遷法設有居住條件規定，並豁免部分物業。部分城市和縣有自己的正當理由法例；如果該法例在 2019 年 9 月 1 日或之前通過，或符合州法所訂「保障更大」的條件，便會取代州法適用。兩者不會同時適用於同一住所。請諮詢律師哪項法律適用於您。',
+        '並非所有住所都享有相同的迫遷保障。加州全州的正當理由迫遷法設有居住條件規定，並豁免部分物業。如果當地的正當理由法例涵蓋您的住所，而該法例在 2019 年 9 月 1 日或之前通過，或在其後通過或修訂並符合州法所訂「保障更大」的條件，便會取代州法適用。如果沒有當地的正當理由法例涵蓋您的住所，州法仍可能涵蓋。兩者不會同時適用於同一住所。請諮詢律師哪項法律適用於您。',
       ],
       actionSteps: [
         {
@@ -109,7 +109,7 @@ export const translations: IssueTranslations = {
         {
           title: '諮詢律師該迫遷理由是否合法',
           description:
-            '請諮詢律師，了解 California Civil Code § 1946.2 還是當地的正當理由法例涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。州法和當地的正當理由法例不會同時適用於同一物業。',
+            '請諮詢律師，了解 California Civil Code § 1946.2 或當地的正當理由法例是否涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。州法和當地的正當理由法例不會同時適用於同一物業。',
         },
       ],
       evidenceChecklist: [
@@ -147,7 +147,7 @@ export const translations: IssueTranslations = {
         'Nakatanggap kayo ng nakasulat na abiso na magbayad, ayusin ang isang bagay o umalis, o nakatanggap kayo ng mga papeles ng korte para sa eviction.',
       ],
       exceptions: [
-        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa eviction. Ang batas ng estado ng California tungkol sa makatwirang dahilan (just cause) ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. May sariling batas sa makatwirang dahilan ang ilang lungsod at county; ito ang naaangkop sa halip na ang batas ng estado kung pinagtibay ito noong Setyembre 1, 2019 o mas maaga, o kung natutugunan nito ang mga kondisyon ng estado para ituring na mas nagbibigay-proteksyon. Hindi kailanman sabay na naaangkop ang dalawa sa iisang tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
+        'Hindi lahat ng tirahan ay may parehong proteksyon laban sa eviction. Ang batas ng estado ng California tungkol sa makatwirang dahilan (just cause) ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Kung sakop ng isang lokal na batas sa makatwirang dahilan ang inyong tirahan, ito ang naaangkop sa halip na ang batas ng estado kung pinagtibay ito noong Setyembre 1, 2019 o mas maaga, o kung pinagtibay o binago ito pagkatapos noon at natutugunan nito ang mga kondisyon ng estado para ituring na mas nagbibigay-proteksyon. Kung walang lokal na batas sa makatwirang dahilan na sumasakop sa inyong tirahan, maaaring sakop ito ng batas ng estado. Hindi kailanman sabay na naaangkop ang dalawa sa iisang tirahan. Magtanong sa abogado kung aling batas ang naaangkop sa inyo.',
       ],
       actionSteps: [
         {
@@ -165,7 +165,7 @@ export const translations: IssueTranslations = {
           title:
             'Magtanong sa abogado kung pinapayagan ang dahilan ng eviction',
           description:
-            'Magtanong sa abogado kung ang California Civil Code § 1946.2 o isang lokal na batas sa makatwirang dahilan (just cause) ang sumasakop sa inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang batas ng estado at ang lokal na batas sa makatwirang dahilan.',
+            'Magtanong sa abogado kung sakop ng California Civil Code § 1946.2 o ng isang lokal na batas sa makatwirang dahilan (just cause) ang inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang batas ng estado at ang lokal na batas sa makatwirang dahilan.',
         },
       ],
       evidenceChecklist: [
@@ -203,7 +203,7 @@ export const translations: IssueTranslations = {
         'Quý vị đã nhận được thông báo bằng văn bản yêu cầu trả tiền, khắc phục một vấn đề hoặc dọn ra ngoài, hoặc quý vị đã nhận được giấy tờ tòa án về việc trục xuất.',
       ],
       exceptions: [
-        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản. Một số thành phố và quận có luật lý do chính đáng riêng; luật đó được áp dụng thay cho luật tiểu bang nếu được thông qua vào hoặc trước ngày 1 tháng 9 năm 2019, hoặc nếu đáp ứng các điều kiện của tiểu bang để được coi là có mức bảo vệ cao hơn. Hai luật không bao giờ cùng áp dụng cho một căn nhà. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
+        'Không phải căn nhà nào cũng có cùng mức bảo vệ chống trục xuất. Luật lý do chính đáng toàn tiểu bang California có các quy định về thời gian cư trú và miễn trừ một số bất động sản. Nếu luật lý do chính đáng của địa phương áp dụng cho căn nhà của quý vị, luật đó được áp dụng thay cho luật tiểu bang nếu được thông qua vào hoặc trước ngày 1 tháng 9 năm 2019, hoặc nếu được thông qua hay sửa đổi sau ngày đó và đáp ứng các điều kiện của tiểu bang để được coi là có mức bảo vệ cao hơn. Nếu không có luật lý do chính đáng nào của địa phương áp dụng cho căn nhà của quý vị, luật tiểu bang vẫn có thể áp dụng. Hai luật không bao giờ cùng áp dụng cho một căn nhà. Hãy hỏi luật sư xem luật nào áp dụng cho quý vị.',
       ],
       actionSteps: [
         {
@@ -219,7 +219,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Hỏi luật sư xem lý do trục xuất có được phép không',
           description:
-            'Hãy hỏi luật sư xem California Civil Code § 1946.2 hay luật lý do chính đáng của địa phương áp dụng cho căn nhà của quý vị, và liệu lý do cùng thông báo của chủ nhà có tuân theo luật đó hay không. Luật của California có các quy định về cư trú và miễn trừ một số bất động sản. Luật tiểu bang và luật lý do chính đáng của địa phương không cùng lúc áp dụng cho cùng một bất động sản.',
+            'Hãy hỏi luật sư xem California Civil Code § 1946.2 hoặc luật lý do chính đáng của địa phương có áp dụng cho căn nhà của quý vị không, và liệu lý do cùng thông báo của chủ nhà có tuân theo luật đó hay không. Luật của California có các quy định về cư trú và miễn trừ một số bất động sản. Luật tiểu bang và luật lý do chính đáng của địa phương không cùng lúc áp dụng cho cùng một bất động sản.',
         },
       ],
       evidenceChecklist: [
@@ -275,7 +275,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Sus solicitudes de reparación o quejas, con fechas',
         'Avisos y mensajes que su propietario le envió después',
-        'Cualquier informe de inspección de la ciudad',
+        'Cualquier informe de inspección de la ciudad o del condado',
       ],
     },
     'zh-Hant': {
@@ -318,7 +318,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         '您的維修要求或投訴，並附有日期',
         '房東之後寄出的通知和訊息',
-        '任何市政府的檢查報告',
+        '任何市或縣政府的檢查報告',
       ],
     },
     fil: {
@@ -363,7 +363,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Mga hiling ninyo sa pagkukumpuni o reklamo, na may mga petsa',
         'Mga abiso at mensaheng ipinadala ng inyong landlord pagkatapos noon',
-        'Anumang ulat ng inspeksiyon mula sa lungsod',
+        'Anumang ulat ng inspeksiyon mula sa lungsod o county',
       ],
     },
     vi: {
@@ -408,7 +408,7 @@ export const translations: IssueTranslations = {
       evidenceChecklist: [
         'Các yêu cầu sửa chữa hoặc khiếu nại của quý vị, có ghi ngày tháng',
         'Các thông báo và tin nhắn chủ nhà gửi sau đó',
-        'Bất kỳ báo cáo thanh tra nào của thành phố',
+        'Bất kỳ báo cáo thanh tra nào của thành phố hoặc quận',
       ],
     },
   },
@@ -650,7 +650,7 @@ export const translations: IssueTranslations = {
             'Describa qué plagas vio, dónde y cuándo las vio, y pida una fecha en la que se hará el tratamiento. Guarde una copia de su mensaje.',
         },
         {
-          title: 'Pida ayuda a la ciudad',
+          title: 'Pida ayuda a su ciudad o condado',
           description:
             'Si su propietario no actúa, comuníquese con el departamento de salud local o la oficina de cumplimiento de códigos (code enforcement) y pregunte cómo solicitar una inspección.',
         },
@@ -700,7 +700,7 @@ export const translations: IssueTranslations = {
             '說明您看到了甚麼害蟲、在哪裡以及何時看到，並要求提供滅蟲處理日期。保留您的訊息副本。',
         },
         {
-          title: '向市政府求助',
+          title: '向市或縣政府求助',
           description:
             '如果房東沒有採取行動，請聯絡當地的衛生部門或法規執行辦公室 (code enforcement office)，詢問如何申請檢查。',
         },
@@ -752,7 +752,7 @@ export const translations: IssueTranslations = {
             'Ilarawan kung anong mga peste ang nakita ninyo, saan at kailan ninyo nakita, at humingi ng petsa kung kailan ito gagamutin. Magtago ng kopya ng inyong mensahe.',
         },
         {
-          title: 'Humingi ng tulong sa lungsod',
+          title: 'Humingi ng tulong sa inyong lungsod o county',
           description:
             'Kung hindi kumikilos ang inyong landlord, makipag-ugnayan sa inyong lokal na health department o code enforcement office at magtanong kung paano humiling ng inspeksiyon.',
         },
@@ -804,7 +804,7 @@ export const translations: IssueTranslations = {
             'Mô tả quý vị đã thấy loài gây hại nào, ở đâu và khi nào, đồng thời đề nghị cho biết ngày xử lý. Giữ lại một bản sao tin nhắn của quý vị.',
         },
         {
-          title: 'Nhờ thành phố hỗ trợ',
+          title: 'Nhờ thành phố hoặc quận hỗ trợ',
           description:
             'Nếu chủ nhà không hành động, hãy liên hệ với sở y tế địa phương hoặc văn phòng thực thi quy chuẩn xây dựng (code enforcement office) và hỏi cách yêu cầu kiểm tra.',
         },

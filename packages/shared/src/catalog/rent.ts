@@ -213,7 +213,7 @@ const statewideRentCap: TenantIssue = {
   jurisdiction: 'CA',
   title: 'My unit isn’t rent-controlled. Is there any limit on rent increases?',
   shortDescription:
-    'California’s Tenant Protection Act limits yearly rent increases for many homes that are not covered by local rent control.',
+    'California’s Tenant Protection Act limits yearly rent increases for many homes that are not covered by stricter local rent control.',
   summary:
     'Check first whether your city or county has its own rent control that covers your home, and ask a tenant counselor if California’s statewide cap applies. For covered homes, Civil Code § 1947.12 (AB 1482) limits rent increases over any 12-month period to 5% plus the percentage change in the cost of living, or 10%, whichever is lower. That limit is based on the lowest gross rent charged for your unit during the 12 months before the increase takes effect. Detailed exemptions apply, including strict owner and written-notice rules for properties that can be sold separately (such as houses and condos). Stricter local rent control laws are separate. This guide does not calculate your cap or confirm whether your home is covered. The current section became operative on April 1, 2024, and is scheduled to be repealed on January 1, 2030.',
   keywords: [
