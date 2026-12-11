@@ -1,0 +1,135 @@
+[
+  {
+    "text": "I moved out of my apartment in the Sunset on October 31, 2026. My security deposit was $3,200, and I've received $2,450 back.",
+    "moveOutDate": "2026-10-31",
+    "depositAmount": 3200
+  },
+  {
+    "text": "Left the place November 8. Deposit was $2,800. Haven't gotten a dime back.",
+    "moveOutDate": "2026-11-08",
+    "depositAmount": 2800
+  },
+  {
+    "text": "The security deposit on my Richmond apartment was four thousand dollars. They refunded $3,600, but the explanation for keeping the rest makes no sense to me.",
+    "depositAmount": 4000
+  },
+  {
+    "text": "My last day living there was September 15th, 2026, when I finished moving out. I'm still trying to find the paperwork with the deposit amount.",
+    "moveOutDate": "2026-09-15"
+  },
+  {
+    "text": "I vacated on 2026-08-01 and paid a $2,500 security deposit when I signed. The $1,750 refund landed in my bank account.",
+    "moveOutDate": "2026-08-01",
+    "depositAmount": 2500
+  },
+  {
+    "text": "My landlord returned $900 of my deposit. I don't have the lease handy and honestly can't remember what the original deposit was."
+  },
+  {
+    "text": "We moved out December 20 and left the apartment spotless. The deposit was $3,750, and the landlord still hasn't returned anything.",
+    "moveOutDate": "2025-12-20",
+    "depositAmount": 3750
+  },
+  {
+    "text": "Moved out Jan. 5, 2026. Got $2,000 back from a $2,200 deposit.",
+    "moveOutDate": "2026-01-05",
+    "depositAmount": 2200
+  },
+  {
+    "text": "I paid $1,850.50 as the security deposit for my studio near Balboa Park. I'm asking because the manager won't explain how they handle deposits.",
+    "depositAmount": 1850.5
+  },
+  {
+    "text": "I moved out on the thirtieth of June, 2026. They sent back the entire $3,000 security deposit, which I received, but now they're asking me to send some of it back.",
+    "moveOutDate": "2026-06-30",
+    "depositAmount": 3000
+  },
+  {
+    "text": "The deposit was $4,100 and I received a refund of $2,975.25. There wasn't even a list explaining what they charged for.",
+    "depositAmount": 4100
+  },
+  {
+    "text": "February 28 was when I actually moved out. My deposit was $2,650, and nothing has come back yet, despite all the emails.",
+    "moveOutDate": "2026-02-28",
+    "depositAmount": 2650
+  },
+  {
+    "text": "I moved out of the Mission flat on July 19, 2025. The original security deposit was $3,600; the refund I received was only $600.",
+    "moveOutDate": "2025-07-19",
+    "depositAmount": 3600
+  },
+  {
+    "text": "All I can confirm right now is that $1,425 of my security deposit was returned to me. My old housemate has the rest of the records."
+  },
+  {
+    "text": "I finished moving out on December 10, 2026, after what felt like a hundred trips down those stairs. My security deposit was $2,900. No refund so far.",
+    "moveOutDate": "2026-12-10",
+    "depositAmount": 2900
+  },
+  {
+    "text": "I moved out 04/05/2026. The security deposit was $3,100 and I got $2,100 back, with no receipts for the charges.",
+    "moveOutDate": "2026-04-05",
+    "depositAmount": 3100
+  },
+  {
+    "text": "My move-out date was 11/06, and the deposit was $2,450. Still no money returned.",
+    "moveOutDate": "2026-11-06",
+    "depositAmount": 2450
+  },
+  {
+    "text": "I moved out on 12/10/2025. They returned $800 from my $2,000 deposit and then stopped answering.",
+    "moveOutDate": "2025-12-10",
+    "depositAmount": 2000
+  },
+  {
+    "text": "I paid the security deposit in two installments, $1,200 at signing and $800 when I got the keys. I moved out October 2, 2026, and received one refund of $650.",
+    "moveOutDate": "2026-10-02"
+  },
+  {
+    "text": "My deposit was $3,500. The landlord refunded $1,000 by Zelle and later another $750 by check, both received. I moved out two weeks ago.",
+    "depositAmount": 3500
+  },
+  {
+    "text": "The security deposit totaled $4,000, paid as two $2,000 installments. I moved out September 30, 2026. Two refunds have arrived, $900 and $600, for a total returned of $1,500.",
+    "moveOutDate": "2026-09-30",
+    "depositAmount": 4000
+  },
+  {
+    "text": "I'm planning to move out December 31, 2026. My deposit is $3,300, and the owner says he'll return $3,000 once I'm gone. He hasn't paid me anything yet.",
+    "depositAmount": 3300
+  },
+  {
+    "text": "I moved out November 20, 2026, and my security deposit was $2,700. The manager emailed that she'd send $2,200 on Friday. I'm still waiting for it to arrive.",
+    "moveOutDate": "2026-11-20",
+    "depositAmount": 2700
+  },
+  {
+    "text": "I'm hoping to be out by December 15, but the movers aren't booked. The landlord says my deposit was $2,000; I remember paying $2,500, and neither of us has found the receipt. Nothing has been refunded."
+  },
+  {
+    "text": "I can't remember whether I actually finished moving out on August 30 or September 1, 2026. The security deposit was $3,000, and the $1,900 refund has cleared.",
+    "depositAmount": 3000
+  },
+  {
+    "text": "I initially told the manager I moved out October 14, 2026, but that was a mistake: I actually moved out October 16, 2026. The deposit was $2,600. Her statement says she refunded $1,800, but my bank shows only $1,300 and we haven't sorted out the discrepancy.",
+    "moveOutDate": "2026-10-16",
+    "depositAmount": 2600
+  },
+  {
+    "text": "I moved into this SF apartment on March 1, 2024, and the rent is $2,850 a month. The owner charged $350 for cleaning and $125 for a key replacement. I need help understanding the deposit paperwork."
+  },
+  {
+    "text": "My roommate moved out July 1, 2026, and got his own $1,200 deposit back. I still live here; my separate security deposit is $1,800. Now the landlord wants me to cover his room's cleaning.",
+    "depositAmount": 1800
+  },
+  {
+    "text": "I gave notice on September 3, 2026, and actually moved out October 3, 2026. My deposit here was $3,400. The $2,100 refund I mentioned in my email was for my previous Oakland apartment; this San Francisco landlord hasn't returned anything.",
+    "moveOutDate": "2026-10-03",
+    "depositAmount": 3400
+  },
+  {
+    "text": "I moved out November 1, 2026, with a $3,200 security deposit on file. The final statement lists $700 in deductions and says the balance will be sent next week. No payment has arrived.",
+    "moveOutDate": "2026-11-01",
+    "depositAmount": 3200
+  }
+]

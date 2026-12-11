@@ -238,7 +238,7 @@ export const es: Messages = {
     addPhoto: 'Agregar una foto o PDF',
     noAnswersFound:
       'No encontramos respuestas nuevas ahí. Puede completarlas abajo.',
-    fromLetterTitle: 'Encontramos esto en su carta. ¿Está correcto?',
+    fromLetterTitle: 'Encontramos esto en lo que nos dio. ¿Está correcto?',
     missing: 'falta',
     changeAnswer: 'Cambiar una respuesta',
     questionsLeft: (n: number) =>
