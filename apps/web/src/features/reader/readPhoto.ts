@@ -6,7 +6,11 @@ import { deviceError, PhotoError } from './photoError.ts';
 import { PAGE_SIZE, straighten } from './straighten.ts';
 
 interface Worker {
-  recognize(image: HTMLCanvasElement): Promise<{ data: { text: string } }>;
+  recognize(
+    image: HTMLCanvasElement,
+    options: Record<string, never>,
+    output: Record<string, boolean>,
+  ): Promise<{ data: { text: string } }>;
   terminate(): Promise<unknown>;
 }
 
@@ -220,7 +224,8 @@ export async function decodePhoto(
   throw new PhotoError('unreadable');
 }
 
-async function prepare(photo: Blob): Promise<HTMLCanvasElement> {
+/** A photo as a flat, upright page. */
+export async function openPhoto(photo: Blob): Promise<HTMLCanvasElement> {
   const image = await decodePhoto(photo);
   try {
     return straighten(image);
@@ -238,25 +243,23 @@ function supported(): boolean {
   );
 }
 
-/**
- * Reads a photo's text. Fails with a PhotoError saying whose problem it is:
- * `device` when the reader can't start here, otherwise the photo's.
- */
-export async function readPhoto(
-  photo: Blob,
-  onProgress: (percent: number) => void,
-  /** Skips reading if it hasn't begun; the caller ignores any result. */
-  signal?: AbortSignal,
-): Promise<string> {
+export interface Reader {
+  /** Reads a page's text. Fails if the signal aborts. */
+  read(
+    page: HTMLCanvasElement,
+    onProgress: (percent: number) => void,
+    signal: AbortSignal,
+  ): Promise<string>;
+  stop(): Promise<void>;
+}
+
+/** Starts the reader, for any number of pages. Fails with a PhotoError. */
+export async function startReader(): Promise<Reader> {
   if (!supported()) throw new PhotoError('device');
-  const [tesseract, canvas] = await Promise.all([
-    loadLibrary().catch((cause: unknown) => {
-      throw deviceError(cause);
-    }),
-    prepare(photo),
-  ]);
+  let progress: (percent: number) => void = () => {};
   let worker: Worker;
   try {
+    const tesseract = await loadLibrary();
     worker = await tesseract.createWorker('eng', 1, {
       workerPath: `${base()}worker.min.js`,
       // A full file name, so the worker uses it as is and never looks
@@ -267,18 +270,30 @@ export async function readPhoto(
       cacheMethod: 'none',
       logger: (m: { status: string; progress: number }) => {
         if (m.status === 'recognizing text') {
-          onProgress(Math.round(m.progress * 100));
+          progress(Math.round(m.progress * 100));
         }
       },
     });
   } catch (cause) {
     throw deviceError(cause);
   }
-  try {
-    // Once it has begun, the worker can't be stopped cleanly; let it finish.
-    if (signal?.aborted) throw new Error('Reading was stopped.');
-    return (await worker.recognize(canvas)).data.text;
-  } finally {
-    await worker.terminate();
-  }
+  return {
+    async read(page, onProgress, signal) {
+      signal.throwIfAborted();
+      progress = onProgress;
+      // A page can't be stopped partway, so stop waiting for it. stop() then
+      // ends the worker.
+      const stopped = new Promise<never>((_, reject) => {
+        signal.addEventListener('abort', () => reject(signal.reason), {
+          once: true,
+        });
+      });
+      const output = { text: true, blocks: false, hocr: false, tsv: false };
+      const reading = worker.recognize(page, {}, output);
+      return (await Promise.race([reading, stopped])).data.text;
+    },
+    async stop() {
+      await worker.terminate();
+    },
+  };
 }

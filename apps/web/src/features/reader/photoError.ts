@@ -5,10 +5,14 @@
  * - `device`: the reader itself couldn't start on this device (a file didn't
  *   load, or the browser lacks something it needs). Retaking the photo won't
  *   help.
- * - `unreadable`: the file isn't a photo this device can open.
- * - `tooLarge`: the photo has too many pixels to open safely here.
+ * - `pdfDevice`: the same, for the PDF reader. A photo may still work.
+ * - `unreadable`: the file isn't one this device can open, or has no words
+ *   we can make out.
+ * - `tooLarge`: the file is too big to open safely here.
+ * - `locked`: the PDF needs a password.
  */
-export type PhotoProblem = 'device' | 'unreadable' | 'tooLarge';
+export type PhotoProblem =
+  'device' | 'pdfDevice' | 'unreadable' | 'tooLarge' | 'locked';
 
 export class PhotoError extends Error {
   readonly problem: PhotoProblem;

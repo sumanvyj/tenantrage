@@ -8,7 +8,8 @@ export const PAGE_SIZE = 2400;
 /** Brightness compared with the surrounding paper, so shadows disappear. */
 function flatten({ data, width, height }: ImageData): Uint8ClampedArray {
   const row = width + 1;
-  const sums = new Float64Array(row * (height + 1));
+  // Big enough for a whole white page: 255 x PAGE_SIZE x PAGE_SIZE.
+  const sums = new Uint32Array(row * (height + 1));
   const grey = new Uint8ClampedArray(width * height);
   for (let y = 0; y < height; y++) {
     let line = 0;
@@ -81,21 +82,27 @@ export function findTilt(
 function draw(image: CanvasImageSource, w: number, h: number, degrees = 0) {
   const angle = (degrees * Math.PI) / 180;
   const [sin, cos] = [Math.abs(Math.sin(angle)), Math.abs(Math.cos(angle))];
+  const [turnedW, turnedH] = [w * cos + h * sin, w * sin + h * cos];
+  // Turning a page makes it bigger, so shrink it to fit.
+  const scale = Math.min(1, PAGE_SIZE / Math.max(turnedW, turnedH));
   const canvas = document.createElement('canvas');
-  canvas.width = Math.round(w * cos + h * sin);
-  canvas.height = Math.round(w * sin + h * cos);
+  canvas.width = Math.round(turnedW * scale);
+  canvas.height = Math.round(turnedH * scale);
   const context = canvas.getContext('2d', { willReadFrequently: true })!;
   context.fillStyle = '#fff';
   context.fillRect(0, 0, canvas.width, canvas.height);
   context.translate(canvas.width / 2, canvas.height / 2);
   context.rotate(-angle);
+  context.scale(scale, scale);
   context.drawImage(image, -w / 2, -h / 2, w, h);
   context.resetTransform();
   const pixels = context.getImageData(0, 0, canvas.width, canvas.height);
   return { canvas, context, pixels };
 }
 
-export function straighten(image: ImageBitmap): HTMLCanvasElement {
+export function straighten(
+  image: ImageBitmap | HTMLCanvasElement,
+): HTMLCanvasElement {
   const longest = Math.max(image.width, image.height);
   const size = (limit: number): [number, number] => {
     const scale = Math.min(1, limit / longest);

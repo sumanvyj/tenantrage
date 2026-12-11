@@ -206,16 +206,26 @@ export const fil: Messages = {
       'Nakatanggap ba kayo ng abiso ng eviction o mga papeles ng korte?',
     lockedOut:
       'Na-lockout ba kayo, pinagbantaan, o pinutulan ng kuryente, tubig o gas?',
-    addLetterPhoto: 'Magdagdag ng litrato ng sulat',
-    unreadablePhoto:
-      'Hindi namin mabasa ang litratong iyon. Subukang kunan ito nang mas malapit at sa mas maliwanag na lugar.',
-    readFailed:
-      'Hindi namin mabasa ang litratong iyon. Subukan ulit gamit ang mas malinaw na litrato sa maliwanag na lugar.',
-    reading: (percent: number) => `Binabasa… ${percent}%`,
+    addLetterPhoto: 'Magdagdag ng litrato o PDF ng sulat',
+    readingPage: (page: number, pages: number) =>
+      pages === 1 ? 'Binabasa…' : `Binabasa ang pahina ${page} sa ${pages}…`,
+    stop: 'Itigil',
+    pdfPages: (file: string, pages: string) => `${file} (p. ${pages})`,
+    readFailed: (pages: string) =>
+      `Hindi namin ito mabasa: ${pages}. Subukan ulit gamit ang mas malinaw na litrato sa maliwanag na lugar.`,
+    partlyRead: (pages: string) =>
+      `May bahagi nito na hindi namin mabasa: ${pages}. Magdagdag ng litrato nito para walang makaligtaan.`,
+    pdfLocked: (files: string) =>
+      `Kailangan ng password ng PDF na ito: ${files}. Magdagdag na lang ng screenshot nito.`,
+    tooLarge: (files: string) =>
+      `Masyadong malaki para mabasa dito: ${files}. Subukan ang mas maliit na file o isang screenshot.`,
+    tooMany: (pages: string) =>
+      `Higit ito sa kaya naming basahin nang sabay-sabay, kaya hindi namin nabasa ito: ${pages}. Magdagdag ng litrato ng mahahalagang pahina.`,
+    notRead: (pages: string) => `Hindi nabasa: ${pages}.`,
+    pdfCantOpen:
+      'Hindi makapagbukas ng PDF ang device na ito dito. Magdagdag na lang ng litrato o screenshot ng sulat.',
     deviceCantRead:
       'Hindi makabasa ng litrato ang device na ito dito. Puwede ninyong i-type na lang ang mga sagot.',
-    photoTooLarge:
-      'Masyadong malaki ang litratong ito para mabasa dito. Subukan ang mas maliit na litrato o isang screenshot.',
     privacy:
       'Walang anumang itina-type o idinaragdag ninyo ang lumalabas sa device na ito.',
     unsorted:
@@ -227,8 +237,8 @@ export const fil: Messages = {
     orSearch: 'O hanapin sa lahat ng isyu',
     photoTitle: 'May natanggap ba kayong sulat mula sa landlord ninyo?',
     photoText:
-      'Magdagdag ng litrato at hahanapin namin dito ang mga sagot para masuri ninyo. Mananatili ang litrato sa inyong device at hindi kailanman ina-upload.',
-    addPhoto: 'Magdagdag ng litrato',
+      'Magdagdag ng mga litrato o PDF at maghahanap kami ng mga sagot para masuri ninyo. Mananatili ang mga ito sa inyong device at hindi kailanman ina-upload.',
+    addPhoto: 'Magdagdag ng litrato o PDF',
     noAnswersFound:
       'Wala kaming nakitang bagong sagot doon. Puwede ninyong punan ang mga ito sa ibaba.',
     fromLetterTitle: 'Nakita namin ito sa sulat ninyo. Tama ba ito?',

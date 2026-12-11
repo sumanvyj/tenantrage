@@ -201,16 +201,26 @@ export const vi: Messages = {
     gotPapers: 'Quý vị nhận được thông báo trục xuất hoặc giấy tờ của tòa án?',
     lockedOut:
       'Quý vị bị khóa cửa không cho vào nhà, bị đe dọa, hoặc bị cắt điện, nước, gas?',
-    addLetterPhoto: 'Thêm ảnh chụp lá thư',
-    unreadablePhoto:
-      'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử chụp gần hơn và ở nơi sáng hơn.',
-    readFailed:
-      'Chúng tôi không đọc được ảnh đó. Quý vị hãy thử lại với ảnh rõ hơn ở nơi đủ sáng.',
-    reading: (percent: number) => `Đang đọc… ${percent}%`,
+    addLetterPhoto: 'Thêm ảnh hoặc PDF của lá thư',
+    readingPage: (page: number, pages: number) =>
+      pages === 1 ? 'Đang đọc…' : `Đang đọc trang ${page}/${pages}…`,
+    stop: 'Dừng lại',
+    pdfPages: (file: string, pages: string) => `${file} (tr. ${pages})`,
+    readFailed: (pages: string) =>
+      `Chúng tôi không đọc được: ${pages}. Quý vị hãy thử lại với ảnh rõ hơn ở nơi đủ sáng.`,
+    partlyRead: (pages: string) =>
+      `Có phần chúng tôi không đọc được: ${pages}. Quý vị hãy thêm ảnh chụp phần này để không bỏ sót.`,
+    pdfLocked: (files: string) =>
+      `Tệp PDF này cần mật khẩu: ${files}. Quý vị hãy thêm ảnh chụp màn hình thay thế.`,
+    tooLarge: (files: string) =>
+      `Quá lớn để đọc ở đây: ${files}. Quý vị hãy thử tệp nhỏ hơn hoặc ảnh chụp màn hình.`,
+    tooMany: (pages: string) =>
+      `Nhiều hơn mức chúng tôi có thể đọc một lần nên chúng tôi chưa đọc: ${pages}. Quý vị hãy thêm ảnh của những trang quan trọng.`,
+    notRead: (pages: string) => `Chưa đọc: ${pages}.`,
+    pdfCantOpen:
+      'Thiết bị này không mở được PDF ở đây. Quý vị hãy thêm ảnh hoặc ảnh chụp màn hình của lá thư.',
     deviceCantRead:
       'Thiết bị này không đọc được ảnh ở đây. Quý vị có thể tự nhập câu trả lời.',
-    photoTooLarge:
-      'Ảnh này quá lớn để đọc ở đây. Quý vị hãy thử ảnh nhỏ hơn hoặc ảnh chụp màn hình.',
     privacy:
       'Mọi nội dung quý vị nhập hoặc thêm vào đều không rời khỏi thiết bị này.',
     unsorted:
@@ -223,8 +233,8 @@ export const vi: Messages = {
     orSearch: 'Hoặc tìm trong tất cả vấn đề',
     photoTitle: 'Quý vị có nhận được thư từ chủ nhà không?',
     photoText:
-      'Thêm một tấm ảnh và chúng tôi sẽ tìm câu trả lời trong đó để quý vị kiểm tra. Ảnh chỉ ở trên thiết bị của quý vị và không bao giờ được tải lên.',
-    addPhoto: 'Thêm ảnh',
+      'Thêm ảnh hoặc PDF và chúng tôi sẽ tìm câu trả lời để quý vị kiểm tra. Các tệp chỉ ở trên thiết bị của quý vị và không bao giờ được tải lên.',
+    addPhoto: 'Thêm ảnh hoặc PDF',
     noAnswersFound:
       'Chúng tôi không tìm thấy câu trả lời mới nào ở đó. Quý vị có thể tự điền ở bên dưới.',
     fromLetterTitle:

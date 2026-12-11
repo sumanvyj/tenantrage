@@ -196,17 +196,29 @@ export const en = {
     /** The two links that are always under the complaint box. */
     gotPapers: 'Got an eviction notice or court papers?',
     lockedOut: 'Locked out, threatened, or utilities shut off?',
-    addLetterPhoto: 'Add a photo of a letter',
-    unreadablePhoto:
-      "We couldn't read that photo. Try taking it closer and in brighter light.",
-    readFailed:
-      "We couldn't read that photo. Try again with a clearer photo in bright light.",
-    reading: (percent: number) => `Reading… ${percent}%`,
+    addLetterPhoto: 'Add a photo or PDF of a letter',
+    readingPage: (page: number, pages: number) =>
+      pages === 1 ? 'Reading…' : `Reading page ${page} of ${pages}…`,
+    stop: 'Stop',
+    /** A file's name and its page numbers. */
+    pdfPages: (file: string, pages: string) => `${file} (p. ${pages})`,
+    readFailed: (pages: string) =>
+      `We couldn't read this: ${pages}. Try again with a clearer photo in bright light.`,
+    partlyRead: (pages: string) =>
+      `Part of this couldn't be read: ${pages}. Add a photo of it so nothing is missed.`,
+    pdfLocked: (files: string) =>
+      `This PDF needs a password: ${files}. Add a screenshot of it instead.`,
+    tooLarge: (files: string) =>
+      `Too large to read here: ${files}. Try a smaller file or a screenshot.`,
+    tooMany: (pages: string) =>
+      `That's more than we can read at once, so we didn't read this: ${pages}. Add photos of any pages that matter.`,
+    /** The tenant pressed Stop. */
+    notRead: (pages: string) => `Not read: ${pages}.`,
     /** The reader couldn't start on this device; retaking the photo won't help. */
+    pdfCantOpen:
+      "This device can't open PDFs here. Add a photo or screenshot of the letter instead.",
     deviceCantRead:
       "This device can't read photos here. You can type the answers instead.",
-    photoTooLarge:
-      'This photo is too large to read here. Try a smaller photo or a screenshot.',
     privacy: 'Nothing you type or add leaves this device.',
     unsorted:
       "We couldn't match that to a guide yet. Add a few more details, or pick a topic below.",
@@ -218,8 +230,8 @@ export const en = {
     orSearch: 'Or search all issues',
     photoTitle: 'Got a letter from your landlord?',
     photoText:
-      "Add a photo and we'll look for answers in it for you to check. The photo stays on your device and is never uploaded.",
-    addPhoto: 'Add a photo',
+      "Add photos or a PDF and we'll look for answers for you to check. They stay on your device and are never uploaded.",
+    addPhoto: 'Add a photo or PDF',
     noAnswersFound:
       "We didn't find any new answers there. You can fill them in below.",
     fromLetterTitle: 'We found this in your letter. Does it look right?',

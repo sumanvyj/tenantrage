@@ -13,9 +13,11 @@ import { todayLocal } from '../../lib/routing.ts';
 import { formatAnswer, formatDate } from '../reader/format.ts';
 import { fieldError, IntakePage } from './IntakePage.tsx';
 
-vi.mock('../reader/readPhoto.ts', () => ({
-  readPhoto: async () =>
-    'Dear Alex Rivera,\n\nRe: 100 Example Street, Apt 4\n\nYou moved out and returned your keys on October 15, 2026. We are\nholding your security deposit of $2,400.00.\n\nSincerely,\nJordan Sample',
+vi.mock('../reader/readLetter.ts', () => ({
+  readLetter: async () => ({
+    text: 'Dear Alex Rivera,\n\nRe: 100 Example Street, Apt 4\n\nYou moved out and returned your keys on October 15, 2026. We are\nholding your security deposit of $2,400.00.\n\nSincerely,\nJordan Sample',
+    pages: [],
+  }),
 }));
 
 const DEPOSIT = tenantIssues.find((i) => i.id === 'deposit-not-returned')!;
@@ -81,7 +83,7 @@ describe('showing answers from a letter', () => {
     fireEvent.change(screen.getByLabelText(/Security deposit amount/), {
       target: { value: '999' },
     });
-    fireEvent.change(screen.getByLabelText('Add a photo'), {
+    fireEvent.change(screen.getByLabelText('Add a photo or PDF'), {
       target: {
         files: [new File(['x'], 'letter.jpg', { type: 'image/jpeg' })],
       },

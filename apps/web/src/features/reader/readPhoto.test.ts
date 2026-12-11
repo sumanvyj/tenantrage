@@ -1,6 +1,7 @@
 import { existsSync } from 'node:fs';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import type { PhotoError } from './photoError.ts';
+import type { Reader } from './readPhoto.ts';
 
 // jsdom has no canvas; the straightening itself is not under test here.
 vi.mock('./straighten.ts', () => ({
@@ -268,7 +269,7 @@ describe('coreFile', () => {
   });
 });
 
-describe('readPhoto', () => {
+describe('startReader', () => {
   const worker = {
     recognize: vi.fn(() => Promise.resolve({ data: { text: 'Dear tenant' } })),
     terminate: vi.fn(() => Promise.resolve()),
@@ -279,16 +280,20 @@ describe('readPhoto', () => {
       (window as { Tesseract?: unknown }).Tesseract = { createWorker };
     });
 
+  const read = (reader: Reader, signal = new AbortController().signal) =>
+    reader.read(document.createElement('canvas'), () => {}, signal);
+
   beforeEach(() => {
     vi.stubGlobal('createImageBitmap', () => Promise.resolve(bitmap()));
   });
 
   it('loads every file from this site, with the core this device can run', async () => {
-    const { readPhoto } = await load();
+    const { startReader } = await load();
     vi.spyOn(WebAssembly, 'validate').mockReturnValue(false);
     const createWorker = vi.fn(() => Promise.resolve(worker));
     tesseract(createWorker);
-    await expect(readPhoto(jpeg(), () => {})).resolves.toBe('Dear tenant');
+    const reader = await startReader();
+    await expect(read(reader)).resolves.toBe('Dear tenant');
     const options = (
       createWorker.mock.calls[0] as unknown as [
         string,
@@ -322,22 +327,23 @@ describe('readPhoto', () => {
       },
     ],
   ])('blames the device when %s', async (_, setUp) => {
-    const { readPhoto } = await load();
+    const { startReader } = await load();
     setUp();
-    const error = await readPhoto(jpeg(), () => {}).catch((e: unknown) => e);
+    const error = await startReader().catch((e: unknown) => e);
     expect((error as PhotoError).problem).toBe('device');
   });
 
-  it('does not blame the device when reading the text fails', async () => {
-    const { readPhoto } = await load();
+  it('stops waiting for a page when told to', async () => {
+    const { startReader } = await load();
     tesseract(() =>
-      Promise.resolve({
-        ...worker,
-        recognize: () => Promise.reject(new Error('bad page')),
-      }),
+      Promise.resolve({ ...worker, recognize: () => new Promise(() => {}) }),
     );
-    const error = await readPhoto(jpeg(), () => {}).catch((e: unknown) => e);
-    expect(error).toBeInstanceOf(Error);
-    expect((error as PhotoError).problem).not.toBe('device');
+    const reader = await startReader();
+    const controller = new AbortController();
+    const reading = read(reader, controller.signal);
+    controller.abort();
+    await expect(reading).rejects.toThrow();
+    await reader.stop();
+    expect(worker.terminate).toHaveBeenCalled();
   });
 });

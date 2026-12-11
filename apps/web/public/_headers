@@ -7,5 +7,14 @@
   Referrer-Policy: strict-origin-when-cross-origin
 
 # File names under /assets/ change whenever their contents do.
+#
+# The PDF and photo readers' workers are in /assets/ and /ocr/. A worker
+# follows the policy its own file is served with, not the page's, so this is
+# what stops one from sending a letter anywhere. It adds to the one above.
+# (data: is the photo reader opening the WebAssembly inside its own file.)
 /assets/*
   Cache-Control: public, max-age=31536000, immutable
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'
+
+/ocr/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' 'wasm-unsafe-eval'; connect-src 'self' data:

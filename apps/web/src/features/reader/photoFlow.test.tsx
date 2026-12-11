@@ -4,9 +4,11 @@ import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
 import { navigate } from '../../lib/routing.ts';
 
-vi.mock('./readPhoto.ts', () => ({
-  readPhoto: async () =>
-    'Dear Alex Rivera,\n\nRe: 100 Example Street, Apt 4\n\nYou moved out and returned your keys on October 15, 2026. We are\nholding your security deposit of $2,400.00.\n\nSincerely,\nJordan Sample',
+vi.mock('./readLetter.ts', () => ({
+  readLetter: async () => ({
+    text: 'Dear Alex Rivera,\n\nRe: 100 Example Street, Apt 4\n\nYou moved out and returned your keys on October 15, 2026. We are\nholding your security deposit of $2,400.00.\n\nSincerely,\nJordan Sample',
+    pages: [{ file: 'letter.jpg', status: 'read' }],
+  }),
 }));
 
 const COMPLAINT =
@@ -62,7 +64,7 @@ it('sorts a dumped complaint and asks the tenant to confirm what it found', asyn
 
 it('reads a letter photo into the same box', async () => {
   render(<App issues={fixtureIssues} />);
-  fireEvent.change(screen.getByLabelText('Add a photo of a letter'), {
+  fireEvent.change(screen.getByLabelText('Add a photo or PDF of a letter'), {
     target: { files: [new File(['x'], 'letter.jpg', { type: 'image/jpeg' })] },
   });
   fireEvent.click(await screen.findByText(/kept my deposit.*→/));

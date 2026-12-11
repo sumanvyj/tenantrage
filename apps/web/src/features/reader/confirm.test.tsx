@@ -5,7 +5,7 @@ import { App } from '../../App.tsx';
 import { guideRoute, navigate } from '../../lib/routing.ts';
 import { KEY } from '../saved/useSaved.ts';
 
-vi.mock('./readPhoto.ts', () => ({ readPhoto: vi.fn() }));
+vi.mock('./readLetter.ts', () => ({ readLetter: vi.fn() }));
 
 const ID = fixtureGuidedIssue.id;
 const COMPLAINT =

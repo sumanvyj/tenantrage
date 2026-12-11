@@ -183,14 +183,24 @@ export const zhHant: Messages = {
     englishOnly: '我們只能讀取英文信件的照片。',
     gotPapers: '收到迫遷通知或法庭文件？',
     lockedOut: '被鎖在門外、受到威脅，或被切斷水電煤氣？',
-    addLetterPhoto: '加入信件照片',
-    unreadablePhoto:
-      '我們無法讀取這張照片。請靠近一點，並在較光亮的地方再拍一次。',
-    readFailed:
-      '我們無法讀取這張照片。請在光線充足的地方重拍一張較清晰的照片再試。',
-    reading: (percent: number) => `讀取中… ${percent}%`,
+    addLetterPhoto: '加入信件的照片或 PDF',
+    readingPage: (page: number, pages: number) =>
+      pages === 1 ? '讀取中…' : `正在讀取第 ${page} 頁，共 ${pages} 頁…`,
+    stop: '停止',
+    pdfPages: (file: string, pages: string) => `${file}（第 ${pages} 頁）`,
+    readFailed: (pages: string) =>
+      `我們無法讀取：${pages}。請在光線充足的地方重拍一張較清晰的照片再試。`,
+    partlyRead: (pages: string) =>
+      `有部分內容無法讀取：${pages}。請加入該頁的照片，以免遺漏。`,
+    pdfLocked: (files: string) =>
+      `這個 PDF 需要密碼：${files}。請改為加入螢幕截圖。`,
+    tooLarge: (files: string) =>
+      `檔案太大，無法在這裡讀取：${files}。請改用較小的檔案或螢幕截圖。`,
+    tooMany: (pages: string) =>
+      `超出一次可讀取的數量，因此未讀取：${pages}。請加入重要頁面的照片。`,
+    notRead: (pages: string) => `未讀取：${pages}。`,
+    pdfCantOpen: '這部裝置無法在這裡開啟 PDF。請改為加入信件的照片或螢幕截圖。',
     deviceCantRead: '這部裝置無法在這裡讀取照片。您可以改為自行輸入答案。',
-    photoTooLarge: '這張照片太大，無法在這裡讀取。請改用較小的照片或螢幕截圖。',
     privacy: '您輸入或加入的任何內容都不會離開這部裝置。',
     unsorted: '我們還未能配對到相關指南。請補充更多細節，或在下方選擇主題。',
     matched: (topics: string[]) => `符合的主題：${topics.join('、')}`,
@@ -200,8 +210,8 @@ export const zhHant: Messages = {
     orSearch: '或搜尋所有問題',
     photoTitle: '收到房東的信件嗎？',
     photoText:
-      '加入照片，我們會從中尋找答案，讓您核對。照片只會留在您的裝置上，絕不會上傳。',
-    addPhoto: '加入照片',
+      '加入照片或 PDF，我們會從中尋找答案，讓您核對。檔案只會留在您的裝置上，絕不會上傳。',
+    addPhoto: '加入照片或 PDF',
     noAnswersFound: '我們沒有找到新的答案。您可以在下方自行填寫。',
     fromLetterTitle: '我們從您的信件中找到這些資料。是否正確？',
     missing: '缺少',
