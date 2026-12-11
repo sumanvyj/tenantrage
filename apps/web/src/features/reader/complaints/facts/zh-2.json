@@ -1,0 +1,137 @@
+[
+  {
+    "text": "我在2026年11月30日搬離舊金山那間公寓，當初押金是三千六百美元。到現在房東只退了一千二百元。",
+    "moveOutDate": "2026-11-30",
+    "depositAmount": 3600,
+    "returnedAmount": 1200
+  },
+  {
+    "text": "十月十五日我已經搬空並交還鑰匙，收據上的保證金總額是 US$2,850。房東到今天一毛錢都沒退。",
+    "moveOutDate": "2026-10-15",
+    "depositAmount": 2850,
+    "returnedAmount": 0
+  },
+  {
+    "text": "我是去年十二月二十日正式搬走的；security deposit 一共四千美元，收到的退款只有 $975.50，這樣能追討嗎？",
+    "moveOutDate": "2025-12-20",
+    "depositAmount": 4000,
+    "returnedAmount": 975.5
+  },
+  {
+    "text": "我退租搬走那天是二〇二六年九月七日，押金問題至今沒有處理好。\n\nYour security deposit totaled $3,200; we have already refunded $2,100.",
+    "moveOutDate": "2026-09-07",
+    "depositAmount": 3200,
+    "returnedAmount": 2100
+  },
+  {
+    "text": "兩週前我搬出了列治文區的租屋，押金共美金兩千四百五十元。房東已匯回六百元，剩下的卻不肯說明。",
+    "depositAmount": 2450,
+    "returnedAmount": 600
+  },
+  {
+    "text": "我的搬離日期在交屋單上只寫了 04/05/2026，現在連我也不確定當時用哪種日期格式。押金總共 $3,000，房東說還在核算。",
+    "depositAmount": 3000
+  },
+  {
+    "text": "我是2024年8月1日搬進這間舊金山套房的，月租兩千八百美元。最近跟房東為押金吵起來，想知道該保留哪些證據。"
+  },
+  {
+    "text": "房東要求我在2027年1月31日前搬走，還說清潔費會收美金四百五十元。我目前仍住在這裡，擔心之後拿不回押金。"
+  },
+  {
+    "text": "我打算十二月二十八日搬家，現在每月房租是 $3,150。房東已經暗示不會退押金，讓我很不安。"
+  },
+  {
+    "text": "房東寄來這封信，我不明白為什麼要把油漆算在我頭上。\n\nLetter dated November 18, 2026: We deducted $780 for repainting."
+  },
+  {
+    "text": "我于2026年10月31日搬离旧金山的出租房，押金一共是3500美元。只到账了2000美元，房东没给明细。",
+    "moveOutDate": "2026-10-31",
+    "depositAmount": 3500,
+    "returnedAmount": 2000
+  },
+  {
+    "text": "11月8号已经彻底搬走，钥匙也交了，押金总额两千七百刀。对方至今一分钱没退，微信也不回。",
+    "moveOutDate": "2026-11-08",
+    "depositAmount": 2700,
+    "returnedAmount": 0
+  },
+  {
+    "text": "我在2025年12月29日搬出了那套房，security deposit 总共是 USD 4,125.75。房东退给我的 $1,025.75 已经兑现，余款一直拖着。",
+    "moveOutDate": "2025-12-29",
+    "depositAmount": 4125.75,
+    "returnedAmount": 1025.75
+  },
+  {
+    "text": "我是二〇二六年六月三十日搬走的，到现在还在为押金扯皮。\n\nYour total security deposit was $2,600; a partial refund of $900 has been paid to you.",
+    "moveOutDate": "2026-06-30",
+    "depositAmount": 2600,
+    "returnedAmount": 900
+  },
+  {
+    "text": "搬走是在上个月，具体哪天记不清了，但押金总额确定是三千八百美元。房东已经退了我一千五百美元，其余说要等账单。",
+    "depositAmount": 3800,
+    "returnedAmount": 1500
+  },
+  {
+    "text": "退房记录把实际搬出日写成 06/07/2026，我不知道是六月七日还是七月六日。押金总额为美金2200元，退款还在争议中。",
+    "depositAmount": 2200
+  },
+  {
+    "text": "2023年9月15日是我搬进来的日子，租金每月人民币折算大概两万，但合同写的是每月2800美元。房东最近说押金可能要扣光，我该怎么办？"
+  },
+  {
+    "text": "房东给的通知日期是2026年12月1日，要求我2027年2月1日前腾房。通知里还列了300美元的检查费，我现在还没搬。"
+  },
+  {
+    "text": "准备在2027年一月十号搬离，目前月租是三千二百美元。室友说房东以前经常拖押金，我想提前了解一下。"
+  },
+  {
+    "text": "收到房东这段英文，感觉收费很离谱，但我找不到原来的押金收据。\n\nDecember 3, 2026: Your cleaning charge is $525 and the carpet repair charge is $240."
+  },
+  {
+    "text": "我喺2026年11月21號搬走，嗰間三藩市屋收咗我三千蚊美金按金。依家只退咗八百蚊，問佢條數點計又唔覆。",
+    "moveOutDate": "2026-11-21",
+    "depositAmount": 3000,
+    "returnedAmount": 800
+  },
+  {
+    "text": "十月廿六號我已經搬清晒兼交匙，成筆按金係二千九百五十蚊美金。到今日都未退過一仙，真係唔知等到幾時。",
+    "moveOutDate": "2026-10-26",
+    "depositAmount": 2950,
+    "returnedAmount": 0
+  },
+  {
+    "text": "我搬走嗰日係2025年12月18號，當初 total security deposit 係四千二百蚊美金。佢轉返 $1,700 畀我就冇下文，點追好？",
+    "moveOutDate": "2025-12-18",
+    "depositAmount": 4200,
+    "returnedAmount": 1700
+  },
+  {
+    "text": "我九月三十號已經搬走，業主而家先覆我呢封信。\n\nYour security deposit was $3,450; we have returned $2,250 to you.",
+    "moveOutDate": "2026-09-30",
+    "depositAmount": 3450,
+    "returnedAmount": 2250
+  },
+  {
+    "text": "我三個星期前搬咗出去，按金總共二千六百蚊美金，收據仲喺度。業主退咗 $650.25 畀我，其餘就話要慢慢計。",
+    "depositAmount": 2600,
+    "returnedAmount": 650.25
+  },
+  {
+    "text": "張搬出紀錄寫住 08/09/2026，唔知係八月九號定九月八號，我自己都記唔實。可以肯定嘅係按金一共三千一百蚊美金，依家同業主仲拗緊。",
+    "depositAmount": 3100
+  },
+  {
+    "text": "我係2024年二月廿九號搬入嚟嘅，月租二千五百蚊美金。最近業主成日話按金唔會退足，聽到好煩。"
+  },
+  {
+    "text": "業主叫我2027年1月15號之前走，仲話清潔要收六百蚊美金。我仲住緊喺度，未到交匙嗰步就開始擔心按金。"
+  },
+  {
+    "text": "我諗住十二月廿七號先搬，每個月 rent 係 $2,975。業主話到時會喺按金扣換鎖錢，咁都得㗎？"
+  },
+  {
+    "text": "業主封信咁寫，我覺得佢將舊損耗都推晒畀我。\n\nNotice dated November 25, 2026: We deducted $460 for wall repairs and $180 for rubbish removal."
+  }
+]
