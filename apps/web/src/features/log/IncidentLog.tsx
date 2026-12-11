@@ -19,7 +19,7 @@ const ENTRIES = 5;
 export function blankLog(t: Messages): string {
   const en = MESSAGES.en.log;
   const both = (text: string, english: string) =>
-    text === english ? text : `${text} (${english})`;
+    text === english ? text : `${text} / ${english}`;
   const fields = t.log.fields.map(
     (field, i) => `${both(field, en.fields[i]!)}:`,
   );

@@ -55,7 +55,7 @@ describe('the log to copy', () => {
     expect(sheet).toBe(blankLog(MESSAGES[locale]));
     for (const [i, field] of m.fields.entries())
       expect(sheet).toContain(
-        locale === 'en' ? `\n${field}:` : `\n${field} (${t.fields[i]}):`,
+        locale === 'en' ? `\n${field}:` : `\n${field} / ${t.fields[i]}:`,
       );
     expect(m.fields).toHaveLength(t.fields.length);
   });
