@@ -1648,7 +1648,7 @@ const preMoveOutInspection: TenantIssue = {
     {
       title: 'Ask for an initial inspection in writing',
       description:
-        'Once you or your landlord has given notice, or before your lease ends, write to your landlord to ask for an initial inspection and say you want to be there. You can use the letter in your plan. The inspection can happen no earlier than two weeks before your tenancy or lease ends.',
+        'Once you or your landlord has given notice, or before your lease ends, write to your landlord to ask for an initial inspection and say you want to be there. You can use the letter in your plan. The inspection can happen no earlier than two weeks before your tenancy or lease ends. If you got a 3-day notice or court papers, or don’t want to move, get legal help before sending anything.',
       sourceIds: ['civ-1950.5-f1', 'civ-1950.5-f1-timing'],
       when: canInspect,
     },

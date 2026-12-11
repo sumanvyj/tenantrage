@@ -101,7 +101,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Espere el plazo de 21 días',
           description:
-            'Si se mudó hace 21 días o menos, es posible que su propietario todavía esté a tiempo. Tiene 21 días calendario después de su mudanza para enviar una lista de cargos y devolver cualquier saldo por un método permitido. Si envía un cheque por correo de primera clase a tiempo, no tiene que llegar para el día 21. Si pagó la renta o el depósito de forma electrónica, indique por escrito una cuenta bancaria o acuerde por escrito otra forma de recibir el reembolso. Déle por escrito su dirección postal actual; si no lo hace, el correo se enviará a la vivienda que acaba de dejar.',
+            'Si se mudó hace 21 días o menos, es posible que su propietario todavía esté a tiempo. Su propietario tiene 21 días calendario después de su mudanza para enviar una lista de cargos y devolver cualquier saldo por un método permitido. Si envía un cheque por correo de primera clase a tiempo, no tiene que llegar para el día 21. Si pagó la renta o el depósito de forma electrónica, indique por escrito una cuenta bancaria o acuerde por escrito otra forma de recibir el reembolso. Déle por escrito su dirección postal actual; si no lo hace, el correo se enviará a la vivienda que acaba de dejar.',
         },
         {
           title: 'Envíe una solicitud por escrito',
@@ -1950,7 +1950,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Pida una inspección inicial por escrito',
           description:
-            'Cuando usted o su propietario haya dado aviso, o antes de que termine su contrato, escríbale a su propietario para pedir una inspección inicial y dígale que quiere estar presente. Puede usar la carta de su plan. La inspección puede hacerse, como muy pronto, dos semanas antes de que termine su arrendamiento o contrato.',
+            'Cuando usted o su propietario haya dado aviso, o antes de que termine su contrato, escríbale a su propietario para pedir una inspección inicial y dígale que quiere estar presente. Puede usar la carta de su plan. La inspección puede hacerse, como muy pronto, dos semanas antes de que termine su arrendamiento o contrato. Si recibió un aviso de 3 días o documentos judiciales, o no quiere mudarse, busque ayuda legal antes de enviar nada.',
         },
         {
           title: 'Acuerden una hora',
@@ -2085,7 +2085,7 @@ export const translations: IssueTranslations = {
         {
           title: '以書面要求初步檢查',
           description:
-            '在您或房東發出通知後，或在租約到期之前，寫信向房東要求進行初步檢查，並說明您希望在場。您可以使用計劃中的信。檢查最早可在租期或租約結束前兩星期進行。',
+            '在您或房東發出通知後，或在租約到期之前，寫信向房東要求進行初步檢查，並說明您希望在場。您可以使用計劃中的信。檢查最早可在租期或租約結束前兩星期進行。如果您收到 3 天通知或法院文件，或不想搬走，請先尋求法律協助，再寄出任何信件。',
         },
         {
           title: '約定時間',
@@ -2221,7 +2221,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Humingi ng paunang inspeksiyon nang nakasulat',
           description:
-            'Kapag nagbigay na kayo o ang inyong landlord ng abiso, o bago magtapos ang inyong kontrata, sumulat sa inyong landlord upang humiling ng paunang inspeksiyon at sabihing gusto ninyong naroon kayo. Maaari ninyong gamitin ang sulat sa inyong plano. Magagawa ang inspeksiyon nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata.',
+            'Kapag nagbigay na kayo o ang inyong landlord ng abiso, o bago magtapos ang inyong kontrata, sumulat sa inyong landlord upang humiling ng paunang inspeksiyon at sabihing gusto ninyong naroon kayo. Maaari ninyong gamitin ang sulat sa inyong plano. Magagawa ang inspeksiyon nang hindi mas maaga sa dalawang linggo bago magtapos ang inyong pangungupahan o kontrata. Kung nakatanggap kayo ng 3-day notice o mga papeles ng korte, o ayaw ninyong umalis, humingi muna ng tulong legal bago magpadala ng anuman.',
         },
         {
           title: 'Magtakda ng oras',
@@ -2356,7 +2356,7 @@ export const translations: IssueTranslations = {
         {
           title: 'Yêu cầu kiểm tra ban đầu bằng văn bản',
           description:
-            'Khi quý vị hoặc chủ nhà đã gửi thông báo, hoặc trước khi hợp đồng hết hạn, hãy viết thư cho chủ nhà để yêu cầu buổi kiểm tra ban đầu và nói rõ quý vị muốn có mặt. Quý vị có thể dùng lá thư trong kế hoạch. Buổi kiểm tra có thể diễn ra sớm nhất là hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng.',
+            'Khi quý vị hoặc chủ nhà đã gửi thông báo, hoặc trước khi hợp đồng hết hạn, hãy viết thư cho chủ nhà để yêu cầu buổi kiểm tra ban đầu và nói rõ quý vị muốn có mặt. Quý vị có thể dùng lá thư trong kế hoạch. Buổi kiểm tra có thể diễn ra sớm nhất là hai tuần trước khi kết thúc thời hạn thuê hoặc hợp đồng. Nếu quý vị nhận được thông báo 3 ngày hoặc giấy tờ tòa án, hoặc không muốn dọn đi, hãy tìm trợ giúp pháp lý trước khi gửi bất cứ thứ gì.',
         },
         {
           title: 'Hẹn giờ',
