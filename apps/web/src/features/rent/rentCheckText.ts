@@ -60,19 +60,19 @@ export function rentCheckText(
     m.noticeRule,
     check.overTen === undefined ? m.minimumUnknown : m.minimum[minimumDays],
   );
-  if (city) notice.push(m.city[city.id].passthrough);
-  if (input.mailed !== false)
-    notice.push(
-      mailedMinimumDays
-        ? `${m.noticeMailed} ${m.mailedMinimum(mailedMinimumDays)}`
-        : m.noticeMailed,
-    );
   // Fewer is worth asking about. Enough is never said: other things count too.
-  const short = [minimumDays, mailedMinimumDays].find(
-    (d) => d !== undefined && noticeDays !== undefined && noticeDays < d,
-  );
+  const short = [
+    minimumDays,
+    input.mailed ? mailedMinimumDays : undefined,
+  ].find((d) => d !== undefined && noticeDays !== undefined && noticeDays < d);
+  const mail =
+    mailedMinimumDays &&
+    `${m.noticeMailed} ${m.mailedMinimum(mailedMinimumDays)}`;
+  if (mail && input.mailed) notice.push(mail);
   if (short !== undefined && noticeDays !== undefined && noticeDays >= 0)
     notice.push(m.fewer(noticeDays, short));
+  if (mail && !input.mailed) notice.push(mail);
+  if (city) notice.push(m.city[city.id].passthrough);
   notice.push(m.noticeOther);
 
   const blocks: RentBlock[] = [

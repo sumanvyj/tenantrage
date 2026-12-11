@@ -186,6 +186,12 @@ describe('the notice', () => {
     ).toContain('32 is fewer than 35.');
   });
 
+  it('shows the mailed total, but flags nothing on it, if mail is unknown', () => {
+    const text = check(PATH, { noticeDate: '2027-02-11' });
+    expect(text).toContain(en.mailedMinimum(35));
+    expect(text).not.toContain('is fewer');
+  });
+
   it('asks for a written notice, and about discounts and mail', () => {
     const text = check(PATH, {});
     expect(text).toContain('A call, text or email is not enough.');
