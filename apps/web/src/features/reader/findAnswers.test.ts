@@ -199,3 +199,22 @@ describe('findAnswers with the real deposit guide', () => {
     });
   });
 });
+
+describe('findAnswers with the deductions guide', () => {
+  const { questions } = tenantIssues.find(
+    (i) => i.id === 'deposit-unfair-deductions',
+  )!;
+
+  // It asks when the list arrived, which the list itself can't say.
+  it('never takes a date from the list of charges', () => {
+    const found = findAnswers(
+      `Itemized statement of deposit deductions
+Date: November 20, 2026
+You received this list on 11/21/2026. Date received: December 1, 2026.
+Carpet cleaning $300.00. Paint $150.00.`,
+      questions,
+      '2026-12-11',
+    );
+    expect(found).toEqual([]);
+  });
+});

@@ -5,11 +5,13 @@ import type { BrowserContext } from 'playwright';
 import {
   AI_CHAT_SOURCES,
   tenantIssues,
+  YEARLY_LIMITS,
 } from '../packages/shared/src/catalog/index.ts';
 import {
   buildReport,
   checkedEntries,
   collectPages,
+  ratesRunningOut,
   renderMarkdown,
   retryFailures,
 } from './source-check.ts';
@@ -143,7 +145,12 @@ async function main() {
       throw error;
     });
   }
-  const report = buildReport(checked, pages, baseline);
+  const report = buildReport(
+    checked,
+    pages,
+    baseline,
+    ratesRunningOut(YEARLY_LIMITS, new Date().toISOString().slice(0, 10)),
+  );
   await mkdir(outputDirectory, { recursive: true });
   await writeFile(
     new URL('report.json', outputDirectory),

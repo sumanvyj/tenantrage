@@ -82,6 +82,8 @@ const RULES: Record<string, Rule> = {
       'reimbursed',
     ],
   },
+  // The date printed on a list of charges isn't the day it arrived.
+  statementDate: { words: [] },
 };
 
 interface Match {

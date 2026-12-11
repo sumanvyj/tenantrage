@@ -7,6 +7,14 @@
       "Gather your rent records from the past 12 months",
       "Talk to a counselor before you respond"
     ],
+    "stepDescriptions": [
+      "Ask your city or county, or a tenant counselor, whether a local rent control law—which may give you stronger limits—covers your home.",
+      "A house or condo is not automatically exempt. Ask a tenant counselor to check who owns the property, whether you got the required written exemption notice, when the housing was issued a certificate of occupancy, and whether any affordable housing rules apply.",
+      "Bring every rent increase notice and your rent payment records from the past 12 months to a counselor. The law bases the cap on your lowest gross rent during that time. This guide does not calculate your allowed increase.",
+      "If an increase looks too high, ask a tenant counselor or legal aid to check whether your home is covered and how the formula applies before you decide what to do."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent a home in California that is not covered by a local rent control law with stricter limits.",
       "Your home does not fall into one of the law’s exempt categories below."
@@ -47,6 +55,59 @@
       "Check special rules with a counselor",
       "Know what the Rent Board can order"
     ],
+    "stepDescriptions": [
+      "Write down what the service was, when it stopped or changed, and how it affects you. Take photos or videos—for example, a locked laundry room or a parking space given to someone else.",
+      "Write to your landlord asking them to bring the service back or lower your rent, and keep a copy. Rent Board Rule 10.10 does not state a separate requirement that you personally notify your landlord before filing. Notice can come from you or another reliable source (in writing or out loud), and constructive notice—where the law treats the landlord as already on notice—may also matter. Keep proof of notice: rent reductions normally go back only one year before you file, and long-term notice to your landlord is one of the exceptions.",
+      "If your landlord does not bring the service back, you can file a Tenant Petition with the Rent Board (Form 516A, plus Form A to list each lost service). Filing is free. Include a statement describing each service, what you believe it is worth, and the date the loss started (and ended, if it has). Your case usually goes to mediation (a meeting to try to settle) first, and then to an arbitration hearing if needed.",
+      "Rent reductions usually cover only the one year before you file your petition. Longer reductions apply only if your landlord had long-term notice of the problem or there are extraordinary circumstances.",
+      "If you lost a service temporarily because of mandatory seismic (earthquake) work, a different process may apply for payment or a replacement service. Ask the Rent Board or a tenant counselor to review the work and whether your unit is covered.",
+      "The Rent Board can order a rent reduction for the lost service, but it cannot force your landlord to bring the service back."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your San Francisco unit",
+      "serviceType: Which service did your landlord take away or cut back?",
+      "serviceType=parking: Parking",
+      "serviceType=laundry: Laundry",
+      "serviceType=storage: Storage",
+      "serviceType=shared space: Gym or other shared space",
+      "serviceType=other: Something else",
+      "serviceDescription: Describe the service and what changed",
+      "serviceDescription help: For example: “My assigned garage space was taken away” or “The laundry room has been closed.”",
+      "rentControlled: Is your unit covered by San Francisco rent control?",
+      "rentControlled help: Most units built after June 13, 1979, and some government-regulated housing are not covered by this petition. Coverage rules have exceptions, so if you are not sure, a tenant counselor or the Rent Board can help you check.",
+      "rentControlled=yes: Yes",
+      "rentControlled=no: No",
+      "includedAtStart: How did this service become part of your rental?",
+      "includedAtStart help: A service counts if it came with your unit, was promised in a way you can prove before you moved in, is reasonably expected (like heat or water), or was added later and you paid extra for it.",
+      "includedAtStart=in-lease: It is in my lease",
+      "includedAtStart=provided: It was provided or promised before I moved in",
+      "includedAtStart=expected: It is reasonably expected (like heat, water, or an elevator)",
+      "includedAtStart=added-paid: It was added later and I pay extra for it",
+      "includedAtStart=no: It was added later at no extra cost",
+      "substantialLoss: Was the loss substantial?",
+      "substantialLoss help: Think about how long the loss lasted and how much it affects your daily life. The Rent Board decides whether a cutback is substantial (big enough to qualify).",
+      "rentReduced: Did your landlord lower your rent to make up for the loss?",
+      "seismicWork: Is the service cut off only for a time because of mandatory seismic (earthquake) work required by Building Code Chapter 34B?",
+      "seismicWork help: Different rules apply to a temporary loss during this required work. If you are not sure, a tenant counselor or the Rent Board can help you check.",
+      "lossDate: When did you lose the service (or when was it cut back)?"
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Decrease in housing services at {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am writing about a housing service at {{unitAddress}} that I understand was part of my rental and has been removed or reduced.",
+      "Service: {{serviceType}}",
+      "What changed: {{serviceDescription}}",
+      "This change started on or about {{lossDate}}. I would like to discuss restoring the service or adjusting the rent to reflect this change.",
+      "Please restore this service. If you do not plan to restore it, please let me know in writing what rent reduction you propose.",
+      "Under San Francisco Administrative Code § 37.2(r), a substantial reduction or removal of a housing service generally calls for a matching rent reduction, subject to coverage and special rules such as temporary changes during mandatory seismic work. I would prefer to resolve this directly with you.",
+      "Please reply within 14 days of this letter. This is a requested response date, not a legal deadline.",
+      "Sincerely,",
+      "{{tenantName}}"
+    ],
     "eligibility": [
       "You live in a rent-controlled unit in San Francisco.",
       "The service was provided when your tenancy began, was verifiably promised before your tenancy began, is reasonably expected (like heat or water), or was added later and you paid extra for it.",
@@ -82,6 +143,43 @@
       "If you have moved out",
       "Consider small claims court"
     ],
+    "stepDescriptions": [
+      "Gather your lease and proof of how much your deposit was and when your landlord received it. Check your rent records for any interest payments or rent credits.",
+      "Send the letter below asking your landlord for a written breakdown (an accounting) of the interest owed on your deposit and payment of any unpaid interest. The Rent Board publishes each year’s rate; the letter does not name a dollar amount.",
+      "If your landlord held your deposit for at least one year, any unpaid interest you earned—including a partial amount (pro-rated) for your final part-year—is due within two weeks after you move out. Your landlord may keep part of it for allowed deductions if the deposit alone is not enough.",
+      "If your landlord does not pay, deposit interest disputes generally go to small claims court. The Rent Board does not decide these disputes."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your San Francisco unit",
+      "depositDate: Date your landlord received your security deposit",
+      "depositDate help: Usually the day you moved in or signed your lease. For deposits received after September 1, 1983, this usually sets the yearly due date. Earlier deposits use September 1.",
+      "depositAmount: Security deposit amount",
+      "inSanFrancisco: Is the rental home in San Francisco?",
+      "heldOneYear: Has your landlord held your deposit for at least one full calendar year?",
+      "heldOneYear help: Count to the same date the next year, not a fixed number of days. If you moved out before a full year passed, answer no.",
+      "subsidized: Does a government agency help pay or subsidize your rent (for example, Section 8)?",
+      "interestReceived: Have you received deposit interest (as a payment or a rent credit)?",
+      "interestReceived=never: Never",
+      "interestReceived=some-years: Some years, but not every year",
+      "interestReceived=every-year: Every year",
+      "tenancyStatus: Do you still live there?",
+      "tenancyStatus=current: Yes, I still live there",
+      "tenancyStatus=moved-out: No, I moved out"
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Interest on security deposit for {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I paid a security deposit of {{depositAmount}} for {{unitAddress}}, which you received on {{depositDate}}.",
+      "Please review my deposit under San Francisco Administrative Code section 49.2, including the one-year holding rule and the exception for government-assisted or subsidized rent. If interest is owed, please check the payments or rent credits against the annual Rent Board rates.",
+      "Please send me a written accounting showing the interest owed for each year you have held my deposit, any payments or rent credits already applied, and any deductions taken. Please also pay any unpaid interest.",
+      "I would appreciate a reply within 14 days of this letter.",
+      "Sincerely,",
+      "{{tenantName}}"
+    ],
     "eligibility": [
       "You rent a home in San Francisco.",
       "Your landlord has held your security deposit for at least one year.",
@@ -103,8 +201,16 @@
     "ruleExplanations": [],
     "actionSteps": [
       "Know that a “nonrefundable” clause does not apply",
-      "Expect a list of charges when you move out"
+      "Expect a list of charges when you move out",
+      "If your landlord kept the fee after you moved out"
     ],
+    "stepDescriptions": [
+      "A lease cannot make any security deposit nonrefundable. This includes upfront fees that work as security, such as cleaning fees, pet deposits, or move-in fees.",
+      "Your landlord has 21 calendar days after you move out to return any remaining money using an allowed method and send you a list of charges (an itemized statement). If they mail a check by first-class mail on time, it does not have to arrive by day 21.",
+      "If it is on your list of charges, you can question it. The guide “My landlord took money from my deposit for normal wear and tear” has a letter you can send. If you got no list, use the guide “My landlord kept my security deposit.”"
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent a home in California and paid a deposit or fee when your tenancy started."
     ],
@@ -124,7 +230,7 @@
       "It has been 21 days or fewer since you moved out, so your landlord may still be within the legal deadline.",
       "More than 21 days have passed since you moved out, and you have not received your deposit or a list of charges. Ask your landlord if and when they sent them—if they mailed them on time, getting them after day 21 does not by itself prove they missed the deadline.",
       "More than 21 days have passed, and your landlord kept part of your deposit without sending you a list of charges (an itemized statement).",
-      "You received a list of charges. Check each one carefully—your landlord cannot charge you for normal wear and tear."
+      "You received a list of charges. Check each one carefully—your landlord cannot charge you for normal wear and tear. For a plan and a letter about those charges, use the guide “My landlord took money from my deposit for normal wear and tear.”"
     ],
     "actionSteps": [
       "Gather your records",
@@ -133,6 +239,45 @@
       "Check each charge",
       "Ask for receipts and photos",
       "Consider small claims court"
+    ],
+    "stepDescriptions": [
+      "Collect your lease, proof that you paid the deposit, move-in and move-out photos, and any messages with your landlord about moving out. You can prove your deposit with a lease, receipt, canceled check, or other reliable proof.",
+      "Your landlord has 21 calendar days after you move out to send a list of charges and return any remaining deposit using an allowed method. If they mail a check by first-class mail on time, it does not have to arrive by day 21. If you paid rent or your deposit electronically, give your landlord a bank account in writing or agree in writing on another way to get your refund. Give them your current mailing address in writing; if you do not, mailings go to the home you just left.",
+      "Ask your landlord if and when they sent your refund and list of charges, and save the envelope and postmark if they arrive. Send the letter below to ask for your remaining deposit or an itemized statement. Keep a copy and write down the date you sent it. The 14-day reply time in the letter is a polite request, not a legal deadline.",
+      "Compare every charge on the statement with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in. The guide “My landlord took money from my deposit for normal wear and tear” has a letter you can send.",
+      "If you ask within 14 calendar days after you get the list of charges, your landlord must send copies of the required proof for repairs and cleaning. This includes applicable bills, invoices, receipts, or a statement of the landlord’s own work and hourly rate, plus required photos. Your landlord must send these within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.",
+      "If your landlord does not respond, you can file a claim in small claims court. Individuals can generally sue for up to $12,500 there. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of the unit you rented",
+      "inCalifornia: Is the rental home in California?",
+      "moveOutDate: Date you moved out and returned the keys",
+      "moveOutDate help: The law counts from the day you moved out, not the date your lease ended. If you moved out and returned the keys on different days, ask a tenant counselor which date counts.",
+      "depositAmount: Security deposit amount",
+      "depositAmount help: The total deposit you paid when you moved in, in dollars.",
+      "receivedSoFar: What have you received from your landlord since moving out?",
+      "receivedSoFar=nothing: Nothing — no refund and no list of charges",
+      "receivedSoFar=partial-no-statement: Part of my deposit, with no list of charges",
+      "receivedSoFar=itemized-statement: A list of charges (with or without a refund)",
+      "receivedSoFar=full-refund: My full deposit",
+      "returnedAmount: Amount of your deposit returned so far, in dollars",
+      "forwardingAddress: Your current mailing address",
+      "forwardingAddress help: Where you want your landlord to send your deposit or list of charges."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Security deposit for {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I moved out of {{unitAddress}} and returned the keys on {{moveOutDate}}. I paid a security deposit of {{depositAmount}}. The amount I have received back so far is {{returnedAmount}}.",
+      "Under California Civil Code section 1950.5(h), please send me an update on my security deposit. Please include any deductions, any remaining balance, and the date and method of any refund or itemized statement you have already sent.",
+      "Please send the itemized statement along with any required supporting documents and photographs. Please also contact me to confirm how you will send the refund. My current mailing address is:",
+      "{{forwardingAddress}}",
+      "I would appreciate a reply within 14 days of this letter. If I do not hear back, I may bring a claim in small claims court.",
+      "Sincerely,",
+      "{{tenantName}}"
     ],
     "eligibility": [
       "You paid a security deposit for a home you rented in California.",
@@ -156,12 +301,61 @@
     ]
   },
   "deposit-pre-move-out-inspection": {
-    "ruleExplanations": [],
+    "ruleExplanations": [
+      "This guide only covers homes rented in California.",
+      "This inspection happens before you move out. If you have moved out, use the guide “My landlord kept my security deposit” or “My landlord took money from my deposit for normal wear and tear.”",
+      "A 3-day notice or court papers are urgent: get legal help today, and do not wait for an inspection. Court papers have a short deadline to respond. These inspection rules may not apply when a tenancy is ended for the reasons a 3-day notice is used for (unpaid rent, breaking the lease, and similar). A lawyer can tell you.",
+      "Your landlord’s duty to offer the inspection starts once you or your landlord gives notice to end the tenancy, or before your lease ends. Come back when that has happened.",
+      "Whether you can ask for this inspection depends on how your tenancy is ending. A tenant counselor can help you check.",
+      "A notice, or your lease ending, does not always mean you have to move. Talk to a tenant counselor before you send anything, unless you are sure you want to leave. Asking for a move-out inspection may look like agreeing to move out. See the guide “I got an eviction notice or court papers.”",
+      "A notice, or your lease ending, does not always mean you have to move. Talk to a tenant counselor before you send anything, unless you are sure you want to leave. Asking for a move-out inspection may look like agreeing to move out. See the guide “I got an eviction notice or court papers.”",
+      "You can ask for an inspection before you move out and be there for it. It can take place no earlier than two weeks before your tenancy or lease ends. Afterwards your landlord gives you a list of what they plan to charge for, and you can take care of those things before you leave, as your lease allows."
+    ],
     "actionSteps": [
       "Ask for an initial inspection in writing",
+      "Set a time",
       "Get the written list and fix what you can",
       "Save the list",
-      "Take your own move-out photos"
+      "Take your own move-out photos",
+      "Once you have decided to move: give your new address in writing"
+    ],
+    "stepDescriptions": [
+      "Once you or your landlord has given notice, or before your lease ends, write to your landlord to ask for an initial inspection and say you want to be there. You can use the letter in your plan. The inspection can happen no earlier than two weeks before your tenancy or lease ends.",
+      "You and your landlord should try to agree on a date and time. Your landlord must give you at least 48 hours’ written notice of it, unless you both sign a waiver. The inspection can go ahead whether or not you are there, unless you withdraw your request first.",
+      "After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge for (an itemized statement). If you are not there, the list is left inside the home. You can fix or clean those items before you move out, as your lease allows, to avoid charges.",
+      "In general, your landlord cannot later charge your deposit for repairs or cleaning that were not on that list.",
+      "Take photos or video of every room when you return the keys. For tenancies starting on or after July 1, 2025, landlords must take move-in photos. Starting April 1, 2025, they must take photos after you return the home, before any repairs or cleaning charged to your deposit, and after that work is done. Unless a legal documentation exception applies, your landlord must send the required photos with their list of charges.",
+      "Mailings about your deposit go to the address you give your landlord. If you give none, they go to the home you left."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "inCalifornia: Is the rental home in California?",
+      "movedOut: Have you already moved out?",
+      "endReason: How is your tenancy ending?",
+      "endReason help: If you got a 3-day notice or court papers, choose that answer even if you got another notice too, and get legal help today: see the guide “I got an eviction notice or court papers.”",
+      "endReason=tenant-notice: I gave notice",
+      "endReason=lease-end: My lease is ending",
+      "endReason=three-day: I got a 3-day notice or court papers",
+      "endReason=landlord-notice: My landlord gave me a 30-, 60- or 90-day notice",
+      "endReason=none-yet: Nobody has given notice yet",
+      "endReason=other: Something else, or I’m not sure",
+      "availability: Days and times that work for you, and a phone number or email to arrange it",
+      "availability help: This is printed in the letter."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Request for an initial inspection at {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. Under California Civil Code section 1950.5(f), I am asking for an initial inspection of the unit before the tenancy ends. I would like to be present.",
+      "My understanding is that the inspection can take place no earlier than two weeks before the tenancy ends, that we try to agree on a date and time, and that you give me at least 48 hours’ written notice of the date and time.",
+      "These are the times that work for me and how to reach me: {{availability}}",
+      "After the inspection, please give me the itemized statement of any repairs or cleaning you plan to deduct for.",
+      "This letter is only a request for the inspection. It is not an agreement to move out, and I am not giving up any rights. Please reply as soon as you can so that we can schedule it in time.",
+      "Sincerely,",
+      "{{tenantName}}"
     ],
     "eligibility": [
       "You rent a home in California, and you or your landlord have given notice to end the tenancy (or your lease is ending)."
@@ -186,6 +380,13 @@
       "Add up the total deposit and check any exception",
       "Ask in writing for an explanation or a lower deposit"
     ],
+    "stepDescriptions": [
+      "Keep the rental listing, lease, deposit request, and receipts. Note both the date your landlord asked for the deposit and the date you paid it—the current limit does not apply to deposits asked for or collected before July 1, 2024.",
+      "Add together every upfront fee or deposit that works as security and compare it to your monthly rent. The usual limit is one month’s rent on top of the first month’s rent. If your landlord says the two-month small-landlord exception applies, ask how the property is owned and how many rental properties and units they own in total. If a prospective tenant is a service member, ask a counselor to review any claimed exception.",
+      "Write to your landlord with the amounts and dates, and ask how the deposit fits Civil Code section 1950.5(c). Bring any claimed exception or unusual advance-rent request to a tenant counselor before deciding what to do."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent or are applying to rent a home in California, and your landlord asked for or collected a security deposit on or after July 1, 2024."
     ],
@@ -202,12 +403,62 @@
     ]
   },
   "deposit-unfair-deductions": {
-    "ruleExplanations": [],
+    "ruleExplanations": [
+      "This guide only covers homes rented in California.",
+      "This plan is for checking a list of charges. If your landlord kept money without sending a list, use the guide “My landlord kept my security deposit.”",
+      "You got a list of charges. Your landlord may keep only amounts reasonably necessary for unpaid rent, damage beyond normal wear and tear, needed cleaning, and certain items your lease covers. You can question charges in writing and ask for the documents behind them.",
+      "You got the list 14 days ago or less. If you ask within 14 calendar days after you received it, your landlord must send the documents the law describes for repair and cleaning charges within 14 calendar days of getting your request, even if those charges total $125 or less or you signed a waiver. Send your request today if you can.",
+      "More than 14 days have passed since you got the list, so the 14-day request rule may not apply. If repair and cleaning charges total more than $125 and you did not sign a waiver, your landlord generally had to send documents with the list. You can still ask.",
+      "The date matters: if you ask within 14 calendar days after you got the list, your landlord must send the documents the law describes for repair and cleaning charges. Send your request today if you can."
+    ],
     "actionSteps": [
+      "If you got the list 14 days ago or less: ask for receipts and photos now",
+      "If you are not sure when you got the list: ask for receipts and photos now",
+      "If the list came more than 21 days after you moved out: say so",
       "Check every charge on the list",
-      "Question professional cleaning charges",
-      "Ask for receipts and photos within 14 days",
-      "Dispute the charges in writing, then consider small claims court"
+      "If you were charged for professional cleaning: question it",
+      "If a charge is for a “nonrefundable” fee: question it",
+      "Send your letter",
+      "Consider small claims court"
+    ],
+    "stepDescriptions": [
+      "Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. The letter in your plan asks for them. Hand it over or email it as well as mailing it, so that it arrives within the 14 days. Your landlord must send them within 14 calendar days after receiving your request. If the list gives an estimate because work or bills were not finished, your landlord has 14 calendar days after finishing the work or getting the bills to send the final documents.",
+      "You may still be within the 14 calendar days after you got it, when asking in writing means your landlord must send the required documents and photos for repairs and cleaning. The letter in your plan asks for them. Hand it over or email it as well as mailing it.",
+      "Your landlord had to send the list within 21 calendar days after you moved out. A list mailed on time can arrive after day 21. If yours came later, keep proof of the day you moved out and the day it came (such as the envelope), and add both dates to your letter. Ask a tenant counselor what a late list means for you.",
+      "Mark any charge for normal wear and tear (such as light scuffs or worn carpet from everyday use) or for damage that was already there when you moved in. Your landlord cannot charge you for those. Charges for repair work and materials must be a reasonable amount to return the home to its move-in condition, not counting normal wear and tear. If you had an inspection before moving out, compare with that list too.",
+      "Your landlord can only charge for professional carpet or other cleaning if it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear.",
+      "A lease cannot call any part of a security deposit “nonrefundable.” Your landlord can keep that money only for the same reasons as the rest of your deposit.",
+      "The letter in your plan lists the charges and asks your landlord to send the documents and to return or explain each charge. Keep a copy and proof of the date you sent it.",
+      "If you cannot work it out, you can file a claim in small claims court. Individuals can generally sue for up to $12,500 there. In court, your landlord has to show that the amounts they kept were reasonable. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of the unit you rented",
+      "inCalifornia: Is the rental home in California?",
+      "statementReceived: Did your landlord send you the final list of charges taken from your deposit (an itemized statement)?",
+      "statementReceived help: Not the list from an inspection before you moved out. If you got no list at all, use the guide “My landlord kept my security deposit” instead.",
+      "statementDate: Date you received that list",
+      "statementDate help: If it came by mail, use the day it arrived and keep the envelope.",
+      "disputedCharges: Which charges do you disagree with or want proof for, and why?",
+      "disputedCharges help: Give the amount and your reason for each. For example: $300 carpet cleaning, the carpet was clean when I left; $150 paint, normal wear after four years; $200 move-in fee my lease called nonrefundable. Separate them with semicolons; you can tidy the list in the letter.",
+      "forwardingAddress: Your current mailing address"
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Deductions from my security deposit for {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I received your itemized statement for my security deposit for {{unitAddress}} on {{statementDate}}.",
+      "I am writing about these charges:",
+      "{{disputedCharges}}",
+      "My understanding is that California Civil Code section 1950.5 allows a landlord to keep only amounts reasonably necessary for the purposes listed in subdivision (b), and does not allow charges for ordinary wear and tear or for damage or defects that existed before my tenancy began.",
+      "If you have not already sent them, please send me the documentation and photographs that section 1950.5(h)(2) describes for these charges.",
+      "Please return any of these amounts that the section does not allow, or explain in writing why each charge is allowed. My current mailing address is:",
+      "{{forwardingAddress}}",
+      "I would appreciate a written reply. If we cannot resolve this, I may bring a claim in small claims court.",
+      "Sincerely,",
+      "{{tenantName}}"
     ],
     "eligibility": [
       "You moved out of a home you rented in California and got a list of charges (an itemized statement) taken from your deposit."
@@ -230,6 +481,12 @@
       "Write down what was said and done",
       "Talk to a lawyer or file a complaint"
     ],
+    "stepDescriptions": [
+      "Write down dates, names and exact words. Save rental listings, applications and messages.",
+      "Talk to a lawyer, or file a complaint with the California Civil Rights Department. Act soon, because filing deadlines may apply."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent, or tried to rent, a home in California.",
       "You believe a landlord refused to rent to you, gave you worse terms or treated you worse because of a protected trait."
@@ -244,11 +501,63 @@
     ]
   },
   "entry-without-notice": {
-    "ruleExplanations": [],
+    "ruleExplanations": [
+      "This guide only covers homes rented in California.",
+      "No notice is required to respond to an emergency. If “emergencies” keep happening that don’t look like one, keep a log and talk to a tenant counselor.",
+      "No notice is required when you are home and agree to the entry at that time.",
+      "Written notice 24 hours ahead (or mailed 6 days ahead) is presumed reasonable. The entry must still be for a reason the law allows and during normal business hours, unless you agree otherwise at the time.",
+      "You and your landlord can agree out loud to an entry for agreed repairs or services, if you agree on the date and approximate time and it is within one week. No written notice is required then.",
+      "To show the home to buyers, notice by phone or in person is allowed if your landlord told you in writing, in the 120 days before it, that the home is for sale and that you may be contacted this way. Twenty-four hours is presumed reasonable. They must leave written proof of the entry inside your home.",
+      "Outside the exceptions, your landlord must give you reasonable written notice before entering, with the date, approximate time and purpose.",
+      "Outside the exceptions, the law asks for notice in writing. It lists handing it to you, leaving it with a suitable person at your home, leaving it at your door, or mailing it. It does not mention text or email.",
+      "A notice should give the date, approximate time and purpose. Twenty-four hours is presumed to be reasonable notice. Shorter notice is not automatically improper, but you can ask for 24 hours.",
+      "Unless it is an emergency or you have moved out, entry outside normal business hours needs your agreement at the time."
+    ],
     "actionSteps": [
       "Keep a log of each entry",
-      "Ask in writing for proper notice",
-      "Talk to a tenant counselor before refusing entry"
+      "If you did not get proper notice: ask for it in writing",
+      "If entries come outside business hours: ask for that to stop",
+      "Talk to a tenant counselor before refusing entry",
+      "If entries feel like harassment: get help"
+    ],
+    "stepDescriptions": [
+      "Write down the date, time, who came in, the reason they gave, and what notice (if any) you got.",
+      "Ask your landlord for reasonable written notice with the date, approximate time, and legal reason before entering. Twenty-four hours is presumed reasonable unless evidence shows otherwise, though exceptions apply. You can use the letter in your plan. Save a copy.",
+      "Ask your landlord in writing to keep entries to normal business hours unless you agree otherwise at the time. The letter in your plan asks for this. Emergencies are an exception.",
+      "Get advice before you refuse entry. Refusing an entry the law allows could be a reason for eviction, even if your refusal seems reasonable to you.",
+      "Your landlord may not abuse the right to enter or use it to harass you. Keep your log and talk to a tenant counselor. If you are being threatened or locked out, get help today: see the guide “My landlord locked me out, cut my utilities, or is threatening me.”"
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "inCalifornia: Is the rental home in California?",
+      "emergency: Think of the most recent entry you want to write about. Was it to deal with an emergency, such as a fire, flood or gas leak?",
+      "consented: For that entry, were you home, and did you agree to let them in at that moment?",
+      "noticeGiven: For that entry, what notice did you get beforehand?",
+      "noticeGiven help: A proper notice gives the date, the approximate time and the reason.",
+      "noticeGiven=none: None that I know of",
+      "noticeGiven=informal: Only a text, email, call or conversation",
+      "noticeGiven=sale-call: A call or visit to arrange a showing to buyers, after a written notice that the home is for sale",
+      "noticeGiven=written-short: A written notice that came late, or left out the date, time or reason",
+      "noticeGiven=written-ok: A written notice with the date, time and reason, given at least 24 hours before or mailed at least 6 days before",
+      "noticeGiven=agreed: We agreed on the date and time, for a repair or service, no more than a week ahead",
+      "outsideHours: Was that entry outside normal business hours, without your agreement at the time?",
+      "entryDetails: Describe that entry and any earlier ones: the date, about what time, who came in, and what notice you got.",
+      "entryDetails help: Separate them with semicolons; you can tidy the list in the letter."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Notice before entering {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. I am writing about entry into my home:",
+      "{{entryDetails}}",
+      "My understanding is that California Civil Code section 1954 generally calls for reasonable written notice before a landlord enters, giving the date, approximate time and purpose, with exceptions the section lists, and says that 24 hours’ notice, or mailing the notice six days ahead, is presumed reasonable.",
+      "From now on, please give me written notice whenever section 1954 requires it, before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.",
+      "I would appreciate a written reply.",
+      "Sincerely,",
+      "{{tenantName}}"
     ],
     "eligibility": [
       "You rent your home in California.",
@@ -265,7 +574,7 @@
       "A log of every entry, with dates and times",
       "Any entry notices your landlord gave you",
       "Texts, emails, or letters with your landlord about entering your unit",
-      "Photos or video of the entry, if you have them"
+      "Photos or video of the entry, if you have them. Don’t secretly record conversations: California law generally requires everyone’s consent to record a private one."
     ],
     "cities": [
       "SF: Know San Francisco’s rule on refusing entry",
@@ -279,6 +588,13 @@
       "Respond on time if you got court papers",
       "Ask a lawyer if the eviction reason is allowed"
     ],
+    "stepDescriptions": [
+      "Call a legal aid office or a lawyer. To find free or low-cost legal aid near you, go to www.LawHelpCA.org. Tell them the date you got the notice or court papers.",
+      "If someone handed you eviction court papers (a Summons and Complaint), you usually have 10 court days to file your response papers. Saturdays, Sundays and court holidays do not count. If you got the papers another way, your deadline may be different. Contact local legal help right away to confirm your deadline. Negotiating with your landlord does not replace filing your response on time.",
+      "Ask a lawyer whether California Civil Code § 1946.2 or a local just-cause law covers your home, and whether your landlord’s reason and notice follow that law. California’s law has occupancy rules and exempts some properties. The state law and a local just-cause law do not both apply to the same property."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent your home in California.",
       "You got a written notice to pay, fix something or move out, or you got eviction court papers."
@@ -305,6 +621,12 @@
   "lockout-or-threats": {
     "ruleExplanations": [],
     "actionSteps": ["Get legal help today", "Save proof, only if it is safe"],
+    "stepDescriptions": [
+      "If you are in immediate danger, call 911 first. Then call a legal aid office or a lawyer right away. To find free or low-cost legal aid near you, go to www.LawHelpCA.org. Tell them you are locked out, without utilities, or being threatened.",
+      "If you can do so safely, take photos or video of changed locks, utility shutoffs, or damage. Save every text, email, or voicemail, and write down what happened and when."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent your home in California.",
       "Your landlord locked you out, shut off your utilities, removed your belongings, or is threatening you."
@@ -336,6 +658,29 @@
       "Record the problem and ask for repairs in writing",
       "Request a city or county inspection"
     ],
+    "stepDescriptions": [
+      "If the mold or dampness creates an immediate danger or makes someone sick, get medical or emergency help right away. Talk to a tenant counselor about your housing options—do not wait for a routine repair timeline in an emergency.",
+      "Take dated photos and keep notes about leaks and ongoing moisture. Write to your landlord listing the problems you want fixed, and ask them to fix both the moisture source and the visible mold or dampness. Keep copies of your messages and any replies.",
+      "Report the problem to your local code enforcement office or health department. A code enforcement or health officer can inspect and decide whether there is a code violation—a photo alone cannot establish the legal standard for mold."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "problemDescription: What needs to be fixed? Say what you see, where it is, and about when it started.",
+      "problemDescription help: For example: Mold on the bedroom wall by the window since about October. The window leaks when it rains."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Request for repairs at {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. I am writing to ask you to fix the following:",
+      "{{problemDescription}}",
+      "Please let me know in writing, as soon as you can, when it will be fixed.",
+      "Sincerely,",
+      "{{tenantName}}"
+    ],
     "eligibility": [
       "You rent a home with mold, dampness, or an ongoing leak or moisture problem."
     ],
@@ -358,6 +703,12 @@
       "List every fee you were charged",
       "Ask for a written explanation and receipt"
     ],
+    "stepDescriptions": [
+      "Write down each move-in, pet or cleaning charge, along with its date and what it pays for. Ask a tenant counselor which charges count as a security deposit, then check our related guide on excessive security deposits for the legal cap. Keep application screening fees on a separate list, because they follow California Civil Code § 1950.6.",
+      "Ask the landlord in writing what each fee pays for. If you paid an application screening fee, ask for an itemized receipt showing their out-of-pocket costs and time spent. Save the reply and ask a tenant counselor to review the charges and the screening process."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent, or are about to rent, a home in California.",
       "A landlord asked you to pay a move-in, pet or cleaning fee, or an application screening fee."
@@ -377,6 +728,29 @@
       "Get qualified local help first",
       "Tell your landlord in writing",
       "Ask your city or county for help"
+    ],
+    "stepDescriptions": [
+      "Contact a tenant counselor or lawyer right away, especially if the pests threaten your health or safety. Ask how to request an inspection and safe pest treatment.",
+      "Describe what pests you saw, where and when you saw them, and ask for a date when they will be treated. Keep a copy of your message.",
+      "If your landlord does not act, contact your local health department or code enforcement office and ask how to request an inspection."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "problemDescription: What needs to be fixed? Say what you see, where it is, and about when it started.",
+      "problemDescription help: For example: Mouse droppings under the kitchen sink since early October. Roaches in the bathroom."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Request for repairs at {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. I am writing to ask you to fix the following:",
+      "{{problemDescription}}",
+      "Please let me know in writing, as soon as you can, when it will be fixed.",
+      "Sincerely,",
+      "{{tenantName}}"
     ],
     "eligibility": [
       "You rent a home in California.",
@@ -399,6 +773,15 @@
       "Check Housing Inventory reporting and the landlord’s license",
       "Ask the Rent Board to review the increase"
     ],
+    "stepDescriptions": [
+      "Save the written notice and the envelope it came in. Ask a tenant counselor to check the timing, how it was delivered, and whether it separates the yearly increase, banked increases, and any other charges. See our related rent increase notice guide for more details.",
+      "Ask a Rent Board counselor whether San Francisco’s yearly rent limits cover your unit. If you want to check the separate state protection, see our related California rent cap guide—the San Francisco yearly percentage is not the same as the AB 1482 state cap.",
+      "Check the San Francisco yearly percentage that is in effect on the date your increase starts (1.6% from March 1, 2026 through February 28, 2027, or 2.3% from March 1, 2027 through February 29, 2028). Banked increases and capital-improvement passthroughs follow separate rules that can change, so check the Rent Board’s rent-increase page or ask a tenant counselor.",
+      "Before imposing a San Francisco yearly or banked rent increase, your landlord must report required unit details to the Rent Board Housing Inventory and have a rent increase license. Ask the Rent Board to check whether your landlord has a license and review your notice. If there is a reporting or licensing problem, get individualized advice from a tenant counselor or attorney.",
+      "If your unit is covered by San Francisco rent control and the increase looks wrong, you can file a free petition with the Rent Board to have it reviewed."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent a home in San Francisco.",
       "Your landlord raised your rent or told you they plan to."
@@ -421,6 +804,13 @@
       "Count the notice days carefully",
       "Talk to a counselor if the notice falls short"
     ],
+    "stepDescriptions": [
+      "Your landlord must deliver a formal written notice of the rent increase. A phone call, text, or email saying your rent is going up is not enough.",
+      "For periodic tenancies, check the proposed increase together with all other increases in the 12 months before it takes effect. A total increase of 10% or less generally needs at least 30 days’ notice, and more than 10% generally needs at least 90 days. Ask a tenant counselor how to count days for mailed notices, required recertifications, or longer notice periods in your lease or another agreement.",
+      "If the notice was not in writing or did not give enough days, talk to a tenant counselor or lawyer about your options before you decide what to do."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent a home in California on a week-to-week, month-to-month, or other periodic tenancy (one that renews automatically) covered by Civil Code § 827."
     ],
@@ -446,6 +836,33 @@
       "Ask your local agency to inspect",
       "Ask an attorney to review cited, unfixed problems",
       "Ask a tenant counselor about your options"
+    ],
+    "stepDescriptions": [
+      "If a repair problem threatens your health or safety, contact your local housing or code enforcement agency right away and get medical or emergency help if needed. Ask a tenant counselor or attorney to help you with housing decisions.",
+      "Write to your landlord listing each problem you want fixed and ask for a repair date. Keep a copy of your message, and take dated photos or videos.",
+      "Follow up with your landlord in writing and ask for a city or county inspection if the repairs are not made. How long it is reasonable to wait depends on the problem—do not wait for a routine repair schedule if there is a health or safety danger.",
+      "If your lease was entered into, amended, or extended on or after January 1, 2026, ask about a safe, working stove and refrigerator. These rules do not apply to permanent supportive housing, qualifying single-room occupancy (SRO) units, residential hotel units, or units in buildings with shared or communal kitchens (including assisted living). When you sign a lease, you and your landlord may agree that you will supply and maintain your own refrigerator only if the lease includes the required written statement and gives you the right to request a landlord-provided refrigerator with 30 days’ written notice. If you give that 30-day notice, your landlord must install a working refrigerator at the end of the 30 days. Your landlord cannot require you to supply your own refrigerator in order to rent the unit. Ask a tenant counselor to review your lease and check whether any exception applies.",
+      "Contact your local housing or code enforcement agency and ask for an inspection.",
+      "California Civil Code § 1942.4 applies only when several strict conditions are all met: a qualifying serious condition exists, a housing or code enforcement officer has inspected and sent written notice to your landlord, the problem is still unfixed 35 days after that notice was served with no good cause for delay, and you did not cause the problem by violating your tenant duties under the law. Ask an attorney whether every requirement applies in your case. This 35-day rule is not a general repair deadline and is not permission to stop paying rent.",
+      "Talk to a local tenant counselor or attorney about your repair options. Repair-and-deduct (under Civil Code § 1942) and withholding rent each have strict state-law rules—this guide does not recommend either one, and does not say they are illegal. Get advice for your specific situation before changing how much rent you pay."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "problemDescription: What needs to be fixed? Say what you see, where it is, and about when it started.",
+      "problemDescription help: For example: The kitchen ceiling has been leaking since about November 20, and the bathroom sink does not drain."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Request for repairs at {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. I am writing to ask you to fix the following:",
+      "{{problemDescription}}",
+      "Please let me know in writing, as soon as you can, when it will be fixed.",
+      "Sincerely,",
+      "{{tenantName}}"
     ],
     "eligibility": [
       "You rent a home in California.",
@@ -475,6 +892,12 @@
       "Write down what happened, in order",
       "Talk to a tenant counselor or lawyer"
     ],
+    "stepDescriptions": [
+      "Write down the date you asked for repairs or used your rights, and the date of each action or threat your landlord made after that.",
+      "Bring your dates and messages. Ask what you can do next."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent your home in California.",
       "Your landlord acted against you after you used your rights as a tenant."
@@ -499,6 +922,16 @@
       "Act fast if you want to cancel",
       "Report threats or pressure"
     ],
+    "stepDescriptions": [
+      "You do not have to talk about a buyout, and you do not have to sign any buyout agreement.",
+      "Before buyout talks start, your landlord must give each tenant in your unit a written disclosure form from the SF Rent Board.",
+      "You have the right to talk to a lawyer or tenant counselor first. Giving up a rent-controlled home is hard to undo.",
+      "Any buyout agreement must be in writing and cannot be signed sooner than 30 days after talks begin. If you do not cancel, your landlord must file the agreement with the Rent Board between days 46 and 59 after everyone signs. Canceled agreements do not need to be filed. You can ask the Rent Board about filing records.",
+      "You normally have up to and including 45 days after everyone signs to cancel (rescind). Within that period, hand-deliver, email, or mail a statement to your landlord saying you have canceled (rescinded) the buyout agreement, and keep proof. Ask a lawyer promptly about defective agreements and any additional rights.",
+      "If your landlord tries to force you out using buyout offers along with threats or intimidation, that can be unlawful harassment. You can report it to the Rent Board."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent your home in San Francisco and your landlord is offering to pay you to move out."
     ],
@@ -521,6 +954,14 @@
       "Ask about a rent reduction",
       "Talk to a tenant counselor or lawyer"
     ],
+    "stepDescriptions": [
+      "Write down every incident with the date, time, what happened, and who saw or heard it. Save all texts, emails, letters, voicemails, photos, and videos.",
+      "You can file a Report of Alleged Wrongful Eviction with the SF Rent Board. For covered harassment under Section 37.10B, the Rent Board will tell your landlord to send a written response within 7 days. Filing a report does not stop or delay a court eviction.",
+      "If your landlord cut off required housing services or failed to make required repairs, you may be able to file a petition with the Rent Board to lower your rent.",
+      "A counselor or lawyer can help you decide your next steps. If you feel physically unsafe, call 911 right away."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You rent your home in San Francisco.",
       "Your landlord, or someone working for them, did one of the acts listed in S.F. Admin. Code § 37.10B in bad faith."
@@ -546,6 +987,31 @@
       "Report the problem to the Department of Building Inspection",
       "Ask the Rent Board about a rent reduction"
     ],
+    "stepDescriptions": [
+      "If the cold threatens your health or safety, get medical or emergency help right away and contact a city building inspector as soon as possible. A tenant counselor can also help you explore your housing options.",
+      "Write to your landlord describing the heating problem and keep a copy. The SF Rent Board says that if you do not control the heat, your landlord must provide it 24 hours a day (residential hotel rooms follow the separate schedule below). A portable space heater does not meet the law.",
+      "Write down temperature readings with the date and time. In apartments, measure three feet above the floor in habitable rooms (living spaces); the minimum is 70°F. In residential hotel rooms, measure three feet above the floor midway between the heater and the farthest wall; the minimum is 68°F from 5 AM to 11 AM and 3 PM to 10 PM.",
+      "Contact a building inspector at the Department of Building Inspection (DBI). An inspector can issue a Notice of Violation ordering your landlord to provide proper heat.",
+      "If your landlord still does not provide enough heat after you ask, talk to the Rent Board or a tenant counselor. They can check whether your unit is covered by rent control and whether you can file a decrease-in-services petition."
+    ],
+    "questions": [
+      "tenantName: Your full name",
+      "landlordName: Landlord or property manager name",
+      "unitAddress: Address of your home",
+      "problemDescription: What needs to be fixed? Say what you see, where it is, and about when it started.",
+      "problemDescription help: For example: The wall heater in the living room has not turned on since about November 20."
+    ],
+    "letter": [
+      "{{today}}",
+      "To: {{landlordName}}",
+      "Re: Request for repairs at {{unitAddress}}",
+      "Dear {{landlordName}},",
+      "I am your tenant at {{unitAddress}}. I am writing to ask you to fix the following:",
+      "{{problemDescription}}",
+      "Please let me know in writing, as soon as you can, when it will be fixed.",
+      "Sincerely,",
+      "{{tenantName}}"
+    ],
     "eligibility": [
       "You rent a home in San Francisco, and the heat your landlord provides cannot keep it warm enough."
     ],
@@ -566,6 +1032,14 @@
       "Ask a lawyer before ending your lease over missing disclosures",
       "Get legal advice about an undisclosed lease fee"
     ],
+    "stepDescriptions": [
+      "Save a copy of the listing with the date visible. Check that any application, screening or similar fees are clearly shown. If the listing shows the rent, check that the Total Estimated Monthly Cost is right next to it in the same size font, with a list showing what each included fee is for and how much it costs. That total covers base rent plus any other lawful ongoing fees you must pay to the landlord, or on the landlord’s behalf, as a condition of renting.",
+      "Look on page one for the Total Estimated Monthly Cost, and check that it appears right next to the rent in the same size font wherever rent is listed. The lease must list each included fee separately, with its purpose and amount. If a fee changes from month to month, the lease must explain how it is calculated and state the unit’s average monthly cost over the past 12 months.",
+      "If an online listing does not substantially follow the total-cost disclosure rules, the tenant who rents the unit has the option to end the lease at any time during the lease term by giving the landlord written notice. The landlord cannot charge penalties or deduct from your security deposit solely because of that early termination. You also have this option under S.F. Admin. Code § 37.9G(c) if your lease requires a fee without substantially following the disclosure rules. Ask a lawyer to review your documents and notice before you act.",
+      "If a covered lease requires a fee without substantially following the disclosure rules, S.F. Admin. Code § 37.9G(d) stops your landlord from evicting you for not paying that fee. It also bars late fees, penalties, interest, liquidated damages or similar charges for that unpaid fee. However, it does not cancel a fee you otherwise lawfully agreed to, or stop your landlord from collecting amounts owed. Ask a lawyer how this applies to you, and do not ignore any notice or court papers."
+    ],
+    "questions": [],
+    "letter": [],
     "eligibility": [
       "You are looking at or renting a home in San Francisco. Ask a tenant counselor whether San Francisco’s Rent Ordinance (Chapter 37) covers the unit.",
       "Online listing rules apply from January 1, 2027. Lease rules apply to leases dated January 1, 2027 or later."
