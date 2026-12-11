@@ -1,0 +1,467 @@
+[
+  {
+    "text": "May papel na nagpapaalis sa amin.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Pinapaalis na raw kami bukas.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "May summons sina Mama.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Sheriff daw ang susunod.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Three days na lang daw.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Pag-uwi ko galing construction may nakadikit sa pinto na pay rent or quit. Tatlong araw ang nakalagay, hindi ko alam kung kasama ang weekend.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Bago lang ako dito at sabi ng landlord habang nasa hallway kami, hanggang Friday na lang ako sa room. Wala naman siyang binigay na sulat.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "May dumating na sobre na 30 days daw kailangan ko nang umalis. Mag-isa akong senior at hindi ako basta makakapag-empake dahil sa disability ko.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "May 60-day notice kami, tapos sabi ng owner titirhan daw ng anak niya itong bahay. Tatlo ang anak ko at dito lahat nag-aaral malapit.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Ako po anak nila, ako nagbabasa ng English para kina Mama at Papa. May papel na Unlawful Detainer at may pangalan nilang dalawa, ano po itong natanggap namin?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Sinabi ng may-ari na kukunin na niya uli yung unit at dapat wala na ako sa katapusan. Bayad naman ako at puro usap lang ito sa may garahe.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "May lalaking nag-abot ng court papers sa akin bago ako pumasok sa office. May summons at complaint, ngayon ko lang nakita kasi kagabi lang ako nakauwi.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "May notice galing sheriff sa pinto, may petsa kung kailan kami dapat umalis. Ako lang kasama ng tatlong bata dito at wala pa kaming malilipatan.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Seven days daw para ayusin ang sinasabi nilang bawal sa lease o umalis kami. Hindi maintindihan ni Papa kung ano yung violation sa sulat.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tinawagan ako habang naghihintay ng raket, sabi huwag na raw akong umabot ng Lunes sa inuupahan. Pwede bang ganun lang ang pagpapaalis?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "May papel na terminate tenancy sa ilalim ng pinto ko, pero ibang pangalan ang nasa unang pahina. Dito ako mag-isang nakatira at kinakabahan akong baka kailangan ko na palang umalis.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Sabi ng bagong bumili ng building, kailangan daw bakante na ang room ko sa loob ng dalawang linggo. Nagsisimula pa lang ako sa office job ko at wala akong ibang alam na matutuluyan dito.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Nag-report si Mama ng tagas sa city tapos ngayon may notice na pinapaalis kami. Ako yung anak niya at hawak ko yung messages bago dumating itong papel.",
+    "guides": ["eviction-notice", "retaliation", "repairs-not-made"]
+  },
+  {
+    "text": "May natanggap akong notice na umalis daw kaming mag-iina dahil ayaw na nila ng may mga bata sa building. Tatlo ang anak ko pero wala naman silang ginawang gulo.",
+    "guides": ["eviction-notice", "discrimination"]
+  },
+  {
+    "text": "May papel mula sa korte na may hearing date tungkol sa apartment ko. Akala ko tapos na usapan namin ng landlord nung nagbayad ako, pero kailangan ko pa ba itong sagutin?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Pinalitan niya ang kandado.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Hindi na gumagana susi ko.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Pinutulan kami ng tubig.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Itinapon niya mga gamit namin.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Ipapa-ICE daw niya kami.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Galing akong construction buong araw, pagbalik ko iba na ang lock sa room. Sabi ng landlord makukuha ko lang gamit ko kapag pumayag akong umalis.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Nasa labas kami ngayon ng tatlo kong anak, ayaw gumana ng entry code. Nag-text yung owner na dineactivate niya kasi dapat lumipat na raw kami.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Pinatay daw muna ng landlord ang kuryente ko para mapaisip akong umalis. May de-kuryente akong medical equipment at mag-isa lang ako rito.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Ako yung anak, walang tubig sa amin pero meron sa katabing unit. Sabi ng may-ari ibabalik lang kapag umalis sina Mama.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Isinara niya yung gas sa unit ko at sabi makitira na lang daw ako sa iba. Bago lang ako sa SF at hindi ko alam saan lalapit.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Nakita ko sa bangketa ang kama at mga damit ko pag-uwi galing raket. Sabi ng landlord tapos na raw ako doon, pero wala namang dumaan na court.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Kinuha ng owner yung pinto mismo ng kuwarto ko habang nasa clinic ako. Sinabi niyang wala na raw akong privacy hangga't hindi ako lumilipat.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Hinarangan ako ng landlord sa hagdan at sabi sasaktan niya ako kapag dito pa ako natulog bukas. Nanginginig pa ako ngayon.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Sinasabi niya kay Papa na tatawag siya sa immigration kung hindi kami aalis ngayong linggo. Ako nagta-translate para sa parents ko at takot silang magsalita.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "May kopya raw siya ng passport ko at ipapadala niya sa immigration kapag hindi ako sumunod sa pagpapaalis niya. Kakadating ko lang dito para mag-office work.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Kinandado ng landlord mula sa labas ang gate na dinadaanan ko gamit ang walker. Sabi niya kung hirap daw ako rito lumipat na lang ako.",
+    "guides": ["lockout-or-threats", "discrimination", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Pinatay ng owner ang tubig matapos kong ireklamo sa inspector ang sirang banyo. Sabi niya ako raw may gusto ng gulo kaya humanap na ako ng ibang bahay.",
+    "guides": [
+      "lockout-or-threats",
+      "retaliation",
+      "repairs-not-made",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "Naka-box na sa hallway mga gamit naming mag-iina at ayaw na kaming papasukin ng manager. Nasa loob pa ang gamot ng bunso ko.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tuwing gabi kinakalabog niya ang pinto at sinisigaw na may mangyayari kay Papa kung hindi kami aalis. Hindi na makatulog parents ko.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Sabi ng landlord, pagbalik ko galing trabaho bukas wala na raw yung gamit ko at papalitan niya ang susi. Wala akong mapag-iwanan ng mga tools ko.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tuwing umuulan tumutulo sa ibabaw ng higaan ko. Ilang beses ko nang sinabi sa may-ari pero timba lang ang pinapagamit niya.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Hindi lumulubog yung laman ng toilet at bumabalik sa shower yung maruming tubig. Tatlo ang bata ko at isang banyo lang namin, wala pa ring dumarating na tubero.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "May saksakan sa tabi ng kama ko na umiitim at amoy sunog kapag ginagamit. Sinabihan ko na ang manager pero wala pa siyang pinapatingin, mag-isa lang akong senior dito.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Kakalipat ko ngayong November 2026 para sa bagong office job, pero hindi lumalamig yung refrigerator na kasama sa unit. Puro next week ang sagot ng landlord at napapanis na groceries ko.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Ako anak nila, yung bintana namin hindi na maisara at pumapasok ang ulan sa sahig. Nag-send na si Mama ng pictures dalawang beses pero seen lang.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Pagbukas ko ng ilaw para pumasok sa construction, nagsisitakbuhan yung ipis sa lutuan. Kahit maglinis ako araw-araw bumabalik at wala namang ginagawa ang landlord.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "May ngatngat yung sako ng bigas namin at may dumi sa likod ng ref. Ayokong makain ito ng tatlo kong anak, sabi ng manager bumili lang daw ako ng trap.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Unang gabi ko pa lang sa bagong room may surot na sa tahi ng mattress na kasama sa upa. Puno na ng kagat braso ko bago pa ako makapasok sa office.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "May daga akong nakikitang dumadaan mula sa butas sa ilalim ng lababo. Naka-wheelchair ako at hindi ko kayang habulin o ilipat mag-isa yung cabinet para hanapin.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Si Mama nahihiyang magreklamo pero pati sa school bag ko may maliliit na ipis. Galing sila sa hallway ng building at hindi nagpapa-exterminator ang management.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "May mga itim na tuldok sa dingding sa likod ng kama at laging mamasa yung kumot doon. Pinunasan ko na pero lumalawak ulit.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Amoy kulob sa room ng mga bata at may berdeng balahibo sa cabinet mula nung tumagas ang kisame. Pininturahan lang ng tao ng landlord pero basa pa rin ang loob.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "Bago lang ako rito kaya akala ko normal yung amoy sa apartment, pero pati office clothes ko amoy amag. May malapad na basa sa bedroom wall na hindi natutuyo.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Mag-isa akong matanda at inuubo ako pag nasa sala kung saan may amag sa kisame. Sinabi ko na sa may-ari, sabi buksan ko lang daw ang bintana.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Ako nagme-message para kay Papa, basa lagi ang dingding sa tabi ng kama niya at may tumutubong parang itim na balahibo. Kahit punasan namin bumabalik at hindi tinitingnan ng landlord.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Pagod ako sa site tapos dito sa room kailangan naka-jacket at dalawang kumot. Ayaw paandarin ng owner yung central heater sa gabi.",
+    "guides": ["sf-no-heat", "decreased-housing-services"]
+  },
+  {
+    "text": "Walang init na lumalabas sa nakakabit na heater kahit todo na ang setting. Tatlong anak ko nakamedyas at bonnet matulog, ilang beses ko nang nireport.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "Nasa SRO ako at malamig yung kuwarto kahit umaga na. Sabi ng manager sapat na raw yung maliit na portable heater na pinahiram niya.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Matanda na ako at hirap igalaw ang kamay sa lamig sa loob ng bahay. Landlord lang may access sa thermostat at ayaw niyang dagdagan kahit nanginginig na ako.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Sabi ni Mama itanong ko rito, bakit hanggang hapon lang may init sa apartment namin? Hindi namin kontrolado yung heater at sa gabi halos kita na hininga namin.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Mahigit isang buwan na akong nakaalis, wala pa rin yung perang iniwan ko nung lumipat ako roon. Wala ring sulat o breakdown kahit nag-follow up ako pagkatapos ng trabaho.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Kailangan ko sana yung deposit para sa lilipatan naming mag-iina pero anim na linggo na, puro bukas ang sagot. Naibigay ko naman agad ang forwarding address.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Ako yung anak nila, dalawang buwan nang wala sa dating apartment sina Mama at Papa. Hindi sumasagot yung dating landlord tungkol sa deposit at wala kaming natanggap na kahit anong accounting.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Sampung taon na akong mag-isa sa unit at hawak pa rin nila yung deposit ko. Wala akong maalalang dagdag na bayad o bawas sa upa para sa interes nito.",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "Tatlong taon na mula nung lumipat ako rito para sa office job ko, ngayon ko lang narinig na may kinikita pala yung security money. Wala ni minsang binigay o ipinakitang computation ang landlord.",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "May $600 na cleaning money sa kontrata na sabi kahit spotless ko iwan, kanila na talaga. Bukod pa ito sa regular deposit na binayad ko.",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "Sabi ni Papa may pinirmahan siya na yung pet deposit hindi na kailanman ibabalik. Wala naman nasira yung pusa namin, talaga bang wala na kaming aasahan doon?",
+    "guides": ["deposit-nonrefundable"]
+  },
+  {
+    "text": "Kinaltasan ako para palitan ang carpet na pudpod na nung una pa akong tumira. May litrato ako noon pero ayaw tingnan ng landlord.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Limang taon kami ng tatlo kong anak doon, ngayon sinisingil sa deposit ko ang pagpinta ng buong unit dahil kupas na raw. Wala namang butas o drawing sa pader.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "May bawas na $900 para raw sa cleaning at repair pero puro total lang ang nakasulat, walang resibo. Nilinis ko nang maayos bago ko binalik ang susi at may pictures ako.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Aalis ako sa katapusan at gusto ko sana mapatingnan muna sa landlord kung ano ang dapat kong linisin. Ayokong ubos yung deposit ko sa bagay na kaya ko namang ayusin bago umalis.",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "Nagbigay na si Mama ng notice na lilipat kami, puwede bang samahan namin yung may-ari mag-check bago pa namin dalhin lahat ng gamit? Ako magta-translate para alam nila Mama ano ang kailangan gawin.",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "$2,200 ang upa sa room pero $6,600 pa raw ang panghawak niya bukod sa unang buwan. Day labor lang ako, normal bang ganito kalaki bago makuha ang susi?",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Ngayong December 2026 ako lilipat at two months na security ang hinihingi ng rental company. Sabi dahil furnished, pero parang ang bigat naman sa bagong dating lang na tulad ko.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Isang buwan daw ang deposit pero may hiwalay pang isang buwang damage fund at $500 na cleaning reserve. Lahat daw pang-cover kung may maiwan akong sira pag-alis.",
+    "guides": ["deposit-too-high", "move-in-fees"]
+  },
+  {
+    "text": "Kasama sa upa ko yung parking ng truck, ngayon pinagamit nila sa ibang tao. Pareho pa rin singil sa akin at kailangan ko pa maghanap ng street parking pagod galing site.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Dati may washer sa building kaya kaya ko ang labada ng tatlong bata. Tinanggal nila lahat at wala namang ibinawas sa buwanang bayad namin.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Inalis nila yung access ko sa storage na kasama sa renta mula pa noon. Doon ko nilalagay ang extra wheelchair parts ko, pero buong upa pa rin ang hinihingi.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "$1,800 ang dating upa ko, ngayon $2,100 na raw sa susunod na renewal. Matagal na itong building sa Mission at hindi ko alam kung tama yung laki ng dagdag.",
+    "guides": ["rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "May letter na dagdag sa upa dahil ilang taon daw silang hindi nagtaas. Mag-isa akong senior at fixed lang pension ko, paano ko malalaman kung tama yung computation nila?",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Sabi ni Mama hindi tugma yung percent sa letter sa narinig niyang allowed sa SF. Ako po anak niya, puwede bang ipa-check yung dagdag bago kami magbayad?",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Nag-text kagabi yung landlord, dagdag $150 na raw agad sa rent bukas. Month to month ako at wala naman akong natanggap na papel.",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Tinawagan ako sa office na bagong amount na ang babayaran ko next week. Email lang daw ang ipapadala niya para official, sapat na ba iyon?",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "May sulat na 15 percent ang dagdag sa upa namin at sa loob ng isang buwan agad magsisimula. Tatlo anak ko, hindi ako makakapag-adjust nang ganyan kabilis.",
+    "guides": ["rent-increase-notice", "rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "Sabi ng owner hindi sakop ng SF rent control itong condo kaya kahit magkano raw puwede niyang idagdag. May limit ba kahit sa state man lang?",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "Nasa mas bagong apartment ako at sabi sa office nila wala raw kaming local rent cap. Dalawang beses na silang nagdagdag ngayong taon, may batas pa bang puwedeng tingnan?",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "Pag-uwi ko galing construction may tao na sa loob ng room ko, pinapasok daw ng landlord para mag-measure. Wala akong natanggap na abiso at nasa labas lahat ng personal kong gamit.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Mag-isa akong senior at minsan nagigising akong nasa sala na yung may-ari gamit ang sarili niyang susi. Wala namang emergency, tumitingin lang daw siya.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Bawat bayaran ibinabalik niya ang rent check ni Mama kahit tama naman ang amount, tapos kinukulit kaming umalis. Ilang buwan nang ganito at ako ang nagtatabi ng screenshots.",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "Paulit-ulit akong hinihingan ng manager ng citizenship papers at Social Security number para raw hayaan akong manatili. Matagal na akong tenant at ngayon lang niya ito ginagawa, halos linggo-linggo na.",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "Inaalok ako ng owner ng $15,000 basta umalis ako sa unit ko. May dala siyang kasunduan at gusto pirmahan ko ngayong araw, hindi ko alam kung sapat ito para makahanap ng accessible na tirahan.",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "May pinirmahan si Papa last week kapalit ng bayad para lumipat kami, pero nagsisisi na sila ni Mama. Ako anak nila, may paraan pa bang bawiin yung pirma?",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Pagkatapos kong sumama sa meeting ng mga tenant, biglang hindi na raw kasama yung parking ko. Sabi ng landlord alam ko na raw kung bakit.",
+    "guides": ["retaliation", "decreased-housing-services"]
+  },
+  {
+    "text": "Nung humingi ako ng resibo sa kaltas sa deposit, minessage niya akong dodoblehin niya ang renta sa isa ko pang unit na inuupahan sa kanya. Parang pinaparusahan ako dahil nagtanong ako.",
+    "guides": ["retaliation", "deposit-unfair-deductions"]
+  },
+  {
+    "text": "Okay na sana yung apartment pero nung nakita niyang tatlo ang anak ko, sabi pang-adults lang daw ang building. Ako lang ang magulang nila at kaya ko naman yung upa.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Hindi raw sila tumatanggap ng Section 8 kahit pasok naman ako sa ibang requirements. Senior akong may disability at iyon ang tulong ko para kayanin ang renta.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Bago ako makakuha ng susi may admin fee, key fee at cleaning fee pa raw bukod sa deposit. Gusto ko maintindihan saan napupunta lahat kasi kulang na budget ko mula sa arawang trabaho.",
+    "guides": ["move-in-fees", "deposit-too-high"]
+  },
+  {
+    "text": "Nagbayad ako ng application screening para sa room pero sabi nila hindi naman daw nila na-run ang application ko. Puwede ko bang hingin yung breakdown ng binayaran ko?",
+    "guides": ["move-in-fees"]
+  },
+  {
+    "text": "May SF apartment listing para sa January 2027, $2,400 lang ang malaking nakalagay pero sa dulo may mandatory monthly fees pa. Hindi nakalagay sa tabi ng rent kung magkano lahat buwan-buwan.",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Pinapapirma kami ngayon ng lease na dated January 1, 2027, pero sa likod lang nakita ni Mama yung required monthly service fee. Walang total kasama iyon sa first page, kaya ako na nagbabasa para sa kanya.",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Magandang umaga po, kumusta kayo?",
+    "guides": []
+  },
+  {
+    "text": "Binigyan ako ng landlady ng pancit nung birthday ko. Ang bait niya sa aming lahat dito.",
+    "guides": []
+  },
+  {
+    "text": "Ang kapal ng fog kaninang papunta ako sa construction site. Buti may dala akong jacket.",
+    "guides": []
+  },
+  {
+    "text": "Paano po pumunta sa Ferry Building mula Powell station? Bago lang ako rito at day off ko ngayon.",
+    "guides": []
+  },
+  {
+    "text": "Hindi pa pumapasok yung sahod ko sa office kahit payday na kahapon. Sino kaya kakausapin ko sa payroll?",
+    "guides": []
+  },
+  {
+    "text": "Nabayaran ko na rent namin nang maaga, ang gaan sa pakiramdam. May natira pa para sa baon ng tatlong bata.",
+    "guides": []
+  },
+  {
+    "text": "Ako po nagta-type para kay Mama, gusto niya lang magpasalamat sa pagtulong ng kapitbahay magbuhat ng groceries.",
+    "guides": []
+  },
+  {
+    "text": "Mag-isa ako rito pero masaya ako ngayon, tumawag ang apo ko mula Manila. Honor student daw siya.",
+    "guides": []
+  },
+  {
+    "text": "May alam ba kayong masarap na pandesal malapit sa Excelsior? Pang-almusal ko sana bago magtrabaho.",
+    "guides": []
+  },
+  {
+    "text": "Maayos kausap yung landlord namin, tinulungan pa akong dalhin ang walker ko sa sasakyan. Nakakatuwa lang.",
+    "guides": []
+  },
+  {
+    "text": "Anong oras kaya magandang tumakbo sa Golden Gate Park? First weekend ko dito sa SF.",
+    "guides": []
+  },
+  {
+    "text": "Walang raket sa site ngayong linggo, naghahanap ako ng ibang construction crew na kailangan ng tao. May dala naman akong sariling tools.",
+    "guides": []
+  },
+  {
+    "text": "Natapos din homework ng tatlo kong anak bago maghapunan. Tahimik na rin sa bahay ngayon.",
+    "guides": []
+  },
+  {
+    "text": "Pinapahanap ni Papa kung saan may libreng English class para sa adults. Ako lang kasi madalas niyang kasamang mag-practice.",
+    "guides": []
+  },
+  {
+    "text": "Sana umaraw bukas para makapasyal ako sa park pagkatapos magbayad ng renta. Naka-budget na lahat kaya relax muna.",
+    "guides": []
+  }
+]

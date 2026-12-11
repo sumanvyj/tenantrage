@@ -152,3 +152,12 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
 5. **Translate after that**, then have another agent translate the letter, the options and the rule explanations back into English without seeing the original, and fix what changed meaning.
 
 The rest is automatic: every guided guide is run through every combination of answers (no letter for an exception, or while a deciding answer is "not sure"), and its letter is checked for accusing words and for the same numbers in every language.
+
+## 10. Complaint matching
+
+The complaint box suggests guides by looking for phrases in what a tenant types. Each guide has a list per language in [`phrases/`](../apps/web/src/features/reader/phrases), and every list is tried on every sentence, so languages can be mixed. A new guide needs an entry in `TOPICS` there (a test fails without one) and phrases in each list.
+
+- **A miss is worse than an extra suggestion**, above all for an eviction or a lockout. Those two guides are linked under the box whatever is typed.
+- **Negation is ignored.** "I haven't been evicted yet" still shows the eviction guide.
+- **Testing.** [`complaints/`](../apps/web/src/features/reader/complaints) has examples written along with the phrases, which must all match, and held-out complaints that another model wrote without seeing the phrases. Score a new held-out set before reading it: that first score is the honest one. Then use its misses, and it becomes a regression test.
+- **What this can't show:** whether real tenants write the way two AI models imagine. Nobody who speaks the languages has checked the phrases.

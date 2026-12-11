@@ -1,0 +1,466 @@
+[
+  {
+    "text": "收到搬遷通知了",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房東叫我搬走",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "收到法院文件了",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "警長要來清場",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "三天內要搬走？",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "我下班回來看到門上貼了一張三天繳租或搬走的通知，可是我上星期已經付了。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房東說要把房子收回去給女兒住，要我們這對剛結婚的月底前搬出去。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房东今天在楼下跟我说下周五之前必须走，没给我任何纸，我还得天天去餐馆上班。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "有人送来一叠法院的东西，上面写着summons，我英文不好不知道要交什么回去。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房东给了我们60天搬家的信，我们租约还没到期也没欠租。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "我跑外卖回来邻居说有人找我送驱逐文件，后来门口也塞了一份，这算已经收到吗？",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房东说房子卖了让我十天内腾出来，我跟对象根本来不及找房。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "我爷爷收到一张要他搬走的通知，说他违反租约，可是上面讲的养狗根本不是我们家。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "门上那张纸说再不搬警长就来，我昨天才看到，之前的法院信可能寄到旧地址了。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "業主口頭話個仔返嚟住，要我下個月交返間屋，我住咗十幾年喇。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "我喺美甲舖做到夜晚先返，見到門口張通知話三日內唔改正就要走，但我睇唔明話我做錯乜。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "業主話唔再租畀我，叫我星期日之前執好嘢走，淨係當面講咗一次。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "有個人送咗法院文件畀我老婆，話業主告我哋唔搬，我哋而家要點做？",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "阿爺收到封信話三十日後要交匙，佢一直準時交租，係咪都一定要搬？",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "警長貼咗張紙話星期三會嚟收屋，我仲有個細路喺度住，唔知仲趕唔趕得切搵人幫。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房東換鎖了",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "我進不了家門",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "房東把水停了",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "行李被丟出來了",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "房東威脅要打我",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "我在餐廳炒菜到半夜，回家鑰匙突然打不開，房東說欠的租補齊才讓我進去。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "房東說我們不搬就把我們的身分報給移民局，我先生現在連門都不敢出。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "房东把我屋里的电断了，说我什么时候答应搬走什么时候恢复，隔壁都有电。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "我送外卖回来发现衣服被装垃圾袋放街上了，房东还不让我上楼拿药。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "房东关了煤气让我没法做饭，说这样我就知道该搬了。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "我们俩还住在里面，房东今天把大门拆走了，说不走就这样敞着。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "房东堵在门口说再看见我就揍我，还说今晚必须滚出去，我不敢回家。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "我爷爷的门锁被房东换了，胰岛素还在冰箱里，打电话对方也不接。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "業主停咗我哋啲水，話唔搬就唔會開返，連廁所都沖唔到。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "我喺美甲舖收工返嚟，業主加咗條鏈鎖住閘，話今晚唔准我返入去。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "業主話我唔肯走就搵移民局拉我，仲話知我喺邊間餐館返工。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "屋主搬咗我啲傢俬去行人路，張床都喺出面，佢話間房而家唔畀我住。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "佢熄咗我哋個電掣再鎖埋電箱，話要我哋兩個即刻搬，雪櫃啲嘢都開始壞。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "業主帶咗兩個人嚟拍門話唔走就打斷我隻腳，我而家匿喺房入面。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "大門密碼畀業主改咗，我問佢攞新密碼，佢話我簽咗搬走張紙先畀。",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "廚房水槽漏水報了兩個星期都沒人修，我每天做完餐廳的班回來還要拖地。",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "厕所一直往外冒脏水，房东说等他有空再找人，我们现在都没法上厕所。",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "房個窗閂唔埋，落雨就成張床濕晒，業主睇過都冇搵人整。",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "我們上個月才簽約搬進來，附的冰箱完全不冷，房東一直叫我們自己買新的。",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "楼梯扶手松得快掉了，我爷爷差点摔下去，跟房东说了三次还是那样。",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "晚晚都有老鼠喺爐頭後面走出嚟，業主叫我自己買老鼠膠就算。",
+    "guides": ["pests"]
+  },
+  {
+    "text": "蟑螂已經爬進寶寶的奶瓶架，我們怎麼清都還有，房東不肯請人處理。",
+    "guides": ["pests", "repairs-not-made"]
+  },
+  {
+    "text": "床上有臭虫，我做美甲站一天回家还睡不了，房东说虫是我带来的不管。",
+    "guides": ["pests"]
+  },
+  {
+    "text": "垃圾房好多老鼠，依家連我門口都有老鼠屎，管理處一直冇理。",
+    "guides": ["pests"]
+  },
+  {
+    "text": "剛拿到鑰匙就看到櫥櫃裡滿滿蟑螂，房東說租出去了就不關他的事。",
+    "guides": ["pests"]
+  },
+  {
+    "text": "卧室墙上长了一大片黑霉，下雨就更严重，房东只让我们开窗。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "天花漏完水一直濕住，依家起晒霉，我阿爺入房就咳，業主話油返層油就得。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "衣櫃背後都是霉味，連上班穿的廚師服都發霉了，請房東找漏水原因一直沒下文。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "我们租的房间墙角天天湿，擦掉的霉过几天又长回来，房东说看不到漏水就不用修。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "浴室外面條走廊幅牆發霉發到甩皮，唔係沖涼嗰陣先濕，平時都濕淋淋。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "暖氣壞了一個月，晚上冷到穿外套睡，房東只借我一台小電暖器。",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "整栋楼的暖气晚上十点就停，我送餐半夜回家屋里冷得不行，又没地方自己开。",
+    "guides": ["sf-no-heat", "decreased-housing-services"]
+  },
+  {
+    "text": "阿爺間房個暖爐開到最大都唔暖，業主話有熱風吹出嚟就冇問題。",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "房東把中央暖氣的時間縮到每天早上一小時，我們整個週末在家都冷得發抖。",
+    "guides": ["sf-no-heat", "decreased-housing-services"]
+  },
+  {
+    "text": "我住旅馆那种按月租的小房间，早上六点和晚上八点都没暖气，问前台也不管。",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "搬走成個月都未收到按金，業主連扣咗啲乜都唔肯講。",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "退租六週了，房東說支票早就寄了，可是我沒收到，問他寄到哪裡也不回。",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "我和对象搬走后房东就不回消息，两千多押金到现在一个半月了也没见账单。",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "筆按金畀業主揸咗八年，一次利息都冇畀過，係咪可以問佢攞返？",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "我阿公住這裡二十年，房東從沒給過押金利息，也沒有從房租扣過。",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "搬走时本金退了，可我交了五年的押金从没拿过利息，房东说合同没写就没有。",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "租約寫住養貓嗰五百蚊按金唔會退，我隻貓冇整爛過嘢都照扣晒？",
+    "guides": ["deposit-nonrefundable"]
+  },
+  {
+    "text": "房東說簽約時收的清潔押金本來就不退，房子打掃乾淨也一樣。",
+    "guides": ["deposit-nonrefundable", "deposit-unfair-deductions"]
+  },
+  {
+    "text": "住了七年地毯旧了，房东从押金里扣整套新地毯的钱，我搬进去时就不是新的。",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "業主扣我八百蚊油牆，但嗰幾條花痕搬入去已經有，相都影低咗。",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "我們退租已經清得很乾淨，房東還扣了六百元專業清潔費，只給一個總數沒有收據。",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "月底搬家，想先让房东来看哪里要弄干净，免得搬完以后突然扣我很多钱。",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "我通知咗業主兩個禮拜後走，想約佢搬之前睇一轉間屋，佢話交匙之後先睇。",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "月租兩千，房東要另外收六千押金，我們兩個根本湊不出來，這樣可以嗎？",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "看中的房子带家具，房东说所以押金要三个月房租，我做美甲攒的钱全搭进去都不够。",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "業主話自己係小業主所以要兩個月按金，但佢好似仲有好多間屋，我點知佢收得啱唔啱？",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "原本租金含停車位，現在房東把車位租給別人，房租卻一毛也沒少。",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "楼里的洗衣房被锁了两个月，房东说以后都不能用，我每周得背着工作服去外面洗。",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "我住咗十年嗰間舊樓突然加租一成，業主話之前幾年冇加所以今次補返。",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "今年才調過房租，現在又說要加兩百，我在餐廳的薪水根本沒有跟著漲。",
+    "guides": ["rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "房东说修楼的钱要摊到我们每月房租里，一下多了四百，给的计算我完全看不懂。",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "業主噚晚WhatsApp話下個禮拜開始加租，冇信冇其他嘢，咁急我點預錢？",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "今天收到信說下個月房租加百分之十五，離下次繳租只剩二十天。",
+    "guides": ["rent-increase-notice", "rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "房东刚打电话说下个月多交一百，我问有没有书面的他说电话告诉我就行了。",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "我租嗰間公寓話唔受三藩市租管，係咪業主想加幾多都得，今次佢要加兩成。",
+    "guides": ["ca-rent-cap", "rent-increase"]
+  },
+  {
+    "text": "我們租的是比較新的大樓，房東說沒有租金管制就直接漲十二趴，州裡也沒有限制嗎？",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "房东趁我去美甲店上班自己开门进卧室，说只是看看窗户，事先一句都没通知。",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "業主成日帶人嚟睇樓先喺門口打畀我，有時我仲瞓緊，佢就自己開門。",
+    "guides": ["entry-without-notice", "sf-landlord-harassment"]
+  },
+  {
+    "text": "房東每晚一直敲門叫我們搬，租金支票也故意退回來，我們已經快不敢待在家。",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "经理天天追着我问有没有身份，还要我把社安号重新给他，说不配合就别想住安稳。",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "業主話畀三萬蚊我搬走，但要我今晚簽，仲話唔使搵律師睇。",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "我們收了房東給的搬家協議，簽完才兩週就後悔了，還有辦法取消嗎？",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "我找检查员来看漏水后，房东就说下个月要赶我走，还说都是我自己找的。",
+    "guides": ["retaliation", "eviction-notice", "repairs-not-made"]
+  },
+  {
+    "text": "我幫樓下啲租客一齊寫信問加租，之後業主就淨係取消我個車位，話我最鍾意搞事。",
+    "guides": [
+      "retaliation",
+      "decreased-housing-services",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "房東知道我懷孕後就說這裡不租給有小孩的人，要我們另外找地方。",
+    "guides": ["discrimination", "eviction-notice"]
+  },
+  {
+    "text": "我问能不能用Section 8，房东直接说拿这种补助的一律不租，连房都不让我看。",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "申請間房交咗查信用費，依家又話要收開戶費同搬入費，問係做乜佢又講唔清。",
+    "guides": ["move-in-fees", "deposit-too-high"]
+  },
+  {
+    "text": "還沒決定租給我們就叫我們兩個各付一筆申請審查費，我想知道這些錢怎麼算的。",
+    "guides": ["move-in-fees"]
+  },
+  {
+    "text": "我看的2027年1月新发房源只写月租2400，签约才冒出每月垃圾和管理费，第一页也没写加起来多少钱。",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "2027年2月簽嗰份租約冇列每月嗰筆服務費，依家收租先加上去，仲話唔畀就罰錢。",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "今天餐廳客人好多，終於可以坐下來喝杯茶。",
+    "guides": []
+  },
+  {
+    "text": "房東幫阿公把買菜車提上樓，人真的很親切。",
+    "guides": []
+  },
+  {
+    "text": "請問從這裡去華埠搭哪班公車比較快？",
+    "guides": []
+  },
+  {
+    "text": "這個月薪水提早入帳，房租準時付好了，心情很好。",
+    "guides": []
+  },
+  {
+    "text": "舊金山今天風好大，出門買菜差點把帽子吹走。",
+    "guides": []
+  },
+  {
+    "text": "美甲店老板临时把我周日的班换了，我想跟同事换回来不知道怎么开口。",
+    "guides": []
+  },
+  {
+    "text": "我们俩今晚想在家煮面，冰箱里只剩鸡蛋和青菜了。",
+    "guides": []
+  },
+  {
+    "text": "今天送餐一路都是绿灯，难得这么顺。",
+    "guides": []
+  },
+  {
+    "text": "房东送了我们一袋自己种的柠檬，我想做点柠檬水。",
+    "guides": []
+  },
+  {
+    "text": "爷爷想学用手机跟孙女视频，有没有简单点的教法？",
+    "guides": []
+  },
+  {
+    "text": "今日啲霧好靚，送外賣經過海邊忍唔住影咗張相。",
+    "guides": []
+  },
+  {
+    "text": "啱啱交咗租，今個月仲有少少錢可以同老婆出去飲茶。",
+    "guides": []
+  },
+  {
+    "text": "想問附近邊度有得買新鮮芥蘭，收工想炒碟菜。",
+    "guides": []
+  },
+  {
+    "text": "個客今日讚我整指甲整得靚，仲介紹咗個朋友嚟，好開心。",
+    "guides": []
+  },
+  {
+    "text": "搭邊架車去金門公園呀，想帶阿爺去行下。",
+    "guides": []
+  }
+]

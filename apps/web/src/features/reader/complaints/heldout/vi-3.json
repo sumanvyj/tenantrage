@@ -1,0 +1,466 @@
+[
+  {
+    "text": "Chủ nhà đuổi tôi",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Nhan giay duoi nha roi",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Mai phai don di a",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tòa gửi giấy đuổi nhà",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Chu doi lay lai nha",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Đi làm bếp về thấy tờ giấy dán cửa bảo trong 3 ngày phải trả tiền hoặc dọn đi, giờ tôi phải làm sao?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Chu nha noi mieng la cuoi tuan nay hai vo chong toi phai ra khoi nha, khong dua giay gi het.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Có người tới tiệm nail đưa tôi một xấp giấy có chữ summons, tôi đọc không hiểu mà họ bảo liên quan căn phòng tôi thuê.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tôi nhận thư báo phải chuyển đi trong 60 ngày vì chủ muốn cho con về ở, tôi ở đây mười mấy năm rồi.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Di giao hang ve thay giay cua sheriff dan tren cua ghi ngay toi phai ra, toi chua co cho nao o.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Bà chủ bảo hết tháng lấy nhà lại bán nên tôi phải đi, chỉ nói lúc gặp ngoài hành lang thôi.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Giấy này ghi 30 ngày phải trả nhà nhưng hợp đồng của vợ chồng em vẫn còn mấy tháng nữa.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Chu nha nhan tin thu hai phai don sach do ra vi ong ay lay lai phong, toi co phai di that khong?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tôi già rồi đọc tiếng Anh chậm, hôm nay có người đưa giấy kiện đòi nhà, trên đó có tên cả tôi với bà nhà tôi.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Chủ đưa giấy bảo tôi vi phạm vì nuôi mèo, có mấy ngày để sửa hoặc dọn đi mà tôi không hiểu tính từ hôm nào.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tờ giấy đuổi nhà để dưới cửa ghi tên người thuê cũ chứ không phải tên em, nhưng đúng địa chỉ phòng em.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Toi nghi giay toa gui la thu quang cao nen de may hom, gio mo ra thay chu unlawful detainer thi con kip lam gi khong?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Ông chủ tới bảo tôi phải ra khỏi phòng tối nay vì ông không muốn cho thuê nữa, tiền tháng này tôi đóng rồi.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Sheriff gửi giấy hẹn ngày tới lấy lại căn hộ, đồ đạc với thuốc của ông tôi còn ở trong đó và nhà tôi đang rối quá.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Vừa báo cái trần dột cho thành phố thì chủ đưa giấy bắt chuyển đi, nói tôi làm phiền quá.",
+    "guides": ["eviction-notice", "retaliation"]
+  },
+  {
+    "text": "Chìa khóa mở không được",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chu thay o khoa roi",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chủ cắt điện rồi",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Do toi bi quang ra",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chủ dọa đánh tôi",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tôi đi ca bếp về khuya thì ổ khóa khác rồi, chủ bảo còn thiếu tiền nên không cho vô.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chu khoa cong khong cho xe toi vao, cung khong cho toi di bo vao phong lay thuoc.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chủ nói đã ngắt nước phòng tôi, chừng nào chịu dọn thì mới mở lại cho lấy đồ.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Ông chủ tự khóa gas vì muốn hai vợ chồng em đi, giờ không nấu ăn hay tắm nước nóng được.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Toi dang lam nail thi hang xom goi bao chu nha dem quan ao voi nem cua toi bo ra via he.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Bà chủ đứng chắn cửa bảo bước vào là bà gọi người tới đánh, tôi vẫn đang thuê phòng đó.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chủ bảo nếu tôi không đi thì sẽ báo di trú về người nhà tôi, tôi sợ quá không dám về.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chu tat cau dao rieng phong toi roi noi khong muon toi o day nua, cac phong khac van co dien.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Đi giao đồ ăn về tôi bị xóa mã cửa, nhắn chủ thì chủ nói phòng đã lấy lại rồi dù đồ tôi còn nguyên trong đó.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chủ tháo cánh cửa phòng tôi mang đi, nói ở không có cửa vài bữa rồi tự biết đường dọn.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Ong chu doa goi ICE neu toi con ngu o phong nay dem nay, toi dang o ngoai duong khong biet ve duoc khong.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chủ đổ hết đồ ăn trong tủ lạnh của tôi ra sân rồi nói lần sau sẽ tới đồ đạc nếu tôi chưa chịu đi.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tôi đang ở nhà thì chủ với hai người đàn ông đập cửa, nói sẽ lôi tôi ra nếu không tự đi.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Chu cat nuoc tu sang, toi hoi thi bao ai khong chiu tra phong se khong co nuoc xai.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tôi về thấy đồ của mình nằm ngoài hẻm với khóa mới trên cửa, chủ nhắn là khỏi quay lại nữa.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Bon rua bep tac may tuan roi, toi bao chu hoai ma chua ai toi sua.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Trần phòng ngủ cứ mưa là nhỏ nước xuống giường, chủ hẹn hết lần này tới lần khác.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Bếp của căn hộ hỏng cả hai bên, em đi làm bếp cả ngày về lại phải mua đồ ăn ngoài vì chủ chưa chịu sửa.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Cua so phong toi dong khong kin, gio thoi vao ca dem ma chu bao tu lay bang keo dan.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Bồn cầu tràn nước bẩn ra sàn lần thứ ba rồi, nhà có mỗi một cái mà gọi người quản lý không ai trả lời.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Gian bo day bep moi dem, chu dua moi cai binh xit roi thoi.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Chuột cắn thủng túi gạo, tôi dọn sạch rồi vẫn thấy phân trong ngăn kéo.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Cháu nội ngủ lại bị con gì cắn đầy chân, lật nệm ra thấy rệp mà chủ bảo tự lo.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Toi moi nhan phong da thay chuot chay sau tu lanh, chua kip mang do an vao nua.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Gián từ phòng rác ngoài hành lang bò vô căn hộ, cả tầng đều bị mà người quản lý chỉ bảo tụi tôi giữ vệ sinh.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Tuong canh giuong co mang moc den cang ngay cang to, lau roi lai len.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "Phòng em lúc nào cũng mùi ẩm mốc, quần áo treo trong tủ cũng lên mốc dù em mở cửa sổ hoài.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Nước rỉ sau tường lâu rồi giờ tường xanh đen hết, chủ chỉ sơn đè lên chứ không sửa chỗ rò.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "Tran phong tam moc day tung mang, toi gui hinh cho chu tu thang truoc chua thay ai qua coi.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "Hai vợ chồng tôi chuyển cái tủ ra thì thấy cả mảng tường ướt và mốc, chăn để sát đó cũng hôi hết.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "May suoi khong chay, dem o SF lanh qua toi mac ca ao khoac di ngu.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "Chủ tắt sưởi chung từ tối tới sáng, tôi đi làm nhà hàng về trễ là phòng lạnh ngắt.",
+    "guides": ["sf-no-heat", "decreased-housing-services"]
+  },
+  {
+    "text": "Ông tôi ở phòng này cứ phải quấn hai cái chăn vì lò sưởi chẳng ra hơi nóng, báo chủ rồi vẫn vậy.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "Phòng thuê chỉ có cái máy sưởi cắm điện chủ đưa, bật lên là nhảy cầu dao nên tối nào cũng lạnh.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "Tôi không tự chỉnh được sưởi, nhắn quản lý mở lên thì họ nói ban ngày thôi chứ ban đêm phải tắt.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Toi don di hon mot thang roi ma chu van giu het 2400 tien coc, nhan tin khong tra loi.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Trả chìa khóa sáu tuần rồi tôi chưa nhận lại đồng cọc nào, cũng không có giấy giải thích trừ khoản gì.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Hai đứa em dọn sạch căn hộ giao lại rồi, chủ cứ nói sẽ gửi check mà gần hai tháng vẫn chưa thấy, tiền đó tụi em cần để đặt chỗ mới.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "O day nam nam chu giu tien coc ma chua bao gio tra tien lai, toi co duoc hoi khoan do khong?",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "Tôi nghe bạn cùng tiệm nail nói tiền cọc ở SF có tiền lãi mỗi năm, sao chủ tôi không đưa mà cũng chưa trừ vào tiền nhà lần nào?",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "Hop dong ghi 500 tien ve sinh dong luc vao la mat luon du phong sach, vay toi ky roi co doi lai duoc khong?",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "Chủ bảo tiền cọc cho con mèo thì không bao giờ hoàn lại, mèo tôi đâu có làm hư gì trong nhà.",
+    "guides": ["deposit-nonrefundable"]
+  },
+  {
+    "text": "Chu tru tien coc de thay tham cu mon sau bay nam toi o, tham dau co rach hay chay gi.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Cái vết nứt trên bồn rửa có từ lúc tôi nhận phòng mà giờ lại tính vô tiền cọc của tôi.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Chủ trả lại có một ít tiền, trừ tám trăm sơn cả nhà vì mấy vết trầy nhỏ, tôi hỏi hóa đơn thì không đưa.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Cuoi thang toi don di, muon chu qua coi truoc cho biet can sua gi de khoi bi tru coc thi noi sao?",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "Em đã báo trả phòng, xin đi một vòng với chủ trước lúc dọn mà chủ bảo đợi em đi rồi mới kiểm tra.",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "Phong thue 1800 ma doi coc 5400 rieng chua tinh thang dau, toi chay giao hang sao gom noi.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Hai vợ chồng em đang xin thuê căn hộ, bên quản lý đòi ba tháng tiền cọc vì hồ sơ tín dụng tụi em ít.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Chủ nói nhà có sẵn giường tủ nên phải đặt cọc gấp ba tiền thuê, vậy có đúng không?",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Cho dau xe di kem phong bay gio chu lay cho nguoi khac thue ma tien nha toi van y nguyen.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Máy giặt chung bị dẹp luôn rồi, tôi đi làm nail cả tuần giờ phải xách đồ ra tiệm giặt mà vẫn trả đủ tiền nhà.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Thang máy ngưng mấy tháng chưa sửa, ông tôi phải leo bốn tầng mỗi lần đi khám, tiền thuê có được bớt không?",
+    "guides": ["decreased-housing-services", "repairs-not-made"]
+  },
+  {
+    "text": "Tien nha tu 2200 len 2600 nam nay, toi o toa nha cu lau roi ma sao tang nhieu vay?",
+    "guides": ["rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "Chủ bảo mấy năm trước chưa tăng nên giờ cộng dồn một lần, tôi không biết số họ tính có đúng không.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Căn hộ tôi ở SF mới tăng hồi tháng tư, giờ lại báo tăng thêm nữa, lương phụ bếp của tôi theo không nổi.",
+    "guides": ["rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "Chu text toi hom nay bao tuan sau dong them 200 tien nha, nhu vay co qua gap khong?",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Bà chủ gọi điện nói tháng tới tăng tiền thuê, tôi xin giấy thì bà bảo nói vậy là đủ rồi.",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Tôi nhận thư tăng tiền nhà 15 phần trăm mà chỉ cho một tháng chuẩn bị, tôi thuê trả từng tháng.",
+    "guides": ["rent-increase-notice", "rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "Chu noi condo nay khong co rent control nen muon tang bao nhieu cung duoc, that vay ha?",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "Chỗ tụi em ở xây mới nên nghe nói không thuộc diện giữ giá thuê của SF, vậy tiểu bang có giới hạn nào cho mức tăng không?",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "Tôi đang ngủ bù sau ca bếp thì chủ tự mở cửa vô xem phòng, chẳng báo trước tiếng nào.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Chu cu dan nguoi la vao coi nha luc toi di lam, khong de giay hay nhan toi biet truoc.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Tháng nào chủ cũng trả lại check tiền nhà của tôi rồi qua gõ cửa kiếm chuyện, cứ hỏi bao giờ tôi chịu dọn.",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "Người quản lý ngày nào cũng chặn tôi ở hành lang đòi số an sinh với giấy quốc tịch, tôi ở đây lâu rồi sao giờ cứ hỏi mãi.",
+    "guides": ["sf-landlord-harassment", "discrimination"]
+  },
+  {
+    "text": "Chủ đưa tôi mười ngàn nếu trả phòng, bảo ký ngay hôm nay mới có giá đó, tôi chưa biết đi đâu.",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Hai vợ chồng em lỡ ký giấy nhận tiền dọn đi tuần trước, giờ nghĩ lại không thuê nổi chỗ khác thì còn đổi ý được không?",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Từ hồi tôi gọi thanh tra vụ nước dột, chủ lấy mất chỗ để xe rồi nói thích mách thì chịu.",
+    "guides": [
+      "retaliation",
+      "decreased-housing-services",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "Tôi rủ hàng xóm cùng viết thư xin sửa nhà thì chủ nhắn riêng sẽ tăng tiền phòng tôi cho chừa.",
+    "guides": ["retaliation", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Bên cho thuê nghe tôi có voucher Section 8 là bảo không nhận hồ sơ nữa dù lúc đầu nói phòng còn.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Chủ nói vợ tôi có bầu thì không cho gia hạn vì không muốn có trẻ con trong nhà, tụi tôi đóng tiền đầy đủ mà.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Nộp đơn thuê phòng họ thu tiền coi hồ sơ rồi thêm phí xử lý, tôi muốn biết từng khoản là tiền gì.",
+    "guides": ["move-in-fees"]
+  },
+  {
+    "text": "Ngoài cọc với tháng đầu, bên quản lý còn thu phí dọn vào và phí làm chìa khóa, cộng lại gần hết tiền dành dụm của em.",
+    "guides": ["move-in-fees", "deposit-too-high"]
+  },
+  {
+    "text": "Tin đăng căn hộ tháng 1 năm 2027 để giá 2500, tới lúc làm hồ sơ mới lòi ra phí bắt buộc mỗi tháng thêm 180, sao không ghi ngay từ đầu?",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Hợp đồng tụi em ký đầu năm 2027 trang đầu chỉ ghi tiền nhà, ký xong họ mới chỉ khoản phí tiện ích bắt buộc ở tận cuối, giờ em phải làm sao?",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Hom nay SF co suong mu nhieu khong, toi tinh di dao mot chut.",
+    "guides": []
+  },
+  {
+    "text": "Chủ nhà vừa cho tôi túi cam trong vườn, ngọt quá trời.",
+    "guides": []
+  },
+  {
+    "text": "Từ đây đi bộ tới trạm xe buýt số 38 hướng nào vậy?",
+    "guides": []
+  },
+  {
+    "text": "Quan doi ca bep cua toi sang chu nhat ma toi da hen dua ong di choi roi.",
+    "guides": []
+  },
+  {
+    "text": "Tháng này được nhiều tiền tip nên tôi đóng tiền nhà sớm, nhẹ cả người.",
+    "guides": []
+  },
+  {
+    "text": "Hai đứa em mới cưới, cuối tuần muốn đi chụp hình ngoài biển cho vui.",
+    "guides": []
+  },
+  {
+    "text": "Khach hen lam nail roi khong toi, toi ngoi cho ca tieng dong ho.",
+    "guides": []
+  },
+  {
+    "text": "Tôi muốn học gọi video để nói chuyện với cháu nội ở Việt Nam.",
+    "guides": []
+  },
+  {
+    "text": "Chạy giao hàng cả ngày đói quá, giờ chỉ thèm tô bún bò.",
+    "guides": []
+  },
+  {
+    "text": "Chu nha nhan da nhan tien thue roi, con chuc toi cuoi tuan vui ve nua.",
+    "guides": []
+  },
+  {
+    "text": "Mai sinh nhật vợ mà tôi chưa nghĩ ra nấu món gì, cổ thích ăn cá.",
+    "guides": []
+  },
+  {
+    "text": "Tôi ở đây vui lắm, hàng xóm hay rủ uống trà còn chủ thì dễ thương.",
+    "guides": []
+  },
+  {
+    "text": "Bữa nay lạnh ghê, ra ngoài chắc phải mang thêm khăn choàng.",
+    "guides": []
+  },
+  {
+    "text": "Ông muốn tìm lớp tập thái cực quyền buổi sáng gần công viên.",
+    "guides": []
+  },
+  {
+    "text": "Vừa lãnh lương là em chuyển tiền thuê liền, xong rồi hai vợ chồng đi ăn phở mừng cuối tuần.",
+    "guides": []
+  }
+]

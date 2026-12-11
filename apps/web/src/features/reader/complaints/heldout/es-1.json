@@ -1,0 +1,471 @@
+[
+  {
+    "text": "Me dieron tres días",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Me llegó un desalojo",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Dicen que me vaya",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Vino el sheriff hoy",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tengo papeles de corte",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Sali del turno del restaurante y encontre un papel pegado que dice que tengo 3 dias para pagar o irme. No entiendo desde cuando cuentan.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "El dueño me dijo en el pasillo que para el domingo ya quiere el cuarto vacío. No me dio nada escrito y yo vivo aquí con mi bebé.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Mi nieta me leyó una carta que dejaron debajo de la puerta. Dice que tengo sesenta días para entregar la vivienda, pero yo llevo veinte años aquí.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Llegó una persona preguntando por mi compañero de depa y me dejó unos documentos con su nombre y el mío. Arriba dicen Summons y Complaint.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Cuido a una señora de noche y cuando regresé había un aviso del sheriff en la puerta. Tengo miedo de salir a trabajar y que ya no me dejen volver.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "La casera dice que su hijo va a ocupar donde vivimos y nos dio una hoja para salir en dos meses. Mi niño está a media escuela y no tengo dónde llevarlo.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Me llego por correo una carta de 30 dias para desocupar. Siempre pago y no dice que hice mal.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "El encargado me aviso de palabra que ya se acabo lo de rentarme y que busque otro lugar antes del viernes. Ni siquiera se ha terminado el mes que pague.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Nos dejaron un aviso de diez días por tener a alguien más viviendo en el depa. Es mi hermana que vino a ayudarme con el recién nacido.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tengo una fecha en la corte por el apartamento y no se si tengo que contestar algo antes. Entre clases y trabajo apenas hoy abri el sobre.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "El dueño vendió el edificio y el nuevo dice que necesita recuperar mi apartamento. Ayer me entregó un aviso para que me salga.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Me dejaron una hoja que dice pagar o entregar y la cantidad no coincide con mis recibos. Trabajo lavando platos y no puedo faltar muchos dias para arreglar esto.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Después de que llamé al inspector por el techo, me entregaron un aviso para terminar mi renta. Hasta entonces nunca me habían dicho que había problema conmigo.",
+    "guides": ["eviction-notice", "retaliation", "repairs-not-made"]
+  },
+  {
+    "text": "La señora me llamó y dijo que quiere su casa de regreso para el primero del mes. Según ella no hace falta papel porque nos conocemos de años.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Un señor me entrego papeles de una demanda para sacarnos y dice que tambien van contra los que vivimos ahi aunque no salgamos en el contrato. Yo solo rento un cuarto con otros estudiantes.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Me cambiaron la chapa",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "No puedo entrar",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Me cortaron el agua",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Sacaron todas mis cosas",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Me amenazan con migración",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Regrese de cerrar el restaurante y mi llave ya no sirve. El dueno contesto que hasta que le pague lo que segun debo me abre.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Estoy afuera con la pañalera y mi bebé porque pusieron un candado en la reja. El administrador dice que ya no vivimos aquí.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Solo mi apartamento se quedo sin luz. El casero dijo que el la bajo y que la prende cuando le entregue el cuarto.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "El dueño cerró la llave del agua y dijo que a ver cuánto aguantamos así. Soy mayor y ni para tomar mis medicinas tengo agua de la llave.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "La casera mando quitar el gas para que nos fueramos. Ya van dos dias sin poder cocinar ni banarnos con agua caliente.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Volví de cuidar a mi paciente y estaban mis bolsas de ropa en la banqueta. El dueño dice que ya le dio mi cuarto a otra persona.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Me dijo que si no salgo esta noche me va a sacar a golpes. Estoy encerrada con mi hijo y lo oigo en el pasillo.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "El dueño dice que va a llamar a la migra si seguimos viviendo aquí. También mencionó a mi mamá aunque ella ni vive conmigo.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Nos quitaron la puerta de entrada del depa mientras estabamos en la universidad. El encargado dice que la devuelve cuando aceptemos irnos.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Mi medicina quedó adentro y el casero no me quiere dar la llave nueva. Dice que ya me avisó suficiente que me fuera.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "El rentero vino con dos hombres y dijeron que mañana sacan los muebles conmigo o sin mí. No he recibido nada de la corte.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Me desactivaron el codigo de la entrada y el administrador me escribe que me vaya a dormir a otro lado. Mis companeros si pueden entrar.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Me enseñó una foto de mis documentos y dijo que los mandaría a inmigración si no dejo el apartamento. Yo se los había dado para rentar.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Como pedi que arreglaran la tuberia, el dueno dice que me va a hacer desaparecer si sigo de necia y no me voy. Me da miedo llegar sola del trabajo.",
+    "guides": [
+      "lockout-or-threats",
+      "sf-landlord-harassment",
+      "retaliation",
+      "repairs-not-made"
+    ]
+  },
+  {
+    "text": "El casero puso mi cama y los juguetes del niño junto a los botes de basura para que desocupemos. Todavía tenemos pagado este mes.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Cada que llueve cae agua arriba de la cama y ya puse tres cubetas. Le mando fotos al dueño y solo dice que luego manda a alguien.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "El baño se tapa y sale agua sucia por la tina. Tengo dos niños chiquitos y llevamos una semana esperando al plomero que prometieron.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "El enchufe junto a mi cama saca chispas cuando conecto la lampara. Ya avise dos veces y nadie viene.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Desde que entramos en agosto de 2026 el refri del depa no enfría bien. Se me echa a perder la comida que llevo al turno y la administración no lo arregla.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "La ventana no cierra y se mete el agua cuando llueve con viento. Soy jubilada, no puedo estar moviendo los muebles cada vez y el encargado ya sabe desde hace meses.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Prendo la luz de la cocina al llegar del restaurante y salen cucarachas por todos lados. Hasta adentro de la cafetera encontre.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Se oyen carreras adentro de la pared de noche y hoy apareció una rata junto a la cuna. El dueño dice que compre trampas yo.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Mis compañeros y yo amanecemos con piquetes y encontramos bichitos en las costuras del colchón. Ya vimos lo mismo en el sillón del pasillo.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Hay popo de raton en la alacena aunque guardo todo en botes. Le dije a la casera y me contesta que asi son las casas viejas.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Vengo bien cansada de cuidar a un señor y todavía tengo que sacar cucarachas de los platos. Fumigaron un solo cuarto, pero siguen saliendo del cuarto de basura del edificio.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Detrás de la cómoda hay unas manchas negras y la pared se siente mojada. Mi nieta limpió y a la semana ya estaba igual.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "La ropa del closet huele a guardado aunque la lave, y le esta saliendo como pelusa verde a la pared. La casera solo me dice que abra mas la ventana.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Desde la fuga del piso de arriba quedó el techo húmedo y ahora tiene manchas que van creciendo. Ya le mandamos mensajes al encargado y no ha venido.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "Mi nene tose mucho de noche y junto a su cama la pared tiene cosas negras. No se que es pero el cuarto siempre huele humedo.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Pintaron encima de las manchas antes de rentarnos y ya están saliendo otra vez. Se ve como algodón blanco en una esquina del cuarto y el piso nunca se seca bien.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Llego de lavar platos a medianoche y el cuarto esta helado porque apagan la calefaccion a las ocho. Yo no tengo como prenderla.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Duermo con suéter y dos cobijas, pero igual me despierto del frío. El radiador lleva semanas sin calentarse y ya le avisé al dueño.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "La señora dice que con el calentoncito que se enchufa alcanza para mí y mi bebé. El aparato de la pared nunca ha servido desde que entramos.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "En el depa todos estudiamos envueltos en cobijas. El termometro marca 58 adentro y el administrador dice que no va a gastar mas en gas.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Rento un cuarto en un hotel residencial y por las mañanas sale puro aire frío. A las seis me preparo para ir a cuidar a mi paciente y tiemblo hasta para cambiarme.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "Ya paso mes y medio desde que entregue las llaves y ni cheque ni explicacion. Eran los ahorros de mis turnos dobles para entrar al otro cuarto.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Me salí hace dos meses y el señor todavía dice que está viendo cuánto me regresa. Le dejé mi dirección nueva y no me ha llegado ninguna cuenta.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Mis compañeros y yo dejamos el depa hace seis semanas. El administrador ya ni contesta cuando preguntamos por el dinero que dejamos al entrar.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Llevo doce años aquí y una vecina dice que el dinero que dejamos de garantía debe producir algo cada año. A mí nunca me han dado nada ni descontado de la renta.",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "La duena tiene mis 2400 desde hace cuatro anos. Le pregunte por los intereses y dijo que eso solo lo dan los bancos.",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "En el contrato pusieron que los 500 por tener mi gatita se los quedan aunque no haga ningún daño. Apenas voy entrando y no me cuadra eso.",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "Me cobraron 350 para limpieza al entrar y ahora dicen que ese dinero jamas se devuelve aunque yo deje todo limpio. Asi lo escribieron en el contrato.",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "Después de quince años me están cobrando alfombra nueva porque la vieja quedó gastada por donde caminábamos. Me lo quitaron del dinero de garantía.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Me descontaron por una quemadura de la cocina que ya estaba cuando rente. Tengo la foto del primer dia y aun asi me la cargaron.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Dejamos el depa barrido y bien lavado, pero nos quitaron 800 por limpieza sin mandar recibos. Solo viene una línea con esa cantidad en la hoja.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Ya avisé que me cambio a fin de mes y quiero que el señor venga mientras todavía puedo resanar o limpiar. Me dice que revisará hasta que ya no viva ahí.",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "Voy a entregar el cuarto en dos semanas y no quiero sorpresas con lo que me cobren. Puedo pedir que lo veamos juntos antes de sacar mis cosas?",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "Para entrar al apartamento de 2800 me piden otros 5600 de garantia aparte del primer mes. Es una compania que renta varios edificios.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Me aceptaron para un estudio amueblado, pero quieren tres meses de depósito. Con lo que gano cuidando personas no junto todo eso.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "El dueño dice que como tiene poquitas propiedades puede pedir dos rentas de garantía. No sé cuántos lugares tiene de veras y me pide el dinero para mañana.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Cuando rente venia un espacio para mi carro y ahora lo apartaron para otra persona. Me siguen cobrando lo mismo y salgo del restaurante cuando ya no hay donde estacionar.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Cerraron el cuarto de lavado que usamos desde hace años. Ahora tengo que llevar la ropa de mis nietos en dos camiones y la renta sigue igual.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Nos hicieron vaciar las jaulas del sotano donde guardabamos las bicis. Eso venia incluido cuando entramos al depa y no nos bajaron nada.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Pago 1700 desde hace años y ahora quieren 2100 en este edificio viejito del Mission. La carta llegó con tiempo, pero el brinco se me hace muchísimo.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "La administradora dice que junto aumentos que no uso antes y por eso ahora me toca pagar mucho mas. No entiendo las cuentas que mando.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "A mi vecina le subieron poquito y a mí casi doscientos, siendo apartamentos iguales del mismo edificio. El dueño dice que es por arreglos que hizo abajo.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Me mando un WhatsApp anoche diciendo que el lunes ya deposite 150 mas. No me ha dado ninguna carta.",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Hoy que fui a pagar, la casera me dijo de palabra que este mes ya cuesta más. Yo llevaba la cantidad de siempre y me dijo que me faltaba.",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Llegó un papel para pasar de 2000 a 2500 dentro de un mes. Aunque pudiera juntar eso, ¿sí pueden avisar con tan poquito tiempo?",
+    "guides": ["rent-increase-notice", "rent-increase", "ca-rent-cap"]
+  },
+  {
+    "text": "Rento en un edificio de 2005 y me dicen que por ser nuevo pueden subir lo que quieran. Me quieren aumentar 15 por ciento al renovar.",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "La casa donde vivo no tiene control de renta de la ciudad, según el dueño. ¿Eso quiere decir que no hay ningún tope aunque ya me haya subido dos veces este año?",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "Estaba bañando a mi bebé y escuché al dueño abrir con su llave. Dice que venía a ver una ventana, pero nunca me avisó.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Duermo de dia porque cuido a una senora por las noches y ya van dos veces que entra el encargado a ensenar mi cuarto sin decirme. Me despierto con desconocidos ahi.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Cada mes llevo mi cheque y el dueño se niega a recibirlo, pero luego dice que soy morosa. Me repite que quiere sacar a los que llevamos muchos años.",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "El administrador viene a pedirnos el seguro social y papeles de ciudadania aunque llevamos anos rentando. Dice que si no cooperamos va a seguir viniendo hasta cansarnos.",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "El dueño me ofrece diez mil si le dejo el apartamento este mes. Me trajo unas hojas para firmar hoy mismo y no me explicó nada más.",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Firme para irme a cambio de dinero hace una semana, pero ya vi que no me alcanza para otro lugar con mis ninos. Todavia puedo echarme para atras?",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Pedimos juntos que arreglaran la escalera y ahora solo a los que firmamos nos quieren quitar la bodega. El encargado dijo que eso nos pasa por andar de quejosos.",
+    "guides": [
+      "retaliation",
+      "decreased-housing-services",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "Le pregunté por qué subía tanto la renta y me contestó que si iba a estar preguntando, mejor me buscaba un motivo para sacarme. Antes de eso nos llevábamos bien.",
+    "guides": ["retaliation", "sf-landlord-harassment", "rent-increase"]
+  },
+  {
+    "text": "Por telefono me dijeron que el estudio estaba disponible, pero cuando llegue con mi bebe dijeron que no aceptan ninos. El anuncio sigue puesto.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Me gustó un apartamento cerca de donde cuido a mi paciente. En cuanto dije que pago con Section 8 me cortaron la llamada y luego escribieron que no reciben vales.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Para aplicar al cuarto me cobraron por revisar mi credito y ahora piden otro pago para procesar lo mismo. Ni me explican que hicieron con el primero.",
+    "guides": ["move-in-fees"]
+  },
+  {
+    "text": "Ya me aprobaron, pero salió un cobro de entrada, otro por las llaves y otro por mi perro. No sé cuáles son por un servicio y cuáles me guardarían hasta que me vaya.",
+    "guides": ["move-in-fees", "deposit-too-high"]
+  },
+  {
+    "text": "Estoy viendo un anuncio publicado el 4 de enero de 2027 que pone 2300 bien grande. Hasta abajo dice que aparte son 180 al mes de cargos obligatorios, pero no aparece la suma junto a la renta.",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Mi contrato del 10 de enero de 2027 dice una renta en la primera pagina y varias paginas despues salen pagos mensuales extra. Nunca pusieron en la primera hoja cuanto voy a pagar en total.",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Hoy salí temprano del restaurante y hasta alcancé a cenar con mis hijos. Ya hacía falta.",
+    "guides": []
+  },
+  {
+    "text": "Mi casera me regaló unos limones de su patio. Voy a hacer agua fresca para mis nietos.",
+    "guides": []
+  },
+  {
+    "text": "Que frio estuvo afuera esta manana, pero ya salio el sol. Ojala siga asi para ir al parque.",
+    "guides": []
+  },
+  {
+    "text": "¿Por dónde agarro el camión para llegar al hospital de la General desde la Mission?",
+    "guides": []
+  },
+  {
+    "text": "En el restaurante no me pusieron las horas que trabaje el sabado en mi cheque. A quien le pregunto de eso?",
+    "guides": []
+  },
+  {
+    "text": "Ya pagué la renta y todavía me alcanzó para invitarle un helado a mi niño. Este mes sí me organicé bien.",
+    "guides": []
+  },
+  {
+    "text": "Mis compañeros de depa y yo vamos a hacer pupusas el domingo. A ver si ahora sí nos quedan redonditas.",
+    "guides": []
+  },
+  {
+    "text": "La señora que cuido cumple noventa mañana y quiero llevarle flores. Le gustan mucho las amarillas.",
+    "guides": []
+  },
+  {
+    "text": "Mi nieto ya me enseño a mandar mensajes de voz. Este lo estoy escribiendo para practicar.",
+    "guides": []
+  },
+  {
+    "text": "¿La biblioteca de la calle 24 tiene cuentos para bebés los sábados? Quiero llevar a mi niña.",
+    "guides": []
+  },
+  {
+    "text": "Me cayó bien el dueño cuando nos conocimos, hasta nos ayudó a subir el sillón. Estamos contentos en el nuevo lugar.",
+    "guides": []
+  },
+  {
+    "text": "Tengo examen el lunes y no se me queda nada de quimica. Llevo toda la tarde con el mismo capitulo.",
+    "guides": []
+  },
+  {
+    "text": "Nomás pasaba a saludar, hoy ando de buenas. Me dieron el día libre.",
+    "guides": []
+  },
+  {
+    "text": "El bebé ya dio tres pasitos solito y su abuela casi llora de emoción. Lo grabamos para mandárselo a la familia.",
+    "guides": []
+  },
+  {
+    "text": "Cada primero mando la renta y la senora me confirma luego luego. Que gusto no andar con pendientes este mes.",
+    "guides": []
+  }
+]

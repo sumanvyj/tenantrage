@@ -42,6 +42,7 @@ describe('sortComplaint with the real catalog', () => {
       ...i,
       id: `other-${i.id}`,
       keywords: [],
+      translations: undefined,
     }));
     const [deposits] = sortComplaint('What about my deposit?', bare);
     expect(deposits?.issues.map((i) => i.id)).toEqual(

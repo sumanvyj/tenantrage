@@ -178,8 +178,9 @@ export const zhHant: Messages = {
   },
   reader: {
     complaintPlaceholder:
-      '請用英文告訴我們發生了什麼事，例如：I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
-    englishOnly: '目前我們只能讀取英文的文字和信件。',
+      '請告訴我們發生了什麼事，例如：我在10月15日搬走，房東還沒退還我的$2,400押金。屋裡還有發霉。',
+    ownLanguage: '您可以用自己的語言書寫。',
+    englishOnly: '我們只能讀取英文信件的照片。',
     gotPapers: '收到迫遷通知或法庭文件？',
     lockedOut: '被鎖在門外、受到威脅，或被切斷水電煤氣？',
     addLetterPhoto: '加入信件照片',

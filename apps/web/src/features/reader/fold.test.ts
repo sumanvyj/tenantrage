@@ -6,6 +6,7 @@ describe('fold', () => {
     expect(fold("They WON'T fix my\nheater — 3-day notice!")).toBe(
       'they wont fix my heater 3 day notice',
     );
+    expect(fold('房東換了鎖，$1,400')).toBe('房东换了锁 1400');
     expect(fold('depósito, ﾃ, tiền đặt cọc')).toBe('deposito テ tien dat coc');
   });
 
