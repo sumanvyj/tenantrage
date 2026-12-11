@@ -94,7 +94,7 @@ The checking agent works through this for each issue before updating `checkedOn`
 - [ ] Exceptions in the law are reflected either as `exception` rules or in the `exceptions` list.
 - [ ] Every eligibility-deciding question has `affectsEligibility: true`.
 - [ ] Render the letter in the app with a full set of answers and with missing answers. It reads as calm, factual and polite, and leaves no unexplained placeholders.
-- [ ] For guided issues, try the main scenarios in the app: a deposit not returned after 22+ days (and the 21 vs 22 day boundary), parking removed from a rent-controlled unit, and a long-term SF tenant never paid deposit interest (plus its exceptions: held under a year, government-subsidized rent).
+- [ ] For guided issues, run the guide's scenarios in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts) by hand in the app, and look for ones it misses (see [Adding a guided plan](#8-adding-a-guided-plan)).
 - [ ] `pnpm test` passes.
 
 ## 5. Known limitations
@@ -124,3 +124,17 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
 - **English prompt, reader's language reply.** The safety rules are written, and tested, once. The card says in the reader's language what the prompt tells the AI.
 - **Warning.** It is always visible above the copy button. The California courts' "Using AI? Read this first" backs it, and the weekly source check covers those quotes.
 - **Tried on a model before release.** See the [trial record](verification/ai-prompts.md). Try it again when the wording changes or the guides are re-read. A model can still ignore the rules, which is why the warning comes first.
+
+## 8. Adding a guided plan
+
+1. **Decide whether the guide should have one.** It should if all four hold: the tenant's next move is a letter to the landlord; what to write follows from a few facts the tenant knows; the law gives the letter something specific to ask for; and a mistaken letter does little harm. A guide that turns on the landlord's motive, on court deadlines or on someone's safety never gets a letter.
+2. **Write the scenarios first**, as data in [`guided.test.ts`](../packages/shared/src/catalog/guided.test.ts): what happened, then the plan's heading, whether there is a letter, and which steps. Cover every exception, every "not sure" and both sides of every date (day 14 and day 15).
+3. **Draft the questions, rules, steps and letter** with the prompt in section 3, plus:
+   - The letter says only what is true in every case that drafts it, from answers the plan requires.
+   - Every deciding question is `required`. It offers "Not sure" only where a tenant may not know, and that drafts no letter.
+   - A step that fits only some answers has `when` conditions. If the guide's page lists all its steps (`STEPS_ON_GUIDE`), the step says when it applies, and says "the letter in your plan", not "below".
+   - A new date or amount question needs a rule in [`findAnswers.ts`](../apps/web/src/features/reader/findAnswers.ts), or a test that a photo of the landlord's letter doesn't fill it in wrongly.
+4. **Have a separate agent check the law**: every new quote against its page; each rule, step and letter sentence against the source it rests on; and situations where the plan drafts a letter and shouldn't, or the reverse. Remove or soften a claim the two disagree on. Record it in [docs/verification/guided-plans.md](verification/guided-plans.md).
+5. **Translate after that**, then have another agent translate the letter, the options and the rule explanations back into English without seeing the original, and fix what changed meaning.
+
+The rest is automatic: every guided guide is run through every combination of answers (no letter for an exception, or while a deciding answer is "not sure"), and its letter is checked for accusing words and for the same numbers in every language.

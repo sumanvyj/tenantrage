@@ -5,8 +5,13 @@
 // quote. Statute quotes were copied from leginfo / amlegal in a browser on the
 // checkedOn date; agency quotes come from CA AG, CA Courts and SF Rent Board.
 
-import type { LegalSource, TenantIssue } from '../types.ts';
-import { agTenantsResource, pageSource, rechecked } from './sources.ts';
+import type { Condition, LegalSource, TenantIssue } from '../types.ts';
+import {
+  agTenantsResource,
+  lawHelpCA,
+  pageSource,
+  rechecked,
+} from './sources.ts';
 
 const CHECKED_ON = '2026-12-08';
 
@@ -442,7 +447,7 @@ const depositNotReturned: TenantIssue = {
       ],
       outcome: 'uncertain',
       explanation:
-        'You received a list of charges. Check each one carefully—your landlord cannot charge you for normal wear and tear.',
+        'You received a list of charges. Check each one carefully—your landlord cannot charge you for normal wear and tear. For a plan and a letter about those charges, use the guide “My landlord took money from my deposit for normal wear and tear.”',
     },
   ],
   actionSteps: [
@@ -500,7 +505,7 @@ const depositNotReturned: TenantIssue = {
     {
       title: 'Check each charge',
       description:
-        'Compare every charge on the statement with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in.',
+        'Compare every charge on the statement with your move-in and move-out photos. Your landlord cannot charge you for normal wear and tear or for damage that was already there before you moved in. The guide “My landlord took money from my deposit for normal wear and tear” has a letter you can send.',
       sourceIds: ['civ-1950.5-e2'],
       when: [
         { questionId: 'inCalifornia', operator: 'eq', value: true },
@@ -998,6 +1003,56 @@ const civInspectionLimit = civ1950_5(
   'the landlord shall not use the security for deductions for repairs or cleanings that are not identified in the itemized statement described in paragraph (2).',
 );
 
+const CHECKED_FOR_PLANS = '2026-12-11';
+const civPlan = (id: string, subdivision: string, quote: string) =>
+  rechecked(civ1950_5(id, subdivision, quote), CHECKED_FOR_PLANS);
+
+const civBurden = civPlan(
+  'civ-1950.5-m-burden',
+  '(m)',
+  'shall have the burden of proof as to the reasonableness of the amounts claimed',
+);
+const civReasonableAmount = civPlan(
+  'civ-1950.5-e2b',
+  '(e)(2)(B)',
+  'shall be limited to a reasonable amount necessary to restore the premises back to the condition it was in at the inception of the tenancy, exclusive of ordinary wear and tear.',
+);
+const civDocuments = civPlan(
+  'civ-1950.5-h2',
+  '(h)(2)',
+  'copies of documents showing charges incurred and deducted by the landlord to repair or clean the premises',
+);
+const civInspectionMutual = civPlan(
+  'civ-1950.5-f1-mutual',
+  '(f)(1)',
+  'the parties shall attempt to schedule the inspection at a mutually acceptable date and time.',
+);
+const civInspection48Hours = civPlan(
+  'civ-1950.5-f1-48h',
+  '(f)(1)',
+  'The landlord shall give at least 48 hours’ prior written notice of the date and time of the inspection',
+);
+const civInspectionWaiver = civPlan(
+  'civ-1950.5-f1-waiver',
+  '(f)(1)',
+  'The tenant and landlord may agree to forgo the 48-hour prior written notice by both signing a written waiver.',
+);
+const civInspectionAbsent = civPlan(
+  'civ-1950.5-f1-absent',
+  '(f)(1)',
+  'The landlord shall proceed with the inspection whether the tenant is present or not, unless the tenant previously withdrew their request for the inspection.',
+);
+const civInspectionLeft = civPlan(
+  'civ-1950.5-f2-left',
+  '(f)(2)',
+  'The statement shall be given to the tenant, if the tenant is present for the inspection, or shall be left inside the premises.',
+);
+const civNoAddress = civPlan(
+  'civ-1950.5-h6-none',
+  '(h)(6)',
+  'If the tenant does not provide an address, mailings pursuant to this subdivision shall be sent to the unit that has been vacated.',
+);
+
 const agDepositNames = rechecked(
   pageSource(
     'oag-deposit-names',
@@ -1012,7 +1067,12 @@ const agDepositNames = rechecked(
 
 const nonrefundableDeposit: TenantIssue = {
   id: 'deposit-nonrefundable',
-  relatedIssueIds: ['deposit-too-high', 'move-in-fees', 'deposit-not-returned'],
+  relatedIssueIds: [
+    'deposit-unfair-deductions',
+    'deposit-not-returned',
+    'deposit-too-high',
+    'move-in-fees',
+  ],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'My lease says part of my deposit is “nonrefundable”',
@@ -1067,6 +1127,12 @@ const nonrefundableDeposit: TenantIssue = {
         'civ-1950.5-h1-mail',
       ],
     },
+    {
+      title: 'If your landlord kept the fee after you moved out',
+      description:
+        'If it is on your list of charges, you can question it. The guide “My landlord took money from my deposit for normal wear and tear” has a letter you can send. If you got no list, use the guide “My landlord kept my security deposit.”',
+      sourceIds: ['civ-1950.5-n', 'civ-1950.5-e1'],
+    },
   ],
   evidenceChecklist: [
     'Your lease showing the “nonrefundable” term',
@@ -1074,6 +1140,11 @@ const nonrefundableDeposit: TenantIssue = {
   ],
   escalationResources: [agTenantsResource, smallClaimsResource],
 };
+
+const gotList: Condition[] = [
+  { questionId: 'inCalifornia', operator: 'eq', value: true },
+  { questionId: 'statementReceived', operator: 'eq', value: true },
+];
 
 const deductionsWearAndTear: TenantIssue = {
   id: 'deposit-unfair-deductions',
@@ -1094,7 +1165,7 @@ const deductionsWearAndTear: TenantIssue = {
     'deposit deductions',
     'damage',
   ],
-  workflow: 'information',
+  workflow: 'guided',
   eligibility: [
     'You moved out of a home you rented in California and got a list of charges (an itemized statement) taken from your deposit.',
   ],
@@ -1119,33 +1190,175 @@ const deductionsWearAndTear: TenantIssue = {
     civPhotos,
     civBadFaith,
     civSmallClaims,
+    civBurden,
+    civReasonableAmount,
+    civDocuments,
+    civInspectionLimit,
+    civNonrefundable,
+    courtsSmallClaims,
   ],
-  questions: [],
-  eligibilityRules: [],
+  questions: [
+    { id: 'tenantName', label: 'Your full name', type: 'text', required: true },
+    {
+      id: 'landlordName',
+      label: 'Landlord or property manager name',
+      type: 'text',
+    },
+    {
+      id: 'unitAddress',
+      label: 'Address of the unit you rented',
+      type: 'text',
+      required: true,
+    },
+    {
+      id: 'inCalifornia',
+      label: 'Is the rental home in California?',
+      type: 'boolean',
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'statementReceived',
+      label:
+        'Did your landlord send you the final list of charges taken from your deposit (an itemized statement)?',
+      helpText:
+        'Not the list from an inspection before you moved out. If you got no list at all, use the guide “My landlord kept my security deposit” instead.',
+      type: 'boolean',
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'statementDate',
+      label: 'Date you received that list',
+      helpText:
+        'If it came by mail, use the day it arrived and keep the envelope.',
+      type: 'date',
+      required: true,
+      allowUnsure: true,
+    },
+    {
+      id: 'disputedCharges',
+      label: 'Which charges do you disagree with or want proof for, and why?',
+      helpText:
+        'Give the amount and your reason for each. For example: $300 carpet cleaning, the carpet was clean when I left; $150 paint, normal wear after four years; $200 move-in fee my lease called nonrefundable. Separate them with semicolons; you can tidy the list in the letter.',
+      type: 'text',
+      required: true,
+    },
+    {
+      id: 'forwardingAddress',
+      label: 'Your current mailing address',
+      type: 'text',
+    },
+  ],
+  eligibilityRules: [
+    {
+      conditions: [
+        { questionId: 'inCalifornia', operator: 'eq', value: false },
+      ],
+      outcome: 'exception',
+      explanation: 'This guide only covers homes rented in California.',
+    },
+    {
+      conditions: [
+        { questionId: 'statementReceived', operator: 'eq', value: false },
+      ],
+      outcome: 'exception',
+      explanation:
+        'This plan is for checking a list of charges. If your landlord kept money without sending a list, use the guide “My landlord kept my security deposit.”',
+    },
+    {
+      conditions: gotList,
+      outcome: 'possible',
+      explanation:
+        'You got a list of charges. Your landlord may keep only amounts reasonably necessary for unpaid rent, damage beyond normal wear and tear, needed cleaning, and certain items your lease covers. You can question charges in writing and ask for the documents behind them.',
+    },
+    {
+      conditions: [
+        { questionId: 'statementReceived', operator: 'eq', value: true },
+        { questionId: 'statementDate', operator: 'daysSinceLte', value: 14 },
+      ],
+      outcome: 'uncertain',
+      explanation:
+        'You got the list 14 days ago or less. If you ask within 14 calendar days after you received it, your landlord must send the documents the law describes for repair and cleaning charges within 14 calendar days of getting your request, even if those charges total $125 or less or you signed a waiver. Send your request today if you can.',
+    },
+    {
+      conditions: [
+        { questionId: 'statementReceived', operator: 'eq', value: true },
+        { questionId: 'statementDate', operator: 'daysSinceGt', value: 14 },
+      ],
+      outcome: 'uncertain',
+      explanation:
+        'More than 14 days have passed since you got the list, so the 14-day request rule may not apply. If repair and cleaning charges total more than $125 and you did not sign a waiver, your landlord generally had to send documents with the list. You can still ask.',
+    },
+    {
+      conditions: [
+        { questionId: 'statementReceived', operator: 'eq', value: true },
+        { questionId: 'statementDate', operator: 'unanswered' },
+      ],
+      outcome: 'uncertain',
+      explanation:
+        'The date matters: if you ask within 14 calendar days after you got the list, your landlord must send the documents the law describes for repair and cleaning charges. Send your request today if you can.',
+    },
+  ],
+  // Shown in full on the guide too, so each says when it applies.
   actionSteps: [
+    {
+      title:
+        'If you got the list 14 days ago or less: ask for receipts and photos now',
+      description:
+        'Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. The letter in your plan asks for them. Your landlord must send them within 14 calendar days after receiving your request. If the list gives an estimate because work or bills were not finished, your landlord has 14 calendar days after finishing the work or getting the bills to send the final documents.',
+      sourceIds: [
+        'civ-1950.5-h5',
+        'civ-1950.5-h5-response',
+        'civ-1950.5-h2',
+        'civ-1950.5-h2d',
+        'civ-1950.5-h3',
+        'civ-1950.5-h3-followup',
+      ],
+      when: [
+        ...gotList,
+        { questionId: 'statementDate', operator: 'daysSinceLte', value: 14 },
+      ],
+    },
     {
       title: 'Check every charge on the list',
       description:
-        'Mark any charge for normal wear and tear (such as light scuffs or worn carpet from everyday use) or for damage that was already there when you moved in. Your landlord cannot charge you for those.',
-      sourceIds: ['civ-1950.5-e2'],
+        'Mark any charge for normal wear and tear (such as light scuffs or worn carpet from everyday use) or for damage that was already there when you moved in. Your landlord cannot charge you for those. Charges for repair work and materials must be a reasonable amount to return the home to its move-in condition, not counting normal wear and tear. If you had an inspection before moving out, compare with that list too.',
+      sourceIds: ['civ-1950.5-e2', 'civ-1950.5-e2b', 'civ-1950.5-f4'],
+      when: gotList,
     },
     {
-      title: 'Question professional cleaning charges',
+      title: 'If you were charged for professional cleaning: question it',
       description:
         'Your landlord can only charge for professional carpet or other cleaning if it is reasonably needed to return the home to its move-in condition, not counting normal wear and tear.',
       sourceIds: ['civ-1950.5-e2c'],
+      when: gotList,
     },
     {
-      title: 'Ask for receipts and photos within 14 days',
+      title: 'If a charge is for a “nonrefundable” fee: question it',
       description:
-        'Within 14 calendar days after you get the list of charges, write to your landlord asking for the required repair and cleaning documents and photos. Your landlord must send them within 14 calendar days after receiving your request. Allowed good-faith estimates have a separate follow-up timeline.',
-      sourceIds: ['civ-1950.5-h5', 'civ-1950.5-h5-response', 'civ-1950.5-h2d'],
+        'A lease cannot call any part of a security deposit “nonrefundable.” Your landlord can keep that money only for the same reasons as the rest of your deposit.',
+      sourceIds: ['civ-1950.5-n', 'civ-1950.5-e1'],
+      when: gotList,
     },
     {
-      title: 'Dispute the charges in writing, then consider small claims court',
+      title: 'Send your letter',
       description:
-        'Write to your landlord listing each charge you disagree with and why. If you cannot work it out, you can file a claim in small claims court. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages.',
-      sourceIds: ['civ-1950.5-o', 'civ-1950.5-m'],
+        'The letter in your plan lists the charges and asks your landlord to send the documents and to return or explain each charge. Keep a copy and proof of the date you sent it.',
+      sourceIds: ['civ-1950.5-e1', 'civ-1950.5-e2', 'civ-1950.5-h5'],
+      when: gotList,
+    },
+    {
+      title: 'Consider small claims court',
+      description:
+        'If you cannot work it out, you can file a claim in small claims court. Individuals can generally sue for up to $12,500 there. In court, your landlord has to show that the amounts they kept were reasonable. If the court finds your landlord kept your deposit in bad faith, it may award up to twice the deposit in addition to your actual damages.',
+      sourceIds: [
+        'civ-1950.5-o',
+        'courts-small-claims',
+        'civ-1950.5-m',
+        'civ-1950.5-m-burden',
+      ],
+      when: gotList,
     },
   ],
   evidenceChecklist: [
@@ -1155,8 +1368,57 @@ const deductionsWearAndTear: TenantIssue = {
     'Receipts and photos your landlord sends you',
     'Copies of your written dispute, with the dates',
   ],
-  escalationResources: [smallClaimsResource, agTenantsResource],
+  letterTemplate: [
+    '{{today}}',
+    '',
+    'To: {{landlordName}}',
+    'Re: Deductions from my security deposit for {{unitAddress}}',
+    '',
+    'Dear {{landlordName}},',
+    '',
+    'I received your itemized statement for my security deposit for {{unitAddress}} on {{statementDate}}.',
+    '',
+    'I am writing about these charges:',
+    '',
+    '{{disputedCharges}}',
+    '',
+    'My understanding is that California Civil Code section 1950.5 allows a landlord to keep only amounts reasonably necessary for the purposes listed in subdivision (b), and does not allow charges for ordinary wear and tear or for damage or defects that existed before my tenancy began.',
+    '',
+    'If you have not already sent them, please send me the documentation and photographs that section 1950.5(h)(2) describes for these charges.',
+    '',
+    'Please return any of these amounts that the section does not allow, or explain in writing why each charge is allowed. My current mailing address is:',
+    '',
+    '{{forwardingAddress}}',
+    '',
+    'I would appreciate a written reply. If we cannot resolve this, I may bring a claim in small claims court.',
+    '',
+    'Sincerely,',
+    '{{tenantName}}',
+  ].join('\n'),
+  escalationResources: [smallClaimsResource, agTenantsResource, lawHelpCA],
 };
+
+const stillThere: Condition[] = [
+  { questionId: 'inCalifornia', operator: 'eq', value: true },
+  { questionId: 'movedOut', operator: 'eq', value: false },
+];
+const notThreeDay: Condition = {
+  questionId: 'endReason',
+  operator: 'neq',
+  value: 'three-day',
+};
+/** The tenancy is ending in a way the inspection rules cover. */
+const canInspect: Condition[] = [
+  ...stillThere,
+  notThreeDay,
+  ...['none-yet', 'other'].map((value): Condition => ({
+    questionId: 'endReason',
+    operator: 'neq',
+    value,
+  })),
+];
+const MIGHT_NOT_WANT_TO_MOVE =
+  'If you do not want to move, or are not sure you have to, talk to a tenant counselor before you send anything. Asking for a move-out inspection may look like agreeing to move out.';
 
 const preMoveOutInspection: TenantIssue = {
   id: 'deposit-pre-move-out-inspection',
@@ -1164,7 +1426,11 @@ const preMoveOutInspection: TenantIssue = {
     rank: 2,
     hook: 'Before you move out, you can ask for an inspection and fix problems before they come out of your deposit.',
   },
-  relatedIssueIds: ['deposit-unfair-deductions', 'deposit-not-returned'],
+  relatedIssueIds: [
+    'deposit-unfair-deductions',
+    'deposit-not-returned',
+    'eviction-notice',
+  ],
   category: 'deposits',
   jurisdiction: 'CA',
   title: 'I’m moving out and want to protect my deposit',
@@ -1181,7 +1447,7 @@ const preMoveOutInspection: TenantIssue = {
     'walkthrough',
     'protect deposit',
   ],
-  workflow: 'information',
+  workflow: 'guided',
   eligibility: [
     'You rent a home in California, and you or your landlord have given notice to end the tenancy (or your lease is ending).',
   ],
@@ -1204,27 +1470,160 @@ const preMoveOutInspection: TenantIssue = {
     civAfterPhotos,
     civBeforePhotos,
     civPhotos,
+    civInspectionMutual,
+    civInspection48Hours,
+    civInspectionWaiver,
+    civInspectionAbsent,
+    civInspectionLeft,
+    civMailingAddress,
+    civNoAddress,
   ],
-  questions: [],
-  eligibilityRules: [],
+  questions: [
+    { id: 'tenantName', label: 'Your full name', type: 'text', required: true },
+    {
+      id: 'landlordName',
+      label: 'Landlord or property manager name',
+      type: 'text',
+    },
+    {
+      id: 'unitAddress',
+      label: 'Address of your home',
+      type: 'text',
+      required: true,
+    },
+    {
+      id: 'inCalifornia',
+      label: 'Is the rental home in California?',
+      type: 'boolean',
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'movedOut',
+      label: 'Have you already moved out?',
+      type: 'boolean',
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'endReason',
+      label: 'How is your tenancy ending?',
+      helpText:
+        'If you got a 3-day notice or court papers, get legal help today: see the guide “I got an eviction notice or court papers.”',
+      type: 'select',
+      options: [
+        { label: 'I gave notice', value: 'tenant-notice' },
+        { label: 'My lease is ending', value: 'lease-end' },
+        {
+          label: 'My landlord gave me a 30-, 60- or 90-day notice',
+          value: 'landlord-notice',
+        },
+        { label: 'My landlord gave me a 3-day notice', value: 'three-day' },
+        { label: 'Nobody has given notice yet', value: 'none-yet' },
+        { label: 'Something else, or I’m not sure', value: 'other' },
+      ],
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'availability',
+      label:
+        'Days and times that work for you, and a phone number or email to arrange it',
+      helpText: 'This is printed in the letter.',
+      type: 'text',
+    },
+  ],
+  eligibilityRules: [
+    {
+      conditions: [
+        { questionId: 'inCalifornia', operator: 'eq', value: false },
+      ],
+      outcome: 'exception',
+      explanation: 'This guide only covers homes rented in California.',
+    },
+    {
+      conditions: [{ questionId: 'movedOut', operator: 'eq', value: true }],
+      outcome: 'exception',
+      explanation:
+        'This inspection happens before you move out. If you have moved out, use the guide “My landlord kept my security deposit” or “My landlord took money from my deposit for normal wear and tear.”',
+    },
+    {
+      conditions: [
+        { questionId: 'endReason', operator: 'eq', value: 'three-day' },
+      ],
+      outcome: 'exception',
+      explanation:
+        'A 3-day notice is urgent: get legal help today, and do not wait for an inspection. These inspection rules may not apply when a tenancy is ended for the reasons a 3-day notice is used for (unpaid rent, breaking the lease, and similar). A lawyer can tell you.',
+    },
+    {
+      conditions: [
+        { questionId: 'endReason', operator: 'eq', value: 'none-yet' },
+      ],
+      outcome: 'uncertain',
+      explanation:
+        'Your landlord’s duty to offer the inspection starts once you or your landlord gives notice to end the tenancy, or before your lease ends. Come back when that has happened.',
+    },
+    {
+      conditions: [{ questionId: 'endReason', operator: 'eq', value: 'other' }],
+      outcome: 'uncertain',
+      explanation:
+        'Whether you can ask for this inspection depends on how your tenancy is ending. A tenant counselor can help you check.',
+    },
+    {
+      conditions: [
+        { questionId: 'endReason', operator: 'eq', value: 'landlord-notice' },
+      ],
+      outcome: 'uncertain',
+      explanation: MIGHT_NOT_WANT_TO_MOVE,
+    },
+    {
+      conditions: [
+        { questionId: 'endReason', operator: 'eq', value: 'lease-end' },
+      ],
+      outcome: 'uncertain',
+      explanation: MIGHT_NOT_WANT_TO_MOVE,
+    },
+    {
+      conditions: canInspect,
+      outcome: 'possible',
+      explanation:
+        'You can ask for an inspection before you move out and be there for it. It can take place no earlier than two weeks before your tenancy or lease ends. Afterwards your landlord gives you a list of what they plan to charge for, and you can take care of those things before you leave, as your lease allows.',
+    },
+  ],
+  // Shown in full on the guide too, so each says when it applies.
   actionSteps: [
     {
       title: 'Ask for an initial inspection in writing',
       description:
-        'Write to your landlord to ask for an initial inspection and say you want to be there. It can happen no earlier than two weeks before your tenancy or lease ends.',
+        'Once you or your landlord has given notice, or before your lease ends, write to your landlord to ask for an initial inspection and say you want to be there. You can use the letter in your plan. The inspection can happen no earlier than two weeks before your tenancy or lease ends.',
       sourceIds: ['civ-1950.5-f1', 'civ-1950.5-f1-timing'],
+      when: canInspect,
+    },
+    {
+      title: 'Set a time',
+      description:
+        'You and your landlord should try to agree on a date and time. Your landlord must give you at least 48 hours’ written notice of it, unless you both sign a waiver. The inspection can go ahead whether or not you are there, unless you withdraw your request first.',
+      sourceIds: [
+        'civ-1950.5-f1-mutual',
+        'civ-1950.5-f1-48h',
+        'civ-1950.5-f1-waiver',
+        'civ-1950.5-f1-absent',
+      ],
+      when: canInspect,
     },
     {
       title: 'Get the written list and fix what you can',
       description:
-        'After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge for (an itemized statement). You can fix or clean those items before you move out to avoid charges.',
-      sourceIds: ['civ-1950.5-f2', 'civ-1950.5-f3'],
+        'After the inspection, your landlord must give you a list of repairs or cleaning they plan to charge for (an itemized statement). If you are not there, the list is left inside the home. You can fix or clean those items before you move out, as your lease allows, to avoid charges.',
+      sourceIds: ['civ-1950.5-f2', 'civ-1950.5-f2-left', 'civ-1950.5-f3'],
+      when: canInspect,
     },
     {
       title: 'Save the list',
       description:
         'In general, your landlord cannot later charge your deposit for repairs or cleaning that were not on that list.',
       sourceIds: ['civ-1950.5-f4'],
+      when: canInspect,
     },
     {
       title: 'Take your own move-out photos',
@@ -1239,6 +1638,18 @@ const preMoveOutInspection: TenantIssue = {
         'civ-1950.5-h4',
         'civ-1950.5-h4-waiver',
       ],
+      // Not for someone told to leave in three days, who may not have to.
+      when: [...stillThere, notThreeDay],
+    },
+    {
+      title: 'Give your new address in writing',
+      description:
+        'Mailings about your deposit go to the address you give your landlord. If you give none, they go to the home you left.',
+      sourceIds: ['civ-1950.5-h6', 'civ-1950.5-h6-none'],
+      when: [
+        { questionId: 'inCalifornia', operator: 'eq', value: true },
+        notThreeDay,
+      ],
     },
   ],
   evidenceChecklist: [
@@ -1249,7 +1660,28 @@ const preMoveOutInspection: TenantIssue = {
     'Photos from your landlord: move-in photos for tenancies starting on or after July 1, 2025, and before-and-after photos for deductions starting April 1, 2025 (Civil Code § 1950.5(g), (h)(2)(D))',
     'Proof you gave your new mailing address in writing',
   ],
-  escalationResources: [agTenantsResource, smallClaimsResource],
+  letterTemplate: [
+    '{{today}}',
+    '',
+    'To: {{landlordName}}',
+    'Re: Request for an initial inspection at {{unitAddress}}',
+    '',
+    'Dear {{landlordName}},',
+    '',
+    'I am your tenant at {{unitAddress}}. Under California Civil Code section 1950.5(f), I am asking for an initial inspection of the unit before the tenancy ends. I would like to be present.',
+    '',
+    'My understanding is that the inspection can take place no earlier than two weeks before the tenancy ends, that we try to agree on a date and time, and that you give me at least 48 hours’ written notice of the date and time.',
+    '',
+    'These are the times that work for me and how to reach me: {{availability}}',
+    '',
+    'After the inspection, please give me the itemized statement of any repairs or cleaning you plan to deduct for.',
+    '',
+    'This letter is only a request for the inspection. Please reply as soon as you can so that we can schedule it in time.',
+    '',
+    'Sincerely,',
+    '{{tenantName}}',
+  ].join('\n'),
+  escalationResources: [lawHelpCA, agTenantsResource, smallClaimsResource],
 };
 
 const civCap = civ1950_5(

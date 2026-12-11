@@ -1,0 +1,263 @@
+import { describe, expect, it } from 'vitest';
+import { generateActionPlan } from '../engine/index.ts';
+import {
+  UNSURE,
+  type Answer,
+  type Answers,
+  type Applicability,
+  type TenantIssue,
+} from '../types.ts';
+import { tenantIssues } from './index.ts';
+
+// How a guided guide is tested: see "Adding a guided plan" in
+// docs/methodology.md. A new one only needs its scenarios below.
+
+const TODAY = '2026-12-11';
+const daysAgo = (n: number) =>
+  new Date(Date.parse(TODAY) - n * 86_400_000).toISOString().slice(0, 10);
+
+const guided = tenantIssues.filter((i) => i.workflow === 'guided');
+const byId = (id: string) => guided.find((i) => i.id === id)!;
+
+/** What happens, in words → the plan it should give. */
+interface Scenario {
+  name: string;
+  answers: Answers;
+  plan: Applicability;
+  letter: boolean;
+  /** The first words of each step, in order. */
+  steps: string[];
+  /** Words the explanation must have. */
+  says?: string;
+}
+
+const DEDUCTIONS = { inCalifornia: true, statementReceived: true };
+const deductionSteps = [
+  'Check every charge',
+  'If you were charged for professional',
+  'If a charge is for a “nonrefundable”',
+  'Send your letter',
+  'Consider small claims',
+];
+const recent = ['If you got the list 14 days ago', ...deductionSteps];
+
+const INSPECTION = { inCalifornia: true, movedOut: false };
+const inspectionSteps = [
+  'Ask for an initial inspection',
+  'Set a time',
+  'Get the written list',
+  'Save the list',
+  'Take your own move-out photos',
+  'Give your new address',
+];
+const leaving = ['Take your own move-out photos', 'Give your new address'];
+
+const SCENARIOS: Record<string, Scenario[]> = {
+  'deposit-unfair-deductions': [
+    {
+      name: 'got the list today',
+      answers: { ...DEDUCTIONS, statementDate: TODAY },
+      plan: 'potentially-applicable',
+      letter: true,
+      steps: recent,
+      says: 'You got the list 14 days ago or less',
+    },
+    {
+      name: 'day 14: the last day to ask',
+      answers: { ...DEDUCTIONS, statementDate: daysAgo(14) },
+      plan: 'potentially-applicable',
+      letter: true,
+      steps: recent,
+      says: 'You got the list 14 days ago or less',
+    },
+    {
+      name: 'day 15: too late for the 14-day rule, but can still ask',
+      answers: { ...DEDUCTIONS, statementDate: daysAgo(15) },
+      plan: 'potentially-applicable',
+      letter: true,
+      steps: deductionSteps,
+      says: 'More than 14 days have passed',
+    },
+    {
+      name: 'not sure when the list came',
+      answers: { ...DEDUCTIONS, statementDate: UNSURE },
+      plan: 'potentially-applicable',
+      letter: true,
+      steps: deductionSteps,
+      says: 'The date matters',
+    },
+    {
+      name: 'no list came',
+      answers: { inCalifornia: true, statementReceived: false },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [],
+      says: 'My landlord kept my security deposit',
+    },
+    {
+      name: 'home outside California',
+      answers: { ...DEDUCTIONS, inCalifornia: false, statementDate: TODAY },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [],
+    },
+  ],
+  'deposit-pre-move-out-inspection': [
+    {
+      name: 'tenant gave notice',
+      answers: { ...INSPECTION, endReason: 'tenant-notice' },
+      plan: 'potentially-applicable',
+      letter: true,
+      steps: inspectionSteps,
+    },
+    ...['lease-end', 'landlord-notice'].map((endReason) => ({
+      name: `${endReason}: warned before sending`,
+      answers: { ...INSPECTION, endReason },
+      plan: 'potentially-applicable' as const,
+      letter: true,
+      steps: inspectionSteps,
+      says: 'If you do not want to move',
+    })),
+    {
+      name: '3-day notice: eviction help, no inspection',
+      answers: { ...INSPECTION, endReason: 'three-day' },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [],
+      says: 'get legal help today',
+    },
+    {
+      name: 'nobody has given notice',
+      answers: { ...INSPECTION, endReason: 'none-yet' },
+      plan: 'not-confirmed',
+      letter: false,
+      steps: leaving,
+      says: 'Come back when that has happened',
+    },
+    {
+      name: 'not sure how it is ending',
+      answers: { ...INSPECTION, endReason: 'other' },
+      plan: 'not-confirmed',
+      letter: false,
+      steps: leaving,
+    },
+    {
+      name: 'already moved out',
+      answers: {
+        inCalifornia: true,
+        movedOut: true,
+        endReason: 'tenant-notice',
+      },
+      plan: 'exception-identified',
+      letter: false,
+      steps: ['Give your new address'],
+    },
+    {
+      name: 'home outside California',
+      answers: {
+        ...INSPECTION,
+        inCalifornia: false,
+        endReason: 'tenant-notice',
+      },
+      plan: 'exception-identified',
+      letter: false,
+      steps: [],
+    },
+  ],
+};
+
+describe.each(Object.entries(SCENARIOS))('%s', (id, scenarios) => {
+  it.each(scenarios.map((s) => [s.name, s] as const))('%s', (_, s) => {
+    const plan = generateActionPlan(byId(id), s.answers, TODAY);
+    expect(plan.applicability).toBe(s.plan);
+    expect(plan.letter !== undefined).toBe(s.letter);
+    expect(plan.steps).toHaveLength(s.steps.length);
+    s.steps.forEach((start, i) =>
+      expect(plan.steps[i]!.title.slice(0, start.length)).toBe(start),
+    );
+    if (s.says) expect(plan.explanation.join(' ')).toContain(s.says);
+  });
+});
+
+/** Every guide's answers that change its plan, in every combination. */
+function combinations(issue: TenantIssue): Answers[] {
+  const conditions = [
+    ...issue.eligibilityRules.flatMap((r) => r.conditions),
+    ...issue.actionSteps.flatMap((s) => s.when ?? []),
+  ];
+  const read = new Set(conditions.map((c) => c.questionId));
+  let all: Answers[] = [{}];
+  for (const q of issue.questions) {
+    if (!read.has(q.id) && !q.affectsEligibility) continue;
+    const values: (Answer | undefined)[] =
+      q.type === 'boolean'
+        ? [true, false]
+        : q.type === 'select'
+          ? q.options!.map((o) => o.value)
+          : q.type === 'date'
+            ? conditions
+                .filter(
+                  (c) =>
+                    c.questionId === q.id && c.operator.startsWith('daysSince'),
+                )
+                .flatMap((c) => [Number(c.value), Number(c.value) + 1])
+                .map(daysAgo)
+            : [1];
+    if (q.allowUnsure) values.push(UNSURE);
+    // The page sends the tenant back to a required question they skipped.
+    if (!q.required) values.push(undefined);
+    all = all.flatMap((answers) =>
+      values.map((v) =>
+        v === undefined ? answers : { ...answers, [q.id]: v },
+      ),
+    );
+  }
+  return all;
+}
+
+describe.each(guided.map((i) => [i.id, i] as const))('%s', (id, issue) => {
+  it('never drafts a letter the answers don’t support', () => {
+    for (const answers of combinations(issue)) {
+      const plan = generateActionPlan(issue, answers, TODAY);
+      const at = `${id} ${JSON.stringify(answers)}`;
+      if (plan.letter === undefined) continue;
+      expect(plan.applicability, at).not.toBe('exception-identified');
+      expect(plan.applicability, at).not.toBe('not-confirmed');
+      for (const q of issue.questions.filter((q) => q.affectsEligibility))
+        expect(answers[q.id], `${at}: ${q.id}`).not.toBe(UNSURE);
+      expect(plan.letter).not.toContain('{{');
+    }
+  });
+
+  // Questions the older guides leave optional are hidden behind a one-tap
+  // question on the plan page instead. Don't add to this list.
+  const OLDER = [
+    'deposit-not-returned',
+    'deposit-interest-unpaid',
+    'decreased-housing-services',
+  ];
+  it.skipIf(OLDER.includes(id))('requires each deciding answer', () => {
+    for (const q of issue.questions)
+      if (q.affectsEligibility)
+        expect(q, q.id).toHaveProperty('required', true);
+  });
+
+  // The urgent guides' "ask a counselor" step says nothing about the law.
+  it.skipIf(issue.urgent)('has a source for every step', () => {
+    for (const step of issue.actionSteps)
+      expect(step.sourceIds, step.title).not.toEqual([]);
+  });
+
+  it('has a letter that asks, the same in every language', () => {
+    const letter = issue.letterTemplate!;
+    expect(letter).toContain('{{today}}');
+    expect(letter).toContain('{{tenantName}}');
+    expect(letter).not.toMatch(
+      /withhold|repair and deduct|illegal|unlawful|violat|bad faith|penalt|twice/i,
+    );
+    const numbers = letter.match(/\d[\d.]*\d|\d/g) ?? [];
+    for (const [locale, tr] of Object.entries(issue.translations!))
+      for (const n of numbers)
+        expect(tr.letterTemplate, `${locale}: ${n}`).toContain(n);
+  });
+});

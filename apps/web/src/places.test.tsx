@@ -127,7 +127,7 @@ describe('answers saved before there were places', () => {
     const ids = guided.map((i) => i.id);
     save({ answers: Object.fromEntries(ids.map((id) => [id, ANSWERS])) });
     open();
-    expect(screen.getAllByText('Open my plan')).toHaveLength(7);
+    expect(screen.getAllByText('Open my plan')).toHaveLength(guided.length);
   });
 
   it('survive a place that is not one', () => {

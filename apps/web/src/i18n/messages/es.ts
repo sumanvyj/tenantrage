@@ -92,6 +92,8 @@ export const es: Messages = {
     eligibilityTitle: 'Cuándo puede aplicarse',
     exceptionsTitle: 'Excepciones',
     stepsTitle: 'Lo que puede hacer',
+    planSteps:
+      'Su plan muestra solo los pasos que corresponden a sus respuestas.',
     evidenceTitle: 'Pruebas que debe guardar',
     helpTitle: 'Dónde obtener ayuda',
     relatedTitle: 'Guías relacionadas',

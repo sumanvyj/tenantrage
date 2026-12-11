@@ -1,16 +1,22 @@
 import type { TenantIssue } from '../../types.ts';
 
 /**
- * The English text that translations line up with by position, per issue.
+ * The English text that translations were made from, per issue.
  * `IssueTranslation` arrays (ruleExplanations, actionSteps, eligibility, ...)
  * are matched to the English arrays by index, so reordering, inserting or
  * rewording an English entry silently shows translations of the wrong text.
+ * A reworded question, step or letter would leave an old translation in place.
  * A committed snapshot of this (english-snapshot.json) makes that a test
  * failure instead.
  */
 export interface EnglishSnapshotEntry {
   ruleExplanations: string[];
   actionSteps: string[];
+  stepDescriptions: string[];
+  /** Each label, help text and option. */
+  questions: string[];
+  /** The letter's lines. */
+  letter: string[];
   eligibility: string[];
   exceptions: string[];
   evidenceChecklist: string[];
@@ -22,6 +28,9 @@ export type EnglishSnapshot = Record<string, EnglishSnapshotEntry>;
 const FIELDS: (keyof EnglishSnapshotEntry)[] = [
   'ruleExplanations',
   'actionSteps',
+  'stepDescriptions',
+  'questions',
+  'letter',
   'eligibility',
   'exceptions',
   'evidenceChecklist',
@@ -36,6 +45,13 @@ export function englishSnapshot(issues: TenantIssue[]): EnglishSnapshot {
     snapshot[issue.id] = {
       ruleExplanations: issue.eligibilityRules.map((r) => r.explanation),
       actionSteps: issue.actionSteps.map((s) => s.title),
+      stepDescriptions: issue.actionSteps.map((s) => s.description),
+      questions: issue.questions.flatMap((q) => [
+        `${q.id}: ${q.label}`,
+        ...(q.helpText ? [`${q.id} help: ${q.helpText}`] : []),
+        ...(q.options ?? []).map((o) => `${q.id}=${o.value}: ${o.label}`),
+      ]),
+      letter: issue.letterTemplate?.split('\n').filter(Boolean) ?? [],
       eligibility: issue.eligibility,
       exceptions: issue.exceptions,
       evidenceChecklist: issue.evidenceChecklist,

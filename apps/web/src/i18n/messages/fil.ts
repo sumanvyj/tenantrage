@@ -92,6 +92,8 @@ export const fil: Messages = {
     eligibilityTitle: 'Kailan ito maaaring angkop',
     exceptionsTitle: 'Mga eksepsiyon',
     stepsTitle: 'Ang maaari ninyong gawin',
+    planSteps:
+      'Ipinapakita lamang ng inyong plano ang mga hakbang na tugma sa inyong mga sagot.',
     evidenceTitle: 'Ebidensiyang dapat itago',
     helpTitle: 'Saan hihingi ng tulong',
     relatedTitle: 'Mga kaugnay na gabay',

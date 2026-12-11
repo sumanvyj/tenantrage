@@ -82,6 +82,7 @@ export const zhHant: Messages = {
     eligibilityTitle: '何時可能適用',
     exceptionsTitle: '例外情況',
     stepsTitle: '您可以怎樣做',
+    planSteps: '您的計劃只會顯示符合您答案的步驟。',
     evidenceTitle: '需要保留的證據',
     helpTitle: '在哪裡尋求協助',
     relatedTitle: '相關指南',

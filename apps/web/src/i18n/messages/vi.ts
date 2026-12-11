@@ -91,6 +91,8 @@ export const vi: Messages = {
     eligibilityTitle: 'Khi nào điều này có thể áp dụng',
     exceptionsTitle: 'Các trường hợp ngoại lệ',
     stepsTitle: 'Những việc quý vị có thể làm',
+    planSteps:
+      'Kế hoạch của quý vị chỉ hiển thị những bước phù hợp với câu trả lời của quý vị.',
     evidenceTitle: 'Bằng chứng cần giữ lại',
     helpTitle: 'Nơi tìm trợ giúp',
     relatedTitle: 'Hướng dẫn liên quan',
