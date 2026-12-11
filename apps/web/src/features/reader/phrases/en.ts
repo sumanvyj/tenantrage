@@ -97,6 +97,7 @@ export const en: Phrases = {
     p`lease (ends|ended|is over|is up|expire[a-z]*|ran out)|(everything|all my (things|stuff)) out\b`,
     p`if (i|we|im|were) (still )?(keep|stay|dont leave|dont move|dont go|here)`,
     p`(done|finished) (living )?here\b`,
+    p`(says?|said|told (me|us)|yell[a-z]*) .{0,12}get out\b`,
   ],
   'lockout-or-threats': [
     p`lock(ed|ing|s)? ${US} out`,
@@ -152,6 +153,7 @@ export const en: Phrases = {
     p`(shut|cut|turn[a-z]*|switch[a-z]*) (ours|mine|it|everything|them|us) off`,
     p`something bad|(break|smash) (my|our)|will be (hurt|sorry)`,
     p`(took|take|takes|taking|removed) (my|our) (bed|couch|sofa|tv|computer|medicine|tools|suitcase|passport)`,
+    p`(took|takes|taking|remov[a-z]*) (my|our|the|all) ([a-z]+ )?windows?`,
   ],
   'sf-landlord-harassment': [
     'harass',
