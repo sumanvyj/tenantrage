@@ -532,17 +532,17 @@
   "sf-rental-fee-disclosures": {
     "ruleExplanations": [],
     "actionSteps": [
-      "Starting January 1, 2027: save and check the online listing",
+      "Save and check online listings from January 1, 2027",
       "Check leases dated January 1, 2027 or later",
       "Ask a lawyer before ending your lease over missing disclosures",
       "Get legal advice about an undisclosed lease fee"
     ],
     "eligibility": [
       "You are looking at or renting a home in San Francisco. Ask a tenant counselor whether San Francisco’s Rent Ordinance (Chapter 37) covers the unit.",
-      "Online listing rules start on January 1, 2027. Lease rules apply to leases dated January 1, 2027 or later."
+      "Online listing rules apply from January 1, 2027. Lease rules apply to leases dated January 1, 2027 or later."
     ],
     "exceptions": [
-      "As of our AI check on December 8, 2026, these fee disclosure rules have not started yet.",
+      "The online listing rules do not apply before January 1, 2027, and the lease rules do not cover leases dated before that day.",
       "Listing a fee does not allow a landlord to charge a fee or raise rent if San Francisco’s Rent Ordinance (Chapter 37) does not allow it for a rent-controlled tenant.",
       "For a fee required by a covered lease without substantially compliant disclosure, Section 37.9G(d) bars eviction for nonpayment of that fee and late charges due to that unpaid fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.",
       "Whether a landlord’s disclosure substantially follows the law depends on the details of your case. If you get an eviction notice or court papers, get legal help right away and do not miss any response deadlines."

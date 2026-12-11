@@ -104,7 +104,7 @@ The checking agent works through this for each issue before updating `checkedOn`
 - The app does not calculate deposit interest. The Rent Board publishes the rate each year; landlords may deduct part of the Rent Board fee, and historical rates vary.
 - No lawyer or other person has reviewed the content. AI checks catch quotes that don't match the page; they are weaker at catching a quote that matches but is read wrongly. The guides say this, and send tenants to free counselors before they act.
 - Some primary-source sites block automated access, so the checks use a real browser. Where an agency summary was used instead of the statute text, the citation says so.
-- Law that has been passed but hasn't started yet (for example SF's fee disclosures from January 1, 2027) is labelled with its start date. Pending proposals are left out until they are enacted.
+- Law that applies only from a certain date (for example SF's fee disclosures from January 1, 2027) is labelled with that date, worded so it stays true once the date has passed. Pending proposals are left out until they are enacted.
 - San Francisco code text comes from American Legal Publishing (codelibrary.amlegal.com), which notes that its online code is not the official copy. Citations give the section; check the version label on the page when verifying.
 
 ## 6. Notes on quoting

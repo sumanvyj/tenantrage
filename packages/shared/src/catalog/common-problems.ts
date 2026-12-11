@@ -719,11 +719,11 @@ const sfRentalFeeDisclosures: TenantIssue = {
   relatedIssueIds: ['move-in-fees', 'eviction-notice', 'deposit-too-high'],
   category: 'rent',
   jurisdiction: 'SF',
-  title: 'Starting January 1, 2027: SF rental fee disclosures',
+  title: 'SF rental fee disclosures (listings and leases from January 1, 2027)',
   shortDescription:
-    'Starting January 1, 2027, San Francisco online rental listings must list fees upfront, and leases dated on or after that day must show the total monthly cost.',
+    'San Francisco online rental listings on or after January 1, 2027 must list fees upfront, and leases dated on or after that day must show the total monthly cost.',
   summary:
-    'Starting January 1, 2027, San Francisco online rental listings must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing’s total-cost disclosure does not substantially follow these rules, or a lease requires a fee without substantially following the disclosure rules, you may have the right to end your lease early. If a covered lease requires a fee without substantially following the disclosure rules, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.',
+    'San Francisco online rental listings on or after January 1, 2027 must clearly show any application, screening or similar fees. If a listing shows the rent, it must also show the Total Estimated Monthly Cost right next to the rent in the same size font. Leases dated January 1, 2027 or later must show that total on page one and next to the rent wherever rent appears, and list each fee separately. If a listing’s total-cost disclosure does not substantially follow these rules, or a lease requires a fee without substantially following the disclosure rules, you may have the right to end your lease early. If a covered lease requires a fee without substantially following the disclosure rules, your landlord also cannot evict you or charge late penalties over that unpaid fee. Talk to a tenant counselor or lawyer before acting.',
   keywords: [
     'hidden fees',
     'rental fees',
@@ -737,10 +737,10 @@ const sfRentalFeeDisclosures: TenantIssue = {
   workflow: 'information',
   eligibility: [
     'You are looking at or renting a home in San Francisco. Ask a tenant counselor whether San Francisco’s Rent Ordinance (Chapter 37) covers the unit.',
-    'Online listing rules start on January 1, 2027. Lease rules apply to leases dated January 1, 2027 or later.',
+    'Online listing rules apply from January 1, 2027. Lease rules apply to leases dated January 1, 2027 or later.',
   ],
   exceptions: [
-    'As of our AI check on December 8, 2026, these fee disclosure rules have not started yet.',
+    'The online listing rules do not apply before January 1, 2027, and the lease rules do not cover leases dated before that day.',
     'Listing a fee does not allow a landlord to charge a fee or raise rent if San Francisco’s Rent Ordinance (Chapter 37) does not allow it for a rent-controlled tenant.',
     'For a fee required by a covered lease without substantially compliant disclosure, Section 37.9G(d) bars eviction for nonpayment of that fee and late charges due to that unpaid fee, but it does not cancel a fee you otherwise lawfully agreed to in your lease or stop your landlord from collecting amounts owed.',
     'Whether a landlord’s disclosure substantially follows the law depends on the details of your case. If you get an eviction notice or court papers, get legal help right away and do not miss any response deadlines.',
@@ -949,7 +949,7 @@ const sfRentalFeeDisclosures: TenantIssue = {
   eligibilityRules: [],
   actionSteps: [
     {
-      title: 'Starting January 1, 2027: save and check the online listing',
+      title: 'Save and check online listings from January 1, 2027',
       description:
         'Save a copy of the listing with the date visible. Check that any application, screening or similar fees are clearly shown. If the listing shows the rent, check that the Total Estimated Monthly Cost is right next to it in the same size font, with a list showing what each included fee is for and how much it costs. That total covers base rent plus any other lawful ongoing fees you must pay to the landlord, or on the landlord’s behalf, as a condition of renting.',
       sourceIds: [
