@@ -34,7 +34,7 @@ official source  ──►  AI-assisted extraction  ──►  TenantIssue (Type
 - Keep the jurisdiction, who is covered, start dates and exceptions. A rule that only applies to rent-controlled units, or only from a certain date, says so.
 - A statutory deadline is never confused with a suggested response date. Letters ask for a reply "within 14 days" as a courtesy and say nothing about that being the law.
 - Penalties are described as what a court _may_ award, never as an entitlement.
-- No eligibility is assumed. If a fact decides eligibility, the intake asks for it (`affectsEligibility: true`) and "Not sure" leads to "needs more information", not a guess.
+- No eligibility is assumed. If a fact decides eligibility, the intake asks for it (`affectsEligibility: true`) and "Not sure" leads to "needs more information" and no letter, not a guess.
 - We never recommend withholding rent, repair-and-deduct, or ignoring an eviction notice, and we don't call the first two illegal (both are lawful in narrow cases). We refer tenants to a tenant counselor.
 - Eviction, lockout and dangerous-housing situations use the `urgent` workflow, which puts qualified local help first.
 - Legal content and letters are calm, precise and factual, even where the brand is not.
