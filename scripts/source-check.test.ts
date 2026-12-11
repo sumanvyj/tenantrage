@@ -8,6 +8,7 @@ import {
   checkVersion,
   collectPages,
   normalizeText,
+  ratesRunningOut,
   renderMarkdown,
   retryFailures,
 } from './source-check.ts';
@@ -219,4 +220,21 @@ test('every quote a reader can see is checked, city sections included', () => {
   const local = eviction.cities!.SF!.sources;
   assert.ok(local.length > 5);
   for (const { quote } of local) assert.ok(checked.has(quote));
+});
+
+test('yearly figures that run out within 90 days fail the report', () => {
+  const row = { percent: 1, sourceId: 'x' };
+  const tables = {
+    SF: [
+      { ...row, from: '2026-03-01', to: '2027-02-28' },
+      { ...row, from: '2027-03-01', to: '2028-02-29' },
+    ],
+  };
+  assert.deepEqual(ratesRunningOut(tables, '2027-12-01'), []);
+  const alerts = ratesRunningOut(tables, '2027-12-02');
+  assert.match(alerts.join(), /SF: .*after 2028-02-29/);
+  const report = buildReport([], new Map(), {}, alerts);
+  assert.equal(report.passed, false);
+  assert.match(renderMarkdown(report), /Figure needed.*2028-02-29/);
+  assert.equal(buildReport([], new Map(), {}).passed, true);
 });

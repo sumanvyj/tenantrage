@@ -13,6 +13,11 @@ import { withTranslations } from './translations/index.ts';
 import { repairsIssues } from './repairs.ts';
 import { repairsRentIssues } from './repairs-rent.ts';
 
+export {
+  rentCheckSources,
+  YEARLY_LIMITS,
+  type RatePeriod,
+} from './rentCheck.ts';
 export { AI_CHAT_SOURCES } from './ai-chat-sources.ts';
 
 /** Lays each city's sections onto the statewide guides. */

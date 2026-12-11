@@ -91,6 +91,8 @@ export const vi: Messages = {
     eligibilityTitle: 'Khi nào điều này có thể áp dụng',
     exceptionsTitle: 'Các trường hợp ngoại lệ',
     stepsTitle: 'Những việc quý vị có thể làm',
+    planSteps:
+      'Kế hoạch của quý vị chỉ hiển thị những bước phù hợp với câu trả lời của quý vị.',
     evidenceTitle: 'Bằng chứng cần giữ lại',
     helpTitle: 'Nơi tìm trợ giúp',
     relatedTitle: 'Hướng dẫn liên quan',
@@ -255,6 +257,122 @@ export const vi: Messages = {
     ifLeft: (n: number) =>
       `Nếu thời hạn này áp dụng, chủ nhà của quý vị còn ${n} ngày.`,
   },
+  log: {
+    title: 'Ghi nhật ký',
+    intro: 'Mỗi khi có chuyện xảy ra, hãy ghi lại:',
+    fields: [
+      'Ngày',
+      'Giờ',
+      'Chuyện gì đã xảy ra, theo lời của quý vị',
+      'Ai có mặt lúc đó',
+      'Bằng chứng quý vị giữ lại (ảnh, tin nhắn, thư từ)',
+      'Quý vị đã kể với ai hoặc nhờ ai giúp',
+    ],
+    only: 'Chỉ ghi những gì quý vị nhìn thấy và nghe thấy. Đừng ghi lại những gì luật sư nói với quý vị. Người khác có thể xem nhật ký này trong một vụ kiện.',
+    keep: 'Hãy cất ở nơi chỉ quý vị mở được, và giữ thêm một bản sao.',
+    sheetTitle: 'Nhật ký của tôi',
+    copy: 'Sao chép mẫu nhật ký trống',
+    copied: 'Đã sao chép. Hãy dán vào ghi chú hoặc email gửi cho chính quý vị.',
+    copyFailed:
+      'Không thể tự động sao chép. Mẫu nhật ký đã được chọn sẵn: hãy nhấn Ctrl+C (Cmd+C trên máy Mac).',
+    see: 'Xem mẫu nhật ký trống',
+    textLabel: 'Mẫu nhật ký trống để sao chép',
+  },
+
+  rentCheck: {
+    title: 'Tính mức tăng tiền thuê nhà của quý vị',
+    intro:
+      'Nhập các con số trong thông báo. Những gì quý vị nhập ở đây không được lưu hay gửi đi, nên sẽ mất khi quý vị rời khỏi hoặc tải lại trang này.',
+    rentNow: 'Tiền thuê nhà mỗi tháng hiện nay, trước khi tăng',
+    rentNowHelp:
+      'Tính bằng đô la. Nhập toàn bộ tiền thuê nhà, trước khi trừ bất kỳ khoản giảm giá tạm thời nào. Không tính các khoản thu riêng, như điện nước.',
+    rentAfter: 'Tiền thuê nhà mỗi tháng sau khi tăng',
+    rentAfterHelp: 'Tính theo cùng một cách.',
+    wasLower:
+      'Trong 12 tháng trước khi tiền thuê mới bắt đầu, có lúc nào tiền thuê nhà của quý vị thấp hơn không?',
+    wasLowerHelp: 'Không tính khoản giảm giá tạm thời.',
+    lowestRent: 'Tiền thuê nhà mỗi tháng thấp nhất trong 12 tháng đó',
+    startDate: 'Ngày tiền thuê mới bắt đầu',
+    noticeDate: 'Ngày thông báo được trao tận tay quý vị hoặc gửi qua bưu điện',
+    noticeDateHelp:
+      'Để trống nếu quý vị không biết. Nếu thông báo đến qua bưu điện, hãy dùng ngày trên dấu bưu điện và giữ lại phong bì.',
+    mailed: 'Thông báo có được gửi qua bưu điện không?',
+    submit: 'Tính',
+    amountError: 'Vui lòng nhập số tiền lớn hơn $0.',
+    higherError: 'Số này phải cao hơn tiền thuê nhà hiện nay của quý vị.',
+    lowestError: 'Số này phải thấp hơn tiền thuê nhà hiện nay của quý vị.',
+    startError:
+      'Công cụ này chỉ dùng cho tiền thuê bắt đầu từ ngày 1 tháng 4 năm 2024 trở đi.',
+    resultsTitle: 'Các con số của quý vị',
+    change: (from: string, to: string, by: string, percent: string) =>
+      `Tiền thuê nhà của quý vị tăng từ ${from} lên ${to} mỗi tháng. Tức là thêm ${by}, mức tăng ${percent}.`,
+    change12: (lowest: string, percent: string) =>
+      `Tính từ tiền thuê nhà thấp nhất trong 12 tháng trước đó (${lowest}), mức tăng là ${percent}. Quy định về thông báo và mức trần tiền thuê nhà của California được tính theo cách này.`,
+    unknown12:
+      'Quy định về thông báo và mức trần tiền thuê nhà của California được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tiền thuê mới bắt đầu. Hãy tìm lại biên nhận tiền thuê nhà cũ hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
+    noticeTitle: 'Thông báo',
+    noticeRule:
+      'Đối với hợp đồng thuê theo tháng và các hợp đồng định kỳ khác, Civil Code § 827 đòi hỏi thông báo bằng văn bản, được trao tận tay hoặc gửi qua bưu điện. Gọi điện, nhắn tin hoặc gửi email là không đủ. Phải thông báo ít nhất 30 ngày khi mức tăng từ 10% trở xuống, và ít nhất 90 ngày khi mức tăng trên 10%, tính cả mọi lần tăng trong 12 tháng trước khi tiền thuê mới bắt đầu.',
+    minimum: {
+      30: 'Tính theo cách đó, mức tăng của quý vị từ 10% trở xuống, nên mức tối thiểu đó là 30 ngày. Nếu quý vị được giảm giá tiền thuê nhà trong 12 tháng đó, có thể là 90 ngày. Hãy hỏi chuyên viên tư vấn cho người thuê nhà.',
+      90: 'Tính theo cách đó, mức tăng của quý vị trên 10%, nên mức tối thiểu đó là 90 ngày. Nếu tiền thuê nhà thay đổi do việc xét lại thu nhập hoặc thành phần gia đình theo luật định (recertification), thì là 30 ngày.',
+    },
+    minimumUnknown:
+      'Mức tối thiểu là ít nhất 30 ngày. Nếu không có lịch sử tiền thuê nhà, chúng tôi không thể biết có phải là 90 ngày hay không.',
+    noticeMailed:
+      'Nếu thông báo được gửi qua bưu điện thì cần thêm ngày: thêm 5 ngày nếu gửi từ trong California, hoặc thêm 10 ngày nếu gửi từ tiểu bang khác. Thư chuyển phát qua đêm thêm ít ngày hơn.',
+    mailedMinimum: (days: number) => `Thêm 5 ngày thì thành ${days} ngày.`,
+    noticeDays: (days: number) =>
+      `Theo các ngày quý vị nhập, thông báo đến trước khi tiền thuê mới bắt đầu ${days} ngày.`,
+    fewer: (days: number, minimum: number) =>
+      `${days} ít hơn ${minimum}. Hãy đem thông báo đến chuyên viên tư vấn cho người thuê nhà trước khi quyết định phải làm gì.`,
+    noticeLate:
+      'Theo các ngày quý vị nhập, thông báo đến sau khi tiền thuê mới bắt đầu. Hãy kiểm tra lại các ngày. Nếu đúng, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà.',
+    noticeOther:
+      'Số ngày này không dùng cho hợp đồng thuê nhà có ngày kết thúc cố định: hãy hỏi chuyên viên tư vấn cho người thuê nhà về loại hợp đồng đó. Luật khác hoặc một thỏa thuận có thể đòi hỏi thông báo sớm hơn.',
+    capTitle: 'Mức trần tiền thuê nhà của California',
+    capRule:
+      'Mức trần tiền thuê nhà của California (Civil Code § 1947.12) áp dụng cho nhiều chỗ ở và miễn trừ nhiều chỗ ở khác. Đối với chỗ ở thuộc diện áp dụng, trong bất kỳ 12 tháng nào, tiền thuê nhà chỉ có thể tăng tối đa 5% cộng với thay đổi chi phí sinh hoạt, không bao giờ quá 10%, và không quá hai lần tăng. Mức này được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tăng.',
+    capYours: (percent: string) =>
+      `Tính theo cách đó, mức tăng của quý vị là ${percent}.`,
+    capOverTen:
+      'Mức tăng của quý vị trên 10%. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần có áp dụng cho chỗ ở của quý vị không.',
+    capLink:
+      'Mức tăng dưới 10% vẫn có thể vượt mức trần. Bộ trưởng Tư pháp tiểu bang liệt kê mức trần cho từng quận. Hãy dùng khoảng ngày có ngày tiền thuê mới của quý vị bắt đầu:',
+    capLocal:
+      'Một số thành phố và quận có giới hạn riêng thấp hơn. Hãy hỏi thành phố hoặc quận của quý vị, hoặc chuyên viên tư vấn cho người thuê nhà.',
+    capEnds:
+      'Mức trần tiền thuê nhà của California (Civil Code § 1947.12) dự kiến chấm dứt vào ngày 1 tháng 1 năm 2030, trước khi tiền thuê mới của quý vị bắt đầu. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem giới hạn nào được áp dụng.',
+    foot: 'Đây chỉ là phép tính trên các con số quý vị đã nhập. Nó không quyết định mức tăng hay thông báo có đúng luật hay không. Trước khi trả ít hơn số tiền thông báo yêu cầu, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà hoặc luật sư.',
+    copy: 'Sao chép các con số này',
+    city: {
+      SF: {
+        rentNowHelp:
+          'Tính bằng đô la. Nhập tiền thuê nhà cơ bản, trước khi trừ bất kỳ khoản giảm giá tạm thời nào. Tính cả những gì quý vị thuê cùng với nhà, như chỗ đậu xe hoặc kho chứa đồ. Không tính các khoản chuyển giao chi phí (passthroughs) và các khoản thay đổi theo từng tháng.',
+        ask: 'Nhà của quý vị có thuộc diện giới hạn tăng tiền thuê nhà hằng năm của San Francisco không?',
+        askHelp:
+          'Nhiều chỗ ở trong các tòa nhà được xây vào hoặc trước ngày 13 tháng 6 năm 1979 thuộc diện này. Hầu hết nhà riêng và căn hộ condo thì không, nếu người thuê dọn vào từ ngày 1 tháng 1 năm 1996 trở đi. Chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board) có thể cho quý vị biết: 415-252-4600.',
+        yes: 'Có',
+        no: 'Không, hoặc nhà không ở San Francisco',
+        title: 'Giới hạn tăng tiền thuê nhà hằng năm của San Francisco',
+        ifCovered:
+          'Phần này chỉ dành cho chỗ ở thuộc diện giới hạn tăng tiền thuê nhà hằng năm của San Francisco. Chuyên viên tư vấn của Ủy ban Thuê nhà (Rent Board) có thể cho biết nhà của quý vị có thuộc diện này không: 415-252-4600.',
+        rate: (date: string, percent: string, rent: string, amount: string) =>
+          `Đối với tiền thuê bắt đầu từ ${date}, mức tăng hằng năm là ${percent}. Với tiền thuê ${rent}, tức là ${amount} mỗi tháng.`,
+        over: (by: string, more: string) =>
+          `Mức tăng của quý vị là ${by} mỗi tháng, nhiều hơn mức đó ${more}.`,
+        above:
+          'Đôi khi chủ nhà có thể tăng nhiều hơn mức hằng năm, chẳng hạn như cộng các mức tăng để dành từ những năm trước (mức tăng tích lũy, hay banked) hoặc một số chi phí được chuyển giao (passthroughs). Chúng tôi không tính các khoản đó. Chủ nhà phải cho quý vị biết bằng văn bản bao nhiêu là mức tăng hằng năm và bao nhiêu là mức tăng tích lũy. Chuyên viên tư vấn của Ủy ban Thuê nhà có thể kiểm tra giúp, và việc yêu cầu Ủy ban Thuê nhà xem xét mức tăng là miễn phí.',
+        once: 'Chủ nhà phải đợi ít nhất 12 tháng sau lần tăng gần nhất của quý vị mới được dùng mức tăng hằng năm hoặc mức tăng tích lũy, và trước tiên phải có giấy phép tăng tiền thuê nhà.',
+        passthrough:
+          'Nếu thông báo còn cộng thêm khoản chuyển giao chi phí (passthrough), tỷ lệ phần trăm và số ngày thông báo ở đây có thể quá thấp. Hãy hỏi chuyên viên tư vấn cho người thuê nhà.',
+        recent:
+          'Nếu tiền thuê nhà của quý vị đã tăng trong 12 tháng đó, hãy hỏi chuyên viên tư vấn của Ủy ban Thuê nhà trước khi dựa vào con số này.',
+        noRate:
+          'Chúng tôi không có mức tăng hằng năm của San Francisco cho ngày đó. Ủy ban Thuê nhà có liệt kê:',
+      },
+    },
+  },
   prompts: {
     title: 'Tiếp tục với công cụ trò chuyện AI',
     warningTitle: 'Trước khi dùng công cụ trò chuyện AI',
@@ -272,17 +390,30 @@ export const vi: Messages = {
     timelineTitle: 'Sắp xếp bằng chứng của quý vị',
     timelineText:
       'Hãy sao chép câu lệnh này vào công cụ trò chuyện AI mà quý vị đang dùng. Nó sẽ hỏi quý vị chuyện gì đã xảy ra, rồi liệt kê theo ngày kèm bằng chứng quý vị có, để quý vị đưa cho chuyên viên tư vấn cho người thuê nhà xem.',
+    timelineTells: [
+      'Chỉ sắp xếp câu chuyện của quý vị theo thứ tự. Không trả lời câu hỏi pháp lý.',
+    ],
+    prepareTitle: {
+      counselor: 'Chuẩn bị nói chuyện với chuyên viên tư vấn',
+      'small-claims': 'Chuẩn bị cho Tòa án Khiếu nại Nhỏ (Small Claims Court)',
+      'rent-board': 'Chuẩn bị nói chuyện với Ủy ban Thuê nhà (Rent Board)',
+    },
+    prepareText:
+      'Hãy sao chép câu lệnh này vào công cụ trò chuyện AI mà quý vị đang dùng. Nó sẽ hỏi về hoàn cảnh của quý vị, rồi đưa ra bản tóm tắt ngắn, những bằng chứng cần mang theo và các câu hỏi để quý vị hỏi.',
+    prepareTells: [
+      'Thu thập sự việc của quý vị và chuyển các vấn đề pháp lý thành câu hỏi. Không nói quý vị có thắng hay không.',
+      'Về luật, chỉ dùng hướng dẫn này và không bao giờ tự tính thời hạn.',
+    ],
     tellsTitle: 'Câu lệnh này yêu cầu AI:',
     tells: [
-      'Chỉ sắp xếp câu chuyện của quý vị theo thứ tự. Không trả lời câu hỏi pháp lý.',
       'Không bao giờ gợi ý giữ lại tiền thuê nhà hoặc bỏ qua một thông báo.',
       'Không hỏi tên hoặc địa chỉ của quý vị.',
       'Nếu quý vị nhắc đến việc bị trục xuất, bị khóa cửa không cho vào nhà hoặc giấy tờ của tòa án, hãy dừng lại và chỉ quý vị đến nơi trợ giúp pháp lý.',
     ],
     noInfo:
-      'Câu lệnh này không có thông tin nào của quý vị. Mọi người dùng hướng dẫn này đều nhận được câu lệnh giống nhau.',
+      'Các câu lệnh này không có thông tin nào của quý vị. Mọi người dùng hướng dẫn này đều nhận được câu lệnh giống nhau.',
     englishNote:
-      'Câu lệnh viết bằng tiếng Anh. Nó yêu cầu AI trả lời bằng tiếng Việt.',
+      'Các câu lệnh viết bằng tiếng Anh. Chúng yêu cầu AI trả lời bằng tiếng Việt.',
     copy: 'Sao chép câu lệnh',
     copied: 'Đã sao chép. Hãy dán vào công cụ trò chuyện AI của quý vị.',
     copyFailed:

@@ -2,6 +2,7 @@
 // Francisco law alone are ordinary guides in the other catalog files.
 
 import type { CitySection, LegalSource } from '../../types.ts';
+import { rentCheckSources } from '../rentCheck.ts';
 import { rentBoardCounselors } from '../repairs-rent.ts';
 import {
   evictionNoticeHelp,
@@ -456,13 +457,13 @@ const sections: Record<string, Omit<CitySection, 'translations'>> = {
     },
     notes: [],
     steps: [],
-    sources: [],
+    sources: rentCheckSources.SF,
   },
   'rent-increase-notice': {
     resources: [rentBoardPhone],
     notes: [],
     steps: [],
-    sources: [],
+    sources: rentCheckSources.SF,
   },
   retaliation: {
     resources: [evictionNoticeHelp, rentBoardCounseling],
