@@ -107,7 +107,7 @@ export interface Resource {
 }
 
 /**
- * What one city adds to a statewide guide. `inCity` (catalog/places.ts) puts
+ * What one city adds to a statewide guide. `inPlace` (places.ts) puts
  * the two together, so the state's text is never copied.
  */
 export interface CitySection {
@@ -134,7 +134,10 @@ export interface CitySectionTranslation {
 export type Workflow = 'guided' | 'information';
 
 export interface TenantIssue {
+  /** Never shown, and never changed: saved answers are kept under it. */
   id: string;
+  /** The guide's name in its address, if not its id. See `slugOf`. */
+  slug?: string;
   category: Category;
   jurisdiction: Jurisdiction;
   title: string;
@@ -165,7 +168,7 @@ export interface TenantIssue {
   /** On statewide guides only: what each city adds. */
   cities?: Partial<Record<City, CitySection>>;
 
-  /** Set by `inCity`, never in the catalog: the city's own notes and steps. */
+  /** Set by `inPlace`, never in the catalog: the city's own notes and steps. */
   local?: { city: City; notes: string[]; steps: ActionStep[] };
 
   /** Ids of other catalog issues worth reading alongside this one. */

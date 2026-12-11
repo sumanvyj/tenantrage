@@ -3,11 +3,11 @@ import type { Messages } from './en.ts';
 // AI translation (Traditional Chinese), pending review by a native speaker.
 export const zhHant: Messages = {
   meta: {
-    documentTitle: 'Tenant Rage：三藩市租客權益',
+    documentTitle: 'Tenant Rage：加州租客權益',
     description:
-      '免費的三藩市租客權益指南，提供五種語言。回答幾個問題，就可以取得行動計劃和寫給房東的信。',
+      '免費的加州租客權益指南，提供五種語言。回答幾個問題，就可以取得行動計劃和寫給房東的信。',
     pageTitle: (page: string) => `${page} – Tenant Rage`,
-    intakeTitle: (issue: string) => `建立您的個案：${issue}`,
+    intakeTitle: (issue: string) => `制定您的計劃：${issue}`,
     planTitle: (issue: string) => `您的行動計劃：${issue}`,
   },
   language: {
@@ -15,7 +15,6 @@ export const zhHant: Messages = {
   },
   layout: {
     skipLink: '跳到主要內容',
-    brandTag: '三藩市',
     methodologyLink: '我們如何研究法律',
     disclaimer:
       'Tenant Rage 提供經 AI 核對的法律資訊，並非法律意見。我們不是您的律師。法律會改變，請查閱官方資料來源或向租客輔導員查詢。',
@@ -33,7 +32,14 @@ export const zhHant: Messages = {
       '本指南由 AI 翻譯，未經人手審閱。如有任何不清楚的地方，請查看英文原文。',
   },
   places: {
+    name: { CA: '加州', SF: '三藩市' },
+    title: { CA: '加州租客權益', SF: '三藩市租客權益' },
     inCity: { SF: '在三藩市' },
+    listTitle: '按地區查看指南',
+    cityNote: '本指南說明加州法律。您所在的城市可能有更強的規定。',
+    cityLink: { SF: '查看三藩市版本' },
+    ask: { SF: '您的住所在三藩市嗎？' },
+    askText: { SF: '三藩市有自己的租客規定和協助資源。' },
   },
 
   jurisdiction: {
@@ -69,10 +75,10 @@ export const zhHant: Messages = {
     back: '← 所有問題',
     urgentTitle: '立即求助',
     urgentText:
-      '這類情況可能發展得很快。如果有人身處危險，請先尋求緊急救助。然後，請今天就聯絡律師或以下其中一個本地協助機構。',
-    buildTitle: '建立您的個案。',
+      '這類情況可能發展得很快。如果有人身處危險，請先尋求緊急救助。然後，請今天就聯絡律師或以下其中一個協助機構。',
+    buildTitle: '制定您的計劃。',
     buildText: '回答幾個問題，我們會為您整理下一步行動，以及一封寫給房東的信。',
-    buildButton: '建立您的個案',
+    buildButton: '制定您的計劃',
     eligibilityTitle: '何時可能適用',
     exceptionsTitle: '例外情況',
     stepsTitle: '您可以怎樣做',
@@ -85,7 +91,7 @@ export const zhHant: Messages = {
   },
   intake: {
     back: '← 返回此問題',
-    title: '建立您的個案。',
+    title: '制定您的計劃。',
     privacy:
       '您的答案只會保留在這部裝置上，絕不會傳送到任何地方。您可以在本頁底部刪除答案。',
     required: '（必填）',
@@ -117,7 +123,7 @@ export const zhHant: Messages = {
       '寄出前，請填妥所有 [方括號] 內的內容。您的修改不會被儲存，離開前請先複製這封信。',
     letterLabel: '寫給房東的信',
     letterEnglishNote:
-      '這封信是英文的，因為房東、法院和租務委員會 (Rent Board) 都以英文處理事務。',
+      '這封信是英文的，因為房東、法院和政府部門都以英文處理事務。',
     translationTitle: '這封信的內容',
     translationNote:
       '此翻譯幫助您明白信件內容。請寄出上方的英文版本。您在上方所作的修改不會顯示在這裡。',
@@ -148,14 +154,14 @@ export const zhHant: Messages = {
       `我們需要更多資料，才能判斷此保障是否適用。請回答：${labels.join('；')}。`,
   },
   saved: {
-    openPlan: '開啟我的計畫',
+    openPlan: '開啟我的計劃',
     addToCalendar: '將期限加入行事曆',
     unconfirmed: '尚未確認：請完成您的答案以便核對。',
-    myCases: '您的個案',
-    addCase: '新增另一個個案',
-    deleteCase: '刪除這個個案',
-    confirmCase: '要刪除這個個案嗎？您的其他個案會保留。此操作無法復原。',
-    ask: '之後還會回來嗎？請儲存您的計畫，除非您與他人共用這部裝置。',
+    myCases: '您的計劃',
+    addCase: '開始另一個計劃',
+    deleteCase: '刪除這個計劃',
+    confirmCase: '要刪除這個計劃嗎？您的其他計劃會保留。此操作無法復原。',
+    ask: '之後還會回來嗎？請儲存您的計劃，除非您與他人共用這部裝置。',
     notNow: '暫時不要',
     saved: '已儲存在這部裝置上。',
     label: '您儲存的答案',
@@ -165,7 +171,7 @@ export const zhHant: Messages = {
     blocked: '您的瀏覽器無法儲存答案。重新整理頁面就會清除答案。',
     keep: '儲存在這部裝置上',
     delete: '全部刪除',
-    confirm: '要刪除您的所有個案和答案嗎？此操作無法復原。',
+    confirm: '要刪除您的所有計劃和答案嗎？此操作無法復原。',
     deleted: '已刪除。本網站沒有保留您的任何答案。',
     deleteFailed: '您的瀏覽器阻止了刪除。請在瀏覽器設定中清除本網站的資料。',
   },
@@ -185,6 +191,7 @@ export const zhHant: Messages = {
     unsorted: '我們還未能配對到相關指南。請補充更多細節，或在下方選擇主題。',
     matched: (topics: string[]) => `符合的主題：${topics.join('、')}`,
     noGuide: '我們目前還沒有這方面的指南。',
+    legalAidLink: '在 LawHelpCA 尋找免費法律援助',
     counselorLink: '聯絡租務委員會 (Rent Board) 輔導員',
     orSearch: '或搜尋所有問題',
     photoTitle: '收到房東的信件嗎？',
@@ -263,12 +270,12 @@ export const zhHant: Messages = {
     label: '哪裡出了問題，或有甚麼可以改善？',
     placeholder: '錯誤、令人困惑的內容、無法使用的頁面……',
     privacyGitHub:
-      '這會在 GitHub 上建立一則任何人都可以閱讀的公開問題，您需要一個免費的 GitHub 帳戶。請勿填寫您的姓名、地址或個案詳情。',
+      '這會在 GitHub 上建立一則任何人都可以閱讀的公開問題，您需要一個免費的 GitHub 帳戶。請勿填寫您的姓名、地址或您的情況詳情。',
     includeInfo: '附上頁面資料（網址、語言、瀏覽器），幫助我們修正問題',
     showInfo: '查看附上的內容',
     submit: '前往 GitHub 繼續',
     privacy:
-      '我們會將此內容公開發佈在 GitHub 上，任何人都可以閱讀。您不需要帳戶。請勿填寫您的姓名、地址或個案詳情。',
+      '我們會將此內容公開發佈在 GitHub 上，任何人都可以閱讀。您不需要帳戶。請勿填寫您的姓名、地址或您的情況詳情。',
     send: '傳送',
     sending: '傳送中……',
     checking: '檢查中……',

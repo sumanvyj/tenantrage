@@ -192,6 +192,7 @@
 
 .issue-meta {
   display: flex;
+  flex-wrap: wrap;
   gap: var(--space-2);
 }
 
@@ -261,4 +262,18 @@
 
 .featured-list a span {
   color: var(--color-accent);
+}
+
+/* Places */
+
+.city-note {
+  margin: 0 0 var(--space-5);
+}
+
+.city-help {
+  margin-top: var(--space-4);
+}
+
+.city-help h3 {
+  margin: 0 0 var(--space-2);
 }

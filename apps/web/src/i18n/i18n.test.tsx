@@ -12,15 +12,9 @@ import { App } from '../App.tsx';
 import { normalize, searchIssues } from '../features/discovery/categories.ts';
 import { detectLocale, I18nProvider, MESSAGES } from './I18nProvider.tsx';
 import { localizeIssue } from './localizeIssue.ts';
-
-const go = (hash: string) =>
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
+import { at, go } from '../testing.ts';
 
 beforeEach(() => {
-  window.location.hash = '#/';
   window.localStorage.clear();
   window.sessionStorage.clear();
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
@@ -116,8 +110,9 @@ describe('search', () => {
 
 describe('App in Spanish', () => {
   it('translates the UI and switches language from the header', () => {
+    window.history.replaceState(null, '', '/es/');
     render(
-      <I18nProvider initialLocale="es">
+      <I18nProvider>
         <App issues={fixtureIssues} />
       </I18nProvider>,
     );
@@ -135,12 +130,13 @@ describe('App in Spanish', () => {
   });
 
   it('keeps the letter in English and shows a translated copy', async () => {
+    window.history.replaceState(null, '', '/es/');
     render(
-      <I18nProvider initialLocale="es">
+      <I18nProvider>
         <App issues={fixtureIssues} />
       </I18nProvider>,
     );
-    await go(`#/issues/${fixtureGuidedIssue.id}/intake`);
+    await go(`/es${at(fixtureGuidedIssue, 'intake')}`);
     const t = MESSAGES.es;
 
     fireEvent.change(screen.getByLabelText(/Su nombre/), {
@@ -160,7 +156,6 @@ describe('App in Spanish', () => {
       target: { value: 'no' },
     });
     fireEvent.click(screen.getByRole('button', { name: t.intake.submit }));
-    await go(window.location.hash);
 
     expect(
       screen.getByText(t.plan.applicability['potentially-applicable']),
@@ -182,8 +177,9 @@ describe('an issue with only its homepage text translated', () => {
       ...fixtureGuidedIssue,
       translations: { vi: { reviewedBy: 'ai-only', title: 'Tiền đặt cọc' } },
     };
+    window.history.replaceState(null, '', '/vi/');
     render(
-      <I18nProvider initialLocale="vi">
+      <I18nProvider>
         <App issues={[issue]} />
       </I18nProvider>,
     );
@@ -191,7 +187,7 @@ describe('an issue with only its homepage text translated', () => {
     expect(screen.getByText('Tiền đặt cọc', { selector: '.issue-title' }));
     expect(screen.getByText(content.unreviewed)).toBeInTheDocument();
 
-    await go(`#/issues/${issue.id}`);
+    await go(`/vi${at(issue)}`);
     expect(screen.getByText(issue.title)).toHaveAttribute('lang', 'en');
     expect(screen.getByText(content.englishOnly)).toBeInTheDocument();
   });
@@ -199,8 +195,9 @@ describe('an issue with only its homepage text translated', () => {
 
 describe('reader and timeline in Spanish', () => {
   it('translates the complaint box and says it reads English', () => {
+    window.history.replaceState(null, '', '/es/');
     render(
-      <I18nProvider initialLocale="es">
+      <I18nProvider>
         <App issues={fixtureIssues} />
       </I18nProvider>,
     );

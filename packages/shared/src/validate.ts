@@ -1,3 +1,4 @@
+import { slugErrors } from './places.ts';
 import { LOCALES, type Condition, type TenantIssue } from './types.ts';
 
 const ISO_DATE = /^\d{4}-\d{2}-\d{2}$/;
@@ -115,7 +116,7 @@ export function validateIssues(issues: TenantIssue[]): string[] {
           errors.push(`${at}: statewide, but source "${s.id}" is local`);
     } else if (cities.length > 0)
       errors.push(`${at}: only a statewide guide can have city sections`);
-    if (issue.local) errors.push(`${at}: local is for inCity to set`);
+    if (issue.local) errors.push(`${at}: local is for inPlace to set`);
 
     for (const [city, section] of cities) {
       const where = `${at} city "${city}"`;
@@ -168,6 +169,8 @@ export function validateIssues(issues: TenantIssue[]): string[] {
 
     errors.push(...validateTranslations(issue, at, questionIds));
   }
+
+  errors.push(...slugErrors(issues));
 
   const ranks = new Map<number, string>();
   for (const issue of issues) {

@@ -8,6 +8,7 @@ import {
   fixturePlans,
   fixtureUrgentIssue,
   generateActionPlan,
+  type Locale,
   type TenantIssue,
 } from '@tenantrage/shared';
 import { App } from './App.tsx';
@@ -17,17 +18,18 @@ import {
 } from './features/resolution/ActionPlanPage.tsx';
 import { KEY } from './features/saved/useSaved.ts';
 import { en } from './i18n/messages/en.ts';
-import { BASE, hrefFor, navigate, parseLocation } from './lib/routing.ts';
-
-const go = (hash: string) =>
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
+import {
+  hrefFor,
+  inLocale,
+  localeFromPath,
+  navigate,
+  parseLocation,
+  type Route,
+} from './lib/routing.ts';
+import { at, go, here } from './testing.ts';
 
 beforeEach(() => {
   sessionStorage.clear();
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 
@@ -36,44 +38,72 @@ afterEach(() => {
 });
 
 describe('routes', () => {
-  const B = BASE;
-  it('reads guides from the path and case steps from the hash', () => {
-    expect(parseLocation(B, '')).toEqual({ name: 'home' });
-    expect(parseLocation(`${B}index.html`, '')).toEqual({ name: 'home' });
-    expect(parseLocation(`${B}issues/a/`, '')).toEqual({
-      name: 'issue',
-      id: 'a',
-    });
-    expect(parseLocation(`${B}issues/a`, '#main')).toEqual({
-      name: 'issue',
-      id: 'a',
-    });
-    expect(parseLocation(`${B}case/`, '#/issues/a~2/intake')).toEqual({
-      name: 'intake',
-      id: 'a~2',
-    });
-    expect(parseLocation(`${B}case/`, '#/issues/a/plan/')).toEqual({
-      name: 'plan',
-      id: 'a',
-    });
-    expect(parseLocation(`${B}case/`, '')).toEqual({ name: 'not-found' });
-    expect(parseLocation(`${B}nope/`, '')).toEqual({ name: 'not-found' });
+  const mold = { place: 'CA', slug: 'mold' } as const;
+  const sfMold = { place: 'SF', slug: 'mold' } as const;
+  const cases: [string, Route, Locale?][] = [
+    ['/', { name: 'home' }],
+    ['/es/', { name: 'home' }, 'es'],
+    ['/california/', { name: 'place', place: 'CA' }],
+    ['/california/san-francisco/', { name: 'place', place: 'SF' }],
+    ['/california/mold/', { name: 'issue', ...mold }],
+    ['/california/san-francisco/mold/', { name: 'issue', ...sfMold }],
+    ['/california/mold/#questions', { name: 'intake', ...mold }],
+    ['/california/mold/#plan', { name: 'plan', ...mold }],
+    ['/california/mold/#plan-2', { name: 'plan', ...mold, n: 2 }],
+    [
+      '/zh-hant/california/san-francisco/mold/#questions-12',
+      { name: 'intake', ...sfMold, n: 12 },
+      'zh-Hant',
+    ],
+  ];
+
+  it.each(cases)('%s both ways', (href, route, locale = 'en') => {
+    const { pathname, hash } = new URL(href, 'https://example.org');
+    expect(parseLocation(pathname, hash)).toEqual(route);
+    expect(localeFromPath(pathname)).toBe(locale);
+    expect(hrefFor(route, locale)).toBe(href);
   });
 
-  it('keeps case details after the #, and guides on real paths', () => {
-    expect(hrefFor({ name: 'home' })).toBe(B);
-    expect(hrefFor({ name: 'issue', id: 'a b' })).toBe(`${B}issues/a%20b/`);
-    expect(hrefFor({ name: 'plan', id: 'a~2' })).toBe(
-      `${B}case/#/issues/a~2/plan`,
+  it('ignores fragments that are not a step of a plan', () => {
+    for (const hash of [
+      '#main',
+      '#plan-1',
+      '#plan-0',
+      '#plans',
+      '#/issues/mold/plan',
+    ])
+      expect(parseLocation('/california/mold/', hash).name).toBe('issue');
+    expect(parseLocation('/', '#plan')).toEqual({ name: 'home' });
+    expect(parseLocation('/california/', '#plan').name).toBe('place');
+  });
+
+  it.each([
+    '/nope/',
+    '/issues/mold/',
+    '/case/',
+    '/san-francisco/mold/',
+    '/california/san-francisco/mold/more/',
+    '/california/mold/more/',
+    '/en/california/',
+    '/ES/california/',
+  ])('finds nothing at %s', (path) => {
+    expect(parseLocation(path, '').name).toBe('not-found');
+  });
+
+  it('reads an address with or without its last slash', () => {
+    expect(parseLocation('/california/mold', '')).toEqual({
+      name: 'issue',
+      ...mold,
+    });
+    expect(parseLocation('/index.html', '')).toEqual({ name: 'home' });
+  });
+
+  it('finds the same page in another language', () => {
+    expect(inLocale('/california/mold/', 'vi')).toBe('/vi/california/mold/');
+    expect(inLocale('/vi/california/mold/', 'zh-Hant')).toBe(
+      '/zh-hant/california/mold/',
     );
-    for (const route of [
-      { name: 'issue', id: 'x' },
-      { name: 'intake', id: 'x~3' },
-      { name: 'plan', id: 'x' },
-    ] as const) {
-      const url = new URL(hrefFor(route), 'https://example.org');
-      expect(parseLocation(url.pathname, url.hash)).toEqual(route);
-    }
+    expect(inLocale('/vi/', 'en')).toBe('/');
   });
 });
 
@@ -97,13 +127,9 @@ describe('App', () => {
   it('walks from an issue to an action plan', async () => {
     render(<App issues={fixtureIssues} />);
     fireEvent.click(screen.getAllByText(fixtureGuidedIssue.title)[0]!);
-    expect(`${window.location.pathname}${window.location.hash}`).toBe(
-      hrefFor({ name: 'issue', id: fixtureGuidedIssue.id }),
-    );
-    await go(window.location.hash);
+    expect(here()).toBe(at(fixtureGuidedIssue));
 
-    fireEvent.click(screen.getByRole('button', { name: 'Build your case' }));
-    await go(window.location.hash);
+    fireEvent.click(screen.getByRole('button', { name: 'Make your plan' }));
 
     // Required fields are enforced.
     fireEvent.click(screen.getByRole('button', { name: 'Get my action plan' }));
@@ -126,7 +152,6 @@ describe('App', () => {
       target: { value: 'no' },
     });
     fireEvent.click(screen.getByRole('button', { name: 'Get my action plan' }));
-    await go(window.location.hash);
 
     expect(
       screen.getByText('This protection may apply to you'),
@@ -139,25 +164,21 @@ describe('App', () => {
     expect(letter.value).toContain('[Landlord name]');
   });
 
-  it('sends a refreshed plan page back to the questionnaire', async () => {
+  it('shows the guide for a plan with nothing saved', async () => {
     render(<App issues={fixtureIssues} />);
-    await go(`#/issues/${fixtureGuidedIssue.id}/plan`);
-    expect(window.location.hash).toBe(
-      `#/issues/${fixtureGuidedIssue.id}/intake`,
-    );
+    await go(at(fixtureGuidedIssue, 'plan'));
+    expect(here()).toBe(at(fixtureGuidedIssue));
   });
 
   it('has no questionnaire for informational issues', async () => {
     render(<App issues={fixtureIssues} />);
-    await go(`#/issues/${fixtureInfoIssue.id}/intake`);
-    expect(`${window.location.pathname}${window.location.hash}`).toBe(
-      hrefFor({ name: 'issue', id: fixtureInfoIssue.id }),
-    );
+    await go(at(fixtureInfoIssue, 'intake'));
+    expect(here()).toBe(at(fixtureInfoIssue));
   });
 
   it('shows not found for unknown issues', async () => {
     render(<App issues={fixtureIssues} />);
-    await go('#/issues/does-not-exist');
+    await go('/california/does-not-exist/');
     expect(screen.getByText('Page not found')).toBeInTheDocument();
   });
 });
@@ -193,16 +214,16 @@ describe('a guide that is urgent and guided', () => {
       expect(before(links[0]!, next)).toBe(true);
     };
 
-    await go(`#/issues/${id}`);
-    order(screen.getByRole('button', { name: 'Build your case' }));
+    await go(at(urgent));
+    order(screen.getByRole('button', { name: 'Make your plan' }));
     // Steps that depend on the answers aren't listed yet.
     expect(screen.getByText('Gather your records')).toBeInTheDocument();
     expect(screen.queryByText('Send a request letter')).toBeNull();
 
-    await go(`#/issues/${id}/intake`);
+    await go(at(urgent, 'intake'));
     order(screen.getByLabelText(/Your name/));
 
-    await go(`#/issues/${id}/plan`);
+    await go(at(urgent, 'plan'));
     order(screen.getByText('Next steps'));
     expect(
       screen.getByLabelText<HTMLTextAreaElement>('Letter to your landlord')
@@ -217,12 +238,10 @@ describe('a guide that is urgent and guided', () => {
         target: { value: 'They kept my deposit. I moved out October 1.' },
       });
       fireEvent.click(screen.getByRole('button', { name: title }));
-      await go(window.location.hash);
     };
     await complain();
     expect(screen.getByText(emergency)).toBeInTheDocument();
-    fireEvent.click(screen.getByRole('button', { name: 'Build your case' }));
-    await go(window.location.hash);
+    fireEvent.click(screen.getByRole('button', { name: 'Make your plan' }));
     // What the tenant wrote still waits to be confirmed.
     expect(screen.getByText('Use this')).toBeInTheDocument();
     fireEvent.change(screen.getByLabelText(/Your name/), {
@@ -231,7 +250,7 @@ describe('a guide that is urgent and guided', () => {
 
     act(() => navigate({ name: 'home' }));
     await complain();
-    expect(window.location.hash).toBe(`#/issues/${id}/intake`);
+    expect(here()).toBe(at(urgent, 'intake'));
     expect(screen.getByLabelText(/Your name/)).toHaveValue('Pat');
     expect(screen.getByText(/\(1\)/)).toBeInTheDocument();
   });

@@ -207,6 +207,7 @@ const rentIncreaseNotice: TenantIssue = {
 
 const statewideRentCap: TenantIssue = {
   id: 'ca-rent-cap',
+  slug: 'rent-cap',
   relatedIssueIds: ['rent-increase', 'rent-increase-notice'],
   category: 'rent',
   jurisdiction: 'CA',

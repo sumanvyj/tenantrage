@@ -12,4 +12,6 @@ Checked on 2026-12-10, when 11 guides became statewide and San Francisco's parts
 | repairs-not-made, mold         | Ask in writing; contact local code enforcement or the health department                                                             | The Attorney General's page                                                                               |
 | ca-rent-cap                    | Check local rent control first                                                                                                      | Civ. Code § 1947.12, already cited                                                                        |
 
+The place question, the note on statewide guides ("Your city may have stronger rules") and the San Francisco help on statewide urgent guides say nothing new about the law.
+
 The old eviction guide said the state's just-cause law "does not apply if a local just-cause law already covers your home". Section 1946.2(i) is narrower than that for laws adopted or amended after September 1, 2019, so the sentence was replaced.

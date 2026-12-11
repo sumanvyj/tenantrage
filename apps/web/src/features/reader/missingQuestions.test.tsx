@@ -4,7 +4,6 @@ import { beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
 
 beforeEach(() => {
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 

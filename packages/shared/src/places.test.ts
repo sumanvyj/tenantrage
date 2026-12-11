@@ -1,7 +1,16 @@
 import { describe, expect, it } from 'vitest';
-import type { TenantIssue } from '../types.ts';
-import { validateIssues } from '../validate.ts';
-import { inCity, placeOf, tenantIssues } from './index.ts';
+import type { TenantIssue } from './types.ts';
+import { validateIssues } from './validate.ts';
+import { tenantIssues } from './catalog/index.ts';
+import {
+  inPlace,
+  isIn,
+  placeFor,
+  placeOf,
+  PLACES,
+  slugErrors,
+  slugOf,
+} from './places.ts';
 
 const find = (id: string) => tenantIssues.find((i) => i.id === id)!;
 const statewide = tenantIssues.filter((i) => i.jurisdiction === 'CA');
@@ -40,10 +49,10 @@ describe('statewide guides', () => {
   });
 });
 
-describe('inCity', () => {
+describe('inPlace', () => {
   it('puts San Francisco’s help first on an eviction or lockout', () => {
     for (const id of ['eviction-notice', 'lockout-or-threats']) {
-      const sf = inCity(find(id), 'SF');
+      const sf = inPlace(find(id), 'SF');
       expect(sf.actionSteps[0]!.description).toContain('415-659-9184');
       expect(sf.escalationResources[0]!.url).toMatch(/evictiondefense|sf\.gov/);
       expect(sf.actionSteps).toHaveLength(find(id).actionSteps.length);
@@ -54,7 +63,7 @@ describe('inCity', () => {
 
   it('keeps everything the state guide has', () => {
     for (const issue of statewide) {
-      const sf = inCity(issue, 'SF');
+      const sf = inPlace(issue, 'SF');
       expect(sf.sources).toEqual(expect.arrayContaining(issue.sources));
       for (const { url } of issue.escalationResources)
         expect(sf.escalationResources.map((r) => r.url)).toContain(url);
@@ -67,12 +76,12 @@ describe('inCity', () => {
 
   it('leaves a guide alone when the city adds nothing', () => {
     const issue = find('deposit-not-returned');
-    expect(inCity(issue, 'SF')).toBe(issue);
+    expect(inPlace(issue, 'SF')).toBe(issue);
   });
 
   it('knows which place a guide is for', () => {
     expect(placeOf(find('mold'))).toBe('CA');
-    expect(placeOf(inCity(find('mold'), 'SF'))).toBe('SF');
+    expect(placeOf(inPlace(find('mold'), 'SF'))).toBe('SF');
     expect(placeOf(find('sf-buyout-offer'))).toBe('SF');
   });
 });
@@ -113,5 +122,33 @@ describe('validateIssues on city sections', () => {
         { ...mold, relatedIssueIds: [], jurisdiction: 'SF' },
       ]).join(),
     ).toMatch(/only a statewide guide/);
+  });
+});
+
+describe('addresses', () => {
+  it('names every guide, without clashing with places or languages', () => {
+    expect(slugErrors(tenantIssues)).toEqual([]);
+    for (const issue of tenantIssues)
+      expect(slugOf(issue)).not.toMatch(/^(sf|ca)-/);
+    const places = Object.values(PLACES).map((p) => p.slug);
+    expect(new Set(places).size).toBe(places.length);
+  });
+
+  it('catches a clash', () => {
+    const mold = find('mold');
+    for (const slug of ['san-francisco', 'zh-hant', 'api', 'Mold', 'a/b'])
+      expect(slugErrors([{ ...mold, slug }])).toHaveLength(1);
+    expect(
+      slugErrors([mold, { ...mold, id: 'other', slug: 'mold' }]),
+    ).toHaveLength(1);
+  });
+
+  it('says which places have a page for a guide', () => {
+    expect(isIn(find('mold'), 'SF')).toBe(true);
+    expect(isIn(find('deposit-not-returned'), 'SF')).toBe(false);
+    expect(isIn(find('sf-no-heat'), 'CA')).toBe(false);
+    expect(placeFor(find('sf-no-heat'), 'CA')).toBe('SF');
+    expect(placeFor(find('mold'), 'SF')).toBe('SF');
+    expect(placeFor(find('deposit-not-returned'), 'SF')).toBe('CA');
   });
 });

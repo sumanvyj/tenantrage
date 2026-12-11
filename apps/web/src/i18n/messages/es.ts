@@ -3,11 +3,11 @@ import type { Messages } from './en.ts';
 // AI translation (Spanish), pending review by a native speaker.
 export const es: Messages = {
   meta: {
-    documentTitle: 'Tenant Rage: derechos de inquilinos en San Francisco',
+    documentTitle: 'Tenant Rage: derechos de inquilinos en California',
     description:
-      'Guías gratuitas sobre los derechos de los inquilinos en San Francisco, en cinco idiomas. Responda unas preguntas para obtener un plan de acción y una carta para su propietario.',
+      'Guías gratuitas sobre los derechos de los inquilinos en California, en cinco idiomas. Responda unas preguntas para obtener un plan de acción y una carta para su propietario.',
     pageTitle: (page: string) => `${page} – Tenant Rage`,
-    intakeTitle: (issue: string) => `Arme su caso: ${issue}`,
+    intakeTitle: (issue: string) => `Arme su plan: ${issue}`,
     planTitle: (issue: string) => `Su plan de acción: ${issue}`,
   },
   language: {
@@ -15,7 +15,6 @@ export const es: Messages = {
   },
   layout: {
     skipLink: 'Saltar al contenido principal',
-    brandTag: 'San Francisco',
     methodologyLink: 'Cómo investigamos la ley',
     disclaimer:
       'Tenant Rage ofrece información legal revisada con IA, no asesoría legal. No somos su abogado. Las leyes cambian, así que consulte las fuentes oficiales o hable con un consejero de inquilinos.',
@@ -33,7 +32,20 @@ export const es: Messages = {
       'Esta guía fue traducida con IA y ninguna persona la ha revisado. Si algo no le parece claro, consulte la versión en inglés.',
   },
   places: {
+    name: { CA: 'California', SF: 'San Francisco' },
+    title: {
+      CA: 'Derechos de los inquilinos en California',
+      SF: 'Derechos de los inquilinos en San Francisco',
+    },
     inCity: { SF: 'En San Francisco' },
+    listTitle: 'Guías por lugar',
+    cityNote:
+      'Esta guía trata la ley de California. Su ciudad puede tener reglas más fuertes.',
+    cityLink: { SF: 'Ver la versión de San Francisco' },
+    ask: { SF: '¿Su vivienda está en San Francisco?' },
+    askText: {
+      SF: 'San Francisco tiene sus propias reglas y ayuda para inquilinos.',
+    },
   },
 
   jurisdiction: {
@@ -72,11 +84,11 @@ export const es: Messages = {
     back: '← Todos los problemas',
     urgentTitle: 'Obtenga ayuda ahora',
     urgentText:
-      'Esto puede avanzar rápido. Si alguien está en peligro, busque primero ayuda de emergencia. Después, comuníquese hoy mismo con un abogado o con uno de los grupos de ayuda locales de abajo.',
-    buildTitle: 'Arme su caso.',
+      'Esto puede avanzar rápido. Si alguien está en peligro, busque primero ayuda de emergencia. Después, comuníquese hoy mismo con un abogado o con uno de los grupos de ayuda de abajo.',
+    buildTitle: 'Arme su plan.',
     buildText:
       'Responda algunas preguntas y prepararemos sus próximos pasos y una carta para su propietario.',
-    buildButton: 'Arme su caso',
+    buildButton: 'Arme su plan',
     eligibilityTitle: 'Cuándo puede aplicarse',
     exceptionsTitle: 'Excepciones',
     stepsTitle: 'Lo que puede hacer',
@@ -89,7 +101,7 @@ export const es: Messages = {
   },
   intake: {
     back: '← Volver al problema',
-    title: 'Arme su caso.',
+    title: 'Arme su plan.',
     privacy:
       'Sus respuestas se quedan en este dispositivo y nunca se envían a ningún lugar. Puede borrarlas al final de esta página.',
     required: '(obligatorio)',
@@ -125,7 +137,7 @@ export const es: Messages = {
       'Complete lo que esté entre [corchetes] antes de enviarla. Sus cambios no se guardan, así que copie la carta antes de salir.',
     letterLabel: 'Carta para su propietario',
     letterEnglishNote:
-      'La carta está en inglés porque los propietarios, los tribunales y la Junta de Rentas (Rent Board) trabajan en inglés.',
+      'La carta está en inglés porque los propietarios, los tribunales y las agencias del gobierno trabajan en inglés.',
     translationTitle: 'Qué dice esta carta',
     translationNote:
       'Esta traducción le ayuda a entender la carta. Envíe la versión en inglés de arriba. Los cambios que haga arriba no aparecerán aquí.',
@@ -161,11 +173,11 @@ export const es: Messages = {
     addToCalendar: 'Agregar la fecha límite al calendario',
     unconfirmed:
       'Aún no está confirmado: complete sus respuestas para verificarlo.',
-    myCases: 'Sus casos',
-    addCase: 'Agregar otro caso',
-    deleteCase: 'Borrar este caso',
+    myCases: 'Sus planes',
+    addCase: 'Empezar otro plan',
+    deleteCase: 'Borrar este plan',
     confirmCase:
-      '¿Borrar este caso? Sus otros casos se conservan. No se puede deshacer.',
+      '¿Borrar este plan? Sus otros planes se conservan. No se puede deshacer.',
     ask: '¿Va a volver más tarde? Guarde su plan, salvo que comparta este dispositivo.',
     notNow: 'Ahora no',
     saved: 'Guardado en este dispositivo.',
@@ -177,7 +189,7 @@ export const es: Messages = {
       'Su navegador no permite guardar sus respuestas. Se borrarán si actualiza la página.',
     keep: 'Guardar en este dispositivo',
     delete: 'Borrar todo',
-    confirm: '¿Borrar todos sus casos y respuestas? No se puede deshacer.',
+    confirm: '¿Borrar todos sus planes y respuestas? No se puede deshacer.',
     deleted: 'Borradas. Este sitio no tiene ninguna de sus respuestas.',
     deleteFailed:
       'Su navegador impidió borrarlas. Borre los datos de este sitio en la configuración del navegador.',
@@ -201,6 +213,7 @@ export const es: Messages = {
       'Todavía no pudimos relacionar esto con una guía. Agregue más detalles o elija un tema abajo.',
     matched: (topics: string[]) => `Temas encontrados: ${topics.join(', ')}`,
     noGuide: 'Todavía no tenemos una guía para esto.',
+    legalAidLink: 'Busque ayuda legal gratuita en LawHelpCA',
     counselorLink: 'Hable con un consejero de la Junta de Rentas (Rent Board)',
     orSearch: 'O busque entre todos los problemas',
     photoTitle: '¿Recibió una carta de su propietario?',
@@ -291,13 +304,13 @@ export const es: Messages = {
     label: '¿Qué salió mal o qué podríamos mejorar?',
     placeholder: 'Un error, algo confuso, una página que no funciona…',
     privacyGitHub:
-      'Esto abre un reporte público en GitHub que cualquiera puede leer, y necesita una cuenta gratuita de GitHub. No incluya su nombre, su dirección ni detalles de su caso.',
+      'Esto abre un reporte público en GitHub que cualquiera puede leer, y necesita una cuenta gratuita de GitHub. No incluya su nombre, su dirección ni detalles de su situación.',
     includeInfo:
       'Incluir información de la página (dirección, idioma, navegador) para ayudarnos a corregir problemas',
     showInfo: 'Ver qué se incluye',
     submit: 'Continuar en GitHub',
     privacy:
-      'Lo publicaremos en GitHub, donde cualquiera puede leerlo. No necesita una cuenta. No incluya su nombre, su dirección ni detalles de su caso.',
+      'Lo publicaremos en GitHub, donde cualquiera puede leerlo. No necesita una cuenta. No incluya su nombre, su dirección ni detalles de su situación.',
     send: 'Enviar',
     sending: 'Enviando…',
     checking: 'Verificando…',

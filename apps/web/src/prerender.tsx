@@ -1,53 +1,86 @@
 // Build-time pages. scripts/prerender.ts loads this after `vite build --ssr`
-// and writes one HTML file per page, so each guide has its own address,
-// title and text before any JavaScript runs. In the browser, main.tsx
-// renders the app fresh over this markup.
+// and writes one HTML file per page and language, so each has its own address,
+// title and text before any JavaScript runs. In the browser, main.tsx renders
+// the app fresh over this markup.
 
 import { renderToString } from 'react-dom/server';
-import { tenantIssues, type TenantIssue } from '@tenantrage/shared';
+import {
+  inPlace,
+  isIn,
+  LOCALES,
+  PLACE_IDS,
+  tenantIssues,
+  type Jurisdiction,
+  type Locale,
+  type TenantIssue,
+} from '@tenantrage/shared';
 import { App } from './App.tsx';
 import { I18nProvider, MESSAGES } from './i18n/I18nProvider.tsx';
-import { absoluteUrl, headFor, headHtml } from './lib/head.ts';
-import { BASE, CASE_PATH, hrefFor, type Route } from './lib/routing.ts';
+import { localizeIssue } from './i18n/localizeIssue.ts';
+import { absoluteUrl, headFor, headHtml, type Head } from './lib/head.ts';
+import { BASE, guideRoute, hrefFor, type Route } from './lib/routing.ts';
 
 export interface Page {
-  /** Output file under dist/, e.g. `issues/foo/index.html`. */
+  /** Output file under dist/, e.g. `es/california/mold/index.html`. */
   file: string;
+  locale: Locale;
   /** Tags for the page-head markers in index.html. */
   head: string;
-  /** Markup for #root. Empty for the case page, which needs answers. */
+  /** Markup for #root. */
   body: string;
 }
 
-const t = MESSAGES.en;
-const SITE = absoluteUrl(BASE);
-
-const render = (url: string) =>
+const render = (url: string, locale: Locale) =>
   renderToString(
-    <I18nProvider initialLocale="en">
+    <I18nProvider initialLocale={locale}>
       <App url={url} />
     </I18nProvider>,
   );
 
-const issueById = new Map(tenantIssues.map((i) => [i.id, i]));
-const featured = tenantIssues
-  .filter((i) => i.featured)
-  .sort((a, b) => a.featured!.rank - b.featured!.rank);
+interface PublicPage {
+  route: Route;
+  place?: Jurisdiction;
+  issue?: TenantIssue;
+}
 
-function homeJsonLd() {
+/** Every page search engines should find, in each language. */
+const PUBLIC_PAGES: PublicPage[] = [
+  { route: { name: 'home' } },
+  ...PLACE_IDS.map((place): PublicPage => ({
+    route: { name: 'place', place },
+    place,
+  })),
+  ...PLACE_IDS.flatMap((place) =>
+    tenantIssues
+      .filter((issue) => isIn(issue, place))
+      .map((issue) => ({ route: guideRoute(issue, place), place, issue })),
+  ),
+];
+
+const areas = {
+  CA: { '@type': 'State', name: 'California' },
+  SF: { '@type': 'City', name: 'San Francisco' },
+} satisfies Record<Jurisdiction, object>;
+
+function homeJsonLd(locale: Locale) {
+  const t = MESSAGES[locale];
+  const featured = tenantIssues
+    .filter((i) => i.featured)
+    .sort((a, b) => a.featured!.rank - b.featured!.rank)
+    .map((i) => localizeIssue(i, locale).issue);
   return [
     {
       '@context': 'https://schema.org',
       '@type': 'WebApplication',
       name: 'Tenant Rage',
-      url: SITE,
+      url: absoluteUrl(hrefFor({ name: 'home' }, locale)),
       description: t.meta.description,
       applicationCategory: 'ReferenceApplication',
       operatingSystem: 'Any',
-      inLanguage: ['en', 'zh-Hant', 'es', 'fil', 'vi'],
+      inLanguage: LOCALES,
       isAccessibleForFree: true,
       offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' },
-      areaServed: { '@type': 'City', name: 'San Francisco' },
+      areaServed: areas.CA,
     },
     {
       '@context': 'https://schema.org',
@@ -59,79 +92,77 @@ function homeJsonLd() {
         position: i + 1,
         name: issue.title,
         description: issue.featured!.hook,
-        url: absoluteUrl(hrefFor({ name: 'issue', id: issue.id })),
+        url: absoluteUrl(hrefFor(guideRoute(issue), locale)),
       })),
     },
   ];
 }
 
-function guideJsonLd(issue: TenantIssue) {
-  return [
-    {
-      '@context': 'https://schema.org',
-      '@type': 'WebPage',
-      name: issue.title,
-      description: issue.shortDescription,
-      url: absoluteUrl(hrefFor({ name: 'issue', id: issue.id })),
-      inLanguage: 'en',
-      isPartOf: {
-        '@type': 'WebSite',
-        name: 'Tenant Rage',
-        url: SITE,
-      },
+/** A guide, or a place's list of them. */
+const pageJsonLd = (name: string, head: Head, place: Jurisdiction) => [
+  {
+    '@context': 'https://schema.org',
+    '@type': 'WebPage',
+    name,
+    description: head.description,
+    url: head.url,
+    inLanguage: head.locale,
+    spatialCoverage: areas[place],
+    isPartOf: {
+      '@type': 'WebSite',
+      name: 'Tenant Rage',
+      url: absoluteUrl(hrefFor({ name: 'home' }, head.locale)),
     },
-  ];
-}
+  },
+];
 
-function page(file: string, route: Route, url: string): Page {
-  const issue = 'id' in route ? issueById.get(route.id) : undefined;
-  const jsonLd =
-    route.name === 'home'
-      ? homeJsonLd()
-      : route.name === 'issue' && issue
-        ? guideJsonLd(issue)
-        : [];
+function publicPage({ route, place, issue }: PublicPage, locale: Locale): Page {
+  const t = MESSAGES[locale];
+  const href = hrefFor(route, locale);
+  const shown =
+    issue && place && inPlace(localizeIssue(issue, locale).issue, place);
+  const head = headFor(t, route, shown, locale);
   return {
-    file,
-    head: headHtml(headFor(t, route, issue), jsonLd),
-    body: render(url),
+    file: `${href.slice(BASE.length)}index.html`,
+    locale,
+    head: headHtml(
+      head,
+      place
+        ? pageJsonLd(shown?.title ?? t.places.title[place], head, place)
+        : homeJsonLd(locale),
+    ),
+    body: render(href, locale),
   };
 }
 
-/**
- * The page behind every case step. Which case and step stay in the hash, so
- * the server sends the same file for all of them, with no guide in it.
- */
-const casePage = (): Page => ({
-  file: `${CASE_PATH}index.html`,
-  head: headHtml({
-    title: t.meta.documentTitle,
-    description: t.meta.description,
-    noindex: true,
-  }),
-  body: '',
-});
+/** Cloudflare serves the nearest one up the path, so it's in the language. */
+function notFoundPage(locale: Locale): Page {
+  const home = hrefFor({ name: 'home' }, locale);
+  return {
+    file: `${home.slice(BASE.length)}404.html`,
+    locale,
+    head: headHtml(
+      headFor(MESSAGES[locale], { name: 'not-found' }, undefined, locale),
+    ),
+    body: render(`${home}not-found/`, locale),
+  };
+}
 
 export function pages(): Page[] {
-  const notFound: Route = { name: 'not-found' };
-  return [
-    page('index.html', { name: 'home' }, BASE),
-    ...tenantIssues.map((issue) => {
-      const route: Route = { name: 'issue', id: issue.id };
-      const href = hrefFor(route);
-      return page(`${href.slice(BASE.length)}index.html`, route, href);
-    }),
-    casePage(),
-    page('404.html', notFound, `${BASE}not-found/`),
-  ];
+  return LOCALES.flatMap((locale) => [
+    ...PUBLIC_PAGES.map((p) => publicPage(p, locale)),
+    notFoundPage(locale),
+  ]);
 }
 
 /** Every page search engines should find. No lastmod: we don't track it. */
 export function sitemap(): string {
-  const urls = [
-    BASE,
-    ...tenantIssues.map((i) => hrefFor({ name: 'issue', id: i.id })),
-  ].map((href) => `  <url><loc>${absoluteUrl(href)}</loc></url>`);
+  const urls = LOCALES.flatMap((locale) =>
+    PUBLIC_PAGES.map(
+      ({ route }) =>
+        `  <url><loc>${absoluteUrl(hrefFor(route, locale))}</loc></url>`,
+    ),
+  );
   return `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
 ${urls.join('\n')}

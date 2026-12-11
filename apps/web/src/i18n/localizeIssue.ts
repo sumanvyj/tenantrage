@@ -1,6 +1,7 @@
 import {
   missingInfoExplanation,
   NO_MATCH_EXPLANATION,
+  placeOf,
   UNSURE,
   URGENT_EXPLANATION,
   type Answers,
@@ -119,6 +120,20 @@ function localizeSection(
         steps: section.steps.map((step, i) => ({ ...step, ...tr.steps[i] })),
       }
     : section;
+}
+
+/**
+ * A guide's title, with the city it is for. Guides whose own title says so
+ * are left alone.
+ */
+export function titleWithPlace(issue: TenantIssue, t: Messages): string {
+  const place = placeOf(issue);
+  const name = t.places.name[place];
+  return place === 'CA' ||
+    /\bSF\b/.test(issue.title) ||
+    issue.title.includes(name)
+    ? issue.title
+    : `${issue.title} (${name})`;
 }
 
 /**

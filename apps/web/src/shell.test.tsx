@@ -4,20 +4,14 @@ import { tenantIssues, type TenantIssue } from '@tenantrage/shared';
 import { App } from './App.tsx';
 import { ErrorBoundary } from './ErrorBoundary.tsx';
 import { I18nProvider } from './i18n/I18nProvider.tsx';
-import { hrefFor, parseLocation } from './lib/routing.ts';
-
-const go = (hash: string) =>
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
+import { hrefFor } from './lib/routing.ts';
+import { at, go, here } from './testing.ts';
 
 const issueById = (id: string) => tenantIssues.find((i) => i.id === id)!;
 const DEPOSIT = issueById('deposit-not-returned');
 const INTEREST = issueById('deposit-interest-unpaid');
 
 beforeEach(() => {
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 
@@ -26,22 +20,12 @@ afterEach(() => {
 });
 
 describe('malformed links', () => {
-  it('parse as not found instead of throwing', () => {
-    expect(parseLocation('/', '#/issues/%')).toEqual({ name: 'not-found' });
-    expect(parseLocation('/', '#/issues/%E0%A4%A')).toEqual({
-      name: 'not-found',
-    });
-    expect(parseLocation('/', '#/issues/%E0%A4%A/intake')).toEqual({
-      name: 'not-found',
-    });
-  });
-
   it('show the not-found page', async () => {
     render(<App />);
-    await go('#/issues/%E0%A4%A');
-    expect(screen.getByText('Page not found')).toBeInTheDocument();
-    await go('#/issues/%');
-    expect(screen.getByText('Page not found')).toBeInTheDocument();
+    for (const path of ['/california/%E0%A4%A/', '/california/%/', '/%']) {
+      await go(path);
+      expect(screen.getByText('Page not found')).toBeInTheDocument();
+    }
   });
 });
 
@@ -108,77 +92,77 @@ describe('page changes', () => {
 
   it('move focus to the new page heading', async () => {
     render(<App />);
-    await go(`#/issues/${DEPOSIT.id}`);
+    await go(at(DEPOSIT));
     expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
     expect(document.activeElement).toHaveTextContent(DEPOSIT.title);
 
-    fireEvent.click(screen.getByRole('button', { name: 'Build your case' }));
-    await go(window.location.hash);
+    fireEvent.click(screen.getByRole('button', { name: 'Make your plan' }));
     expect(
-      screen.getByRole('heading', { level: 1, name: 'Build your case.' }),
+      screen.getByRole('heading', { level: 1, name: 'Make your plan.' }),
     ).toHaveFocus();
   });
 
   it('move focus after a redirect too', async () => {
     render(<App />);
-    await go(`#/issues/${DEPOSIT.id}/intake`);
-    // A plan with no answers redirects straight back to this same page.
-    await go(`#/issues/${DEPOSIT.id}/plan`);
-    expect(window.location.hash).toBe(`#/issues/${DEPOSIT.id}/intake`);
-    expect(
-      screen.getByRole('heading', { level: 1, name: 'Build your case.' }),
-    ).toHaveFocus();
+    await go(at(DEPOSIT, 'intake'));
+    // A plan with no answers shows its guide.
+    await go(at(DEPOSIT, 'plan'));
+    expect(here()).toBe(at(DEPOSIT));
+    expect(screen.getByRole('heading', { level: 1 })).toHaveTextContent(
+      DEPOSIT.title,
+    );
+    expect(screen.getByRole('heading', { level: 1 })).toHaveFocus();
   });
 
   it('set a title for each page', async () => {
     render(<App />);
-    expect(document.title).toBe('Tenant Rage: San Francisco tenant rights');
-    await go(`#/issues/${DEPOSIT.id}`);
+    expect(document.title).toBe('Tenant Rage: California tenant rights');
+    await go(at(DEPOSIT));
     expect(document.title).toBe(`${DEPOSIT.title} – Tenant Rage`);
-    await go(`#/issues/${DEPOSIT.id}/intake`);
+    await go(at(DEPOSIT, 'intake'));
     expect(document.title).toBe(
-      `Build your case: ${DEPOSIT.title} – Tenant Rage`,
+      `Make your plan: ${DEPOSIT.title} – Tenant Rage`,
     );
-    await go('#/issues/nope');
+    await go('/california/nope/');
     expect(document.title).toBe('Page not found – Tenant Rage');
   });
 
   it('keep a translated page title when the language changes', async () => {
     render(
-      <I18nProvider initialLocale="en">
+      <I18nProvider>
         <App />
       </I18nProvider>,
     );
-    await go(`#/issues/${DEPOSIT.id}/intake`);
+    await go(at(DEPOSIT, 'intake'));
     fireEvent.change(screen.getByRole('combobox', { name: 'Language' }), {
       target: { value: 'es' },
     });
-    expect(document.title).toMatch(/^Arme su caso: .+ – Tenant Rage$/);
+    expect(document.title).toMatch(/^Arme su plan: .+ – Tenant Rage$/);
   });
 });
 
 describe('skip link', () => {
   it('comes first and moves focus to main without changing the route', async () => {
     render(<App />);
-    await go(`#/issues/${DEPOSIT.id}`);
+    await go(at(DEPOSIT));
     const skip = screen.getByRole('link', { name: 'Skip to main content' });
     expect(document.querySelector('a, button, input, select')).toBe(skip);
     fireEvent.click(skip);
     expect(screen.getByRole('main')).toHaveFocus();
-    expect(window.location.hash).toBe(`#/issues/${DEPOSIT.id}`);
+    expect(here()).toBe(at(DEPOSIT));
   });
 });
 
 describe('intake', () => {
   it('starts fresh when going straight to another guide’s questions', async () => {
     render(<App />);
-    await go(`#/issues/${DEPOSIT.id}/intake`);
+    await go(at(DEPOSIT, 'intake'));
     fireEvent.change(screen.getByLabelText(/Your full name/), {
       target: { value: 'Pat' },
     });
     // Both guides ask for the tenant's name under the same question id.
     expect(INTEREST.questions.some((q) => q.id === 'tenantName')).toBe(true);
-    await go(`#/issues/${INTEREST.id}/intake`);
+    await go(at(INTEREST, 'intake'));
     expect(
       screen.getByLabelText<HTMLInputElement>(/Your full name/).value,
     ).toBe('');

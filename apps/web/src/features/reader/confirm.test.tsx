@@ -2,7 +2,7 @@ import { fixtureGuidedIssue, fixtureIssues } from '@tenantrage/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
-import { navigate } from '../../lib/routing.ts';
+import { guideRoute, navigate } from '../../lib/routing.ts';
 import { KEY } from '../saved/useSaved.ts';
 
 vi.mock('./readPhoto.ts', () => ({ readPhoto: vi.fn() }));
@@ -14,7 +14,6 @@ const COMPLAINT =
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.useFakeTimers({ toFake: ['Date'] });
   // Before the 21-day deadline, when a calendar link would be offered.
@@ -59,10 +58,11 @@ it('shows no deadline or calendar link from an unconfirmed date', () => {
 it('shows no plan from an unconfirmed date', () => {
   render(<App issues={fixtureIssues} />);
   choose();
-  act(() => navigate({ name: 'plan', id: ID }));
+  act(() => navigate({ ...guideRoute(fixtureGuidedIssue), name: 'plan' }));
   expectNothingUsed();
   expect(screen.queryByText(/days left/)).toBeNull();
-  expect(screen.getByText('Get my action plan')).toBeVisible();
+  // With nothing saved, a plan's address shows its guide.
+  expect(screen.getByText('Make your plan')).toBeVisible();
 });
 
 it('uses a value once the tenant accepts it, and only that one', () => {
@@ -85,7 +85,7 @@ it('keeps what was found out of a different case', () => {
   expect(screen.getAllByText('Use this')).toHaveLength(2);
   goHome();
   // The same case id, but started from the guide's own page.
-  act(() => navigate({ name: 'intake', id: ID }));
+  act(() => navigate({ ...guideRoute(fixtureGuidedIssue), name: 'intake' }));
   expect(screen.queryByText('Use this')).toBeNull();
   fireEvent.change(screen.getByLabelText(/Your name/), {
     target: { value: 'Alex' },

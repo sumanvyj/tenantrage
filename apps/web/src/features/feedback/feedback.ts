@@ -9,7 +9,6 @@ import {
   issueTitle,
   type DebugInfo,
 } from '@tenantrage/shared/feedback';
-import { issueIdOf } from '../saved/useSaved.ts';
 import { parseLocation } from '../../lib/routing.ts';
 
 export { formatDebugInfo, type DebugInfo };
@@ -72,8 +71,8 @@ export function collectDebugInfo(locale: string, now = new Date()): DebugInfo {
   const info: DebugInfo = {
     page: origin + pathname,
     view: route.name,
-    // The guide's catalog id only, not the case id that follows it.
-    guide: 'id' in route ? issueIdOf(route.id) : undefined,
+    // Only which guide, not which of the tenant's plans.
+    guide: 'slug' in route ? route.slug : undefined,
     language: locale,
     version: VERSION,
     browser: navigator.userAgent,

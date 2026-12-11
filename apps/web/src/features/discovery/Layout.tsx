@@ -2,10 +2,11 @@ import type { ReactNode } from 'react';
 import {
   daysBetween,
   LOCALES,
+  type Jurisdiction,
   type Locale,
   type TenantIssue,
 } from '@tenantrage/shared';
-import { LOCALE_NAMES, useI18n } from '../../i18n/I18nProvider.tsx';
+import { LOCALE_NAMES, useHref, useI18n } from '../../i18n/I18nProvider.tsx';
 import {
   disclaimerText,
   freshAsOf,
@@ -14,22 +15,25 @@ import {
   oldestCheckedOn,
   STALE_AFTER_DAYS,
 } from '../../lib/disclaimer.ts';
-import { hrefFor, todayLocal } from '../../lib/routing.ts';
+import { todayLocal } from '../../lib/routing.ts';
 import './discovery.css';
 
 export interface LayoutProps {
   children: ReactNode;
+  /** The place this page is for, if it's for one. */
+  place?: Jurisdiction;
 }
 
-export function Layout({ children }: LayoutProps) {
+export function Layout({ children, place = 'CA' }: LayoutProps) {
   const { t, locale, setLocale } = useI18n();
+  const href = useHref();
   return (
     <div className="site">
       <a
         className="skip-link"
         href="#main"
         onClick={(e) => {
-          // On case pages the hash holds the route, so don't change it.
+          // On a plan, the hash says which step this is, so don't change it.
           e.preventDefault();
           document.getElementById('main')?.focus();
         }}
@@ -38,11 +42,11 @@ export function Layout({ children }: LayoutProps) {
       </a>
       <header className="site-header">
         <div className="site-header-inner">
-          <a className="brand" href={hrefFor({ name: 'home' })}>
+          <a className="brand" href={href({ name: 'home' })}>
             <span className="brand-name" lang="en">
               Tenant Rage
             </span>
-            <span className="brand-tag">{t.layout.brandTag}</span>
+            <span className="brand-tag">{t.places.name[place]}</span>
           </a>
           <label className="language">
             <span className="visually-hidden">{t.language.label}</span>

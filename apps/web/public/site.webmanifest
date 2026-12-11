@@ -1,7 +1,7 @@
 {
   "name": "Tenant Rage",
   "short_name": "Tenant Rage",
-  "description": "Free San Francisco tenant rights guides in five languages.",
+  "description": "Free California tenant rights guides in five languages.",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",

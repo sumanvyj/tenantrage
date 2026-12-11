@@ -46,6 +46,7 @@ const heatCode = (id: string, citation: string, quote: string) =>
 
 const noHeat: TenantIssue = {
   id: 'sf-no-heat',
+  slug: 'no-heat',
   featured: {
     rank: 4,
     hook: "Your San Francisco landlord must provide permanent heat. A space heater doesn't count.",

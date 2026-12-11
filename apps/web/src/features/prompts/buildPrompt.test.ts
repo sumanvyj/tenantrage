@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { inCity, LOCALES, tenantIssues } from '@tenantrage/shared';
+import { inPlace, LOCALES, tenantIssues } from '@tenantrage/shared';
+import { guideRoute, hrefFor } from '../../lib/routing.ts';
 import {
   buildTimelinePrompt,
   hasPrompt,
@@ -7,10 +8,13 @@ import {
 } from './buildPrompt.ts';
 
 const byId = (id: string) => tenantIssues.find((i) => i.id === id)!;
-const emergencyHelp = inCity(byId('eviction-notice'), 'SF').escalationResources;
+const emergencyHelp = inPlace(
+  byId('eviction-notice'),
+  'SF',
+).escalationResources;
 const enabled = tenantIssues
   .filter(hasPrompt)
-  .flatMap((i) => (i.cities ? [i, inCity(i, 'SF')] : [i]));
+  .flatMap((i) => (i.cities ? [i, inPlace(i, 'SF')] : [i]));
 
 describe('which guides have a prompt', () => {
   it('decides for every guide, and only for real ones', () => {
@@ -38,8 +42,10 @@ describe('the timeline prompt', () => {
   );
 
   it('carries the guide’s evidence and help, and every emergency contact', () => {
-    for (const { issue, text } of all) {
-      expect(text).toContain(`https://tenantrage.org/issues/${issue.id}/`);
+    for (const { issue, text, locale } of all) {
+      expect(text).toContain(
+        `(https://tenantrage.org${hrefFor(guideRoute(issue), locale)})`,
+      );
       for (const item of issue.evidenceChecklist) expect(text).toContain(item);
       for (const r of [...issue.escalationResources, ...emergencyHelp])
         expect(text).toContain(r.url);

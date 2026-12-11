@@ -2,7 +2,7 @@
 
 **Your landlord has lawyers. You have us.**
 
-A tenant rights portal for San Francisco. It turns local and California tenant law into guided workflows: find the problem you're having, see what the law says and when it applies, answer a few questions, and get a personalized action plan with a letter to your landlord.
+A tenant rights portal for California, with more for San Francisco. It turns state and local tenant law into guided workflows: find the problem you're having, see what the law says and when it applies, answer a few questions, and get a personalized action plan with a letter to your landlord.
 
 **Live site:** https://tenantrage.org/
 
@@ -16,12 +16,12 @@ A tenant rights portal for San Francisco. It turns local and California tenant l
 
 1. **Describe it.** Say what's happening in your own words, or add a photo of a letter from your landlord. The site suggests matching guides and shows you the dates and amounts it found, and uses only the ones you confirm. You can also search or browse by category, or start from "Rights you might not know you have".
 2. **Understand.** Each of the 23 guides explains your rights in plain language, with eligibility, exceptions, official citations, related guides and the date its sources were checked. Urgent ones (an eviction notice, a lockout or threats, no heat, serious repairs, pests, mold) put free help first.
-3. **Build your case.** For guided issues (unreturned deposit, unpaid deposit interest, lost housing services, repairs, no heat, pests, mold), answer a short questionnaire.
+3. **Make your plan.** For guided issues (unreturned deposit, unpaid deposit interest, lost housing services, repairs, no heat, pests, mold), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
-It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. Nothing is put in the URL. The AI prompts some guides offer to copy hold only the guide's own text, and copying one sends nothing; whatever a tenant then pastes into an AI chat goes to that service under its own terms. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below).
+It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. They're never put in the URL. The AI prompts some guides offer to copy hold only the guide's own text, and copying one sends nothing; whatever a tenant then pastes into an AI chat goes to that service under its own terms. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below).
 
-**Analytics.** Cloudflare adds its [Web Analytics](https://developers.cloudflare.com/web-analytics/) beacon to each page. It counts page views and measures load speed, uses no cookies or browser storage, and Cloudflare discards visitors' IP addresses. It doesn't run for visitors in the EU, UK or Switzerland. It reports each page's address and the previous one, so on case pages it may record the part after the `#`: which guide, a case number and the step. It never sees answers, which are never in an address.
+**Analytics.** Cloudflare adds its [Web Analytics](https://developers.cloudflare.com/web-analytics/) beacon to each page. It counts page views and measures load speed, uses no cookies or browser storage, and Cloudflare discards visitors' IP addresses. It doesn't run for visitors in the EU, UK or Switzerland. It reports each page's address and the previous one: which place, guide and language, like any visit to a page. It may also record the part after the `#`, which says only that someone is on a guide's questions or plan and, if they have more than one, its number. It never sees answers, which are never in an address.
 
 The **feedback button** in the corner is the one thing that can send anything, and only when someone fills it in and presses Send. It posts the message, and page info if they leave that box ticked (the page address without the `#` part, language, browser, screen size, the build and the last error), to `/api/feedback` on this site, which files it as a public GitHub issue, so no GitHub account is needed. It never sends answers, complaint text or anything saved on the device, and nothing keeps a log of messages or addresses. Opening the form loads Cloudflare's Turnstile spam check. Builds without Turnstile set up link to a prefilled GitHub issue instead. See [`apps/worker`](apps/worker/README.md).
 
@@ -41,12 +41,28 @@ Adding a new legal workflow means adding catalog data, not writing new UI or log
 
 ## Languages
 
-The app is available in English and San Francisco's required languages under its Language Access Ordinance: **中文** (Traditional Chinese), **Español**, **Filipino** and **Tiếng Việt**. It picks the browser's language and offers a switcher in the header. The language choice is remembered; answers are kept only as described above.
+The app is available in English and San Francisco's required languages under its Language Access Ordinance: **中文** (Traditional Chinese), **Español**, **Filipino** and **Tiếng Việt**. The home page opens in the browser's language, and the header has a switcher. The language choice is remembered; answers are kept only as described above.
 
 - **App text** lives in [`apps/web/src/i18n/messages/`](apps/web/src/i18n/messages). `en.ts` is the source; the other languages are type-checked against it, so a missing string fails `pnpm typecheck`. They are AI translations pending native-speaker review.
 - **Legal content** can carry translations in the catalog (`TenantIssue.translations`), each marked `reviewedBy: 'human' | 'ai-only'`. Unreviewed (machine) translations are shown with a notice; issues without a translation appear in English with a notice. Rules and answers are the same in every language.
   - Translated lists (rule explanations, action steps, eligibility, exceptions, evidence) line up with the English lists by position. [`english-snapshot.json`](packages/shared/src/catalog/translations/english-snapshot.json) records the English each position was translated from, and a test fails when that English is reordered, inserted, removed or reworded. When it fails, re-check and fix the translations for the issues it lists, then run `pnpm translations:snapshot` to record the new English.
-- **Letters** stay in English, because landlords, courts and the Rent Board work in English. A translated copy is shown so the tenant knows what they're sending.
+- **Addresses** say the language (`/es/…`; English has no prefix), so a link always opens in its own. Every page is built in every language, with `hreflang` links between them. Only the home page, `/`, follows the saved choice or the browser's language.
+- **Letters** stay in English, because landlords, courts and government agencies work in English. A translated copy is shown so the tenant knows what they're sending.
+
+## Addresses
+
+| Address                                  | Page                                                                      |
+| ---------------------------------------- | ------------------------------------------------------------------------- |
+| `/`                                      | Home: every guide, and the tenant's saved plans                           |
+| `/california/`                           | The statewide guides                                                      |
+| `/california/<guide>/`                   | A statewide guide                                                         |
+| `/california/san-francisco/`             | San Francisco's guides, then the statewide ones                           |
+| `/california/san-francisco/<guide>/`     | A San Francisco guide, or a statewide one with San Francisco's part added |
+| `<guide>#questions`, `<guide>#plan`      | The tenant's questions and plan (`#plan-2` for a second one)              |
+| `/es/…`, `/zh-hant/…`, `/fil/…`, `/vi/…` | Any of these in another language                                          |
+| `/sf`                                    | Short link to San Francisco's page                                        |
+
+Places are data ([`places.ts`](packages/shared/src/places.ts)); so is a guide's `slug`, if its address isn't its `id`. Don't change an `id`: saved answers are kept under it.
 
 ## Getting started
 
@@ -102,6 +118,7 @@ apps/web/                      Vite + React app (@tenantrage/web)
 apps/worker/                   Cloudflare Worker: serves the site, files feedback as issues
 
 packages/shared/               Shared TypeScript (@tenantrage/shared), no build step
+  src/places.ts                The places guides are for, and their addresses
   src/types.ts                 The contract: issues, questions, rules, plans
   src/validate.ts              validateIssues(): catches broken catalog references
   src/fixtures.ts              Fake data for tests
@@ -133,7 +150,7 @@ docs/translation-glossary.md   Key terms in all five languages
 
 Guides are data in [`packages/shared/src/catalog/`](packages/shared/src/catalog), shaped by [`types.ts`](packages/shared/src/types.ts) and checked by [`validate.ts`](packages/shared/src/validate.ts). Follow [docs/methodology.md](docs/methodology.md): fetch the official pages, quote them verbatim, have a second agent check the quotes, and record the result in [docs/verification/](docs/verification).
 
-- A guide is statewide (`jurisdiction: 'CA'`) or for one city. A statewide guide rests on state law alone and names no city (tests check). What a city adds (its help, its own steps and exceptions, and their sources) goes in [`catalog/cities/`](packages/shared/src/catalog/cities), and `inCity()` joins the two for that city's tenants, so state text is never copied.
+- A guide is statewide (`jurisdiction: 'CA'`) or for one city. A statewide guide rests on state law alone and names no city (tests check). What a city adds (its help, its own steps and exceptions, and their sources) goes in [`catalog/cities/`](packages/shared/src/catalog/cities), and `inPlace()` joins the two for that city's tenants, so state text is never copied.
 - Every guide must be fully translated into all five languages; a test lists anything missing. Use the [glossary](docs/translation-glossary.md) for legal terms.
 - `relatedIssueIds` links guides to each other. `featured` (a rank and a one-line hook) puts a guide under "Rights you might not know you have" on the home page; the hook must not say more than the sources support.
 - New source URLs on codelibrary.amlegal.com need a baseline in [`scripts/source-versions.json`](scripts/source-versions.json).

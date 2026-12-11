@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import type { TenantIssue } from '@tenantrage/shared';
+import type { Jurisdiction, TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import { findAnswers, type Found } from './findAnswers.ts';
 import { PhotoButton } from './PhotoReader.tsx';
@@ -7,6 +7,8 @@ import { sortComplaint } from './sortComplaint.ts';
 
 export interface ComplaintBoxProps {
   issues: TenantIssue[];
+  /** The place this page is for, if it's for one. */
+  place?: Jurisdiction;
   /** Kept by the app, so it survives opening a guide. */
   text: string;
   setText: (change: (prev: string) => string) => void;
@@ -18,6 +20,7 @@ export interface ComplaintBoxProps {
 /** Say it all in one go; it's sorted by problem as you type. */
 export function ComplaintBox({
   issues,
+  place,
   text,
   setText,
   onChoose,
@@ -92,12 +95,25 @@ export function ComplaintBox({
               <p>
                 {t.reader.noGuide}{' '}
                 <a
-                  href="https://www.sf.gov/speak-rent-board-counselor"
+                  href="https://www.lawhelpca.org/"
                   target="_blank"
                   rel="noreferrer"
                 >
-                  {t.reader.counselorLink}
+                  {t.reader.legalAidLink}
                 </a>
+                {place !== 'CA' && (
+                  <>
+                    {' · '}
+                    {t.places.inCity.SF}:{' '}
+                    <a
+                      href="https://www.sf.gov/speak-rent-board-counselor"
+                      target="_blank"
+                      rel="noreferrer"
+                    >
+                      {t.reader.counselorLink}
+                    </a>
+                  </>
+                )}
               </p>
             )}
           </section>

@@ -14,7 +14,6 @@ import { repairsIssues } from './repairs.ts';
 import { repairsRentIssues } from './repairs-rent.ts';
 
 export { AI_CHAT_SOURCES } from './ai-chat-sources.ts';
-export { inCity, placeOf } from './places.ts';
 
 /** Lays each city's sections onto the statewide guides. */
 const withCities = (issues: TenantIssue[]): TenantIssue[] =>

@@ -1,4 +1,4 @@
-import { act, render, screen, within } from '@testing-library/react';
+import { fireEvent, render, screen, within } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import {
   fixtureIssues,
@@ -9,15 +9,9 @@ import { App } from './App.tsx';
 import { CheckedNotice } from './features/discovery/Layout.tsx';
 import { freshAsOf } from './lib/disclaimer.ts';
 import { hrefFor } from './lib/routing.ts';
-
-const go = (hash: string) =>
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
+import { at, go } from './testing.ts';
 
 beforeEach(() => {
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
 });
 
@@ -34,7 +28,7 @@ describe('checked notice', () => {
     render(<App issues={fixtureIssues} />);
     expect(screen.queryByText('Draft')).not.toBeInTheDocument();
     const issue = fixtureIssues[0]!;
-    await go(`#/issues/${issue.id}`);
+    await go(at(issue));
     const oldest = issue.sources.map((s) => s.checkedOn).sort()[0]!;
     // Whether this shows as fresh or stale depends on today's date and the
     // last weekly pass; either way it names a check date.
@@ -129,16 +123,18 @@ describe('related guides', () => {
   it('links to related issues inside the app', async () => {
     const [a, b] = fixtureIssues;
     render(<App issues={[{ ...a!, relatedIssueIds: [b!.id] }, b!]} />);
-    await go(`#/issues/${a!.id}`);
-    const link = screen.getByRole('link', { name: b!.title });
-    expect(link).toHaveAttribute('href', hrefFor({ name: 'issue', id: b!.id }));
+    await go(at(a!));
+    const link = screen.getByRole('link', {
+      name: `${b!.title} (San Francisco)`,
+    });
+    expect(link).toHaveAttribute('href', at(b!));
     expect(link).not.toHaveAttribute('target');
   });
 
   it('skips related issues that are not published', async () => {
     const [a] = fixtureIssues;
     render(<App issues={[{ ...a!, relatedIssueIds: ['missing'] }]} />);
-    await go(`#/issues/${a!.id}`);
+    await go(at(a!));
     expect(screen.queryByText('Related guides')).not.toBeInTheDocument();
   });
 
@@ -154,12 +150,15 @@ describe('real catalog', () => {
     '%s renders its pages',
     async (_id, issue) => {
       render(<App issues={tenantIssues} />);
-      await go(`#/issues/${issue.id}`);
+      await go(at(issue));
       expect(
         screen.getByRole('heading', { level: 1, name: issue.title }),
       ).toBeInTheDocument();
       if (issue.workflow === 'guided') {
-        await go(`#/issues/${issue.id}/intake`);
+        await go(at(issue, 'intake'));
+        // A city's part of a statewide guide comes first.
+        if (issue.cities)
+          fireEvent.click(screen.getByRole('button', { name: 'No' }));
         for (const q of issue.questions)
           expect(screen.getAllByText(q.label).length).toBeGreaterThan(0);
       }
@@ -189,13 +188,10 @@ describe('featured section', () => {
     const section = screen.getByText(title).closest('section')!;
     const links = within(section).getAllByRole('link');
     expect(links.map((l) => l.textContent)).toEqual([
-      'First hook →',
+      'First hook (San Francisco) →',
       'Second hook →',
     ]);
-    expect(links[0]).toHaveAttribute(
-      'href',
-      hrefFor({ name: 'issue', id: b!.id }),
-    );
+    expect(links[0]).toHaveAttribute('href', at(b!));
   });
 });
 

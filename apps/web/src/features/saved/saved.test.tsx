@@ -4,11 +4,11 @@ import { afterAll, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
 import { hrefFor, todayLocal } from '../../lib/routing.ts';
 import { KEY } from './useSaved.ts';
+import { at, go, here } from '../../testing.ts';
 
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
-  window.location.hash = '#/';
   vi.spyOn(window, 'scrollTo').mockImplementation(() => {});
   vi.spyOn(window, 'confirm').mockReturnValue(true);
 });
@@ -30,12 +30,6 @@ const REQUIRED = {
   unitAddress: '1 Main St',
   depositAmount: 1000,
 };
-
-const go = (hash: string) =>
-  act(() => {
-    window.location.hash = hash;
-    window.dispatchEvent(new HashChangeEvent('hashchange'));
-  });
 
 const save = (daysAgo: number) =>
   localStorage.setItem(
@@ -78,11 +72,9 @@ it('shows the deadline on return, with a calendar reminder', () => {
 it('deletes everything from any page and goes home', async () => {
   save(40);
   render(<App issues={fixtureIssues} />);
-  await go(`#/issues/${fixtureGuidedIssue.id}/intake`);
+  await go(at(fixtureGuidedIssue, 'intake'));
   fireEvent.click(screen.getByText('Delete everything'));
-  expect(`${window.location.pathname}${window.location.hash}`).toBe(
-    hrefFor({ name: 'home' }),
-  );
+  expect(here()).toBe(hrefFor({ name: 'home' }));
   expect(box().value).toBe('');
   expect(screen.getByText(/^Deleted\./)).toBeVisible();
   expect(screen.queryByText(/deadline passed/)).toBeNull();
@@ -91,7 +83,7 @@ it('deletes everything from any page and goes home', async () => {
 
 it('keeps half-finished answers', async () => {
   const { unmount } = render(<App issues={fixtureIssues} />);
-  await go(`#/issues/${fixtureGuidedIssue.id}/intake`);
+  await go(at(fixtureGuidedIssue, 'intake'));
   fireEvent.change(screen.getByLabelText(/Your name/), {
     target: { value: 'Alex' },
   });
@@ -119,13 +111,13 @@ it('offers to save once there is a plan, and only saves if asked', async () => {
   );
   render(<App issues={fixtureIssues} />);
   expect(screen.queryByText('Not now')).toBeNull();
-  await go(`#/issues/${fixtureGuidedIssue.id}/plan`);
+  await go(at(fixtureGuidedIssue, 'plan'));
   fireEvent.click(screen.getByText('Not now'));
   expect(screen.queryByText('Not now')).toBeNull();
   expect(localStorage.getItem(KEY)).toBeNull();
 
-  await go('#/');
-  await go(`#/issues/${fixtureGuidedIssue.id}/plan`);
+  await go('/');
+  await go(at(fixtureGuidedIssue, 'plan'));
   fireEvent.click(screen.getAllByText('Save on this device')[0]!);
   expect(screen.getByText('Saved on this device.')).toBeVisible();
   expect(localStorage.getItem(KEY)).not.toBeNull();
@@ -136,25 +128,24 @@ it('keeps several cases, even of one problem, and deletes only one', async () =>
   const start = async (value: string) => {
     fireEvent.change(box(), { target: { value } });
     fireEvent.click(screen.getByText(/kept my deposit.*→/));
-    await go(window.location.hash);
     // Absent when these words already have a case.
     const use = screen.queryAllByText('Use this')[0];
     if (use) fireEvent.click(use);
-    fireEvent.click(screen.getByText('+ Add another case'));
-    await go('#/');
+    fireEvent.click(screen.getByText('+ Start another plan'));
+    await go('/');
     expect(box().value).toBe('');
   };
   await start('I moved out October 1 and they kept my deposit.');
   await start('I moved out November 1 and they kept my deposit.');
-  expect(screen.getByText('Your cases (2)')).toBeVisible();
+  expect(screen.getByText('Your plans (2)')).toBeVisible();
   expect(screen.getAllByText('Open my plan')).toHaveLength(2);
 
   // The same words open the same case instead of making a copy.
   await start('I moved out October 1 and they kept my deposit.');
-  expect(screen.getByText('Your cases (2)')).toBeVisible();
+  expect(screen.getByText('Your plans (2)')).toBeVisible();
 
-  fireEvent.click(screen.getAllByText('Delete this case')[0]!);
-  expect(screen.getByText('Your cases (1)')).toBeVisible();
+  fireEvent.click(screen.getAllByText('Delete this plan')[0]!);
+  expect(screen.getByText('Your plans (1)')).toBeVisible();
   expect(screen.getByText(/November 1/)).toBeVisible();
   expect(sessionStorage.getItem(KEY)).not.toContain('October 1');
 });
@@ -175,7 +166,7 @@ it('answers a question on the plan for that case only', async () => {
     }),
   );
   render(<App issues={fixtureIssues} />);
-  await go(`#/issues/${id}~2/plan`);
+  await go(at(fixtureGuidedIssue, 'plan', 2));
   fireEvent.click(screen.getAllByRole('button', { name: 'No' })[0]!);
   const { answers } = JSON.parse(localStorage.getItem(KEY)!);
   expect(answers[id]).toEqual(first);
@@ -193,7 +184,7 @@ it('still shows a case saved before found answers had to be confirmed', async ()
     }),
   );
   render(<App issues={fixtureIssues} />);
-  await go(`#/issues/${id}/intake`);
+  await go(at(fixtureGuidedIssue, 'intake'));
   expect(screen.getByText('Oct 15, 2026')).toBeVisible();
   expect(screen.getByText('Change an answer')).toBeVisible();
   expect(screen.queryByText('Use this')).toBeNull();
@@ -203,8 +194,8 @@ it('opens a case missing a required answer on its questions', async () => {
   const id = fixtureGuidedIssue.id;
   save(10);
   const { unmount } = render(<App issues={fixtureIssues} />);
-  await go(`#/issues/${id}/plan`);
-  expect(window.location.hash).toBe(`#/issues/${id}/intake`);
+  await go(at(fixtureGuidedIssue, 'plan'));
+  expect(here()).toBe(at(fixtureGuidedIssue, 'intake'));
   unmount();
 
   localStorage.setItem(
@@ -217,6 +208,6 @@ it('opens a case missing a required answer on its questions', async () => {
     }),
   );
   render(<App issues={fixtureIssues} />);
-  await go(`#/issues/${id}~2/plan`);
-  expect(window.location.hash).toBe(`#/issues/${id}~2/intake`);
+  await go(at(fixtureGuidedIssue, 'plan', 2));
+  expect(here()).toBe(at(fixtureGuidedIssue, 'intake', 2));
 });

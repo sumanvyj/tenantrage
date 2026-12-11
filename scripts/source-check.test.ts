@@ -1,6 +1,7 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
-import { inCity, tenantIssues } from '../packages/shared/src/catalog/index.ts';
+import { tenantIssues } from '../packages/shared/src/catalog/index.ts';
+import { inPlace } from '../packages/shared/src/places.ts';
 import {
   buildReport,
   checkedEntries,
@@ -212,7 +213,7 @@ test('every quote a reader can see is checked, city sections included', () => {
     entries.flatMap((e) => e.sources.map((s) => s.quote)),
   );
   for (const issue of tenantIssues)
-    for (const shown of [issue, inCity(issue, 'SF')])
+    for (const shown of [issue, inPlace(issue, 'SF')])
       for (const source of shown.sources) assert.ok(checked.has(source.quote));
   const eviction = tenantIssues.find((i) => i.id === 'eviction-notice')!;
   const local = eviction.cities!.SF!.sources;

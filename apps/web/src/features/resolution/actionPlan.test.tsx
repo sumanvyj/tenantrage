@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 import {
   generateActionPlan,
-  inCity,
+  inPlace,
   LOCALES,
   tenantIssues,
 } from '@tenantrage/shared';
@@ -11,6 +11,7 @@ import { I18nProvider, MESSAGES } from '../../i18n/I18nProvider.tsx';
 import { localizeIssue } from '../../i18n/localizeIssue.ts';
 import { IssueDetailPage } from '../discovery/IssueDetailPage.tsx';
 import { ActionPlanPage, planAsText } from './ActionPlanPage.tsx';
+import { at } from '../../testing.ts';
 
 const DEPOSIT = tenantIssues.find((i) => i.id === 'deposit-not-returned')!;
 
@@ -47,7 +48,7 @@ describe('action plan check date', () => {
 describe('a guide with a San Francisco section', () => {
   it.each(LOCALES)('shows it on the guide, the plan and the copy (%s)', (l) => {
     const mold = tenantIssues.find((i) => i.id === 'mold')!;
-    const issue = inCity(localizeIssue(mold, l).issue, 'SF');
+    const issue = inPlace(localizeIssue(mold, l).issue, 'SF');
     const plan = generateActionPlan(issue, {}, '2026-12-10');
     const heading = MESSAGES[l].places.inCity.SF;
     const [step] = issue.local!.steps;

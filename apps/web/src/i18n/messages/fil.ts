@@ -3,11 +3,11 @@ import type { Messages } from './en.ts';
 // AI translation (Filipino), pending review by a native speaker.
 export const fil: Messages = {
   meta: {
-    documentTitle: 'Tenant Rage: mga karapatan ng tenant sa San Francisco',
+    documentTitle: 'Tenant Rage: mga karapatan ng tenant sa California',
     description:
-      'Libreng gabay sa mga karapatan ng tenant sa San Francisco, sa limang wika. Sagutin ang ilang tanong para makakuha ng plano ng aksyon at sulat para sa inyong landlord.',
+      'Libreng gabay sa mga karapatan ng tenant sa California, sa limang wika. Sagutin ang ilang tanong para makakuha ng plano ng aksyon at sulat para sa inyong landlord.',
     pageTitle: (page: string) => `${page} – Tenant Rage`,
-    intakeTitle: (issue: string) => `Buuin ang inyong kaso: ${issue}`,
+    intakeTitle: (issue: string) => `Gawin ang inyong plano: ${issue}`,
     planTitle: (issue: string) => `Ang inyong plano ng aksyon: ${issue}`,
   },
   language: {
@@ -15,7 +15,6 @@ export const fil: Messages = {
   },
   layout: {
     skipLink: 'Lumaktaw sa pangunahing nilalaman',
-    brandTag: 'San Francisco',
     methodologyLink: 'Paano namin sinasaliksik ang batas',
     disclaimer:
       'Nagbibigay ang Tenant Rage ng legal na impormasyong sinuri ng AI, hindi legal na payo. Hindi kami ang inyong abogado. Nagbabago ang mga batas, kaya tingnan ang mga opisyal na sanggunian o makipag-usap sa isang tenant counselor.',
@@ -34,7 +33,20 @@ export const fil: Messages = {
       'AI ang nagsalin ng gabay na ito at walang taong sumuri nito. Kung may hindi malinaw, tingnan ang bersyong Ingles.',
   },
   places: {
+    name: { CA: 'California', SF: 'San Francisco' },
+    title: {
+      CA: 'Mga karapatan ng tenant sa California',
+      SF: 'Mga karapatan ng tenant sa San Francisco',
+    },
     inCity: { SF: 'Sa San Francisco' },
+    listTitle: 'Mga gabay ayon sa lugar',
+    cityNote:
+      'Tungkol sa batas ng California ang gabay na ito. Maaaring may mas malakas na patakaran ang inyong lungsod.',
+    cityLink: { SF: 'Tingnan ang bersyon para sa San Francisco' },
+    ask: { SF: 'Nasa San Francisco ba ang inyong tirahan?' },
+    askText: {
+      SF: 'May sariling mga patakaran at tulong para sa mga tenant ang San Francisco.',
+    },
   },
 
   jurisdiction: {
@@ -72,11 +84,11 @@ export const fil: Messages = {
     back: '← Lahat ng isyu',
     urgentTitle: 'Humingi ng tulong ngayon',
     urgentText:
-      'Maaaring mabilis ang takbo nito. Kung may taong nasa panganib, humingi muna ng emergency na tulong. Pagkatapos, makipag-ugnayan ngayong araw sa isang abogado o sa isa sa mga lokal na grupong makakatulong sa ibaba.',
-    buildTitle: 'Buuin ang inyong kaso.',
+      'Maaaring mabilis ang takbo nito. Kung may taong nasa panganib, humingi muna ng emergency na tulong. Pagkatapos, makipag-ugnayan ngayong araw sa isang abogado o sa isa sa mga grupong makakatulong sa ibaba.',
+    buildTitle: 'Gawin ang inyong plano.',
     buildText:
       'Sagutin ang ilang tanong at ihahanda namin ang inyong mga susunod na hakbang at isang sulat para sa inyong landlord.',
-    buildButton: 'Buuin ang inyong kaso',
+    buildButton: 'Gawin ang inyong plano',
     eligibilityTitle: 'Kailan ito maaaring angkop',
     exceptionsTitle: 'Mga eksepsiyon',
     stepsTitle: 'Ang maaari ninyong gawin',
@@ -89,7 +101,7 @@ export const fil: Messages = {
   },
   intake: {
     back: '← Bumalik sa isyu',
-    title: 'Buuin ang inyong kaso.',
+    title: 'Gawin ang inyong plano.',
     privacy:
       'Mananatili sa device na ito ang inyong mga sagot at hindi kailanman ipinapadala kahit saan. Maaari ninyong burahin ang mga ito sa ibaba ng page na ito.',
     required: '(kailangan)',
@@ -124,7 +136,7 @@ export const fil: Messages = {
       'Punan ang lahat ng nasa [bracket] bago ipadala. Hindi sine-save ang mga pagbabago ninyo, kaya kopyahin ang sulat bago umalis.',
     letterLabel: 'Sulat para sa inyong landlord',
     letterEnglishNote:
-      'Nasa Ingles ang sulat dahil Ingles ang ginagamit ng mga landlord, ng mga korte at ng Rent Board.',
+      'Nasa Ingles ang sulat dahil Ingles ang ginagamit ng mga landlord, ng mga korte at ng mga ahensya ng gobyerno.',
     translationTitle: 'Ang sinasabi ng sulat na ito',
     translationNote:
       'Tutulong ang pagsasaling ito para maintindihan ninyo ang sulat. Ang bersyong Ingles sa itaas ang ipadala. Hindi makikita rito ang anumang pagbabagong gagawin ninyo sa itaas.',
@@ -160,11 +172,11 @@ export const fil: Messages = {
     addToCalendar: 'Idagdag ang deadline sa kalendaryo',
     unconfirmed:
       'Hindi pa kumpirmado: tapusin ang inyong mga sagot para masuri.',
-    myCases: 'Ang inyong mga kaso',
-    addCase: 'Magdagdag ng isa pang kaso',
-    deleteCase: 'Burahin ang kasong ito',
+    myCases: 'Ang inyong mga plano',
+    addCase: 'Magsimula ng isa pang plano',
+    deleteCase: 'Burahin ang planong ito',
     confirmCase:
-      'Burahin ang kasong ito? Mananatili ang iba ninyong kaso. Hindi na ito maibabalik.',
+      'Burahin ang planong ito? Mananatili ang iba ninyong plano. Hindi na ito maibabalik.',
     ask: 'Babalik ba kayo? I-save ang inyong plano, maliban kung may kahati kayo sa device na ito.',
     notNow: 'Hindi muna',
     saved: 'Na-save sa device na ito.',
@@ -177,7 +189,7 @@ export const fil: Messages = {
     keep: 'I-save sa device na ito',
     delete: 'Burahin lahat',
     confirm:
-      'Burahin ang lahat ng inyong kaso at sagot? Hindi na ito maibabalik.',
+      'Burahin ang lahat ng inyong plano at sagot? Hindi na ito maibabalik.',
     deleted: 'Nabura na. Walang natitirang sagot ninyo sa site na ito.',
     deleteFailed:
       'Hinarang ng browser ang pagbura. Burahin ang data ng site na ito sa settings ng browser.',
@@ -203,6 +215,7 @@ export const fil: Messages = {
       'Hindi pa namin ito maitugma sa isang gabay. Magdagdag pa ng detalye, o pumili ng paksa sa ibaba.',
     matched: (topics: string[]) => `Mga tumugmang paksa: ${topics.join(', ')}`,
     noGuide: 'Wala pa kaming gabay para dito.',
+    legalAidLink: 'Humanap ng libreng legal na tulong sa LawHelpCA',
     counselorLink: 'Makipag-usap sa isang counselor ng Rent Board',
     orSearch: 'O hanapin sa lahat ng isyu',
     photoTitle: 'May natanggap ba kayong sulat mula sa landlord ninyo?',
@@ -291,13 +304,13 @@ export const fil: Messages = {
     label: 'Ano ang naging problema, o ano ang puwedeng pagandahin?',
     placeholder: 'Isang mali, isang nakakalito, isang page na sira…',
     privacyGitHub:
-      'Magbubukas ito ng pampublikong issue sa GitHub na mababasa ng kahit sino, at kailangan ninyo ng libreng GitHub account. Huwag isama ang inyong pangalan, address, o mga detalye ng inyong kaso.',
+      'Magbubukas ito ng pampublikong issue sa GitHub na mababasa ng kahit sino, at kailangan ninyo ng libreng GitHub account. Huwag isama ang inyong pangalan, address, o mga detalye ng inyong sitwasyon.',
     includeInfo:
       'Isama ang impormasyon ng page (address, wika, browser) para matulungan kaming ayusin ang mga problema',
     showInfo: 'Tingnan kung ano ang kasama',
     submit: 'Magpatuloy sa GitHub',
     privacy:
-      'Ipo-post namin ito nang pampubliko sa GitHub, kung saan mababasa ito ng kahit sino. Hindi ninyo kailangan ng account. Huwag isama ang inyong pangalan, address, o mga detalye ng inyong kaso.',
+      'Ipo-post namin ito nang pampubliko sa GitHub, kung saan mababasa ito ng kahit sino. Hindi ninyo kailangan ng account. Huwag isama ang inyong pangalan, address, o mga detalye ng inyong sitwasyon.',
     send: 'Ipadala',
     sending: 'Ipinapadala…',
     checking: 'Sinusuri…',

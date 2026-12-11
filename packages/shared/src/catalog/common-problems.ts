@@ -610,6 +610,7 @@ const moveInFees: TenantIssue = {
 
 const sfRentalFeeDisclosures: TenantIssue = {
   id: 'sf-rental-fee-disclosures',
+  slug: 'rental-fee-disclosures',
   relatedIssueIds: ['move-in-fees', 'eviction-notice', 'deposit-too-high'],
   category: 'rent',
   jurisdiction: 'SF',
