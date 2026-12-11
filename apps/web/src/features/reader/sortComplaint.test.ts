@@ -38,7 +38,11 @@ describe('sortComplaint with the real catalog', () => {
   });
 
   it('still offers guides when no keywords match', () => {
-    const bare = tenantIssues.map((i) => ({ ...i, keywords: [] }));
+    const bare = tenantIssues.map((i) => ({
+      ...i,
+      id: `other-${i.id}`,
+      keywords: [],
+    }));
     const [deposits] = sortComplaint('What about my deposit?', bare);
     expect(deposits?.issues.map((i) => i.id)).toEqual(
       bare
