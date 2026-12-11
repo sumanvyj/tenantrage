@@ -1,0 +1,492 @@
+[
+  {
+    "text": "Got a three day notice",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "He says leave Friday",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Eviction papers came today",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Sheriff coming next week",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Notice taped on door",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Came home after closing the restaurant and there's a paper saying pay or leave in 3 days. My paycheck doesn't clear till Monday and I dont know which days count.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "My landlady told me in the hallway that she wants this apartment empty by the first. I've been here with my grandson for nineteen years and she hasn't given me anything on paper.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Someone handed my roommate a packet with both our names and a summons on the front. We're students and neither of us understands what we're supposed to turn in.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Owner says his daughter needs our place back so me and the baby have 60 days. The letter looks like something he typed himself, is that still something I have to deal with?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "I work live out caregiver, rent my own room. Owner say room needed for family now and I must go Sunday, only telling me by mouth.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "There's a sheet saying 30 days to terminate tenancy but I've never missed rent. Does this mean I have to pack already?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "A deputy left something that says notice to vacate and gives an actual date next week. My mother's medicine and all our stuff are here, I'm panicking.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Landlord texted that our month to month is over and we have until the end of this month. We have a toddler and nowhere lined up.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "The envelope says unlawful detainer. I put it aside during finals and now it's been a few days, did I mess up?",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "He said he's selling the building and everyone needs to be gone in two weeks. There's no letter, he just announced it while we were getting our mail.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "My manager gave me a notice saying fix a lease violation or quit in three days because my sister stayed with me. She was watching my little boy while I worked doubles.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "I got a ninety day letter and the owner says she is taking the flat back for herself. At my age finding another place near my doctors is a lot.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "We got papers with a court name and a case number but the landlord says there's no point answering because he's already won. None of us has been to a hearing.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "After I called the inspector about the leaking ceiling, a seven day get-out letter showed up. He said this is what happens when people make trouble.",
+    "guides": [
+      "eviction-notice",
+      "retaliation",
+      "repairs-not-made",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "The landlord told me between my care shifts that he wants possession back next month. I asked if that means he's ending my rental and he said yes, just leave the keys.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "My key doesnt work",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Landlord shut our water off",
+    "guides": [
+      "lockout-or-threats",
+      "sf-landlord-harassment",
+      "decreased-housing-services"
+    ]
+  },
+  {
+    "text": "My stuff is outside",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "He threatened to hit me",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Changed locks while I worked",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Got back from the dinner shift and there's a different lock on my room. Owner says he'll let me in after I agree to move.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "My granddaughter brought me home from an appointment and we couldn't open the front door. The owner answered from inside and said I don't live there anymore.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "He flipped off the electricity to our flat and said maybe we'll finally leave. I have breast milk in the freezer and my phone is almost dead.",
+    "guides": [
+      "lockout-or-threats",
+      "sf-landlord-harassment",
+      "decreased-housing-services"
+    ]
+  },
+  {
+    "text": "The gas company told us the account was stopped by the owner. He keeps saying if we want hot showers we should find somewhere else to live.",
+    "guides": [
+      "lockout-or-threats",
+      "sf-landlord-harassment",
+      "decreased-housing-services"
+    ]
+  },
+  {
+    "text": "I finish caring for my client and come home, all clothes in garbage bags on sidewalk. Landlord says room is rented to somebody new already.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "He's saying he'll call immigration on my husband unless we leave this weekend. I'm scared to even answer his calls now.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Our building uses a door code and the manager removed mine. My roommates can get in but he says I personally am done here.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Owner took the actual door off my room while I was in class. He says he'll put it back when I sign that I'm leaving.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "He stood right in front of me with his fist up and said next time he sees me here I'll regret it. I still have my bed and everything in the apartment.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "The tap stopped yesterday and he admitted he shut the valve because we haven't moved. We have a two year old and can't even flush properly.",
+    "guides": [
+      "lockout-or-threats",
+      "sf-landlord-harassment",
+      "decreased-housing-services"
+    ]
+  },
+  {
+    "text": "My landlord says he knows where my daughter goes to school and that I should think carefully before staying another month. I can't sleep after that.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "I'm behind on rent and he says tonight he's putting my furniture on the curb himself. Can he just show up and do that?",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "She says she'll report my sister's papers if I don't give up the apartment. My sister doesn't even live with me, she only visits after my shifts.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "The owner's son blocked the stairs and said he'd drag me out if I came back after work. He collects the rent for his dad.",
+    "guides": ["lockout-or-threats", "sf-landlord-harassment"]
+  },
+  {
+    "text": "My fridge and lights went out but the hall still has power. Landlord messaged that the breaker stays off till I hand over the keys.",
+    "guides": [
+      "lockout-or-threats",
+      "sf-landlord-harassment",
+      "decreased-housing-services"
+    ]
+  },
+  {
+    "text": "Every time it rains water comes through above my bed. I've sent the manager videos three times and he just says he'll get around to it.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "The toilet backs up into the bathtub and I can't bathe my little one in there. Maintenance closes my requests without coming.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "I moved into this room in August 2026 and the stove they supplied only sparks, no flame. I'm buying food after every restaurant shift because nobody will fix it.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "My front window won't close all the way and the latch is broken. I told the owner last month, still waiting and the rain comes inside.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Refrigerator belongs to apartment, it is warm inside even on coldest setting. I started this lease in September 2026 and owner tells me buy ice instead of repairing.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Saw a rat run behind my baby's high chair this morning. We've found droppings by the stove too and the manager says buy traps ourselves.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "I get home late from the kitchen and when I switch the light on the counters are moving with roaches. Doesn't matter how much I scrub.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Something is biting all three of us in the flat and we found little bugs along the mattress seams. The landlord won't arrange anyone to look.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "There is scratching inside my wall every night and now holes chewed in my flour bag. I'm an old woman, I can't be chasing these things around.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Roaches coming from shared hallway into my room. Owner says my problem but they are all around building trash also.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "There's a fuzzy patch behind the crib that comes back after I wipe it. The wall feels wet and my kid's been coughing at night.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "My room smells like old wet towels even when everything is clean. Found green stuff on the back of my dresser where it touches the outside wall.",
+    "guides": ["mold"]
+  },
+  {
+    "text": "Landlady painted over the dark spots after the roof leak but they are showing through again. She says opening a window will solve it.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "After my overnight care shifts I come back to a damp bed and water beads on the bedroom wall. There is black growth around the window now too.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "The closet carpet stays soggy even though we haven't spilled anything. My grandma's coats have a musty smell and spots all over them.",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "I sleep in my coat and two blankets and still wake up cold. The radiator hasn't made a sound all week and the owner controls it downstairs.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "We keep the baby in the living room because the bedrooms are freezing. Landlord dropped off a little plug in heater and says that's all we're getting.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "When I get back from closing shift there's no warmth till morning. Manager says the building boiler is on a timer and night heat costs too much.",
+    "guides": ["sf-no-heat"]
+  },
+  {
+    "text": "My thermometer says 58 in my room and I can't turn anything up myself. This is an SRO and the radiator stays cold during breakfast time too.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "Heater blows only cold air. I told owner before my weekend care job, come back three days later still same, my hands hurt from cold.",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "Been out of the old place six weeks and still no check or explanation. I need that money for the room I'm renting now.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "We handed the keys back after finals in May. It's July now and the owner keeps saying he's busy whenever we ask about the money we left with him.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "My daughter helped me leave the flat over a month ago. The landlord won't answer either of us about my $2,400 and nothing has come in the mail.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "I've been in this apartment twelve years and that $1,800 has just sat with the owner. My neighbor says she gets a little credit every year but I never have.",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "I rent here four years, no subsidy. Is the money they hold for me supposed to earn anything, because my statements only show rent?",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "The lease says the $600 pet money is theirs forever, even if my cat doesn't scratch a thing. That doesn't sound right to me.",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "When I signed they said the cleaning money never comes back, it's just the price of getting the room. I've kept everything spotless and I'm wondering why they automatically keep it.",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "They're charging me for brand new carpet after I lived there eleven years. It was already old when my granddaughter was little.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Got half my money back with a bill for the chipped sink that shows in my move in pictures. Why am I paying for something I didn't do?",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "We cleaned the flat for two days and they still took $900 for cleaning and painting little furniture marks. The whole statement is three lines, no receipts or pictures.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Moving at the end of the month and I can't afford another surprise bill. Can I have the owner look around while I'm still here so I can sort things out?",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "I gave notice already. My shifts are all evenings, so I'd like to walk through the room with her before I take my bed out and know what needs doing.",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "This company wants $7,200 to hold against damage on a $2,400 apartment, plus the first month's rent. How is anyone supposed to move with a kid?",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "The room is 1400 but she wants 2800 as security before I even pay rent. She says being a small owner means she can, I don't know how to check that.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Our garage spot came with the apartment for years. Now he's renting it to someone down the block and my rent is exactly the same.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "They shut the laundry room permanently and told us to use the laundromat. Carrying all the baby's washing six blocks is a whole extra job.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "I've always kept my walker and holiday things in my assigned basement cage. New manager emptied the storage area and says tenants don't get that space anymore, same rent though.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "Rent's been 1800 forever and now the letter says 2050 starting in three months. This is an old Mission building and I thought there were limits here.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Our landlord says he saved up all the years he didn't raise anything and now wants a huge jump. We share this old flat on student budgets and can't tell if his math is real.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "My letter has a regular increase plus another amount for work on the building. I'm retired and need someone to explain whether both amounts are allowed.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Got a text during my lunch rush saying send another $150 with next week's rent. Nothing came on paper and I'm month to month.",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "She phoned today to say the rent goes up tomorrow. I've been paying monthly with no end date on the rental, can she spring it on me like that?",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "The mailed letter gives us 30 days for a 12 percent jump. We're in a newer building so I also don't know if the amount itself is okay.",
+    "guides": ["rent-increase-notice", "ca-rent-cap"]
+  },
+  {
+    "text": "The office says this building is too new for the city's rules so they can raise it whatever they want. It's about twenty years old, is there really no ceiling at all?",
+    "guides": ["ca-rent-cap", "rent-increase"]
+  },
+  {
+    "text": "I rent a condo and the owner keeps saying condos are exempt from everything. He's given me three months before a big increase, but is there a California rule for people like me?",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "I was asleep after the overnight care shift and woke up to the owner in my bedroom measuring the window. Nobody had told me he was coming.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Came back from class and my roommates said the landlord let himself in to look around again. There wasn't a repair or anything and none of us got a message.",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "She keeps bringing people through while I'm bathing my toddler, sometimes twice a week with no warning. I've asked her to arrange a time and she laughs it off.",
+    "guides": ["entry-without-notice", "sf-landlord-harassment"]
+  },
+  {
+    "text": "Every month he sends my rent check back and then tells me I'm a bad tenant for not paying. He also leaves notes saying he'll make living here miserable until I go.",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "The manager keeps demanding my Social Security number again and asking what citizenship my family has. He says long time renters like me need extra checking if we want to stay.",
+    "guides": ["sf-landlord-harassment", "discrimination"]
+  },
+  {
+    "text": "Owner came by with an offer of ten grand if I give up the flat. I'm not sure I even want to move, but he's asking me to sign this week.",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "I agreed yesterday to take money and leave the apartment I've had since my kids were small. Now I'm sick with worry and wondering if I can undo signing.",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "I asked the city to look at the bad wiring and the next day he took away the parking I've always had. He specifically said I should've kept my mouth shut.",
+    "guides": [
+      "retaliation",
+      "decreased-housing-services",
+      "repairs-not-made",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "We started talking with the other flats about a tenants group. Now the manager says anyone attending those meetings will be getting a rent hike, even though no one else is.",
+    "guides": ["retaliation", "rent-increase", "sf-landlord-harassment"]
+  },
+  {
+    "text": "The agent was happy to show me the place until I said part of my rent comes from a voucher. Suddenly she said they don't take people with that kind of payment.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "We were about to apply and then he saw my stroller. He said the upstairs apartment is for adults and families with little kids should look somewhere else.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "I already paid to apply and now there's a separate background charge, key charge and move in admin money. Nobody can explain what each one is actually for.",
+    "guides": ["move-in-fees"]
+  },
+  {
+    "text": "Me and two classmates each paid for screening, then they said they never even checked us because the room was taken. Can they keep all three payments?",
+    "guides": ["move-in-fees"]
+  },
+  {
+    "text": "I'm looking at a February 2027 listing that says $2,500 in huge letters. Way down the page it adds mandatory monthly trash and amenity charges, with no total beside the rent.",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "My new lease is dated January 2027 and page one just has the rent. On page nine there's a required monthly resident package fee I didn't budget for, and I can't find a total anywhere.",
+    "guides": ["sf-rental-fee-disclosures"]
+  },
+  {
+    "text": "Long shift tonight but the customers were mostly nice. Hope tomorrow is quiet.",
+    "guides": []
+  },
+  {
+    "text": "My landlady brought me soup when I had a cold. Such a kind thing to do.",
+    "guides": []
+  },
+  {
+    "text": "Which bus goes from the Richmond to City College? I keep getting turned around.",
+    "guides": []
+  },
+  {
+    "text": "The fog looked beautiful over the rooftops this morning. Took a picture for my mom.",
+    "guides": []
+  },
+  {
+    "text": "Paid this month's rent early and still have enough for my grandson's birthday cake. Feeling pretty good today.",
+    "guides": []
+  },
+  {
+    "text": "My chef changed my Saturday shift and now I can't go to my friend's wedding. Need to figure out a swap.",
+    "guides": []
+  },
+  {
+    "text": "Baby finally slept six hours last night! I feel like a whole new person.",
+    "guides": []
+  },
+  {
+    "text": "Does anyone know a good way to remember vocabulary for my Spanish quiz? These flashcards aren't sticking.",
+    "guides": []
+  },
+  {
+    "text": "My client liked the lunch I cooked today. She asked me to make the same soup next week.",
+    "guides": []
+  },
+  {
+    "text": "Just saying hello from the Sunset. Having tea and watching people walk their dogs.",
+    "guides": []
+  },
+  {
+    "text": "Landlord fixed the cupboard handle right away and even swept up after. All good here.",
+    "guides": []
+  },
+  {
+    "text": "Where's the entrance to the main library from the bus stop? I'm meeting my study group there.",
+    "guides": []
+  },
+  {
+    "text": "Rent sent, groceries bought, kid asleep. Finally sitting down with my noodles.",
+    "guides": []
+  },
+  {
+    "text": "I left my apron at work again lol. At least I remembered my house keys this time.",
+    "guides": []
+  },
+  {
+    "text": "My supervisor hasn't approved my vacation request and flights keep getting more expensive. It's stressing me out.",
+    "guides": []
+  }
+]
