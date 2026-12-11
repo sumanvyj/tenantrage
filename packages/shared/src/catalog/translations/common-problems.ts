@@ -819,7 +819,8 @@ export const translations: IssueTranslations = {
   'move-in-fees': {
     es: {
       reviewedBy: 'ai-only',
-      title: 'Me cobraron cargos de entrada o de verificación de solicitud',
+      title:
+        'Me cobraron cargos de entrada (move-in fees) o de verificación de solicitud',
       shortDescription:
         'Un propietario le está cobrando cargos de entrada, por mascotas, de limpieza o de verificación de solicitud.',
       summary:

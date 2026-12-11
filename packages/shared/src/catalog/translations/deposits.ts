@@ -1109,7 +1109,7 @@ export const translations: IssueTranslations = {
       shortDescription:
         'En California, un contrato no puede llamar “no reembolsable” a ningún depósito de seguridad, sin importar cómo le llame al cargo.',
       summary:
-        'Aun si su contrato dice que un depósito o cargo es “no reembolsable”, usted puede esperar una lista de cargos y cualquier saldo sobrante al mudarse. En California, un contrato de arrendamiento o acuerdo de renta no puede etiquetar ninguna parte de un depósito de seguridad como “no reembolsable”. Un depósito de seguridad incluye cualquier pago, tarifa o cargo cobrado al inicio del arrendamiento para cubrir cosas como renta sin pagar, daños o limpieza, incluso si su propietario le llama “cargo de limpieza”, “depósito por mascota” o “cargo de entrada”. Después de que usted se mude, su propietario solo puede quedarse con ese dinero por motivos permitidos por la ley y debe entregarle una lista de cargos (un estado detallado).',
+        'Aun si su contrato dice que un depósito o cargo es “no reembolsable”, usted puede esperar una lista de cargos y cualquier saldo sobrante al mudarse. En California, un contrato de arrendamiento o acuerdo de renta no puede etiquetar ninguna parte de un depósito de seguridad como “no reembolsable”. Un depósito de seguridad incluye cualquier pago, tarifa o cargo cobrado al inicio del arrendamiento para cubrir cosas como renta sin pagar, daños o limpieza, incluso si su propietario le llama “cargo de limpieza”, “depósito por mascota” o “cargo de entrada (move-in fee)”. Después de que usted se mude, su propietario solo puede quedarse con ese dinero por motivos permitidos por la ley y debe entregarle una lista de cargos (un estado detallado).',
       keywords: [
         'no reembolsable',
         'nonrefundable',
@@ -1371,7 +1371,7 @@ export const translations: IssueTranslations = {
           title:
             'Si la lista llegó más de 21 días después de que se mudó: dígalo',
           description:
-            'Su propietario debía enviarle la lista dentro de los 21 días calendario después de que usted se mudó. Si llegó más tarde, guarde pruebas del día en que se mudó y del día en que llegó (como el sobre), y agregue ambas fechas a su carta. Pregúntele a un consejero de inquilinos qué significa para usted una lista tardía.',
+            'Su propietario debía enviarle la lista dentro de los 21 días calendario después de que usted se mudó. Una lista enviada por correo a tiempo puede llegar después del día 21. Si la suya llegó más tarde, guarde pruebas del día en que se mudó y del día en que llegó (como el sobre), y agregue ambas fechas a su carta. Pregúntele a un consejero de inquilinos qué significa para usted una lista tardía.',
         },
         {
           title: 'Revise cada cargo de la lista',
@@ -1512,7 +1512,7 @@ export const translations: IssueTranslations = {
         {
           title: '如果清單在您搬走超過 21 天後才到：請說明',
           description:
-            '房東必須在您搬走後 21 個日曆日內寄出清單。如果清單較遲才到，請保留您搬走日期和清單到達日期的證明（例如信封），並在信中加上這兩個日期。請向租客輔導員查詢清單遲到對您有什麼影響。',
+            '房東必須在您搬走後 21 個日曆日內寄出清單。準時寄出的清單可能在第 21 天之後才送達。如果您的清單較遲才到，請保留您搬走日期和清單到達日期的證明（例如信封），並在信中加上這兩個日期。請向租客輔導員查詢清單遲到對您有什麼影響。',
         },
         {
           title: '逐項核對清單上的每筆收費',
@@ -1659,7 +1659,7 @@ export const translations: IssueTranslations = {
           title:
             'Kung dumating ang listahan nang mahigit 21 araw matapos kayong umalis: sabihin ito',
           description:
-            'Kailangang ipadala ng landlord ang listahan sa loob ng 21 araw sa kalendaryo matapos kayong umalis. Kung mas huli itong dumating, magtago ng katibayan ng araw na umalis kayo at ng araw na dumating ito (gaya ng sobre), at idagdag ang dalawang petsa sa inyong sulat. Itanong sa isang tenant counselor kung ano ang kahulugan sa inyo ng huling listahan.',
+            'Kailangang ipadala ng landlord ang listahan sa loob ng 21 araw sa kalendaryo matapos kayong umalis. Maaaring dumating pagkatapos ng ika-21 araw ang listahang naipadala sa koreo sa tamang oras. Kung mas huling dumating ang sa inyo, magtago ng katibayan ng araw na umalis kayo at ng araw na dumating ito (gaya ng sobre), at idagdag ang dalawang petsa sa inyong sulat. Itanong sa isang tenant counselor kung ano ang kahulugan sa inyo ng listahang nahuli ng dating.',
         },
         {
           title: 'Suriin ang bawat singil sa listahan',
@@ -1807,7 +1807,7 @@ export const translations: IssueTranslations = {
           title:
             'Nếu bảng kê đến sau hơn 21 ngày kể từ khi quý vị dọn ra: hãy nêu rõ',
           description:
-            'Chủ nhà phải gửi bảng kê trong vòng 21 ngày theo lịch sau khi quý vị dọn ra. Nếu bảng kê đến trễ hơn, hãy giữ bằng chứng về ngày quý vị dọn ra và ngày bảng kê đến (chẳng hạn như phong bì), và ghi thêm cả hai ngày vào thư. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem bảng kê trễ có ý nghĩa gì đối với quý vị.',
+            'Chủ nhà phải gửi bảng kê trong vòng 21 ngày theo lịch sau khi quý vị dọn ra. Bảng kê gửi bưu điện đúng hạn vẫn có thể đến sau ngày thứ 21. Nếu bảng kê của quý vị đến trễ hơn, hãy giữ bằng chứng về ngày quý vị dọn ra và ngày bảng kê đến (chẳng hạn như phong bì), và ghi thêm cả hai ngày vào thư. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem bảng kê trễ có ý nghĩa gì đối với quý vị.',
         },
         {
           title: 'Kiểm tra từng khoản trên bảng kê',

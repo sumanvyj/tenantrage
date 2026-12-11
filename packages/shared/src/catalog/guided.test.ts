@@ -164,7 +164,7 @@ const SCENARIOS: Record<string, Scenario[]> = {
       },
       plan: 'exception-identified',
       letter: false,
-      steps: ['Once you have decided to move'],
+      steps: [],
     },
     {
       name: 'home outside California',
