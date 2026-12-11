@@ -70,8 +70,6 @@ export function ComplaintBox({
       <PhotoButton
         label={t.reader.addLetterPhoto}
         onText={(letter) => {
-          if (!/[a-z]{3,} [a-z]{2,} [a-z]{2,}/i.test(letter))
-            return `${t.reader.unreadablePhoto} ${t.reader.copyTip}`;
           setText((prev) => [prev.trim(), letter.trim()].join('\n\n').trim());
           return undefined;
         }}

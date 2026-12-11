@@ -14,8 +14,9 @@
       'wasm-unsafe-eval' lets the photo reader compile its WebAssembly
       (libheif runs on this page). style-src allows 'unsafe-inline' only
       because the Vite dev server injects CSS as <style> tags; the build
-      doesn't need it. No inline scripts are allowed, and the OCR worker is a
-      same-origin file (workerBlobURL: false), not a blob.
+      doesn't need it. No inline scripts are allowed, and the OCR and PDF
+      workers are same-origin files, not blobs. This policy doesn't cover what
+      they do: public/_headers does.
     -->
     <meta
       http-equiv="Content-Security-Policy"

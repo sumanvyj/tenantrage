@@ -8,13 +8,12 @@ import {
 import { beforeEach, expect, it, vi } from 'vitest';
 import { I18nProvider } from '../../i18n/I18nProvider.tsx';
 import { en } from '../../i18n/messages/en.ts';
-import { PhotoError } from './photoError.ts';
 import { PhotoReader } from './PhotoReader.tsx';
-import { readPhoto } from './readPhoto.ts';
+import { readLetter, type LetterRead, type PageResult } from './readLetter.ts';
 
-vi.mock('./readPhoto.ts', () => ({ readPhoto: vi.fn() }));
+vi.mock('./readLetter.ts', () => ({ readLetter: vi.fn() }));
 
-const read = vi.mocked(readPhoto);
+const read = vi.mocked(readLetter);
 
 beforeEach(() => {
   read.mockReset();
@@ -35,23 +34,68 @@ const addPhoto = () =>
     target: { files: [new File(['x'], 'letter.jpg', { type: 'image/jpeg' })] },
   });
 
-it.each([
-  [new PhotoError('device'), en.reader.deviceCantRead],
-  [new PhotoError('tooLarge'), en.reader.photoTooLarge],
-  [new PhotoError('unreadable'), en.reader.readFailed],
-  [new Error('recognition failed'), en.reader.readFailed],
-])('tells the tenant what went wrong (%s)', async (error, message) => {
-  read.mockRejectedValue(error);
-  show();
+const page = (
+  status: PageResult['status'],
+  number?: number,
+  file = 'notice.pdf',
+): PageResult => ({ file, page: number, status });
+
+it.each<[string, PageResult[], string]>([
+  [
+    'unreadable pages',
+    [
+      page('unreadable', undefined, 'a.jpg'),
+      page('read', 1),
+      page('unreadable', 2),
+      page('unreadable', 3),
+      page('unreadable', 5),
+    ],
+    `${en.reader.readFailed('a.jpg; notice.pdf (p. 2–3, 5)')} ${en.reader.copyTip}`,
+  ],
+  ['part of a page', [page('partial')], en.reader.partlyRead('notice.pdf')],
+  ['a locked PDF', [page('locked')], en.reader.pdfLocked('notice.pdf')],
+  ['a huge file', [page('tooLarge')], en.reader.tooLarge('notice.pdf')],
+  ['no PDF reader', [page('pdfDevice')], en.reader.pdfCantOpen],
+  ['no photo reader', [page('device')], en.reader.deviceCantRead],
+  [
+    'too many pages',
+    [page('skipped', 16)],
+    en.reader.tooMany('notice.pdf (p. 16)'),
+  ],
+])('tells the tenant about %s', async (_, pages, message) => {
+  read.mockResolvedValue({ text: '', pages });
+  const onText = vi.fn();
+  show(onText);
   addPhoto();
   await waitFor(() => expect(status()).toHaveTextContent(message));
-  expect(status()).toHaveTextContent(en.reader.copyTip);
+  expect(onText).not.toHaveBeenCalled();
 });
 
-it('announces progress and keeps focus on the photo button', async () => {
-  let finish!: (text: string) => void;
+it('uses the pages it read, and names the ones it could not', async () => {
+  read.mockResolvedValue({
+    text: 'Dear tenant',
+    pages: [page('read', 1), page('unreadable', 2)],
+  });
+  show(() => 'Found it.');
+  addPhoto();
+  await waitFor(() => expect(status()).toHaveTextContent('Found it.'));
+  expect(status()).toHaveTextContent('notice.pdf (p. 2)');
+});
+
+it('takes several files at once', () => {
+  read.mockReturnValue(new Promise(() => {}));
+  show();
+  const files = ['1.jpg', '2.jpg'].map((name) => new File(['x'], name));
+  fireEvent.change(screen.getByLabelText(en.reader.addPhoto), {
+    target: { files },
+  });
+  expect(read.mock.calls[0]![0]).toEqual(files);
+});
+
+it('announces each page and keeps focus on the button', async () => {
+  let finish!: (letter: LetterRead) => void;
   read.mockImplementation((_, onProgress) => {
-    onProgress(40);
+    onProgress({ page: 2, pages: 5, percent: 40 });
     return new Promise((resolve) => (finish = resolve));
   });
   show();
@@ -60,35 +104,59 @@ it('announces progress and keeps focus on the photo button', async () => {
   addPhoto();
 
   await waitFor(() =>
-    expect(status()).toHaveTextContent(en.reader.reading(40)),
+    expect(status()).toHaveTextContent(en.reader.readingPage(2, 5)),
   );
+  // Shown, but not read out at every step.
+  expect(document.querySelector('progress')).toHaveAttribute('value', '40');
+  expect(status()).not.toHaveTextContent('40');
   expect(input).not.toBeDisabled();
   expect(input).toHaveAttribute('aria-disabled', 'true');
   expect(input).toHaveFocus();
   expect(input.closest('label')).not.toHaveAttribute('aria-disabled');
 
-  // A second photo is ignored until the first is read.
+  // A second letter is ignored until the first is read.
   addPhoto();
   expect(read).toHaveBeenCalledTimes(1);
 
-  await act(async () => finish('text'));
-  expect(status()).toHaveTextContent('');
+  await act(async () => finish({ text: 'text', pages: [] }));
+  expect(status()).toBeEmptyDOMElement();
   expect(input).not.toHaveAttribute('aria-disabled');
 });
 
-it('ignores a letter read after the tenant has left', async () => {
-  let finish!: (text: string) => void;
-  let signal: AbortSignal | undefined;
-  read.mockImplementation((_photo, _onProgress, s) => {
-    signal = s;
-    return new Promise((resolve) => (finish = resolve));
+/** Holds a read until its signal aborts, as the real reader does. */
+const readUntilStopped = (letter: LetterRead) =>
+  read.mockImplementation(
+    (_files, _onProgress, signal) =>
+      new Promise((resolve) =>
+        signal.addEventListener('abort', () => resolve(letter)),
+      ),
+  );
+
+it('keeps what was read when the tenant stops', async () => {
+  readUntilStopped({
+    text: 'Dear tenant',
+    pages: [page('read', 1), page('skipped', 2)],
   });
+  const onText = vi.fn(() => undefined);
+  show(onText);
+  addPhoto();
+  fireEvent.click(screen.getByText(en.reader.stop));
+  await waitFor(() =>
+    expect(status()).toHaveTextContent(en.reader.notRead('notice.pdf (p. 2)')),
+  );
+  expect(onText).toHaveBeenCalledWith('Dear tenant');
+  expect(screen.queryByText(en.reader.stop)).not.toBeInTheDocument();
+  expect(screen.getByLabelText(en.reader.addPhoto)).toHaveFocus();
+});
+
+it('ignores a letter read after the tenant has left', async () => {
+  readUntilStopped({ text: 'Dear tenant', pages: [page('read')] });
   const onText = vi.fn();
   const { unmount } = show(onText);
   addPhoto();
   unmount();
-  expect(signal?.aborted).toBe(true);
-  await act(async () => finish('text'));
+  expect(read.mock.calls[0]![2].aborted).toBe(true);
+  await act(async () => {});
   expect(onText).not.toHaveBeenCalled();
 });
 

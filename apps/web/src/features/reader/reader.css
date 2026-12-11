@@ -36,6 +36,27 @@
   margin-top: var(--space-3);
 }
 
+.reader-message {
+  overflow-wrap: anywhere;
+}
+
+.reader-message p {
+  margin-block: 0 var(--space-2);
+}
+
+.reader-progress {
+  display: flex;
+  align-items: center;
+  gap: var(--space-3);
+  margin-top: var(--space-2);
+}
+
+.reader-progress progress {
+  flex: 0 1 12rem;
+  min-width: 0;
+  accent-color: var(--color-accent);
+}
+
 .reader mark {
   background: var(--color-highlight);
 }

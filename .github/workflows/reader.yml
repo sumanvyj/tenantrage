@@ -1,0 +1,43 @@
+name: Letter reader
+
+# Reads made-up letters with the built site in Chromium and WebKit, when a
+# pull request changes something that could break that.
+on:
+  pull_request:
+    paths:
+      - .github/workflows/reader.yml
+      - apps/web/index.html
+      - apps/web/public/_headers
+      - apps/web/public/ocr/**
+      - apps/web/src/App.tsx
+      - apps/web/src/features/reader/**
+      - apps/web/src/features/resolution/IntakePage.tsx
+      - apps/web/src/features/saved/useSaved.ts
+      - apps/web/vite.config.ts
+      - apps/worker/**
+      - pnpm-lock.yaml
+      - scripts/fixtures/**
+      - scripts/reader-smoke.ts
+
+permissions:
+  contents: read
+
+concurrency:
+  group: reader-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  read:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: pnpm/action-setup@v6
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .node-version
+          cache: pnpm
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm exec playwright install --with-deps chromium webkit
+      - run: pnpm build
+      - run: pnpm test:reader

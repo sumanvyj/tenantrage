@@ -14,12 +14,12 @@ A tenant rights portal for California, with more for San Francisco. It turns sta
 
 ## How it works
 
-1. **Describe it.** Say what's happening in your own words, or add a photo of a letter from your landlord. The site suggests matching guides and shows you the dates and amounts it found, and uses only the ones you confirm. You can also search or browse by category, or start from "Rights you might not know you have".
+1. **Describe it.** Say what's happening in your own words, or add photos or a PDF of a letter from your landlord. The site suggests matching guides and shows you the dates and amounts it found, and uses only the ones you confirm. You can also search or browse by category, or start from "Rights you might not know you have".
 2. **Understand.** Each of the 23 guides explains your rights in plain language, with eligibility, exceptions, official citations, related guides and the date its sources were checked. Urgent ones (an eviction notice, a lockout or threats, no heat, serious repairs, pests, mold) put free help first. The rent guides have a calculator for a rent increase, which saves nothing.
 3. **Make your plan.** For guided issues (unreturned deposit, unfair deposit charges, move-out inspection, unpaid deposit interest, lost housing services, entry without notice, repairs, no heat, pests, mold), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
-It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. They're never put in the URL. The AI prompts some guides offer to copy hold only the guide's own text, and copying one sends nothing; whatever a tenant then pastes into an AI chat goes to that service under its own terms. Photos are read on the device by a bundled copy of Tesseract (and libheif for iPhone photos) and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below).
+It's a static site with no accounts, and no server code apart from the feedback form below. **Your answers never leave your device.** They're kept in the browser tab, so a refresh doesn't lose them, and closing the tab clears them. If you choose "Save on this device", they're kept in the browser's storage until you delete them; anyone using the same device could see them. They're never put in the URL. The AI prompts some guides offer to copy hold only the guide's own text, and copying one sends nothing; whatever a tenant then pastes into an AI chat goes to that service under its own terms. Photos and PDFs of letters are read on the device by bundled copies of Tesseract, libheif (for iPhone photos) and PDF.js, and are never uploaded. A Content Security Policy in [`index.html`](apps/web/index.html) blocks requests to any other site, with two exceptions: Cloudflare Web Analytics and the feedback form (both below). The readers' background workers have a stricter one, in [`_headers`](apps/web/public/_headers).
 
 **Analytics.** Cloudflare adds its [Web Analytics](https://developers.cloudflare.com/web-analytics/) beacon to each page. It counts page views and measures load speed, uses no cookies or browser storage, and Cloudflare discards visitors' IP addresses. It doesn't run for visitors in the EU, UK or Switzerland. It reports each page's address and the previous one: which place, guide and language, like any visit to a page. It may also record the part after the `#`, which says only that someone is on a guide's questions or plan and, if they have more than one, its number. It never sees answers, which are never in an address.
 
@@ -89,6 +89,8 @@ Run from the repo root. Each runs across all packages via [Turborepo](https://tu
 | `pnpm format`       | Format everything with Prettier     |
 | `pnpm format:check` | Check formatting without writing    |
 
+After `pnpm build`, `pnpm test:reader` reads made-up letters in Chromium and WebKit, and checks that nothing is sent (`pnpm exec playwright install chromium webkit` first).
+
 Two more, for the legal catalog:
 
 | Command                      | What it does                                                                         |
@@ -108,7 +110,7 @@ apps/web/                      Vite + React app (@tenantrage/web)
   public/ocr/                  Bundled photo reader (Tesseract, libheif) and licenses
   src/App.tsx                  Routing and wiring
   src/features/discovery/      Homepage, search, issue pages, header/footer
-  src/features/reader/         Complaint box, photo reader, timeline
+  src/features/reader/         Complaint box, photo and PDF reader, timeline
   src/features/resolution/     Questionnaire and action plan
   src/features/log/            Blank incident log to copy
   src/features/prompts/        Prompts to copy into an AI chat
@@ -145,8 +147,8 @@ docs/translation-glossary.md   Key terms in all five languages
 - **Vitest 5** with jsdom and Testing Library
 - **pnpm 12** workspaces and **Turborepo 2**
 - **Prettier** with single quotes
-- **Tesseract** and **libheif** (WebAssembly, bundled) for reading photos on the device
-- **Playwright** and **PDF.js** for the weekly source checks (development only)
+- **Tesseract**, **libheif** and **PDF.js** (WebAssembly, bundled) for reading photos and PDFs on the device. PDF.js loads only when someone picks a PDF
+- **Playwright** for the weekly source checks and the letter reader's browser test (development only)
 - **Cloudflare Workers** (static assets plus one API route), deployed by GitHub Actions
 
 ## Adding or changing a guide

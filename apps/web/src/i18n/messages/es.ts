@@ -204,16 +204,26 @@ export const es: Messages = {
     gotPapers: '¿Recibió un aviso de desalojo o documentos de la corte?',
     lockedOut:
       '¿Le impidieron entrar, lo amenazaron o le cortaron la luz, el agua o el gas?',
-    addLetterPhoto: 'Agregar una foto de una carta',
-    unreadablePhoto:
-      'No pudimos leer esa foto. Intente tomarla más cerca y con más luz.',
-    readFailed:
-      'No pudimos leer esa foto. Inténtelo de nuevo con una foto más clara y con buena luz.',
-    reading: (percent: number) => `Leyendo… ${percent}%`,
+    addLetterPhoto: 'Agregar una foto o PDF de una carta',
+    readingPage: (page: number, pages: number) =>
+      pages === 1 ? 'Leyendo…' : `Leyendo la página ${page} de ${pages}…`,
+    stop: 'Detener',
+    pdfPages: (file: string, pages: string) => `${file} (pág. ${pages})`,
+    readFailed: (pages: string) =>
+      `No pudimos leer esto: ${pages}. Inténtelo de nuevo con una foto más clara y con buena luz.`,
+    partlyRead: (pages: string) =>
+      `No pudimos leer una parte de esto: ${pages}. Agregue una foto para que no falte nada.`,
+    pdfLocked: (files: string) =>
+      `Este PDF necesita una contraseña: ${files}. Agregue una captura de pantalla en su lugar.`,
+    tooLarge: (files: string) =>
+      `Demasiado grande para leerlo aquí: ${files}. Pruebe con un archivo más pequeño o una captura de pantalla.`,
+    tooMany: (pages: string) =>
+      `Es más de lo que podemos leer de una vez, así que no leímos esto: ${pages}. Agregue fotos de las páginas importantes.`,
+    notRead: (pages: string) => `Sin leer: ${pages}.`,
+    pdfCantOpen:
+      'Este dispositivo no puede abrir archivos PDF aquí. Agregue una foto o una captura de pantalla de la carta.',
     deviceCantRead:
       'Este dispositivo no puede leer fotos aquí. Puede escribir las respuestas.',
-    photoTooLarge:
-      'Esta foto es demasiado grande para leerla aquí. Pruebe con una foto más pequeña o una captura de pantalla.',
     privacy: 'Nada de lo que escriba o agregue sale de este dispositivo.',
     unsorted:
       'Todavía no pudimos relacionar esto con una guía. Agregue más detalles o elija un tema abajo.',
@@ -224,8 +234,8 @@ export const es: Messages = {
     orSearch: 'O busque entre todos los problemas',
     photoTitle: '¿Recibió una carta de su propietario?',
     photoText:
-      'Agregue una foto y buscaremos en ella respuestas para que usted las revise. La foto se queda en su dispositivo y nunca se sube a internet.',
-    addPhoto: 'Agregar una foto',
+      'Agregue fotos o un PDF y buscaremos respuestas para que usted las revise. Se quedan en su dispositivo y nunca se suben a internet.',
+    addPhoto: 'Agregar una foto o PDF',
     noAnswersFound:
       'No encontramos respuestas nuevas ahí. Puede completarlas abajo.',
     fromLetterTitle: 'Encontramos esto en lo que nos dio. ¿Está correcto?',
