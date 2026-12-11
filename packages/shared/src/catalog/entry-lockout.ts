@@ -1,5 +1,5 @@
 // AI-rechecked legal information; every source still requires human verification.
-import type { TenantIssue } from '../types.ts';
+import type { Condition, TenantIssue } from '../types.ts';
 import {
   agTenantsResource,
   AG_TENANTS_URL,
@@ -21,6 +21,23 @@ const agRechecked = (id: string, quote: string) =>
     ),
     '2026-12-10',
   );
+
+/** Not one of the entries that need no notice. */
+const needsNotice: Condition[] = [
+  { questionId: 'inCalifornia', operator: 'eq', value: true },
+  { questionId: 'emergency', operator: 'eq', value: false },
+  { questionId: 'consented', operator: 'eq', value: false },
+];
+const gotNotice = (value: string): Condition => ({
+  questionId: 'noticeGiven',
+  operator: 'eq',
+  value,
+});
+const outsideHours: Condition = {
+  questionId: 'outsideHours',
+  operator: 'eq',
+  value: true,
+};
 
 const entryWithoutNotice: TenantIssue = {
   id: 'entry-without-notice',
@@ -45,7 +62,7 @@ const entryWithoutNotice: TenantIssue = {
     'inspection',
     'showing',
   ],
-  workflow: 'information',
+  workflow: 'guided',
   eligibility: [
     'You rent your home in California.',
     'Your landlord, or someone acting for them, came into your home without proper notice.',
@@ -245,32 +262,244 @@ const entryWithoutNotice: TenantIssue = {
       ),
       '2026-12-08',
     ),
+    rechecked(
+      pageSource(
+        'civ-entry-delivery',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.',
+        'Cal. Civ. Code § 1954',
+        'Cal. Civ. Code § 1954(d)(1)',
+        'The notice may be personally delivered to the tenant, left with someone of a suitable age and discretion at the premises, or, left on, near, or under the usual entry door of the premises',
+      ),
+      '2026-12-11',
+    ),
+    rechecked(
+      pageSource(
+        'civ-entry-agreed-no-notice',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.',
+        'Cal. Civ. Code § 1954',
+        'Cal. Civ. Code § 1954(d)(3)',
+        'In this case, the landlord is not required to provide the tenant a written notice.',
+      ),
+      '2026-12-11',
+    ),
+    rechecked(
+      pageSource(
+        'civ-entry-business-hours',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1954.',
+        'Cal. Civ. Code § 1954',
+        'Cal. Civ. Code § 1954(b)',
+        'entry may not be made during other than normal business hours',
+      ),
+      '2026-12-11',
+    ),
   ],
-  questions: [],
-  eligibilityRules: [],
+  questions: [
+    { id: 'tenantName', label: 'Your full name', type: 'text', required: true },
+    {
+      id: 'landlordName',
+      label: 'Landlord or property manager name',
+      type: 'text',
+    },
+    {
+      id: 'unitAddress',
+      label: 'Address of your home',
+      type: 'text',
+      required: true,
+    },
+    {
+      id: 'inCalifornia',
+      label: 'Is the rental home in California?',
+      type: 'boolean',
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'emergency',
+      label:
+        'Think of the most recent entry you want to write about. Was it to deal with an emergency, such as a fire, flood or gas leak?',
+      type: 'boolean',
+      required: true,
+      allowUnsure: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'consented',
+      label:
+        'For that entry, were you home, and did you agree to let them in at that moment?',
+      type: 'boolean',
+      required: true,
+      allowUnsure: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'noticeGiven',
+      label: 'For that entry, what notice did you get beforehand?',
+      helpText:
+        'A proper notice gives the date, the approximate time and the reason.',
+      type: 'select',
+      options: [
+        { label: 'None that I know of', value: 'none' },
+        {
+          label: 'Only a text, email, call or conversation',
+          value: 'informal',
+        },
+        {
+          label:
+            'A call or visit to arrange a showing to buyers, after a written notice that the home is for sale',
+          value: 'sale-call',
+        },
+        {
+          label:
+            'A written notice that came late, or left out the date, time or reason',
+          value: 'written-short',
+        },
+        {
+          label:
+            'A written notice with the date, time and reason, given at least 24 hours before or mailed at least 6 days before',
+          value: 'written-ok',
+        },
+        {
+          label:
+            'We agreed on the date and time, for a repair or service, no more than a week ahead',
+          value: 'agreed',
+        },
+      ],
+      required: true,
+      affectsEligibility: true,
+    },
+    {
+      id: 'outsideHours',
+      label:
+        'Was that entry outside normal business hours, without your agreement at the time?',
+      type: 'boolean',
+      allowUnsure: true,
+    },
+    {
+      id: 'entryDetails',
+      label:
+        'Describe that entry and any earlier ones: the date, about what time, who came in, and what notice you got.',
+      helpText:
+        'Separate them with semicolons; you can tidy the list in the letter.',
+      type: 'text',
+      required: true,
+    },
+  ],
+  eligibilityRules: [
+    {
+      conditions: [
+        { questionId: 'inCalifornia', operator: 'eq', value: false },
+      ],
+      outcome: 'exception',
+      explanation: 'This guide only covers homes rented in California.',
+    },
+    {
+      conditions: [{ questionId: 'emergency', operator: 'eq', value: true }],
+      outcome: 'exception',
+      explanation:
+        'No notice is required to respond to an emergency. If “emergencies” keep happening that don’t look like one, keep a log and talk to a tenant counselor.',
+    },
+    {
+      conditions: [{ questionId: 'consented', operator: 'eq', value: true }],
+      outcome: 'exception',
+      explanation:
+        'No notice is required when you are home and agree to the entry at that time.',
+    },
+    {
+      conditions: [gotNotice('written-ok')],
+      outcome: 'uncertain',
+      explanation:
+        'Written notice 24 hours ahead (or mailed 6 days ahead) is presumed reasonable. The entry must still be for a reason the law allows and during normal business hours, unless you agree otherwise at the time.',
+    },
+    {
+      conditions: [gotNotice('agreed')],
+      outcome: 'uncertain',
+      explanation:
+        'You and your landlord can agree out loud to an entry for agreed repairs or services, if you agree on the date and approximate time and it is within one week. No written notice is required then.',
+    },
+    {
+      conditions: [gotNotice('sale-call')],
+      outcome: 'uncertain',
+      explanation:
+        'To show the home to buyers, notice by phone or in person is allowed if your landlord told you in writing, in the 120 days before it, that the home is for sale and that you may be contacted this way. Twenty-four hours is presumed reasonable. They must leave written proof of the entry inside your home.',
+    },
+    {
+      conditions: [...needsNotice, gotNotice('none')],
+      outcome: 'possible',
+      explanation:
+        'Outside the exceptions, your landlord must give you reasonable written notice before entering, with the date, approximate time and purpose.',
+    },
+    {
+      conditions: [...needsNotice, gotNotice('informal')],
+      outcome: 'possible',
+      explanation:
+        'Outside the exceptions, the law asks for notice in writing. It lists handing it to you, leaving it with a suitable person at your home, leaving it at your door, or mailing it. It does not mention text or email.',
+    },
+    {
+      conditions: [...needsNotice, gotNotice('written-short')],
+      outcome: 'possible',
+      explanation:
+        'A notice should give the date, approximate time and purpose. Twenty-four hours is presumed to be reasonable notice. Shorter notice is not automatically improper, but you can ask for 24 hours.',
+    },
+    {
+      conditions: [...needsNotice, outsideHours],
+      outcome: 'possible',
+      explanation:
+        'Unless it is an emergency or you have moved out, entry outside normal business hours needs your agreement at the time.',
+    },
+  ],
+  // Shown in full on the guide too, so each says when it applies.
   actionSteps: [
     {
       title: 'Keep a log of each entry',
       description:
         'Write down the date, time, who came in, the reason they gave, and what notice (if any) you got.',
       sourceIds: ['civ-entry-purpose'],
+      when: [{ questionId: 'inCalifornia', operator: 'eq', value: true }],
     },
     {
-      title: 'Ask in writing for proper notice',
+      title: 'If you did not get proper notice: ask for it in writing',
       description:
-        'Send your landlord a short message asking for reasonable written notice with the date, approximate time, and legal reason before entering. Twenty-four hours is presumed reasonable unless evidence shows otherwise, though exceptions apply. Save a copy of your message.',
+        'Ask your landlord for reasonable written notice with the date, approximate time, and legal reason before entering. Twenty-four hours is presumed reasonable unless evidence shows otherwise, though exceptions apply. You can use the letter in your plan. Save a copy.',
       sourceIds: [
         'sf-entry-notice',
         'civ-entry-written',
+        'civ-entry-delivery',
         'civ-entry-no-notice',
         'civ-entry-agreed',
+        'civ-entry-agreed-no-notice',
       ],
+      when: [
+        ...needsNotice,
+        ...['written-ok', 'agreed', 'sale-call'].map((value): Condition => ({
+          questionId: 'noticeGiven',
+          operator: 'neq',
+          value,
+        })),
+      ],
+    },
+    {
+      title: 'If entries come outside business hours: ask for that to stop',
+      description:
+        'Ask your landlord in writing to keep entries to normal business hours unless you agree otherwise at the time. The letter in your plan asks for this. Emergencies are an exception.',
+      sourceIds: ['civ-entry-business-hours', 'civ-entry-hours'],
+      when: [...needsNotice, outsideHours],
     },
     {
       title: 'Talk to a tenant counselor before refusing entry',
       description:
         'Get advice before you refuse entry. Refusing an entry the law allows could be a reason for eviction, even if your refusal seems reasonable to you.',
       sourceIds: ['civ-entry-refusal'],
+      when: [{ questionId: 'inCalifornia', operator: 'eq', value: true }],
+    },
+    {
+      title: 'If entries feel like harassment: get help',
+      description:
+        'Your landlord may not abuse the right to enter or use it to harass you. Keep your log and talk to a tenant counselor. If you are being threatened or locked out, get help today: see the guide “My landlord locked me out, cut my utilities, or is threatening me.”',
+      sourceIds: ['civ-entry-harass'],
+      when: [{ questionId: 'inCalifornia', operator: 'eq', value: true }],
     },
   ],
   evidenceChecklist: [
@@ -279,6 +508,27 @@ const entryWithoutNotice: TenantIssue = {
     'Texts, emails, or letters with your landlord about entering your unit',
     'Photos or video of the entry, if you have them',
   ],
+  letterTemplate: [
+    '{{today}}',
+    '',
+    'To: {{landlordName}}',
+    'Re: Notice before entering {{unitAddress}}',
+    '',
+    'Dear {{landlordName}},',
+    '',
+    'I am your tenant at {{unitAddress}}. I am writing about entry into my home:',
+    '',
+    '{{entryDetails}}',
+    '',
+    'My understanding is that California Civil Code section 1954 generally calls for reasonable written notice before a landlord enters, giving the date, approximate time and purpose, with exceptions the section lists, and says that 24 hours’ notice, or mailing the notice six days ahead, is presumed reasonable.',
+    '',
+    'From now on, please give me written notice, as section 1954 describes, before you or anyone working for you enters, and keep entries to normal business hours unless I agree otherwise at the time. I will continue to allow entry that follows section 1954, and I am glad to arrange times for repairs or showings.',
+    '',
+    'I would appreciate a written reply.',
+    '',
+    'Sincerely,',
+    '{{tenantName}}',
+  ].join('\n'),
   escalationResources: [lawHelpCA, agTenantsResource],
 };
 

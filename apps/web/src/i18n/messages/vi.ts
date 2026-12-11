@@ -254,6 +254,27 @@ export const vi: Messages = {
     ifLeft: (n: number) =>
       `Nếu thời hạn này áp dụng, chủ nhà của quý vị còn ${n} ngày.`,
   },
+  log: {
+    title: 'Ghi nhật ký',
+    intro: 'Mỗi khi có chuyện xảy ra, hãy ghi lại:',
+    fields: [
+      'Ngày',
+      'Giờ',
+      'Chuyện gì đã xảy ra, theo lời của quý vị',
+      'Ai có mặt lúc đó',
+      'Bằng chứng quý vị giữ lại (ảnh, tin nhắn, thư từ)',
+      'Sau đó quý vị đã làm gì',
+    ],
+    keep: 'Hãy cất ở nơi chỉ quý vị mở được, và giữ thêm một bản sao.',
+    sheetTitle: 'Nhật ký của tôi',
+    copy: 'Sao chép mẫu nhật ký trống',
+    copied: 'Đã sao chép. Hãy dán vào ghi chú hoặc email gửi cho chính quý vị.',
+    copyFailed:
+      'Không thể tự động sao chép. Mẫu nhật ký đã được chọn sẵn: hãy nhấn Ctrl+C (Cmd+C trên máy Mac).',
+    see: 'Xem mẫu nhật ký trống',
+    textLabel: 'Mẫu nhật ký trống để sao chép',
+  },
+
   prompts: {
     title: 'Tiếp tục với công cụ trò chuyện AI',
     warningTitle: 'Trước khi dùng công cụ trò chuyện AI',

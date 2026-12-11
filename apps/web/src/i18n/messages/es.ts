@@ -256,6 +256,28 @@ export const es: Messages = {
     ifLeft: (n: number) =>
       `Si este plazo se aplica, a su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
   },
+  log: {
+    title: 'Lleve un registro',
+    intro: 'Cada vez que pase algo, anote:',
+    fields: [
+      'Fecha',
+      'Hora',
+      'Qué pasó, en sus propias palabras',
+      'Quién estaba presente',
+      'Pruebas que guardó (fotos, mensajes, cartas)',
+      'Qué hizo usted después',
+    ],
+    keep: 'Guárdelo donde solo usted pueda abrirlo, y guarde una segunda copia.',
+    sheetTitle: 'Mi registro',
+    copy: 'Copiar registro en blanco',
+    copied:
+      'Copiado. Péguelo en sus notas o en un correo electrónico para usted.',
+    copyFailed:
+      'No pudimos copiarlo automáticamente. El registro está seleccionado: presione Ctrl+C (Cmd+C en Mac).',
+    see: 'Ver el registro en blanco',
+    textLabel: 'Registro en blanco para copiar',
+  },
+
   prompts: {
     title: 'Siga adelante con un chat de IA',
     warningTitle: 'Antes de usar un chat de IA',

@@ -225,6 +225,26 @@ export const zhHant: Messages = {
     ifDueToday: '如果此期限適用，今天就是房東的期限。',
     ifLeft: (n: number) => `如果此期限適用，您的房東還有 ${n} 天。`,
   },
+  log: {
+    title: '做記錄',
+    intro: '每次有事發生，請寫下：',
+    fields: [
+      '日期',
+      '時間',
+      '發生了什麼事（用您自己的話）',
+      '誰在場',
+      '您保留的證據（照片、訊息、信件）',
+      '您之後做了什麼',
+    ],
+    keep: '請保存在只有您能打開的地方，並多存一份副本。',
+    sheetTitle: '我的記錄',
+    copy: '複製空白記錄表',
+    copied: '已複製。請貼到您的筆記，或寄給自己的電郵。',
+    copyFailed: '無法自動複製。記錄表已被選取：請按 Ctrl+C（Mac 請按 Cmd+C）。',
+    see: '查看空白記錄表',
+    textLabel: '要複製的空白記錄表',
+  },
+
   prompts: {
     title: '用 AI 聊天工具再進一步',
     warningTitle: '使用 AI 聊天工具之前',

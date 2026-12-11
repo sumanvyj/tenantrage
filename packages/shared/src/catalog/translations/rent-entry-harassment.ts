@@ -490,6 +490,68 @@ export const translations: IssueTranslations = {
         'Si el propietario envía el aviso por correo postal, enviarlo al menos 6 días antes de la visita se presume razonable salvo prueba en contrario; no es una regla absoluta para todos los avisos enviados por correo.',
         'Para entrar fuera del horario comercial normal, su propietario necesita su consentimiento en el momento de la entrada, excepto en una emergencia o después de que usted abandone o entregue la unidad.',
       ],
+      questions: {
+        tenantName: {
+          label: 'Su nombre completo',
+        },
+        landlordName: {
+          label: 'Nombre del propietario o administrador de la propiedad',
+        },
+        unitAddress: {
+          label: 'Dirección de su vivienda',
+        },
+        inCalifornia: {
+          label: '¿La vivienda rentada está en California?',
+        },
+        emergency: {
+          label:
+            'Piense en la entrada más reciente sobre la que quiere escribir. ¿Fue para atender una emergencia, como un incendio, una inundación o una fuga de gas?',
+        },
+        consented: {
+          label:
+            'En esa entrada, ¿estaba usted en casa y aceptó dejarlos entrar en ese momento?',
+        },
+        noticeGiven: {
+          label: 'Para esa entrada, ¿qué aviso recibió antes?',
+          helpText:
+            'Un aviso adecuado indica la fecha, la hora aproximada y el motivo.',
+          options: {
+            none: 'Ninguno, que yo sepa',
+            informal:
+              'Solo un mensaje de texto, correo electrónico, llamada o conversación',
+            'sale-call':
+              'Una llamada o visita para acordar mostrar la vivienda a compradores, después de un aviso por escrito de que está en venta',
+            'written-short':
+              'Un aviso por escrito que llegó tarde, o sin la fecha, la hora o el motivo',
+            'written-ok':
+              'Un aviso por escrito con la fecha, la hora y el motivo, entregado al menos 24 horas antes o enviado por correo al menos 6 días antes',
+            agreed:
+              'Acordamos la fecha y la hora, para una reparación o servicio, con no más de una semana de anticipación',
+          },
+        },
+        outsideHours: {
+          label:
+            '¿Fue esa entrada fuera del horario comercial normal, sin que usted la aceptara en ese momento?',
+        },
+        entryDetails: {
+          label:
+            'Describa esa entrada y las anteriores: la fecha, la hora aproximada, quién entró y qué aviso recibió.',
+          helpText:
+            'Sepárelas con punto y coma; puede ordenar la lista en la carta. La carta se envía en inglés, así que escriba esto en inglés si puede.',
+        },
+      },
+      ruleExplanations: [
+        'Esta guía solo cubre viviendas rentadas en California.',
+        'No se requiere aviso para atender una emergencia. Si siguen ocurriendo “emergencias” que no lo parecen, lleve un registro y hable con un consejero de inquilinos.',
+        'No se requiere aviso cuando usted está en casa y acepta la entrada en ese momento.',
+        'Se presume razonable un aviso por escrito con 24 horas de anticipación (o enviado por correo 6 días antes). La entrada aun así debe ser por un motivo que la ley permite y en horario comercial normal, a menos que usted acepte otra cosa en ese momento.',
+        'Usted y su propietario pueden acordar verbalmente una entrada para reparaciones o servicios acordados, si acuerdan la fecha y la hora aproximada y es dentro de una semana. En ese caso no se requiere aviso por escrito.',
+        'Para mostrar la vivienda a compradores, se permite avisar por teléfono o en persona si su propietario le informó por escrito, en los 120 días anteriores, que la vivienda está en venta y que podrían comunicarse con usted de esta manera. Se presume que 24 horas es razonable. Deben dejar constancia escrita de la entrada dentro de su vivienda.',
+        'Salvo las excepciones, su propietario debe darle un aviso razonable por escrito antes de entrar, con la fecha, la hora aproximada y el motivo.',
+        'Salvo las excepciones, la ley pide que el aviso sea por escrito. Menciona entregárselo a usted, dejarlo con una persona adecuada en su vivienda, dejarlo en su puerta o enviarlo por correo. No menciona mensajes de texto ni correos electrónicos.',
+        'El aviso debe indicar la fecha, la hora aproximada y el motivo. Se presume que 24 horas es un aviso razonable. Un aviso con menos tiempo no es automáticamente inadecuado, pero usted puede pedir 24 horas.',
+        'A menos que sea una emergencia o que usted ya se haya mudado, para entrar fuera del horario comercial normal se necesita que usted lo acepte en ese momento.',
+      ],
       actionSteps: [
         {
           title: 'Lleve un registro de cada entrada',
@@ -497,15 +559,26 @@ export const translations: IssueTranslations = {
             'Anote la fecha, la hora, quién entró, el motivo que dieron y qué aviso (si hubo alguno) recibió usted.',
         },
         {
-          title: 'Pida por escrito un aviso adecuado',
+          title: 'Si no recibió un aviso adecuado: pídalo por escrito',
           description:
-            'Envíele a su propietario un mensaje breve pidiendo un aviso razonable por escrito con la fecha, la hora aproximada y el motivo legal antes de entrar. Se presume que 24 horas es razonable salvo prueba en contrario, aunque existen excepciones. Guarde una copia de su mensaje.',
+            'Pídale a su propietario un aviso razonable por escrito con la fecha, la hora aproximada y el motivo legal antes de entrar. Se presume que 24 horas es razonable salvo prueba en contrario, aunque existen excepciones. Puede usar la carta de su plan. Guarde una copia.',
+        },
+        {
+          title:
+            'Si entran fuera del horario comercial: pida que dejen de hacerlo',
+          description:
+            'Pídale a su propietario por escrito que entre solo en horario comercial normal, a menos que usted acepte otra cosa en ese momento. La carta de su plan lo pide. Las emergencias son una excepción.',
         },
         {
           title:
             'Hable con un consejero de inquilinos antes de negar la entrada',
           description:
             'Busque orientación antes de negar la entrada. Negarse a una entrada que la ley permite podría ser motivo de desalojo, aunque a usted su negativa le parezca razonable.',
+        },
+        {
+          title: 'Si las entradas le parecen acoso: busque ayuda',
+          description:
+            'Su propietario no puede abusar del derecho de entrada ni usarlo para acosarlo/a. Siga llevando su registro y hable con un consejero de inquilinos. Si lo/a amenazan o le cierran el acceso, busque ayuda hoy: vea la guía “Mi propietario me cerró el acceso, me cortó los servicios o me está amenazando”.',
         },
       ],
       evidenceChecklist: [
@@ -514,6 +587,27 @@ export const translations: IssueTranslations = {
         'Mensajes de texto, correos electrónicos o cartas con su propietario sobre la entrada a su unidad',
         'Fotos o videos de la entrada, si los tiene',
       ],
+      letterTemplate: [
+        '{{today}}',
+        '',
+        'Para: {{landlordName}}',
+        'Asunto: Aviso antes de entrar a {{unitAddress}}',
+        '',
+        'Estimado/a {{landlordName}}:',
+        '',
+        'Soy su inquilino/a en {{unitAddress}}. Le escribo sobre la entrada a mi vivienda:',
+        '',
+        '{{entryDetails}}',
+        '',
+        'Según entiendo, la sección 1954 del Código Civil de California (California Civil Code section 1954) generalmente exige un aviso razonable por escrito antes de que el propietario entre, con la fecha, la hora aproximada y el motivo, salvo las excepciones que la sección enumera, y dice que un aviso de 24 horas, o enviarlo por correo seis días antes, se presume razonable.',
+        '',
+        'De ahora en adelante, por favor deme un aviso por escrito, como lo describe la sección 1954, antes de que usted o cualquier persona que trabaje para usted entre, y limite las entradas al horario comercial normal a menos que yo acepte otra cosa en ese momento. Seguiré permitiendo las entradas que cumplan con la sección 1954, y con gusto acordaré horarios para reparaciones o para mostrar la vivienda.',
+        '',
+        'Le agradecería una respuesta por escrito.',
+        '',
+        'Atentamente,',
+        '{{tenantName}}',
+      ].join('\n'),
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
@@ -544,6 +638,61 @@ export const translations: IssueTranslations = {
         '如果房東以郵寄方式寄送通知，在進入前至少 6 天寄出推定為合理（除非有相反證據）；但這並非適用於所有郵寄通知的絕對規則。',
         '要在正常營業時間以外進入，房東必須在進入當下獲得您的同意，除非屬於緊急情況，或您已棄租或交還單位。',
       ],
+      questions: {
+        tenantName: {
+          label: '您的全名',
+        },
+        landlordName: {
+          label: '房東或物業管理人姓名',
+        },
+        unitAddress: {
+          label: '您的住址',
+        },
+        inCalifornia: {
+          label: '該租住住所位於加州嗎？',
+        },
+        emergency: {
+          label:
+            '請想想您想寫的最近一次進入。那次是為了處理火災、水浸或煤氣洩漏等緊急情況嗎？',
+        },
+        consented: {
+          label: '那次進入時，您是否在家，並在當下同意讓他們進來？',
+        },
+        noticeGiven: {
+          label: '那次進入之前，您收到了什麼通知？',
+          helpText: '適當的通知會寫明日期、大約時間和理由。',
+          options: {
+            none: '據我所知沒有',
+            informal: '只有短訊、電郵、電話或口頭告知',
+            'sale-call': '書面通知我住所正在出售之後，來電或上門約買家看屋',
+            'written-short': '有書面通知，但來得太晚，或沒寫日期、時間或理由',
+            'written-ok':
+              '寫明日期、時間和理由的書面通知，至少提前 24 小時送達，或至少提前 6 天寄出',
+            agreed: '我們為維修或服務約定了日期和時間，而且在一星期之內',
+          },
+        },
+        outsideHours: {
+          label: '那次進入是否在正常營業時間以外，而您當時沒有同意？',
+        },
+        entryDetails: {
+          label:
+            '請描述那次以及之前的進入：日期、大約時間、誰進來了，以及您收到什麼通知。',
+          helpText:
+            '請用分號隔開，您可以在信中再整理。這封信會以英文寄出，如果可以，請用英文填寫這一題。',
+        },
+      },
+      ruleExplanations: [
+        '本指南僅適用於加州的租住住所。',
+        '處理緊急情況不需要事先通知。如果不斷發生看起來並不緊急的「緊急情況」，請做記錄並諮詢租客輔導員。',
+        '如果您在家並在當下同意對方進入，就不需要事先通知。',
+        '提前 24 小時的書面通知（或提前 6 天寄出）推定為合理。進入仍必須基於法律容許的理由，並在正常營業時間內，除非您當時另外同意。',
+        '您與房東可以口頭約定進入進行已同意的維修或服務，只要約定了日期和大約時間，並在一星期之內。這種情況不需要書面通知。',
+        '如要帶買家看屋，只要房東在之前 120 天內曾以書面告訴您住所正在出售，並說明可能以這種方式聯絡您，就可以用電話或當面通知。24 小時推定為合理。他們必須在您的住所內留下進入的書面證明。',
+        '除例外情況外，房東進入前必須給您合理的書面通知，寫明日期、大約時間和目的。',
+        '除例外情況外，法律要求以書面通知。法律列出的方式包括當面交給您、交給您住所內合適的人、留在您的門口，或郵寄。法律沒有提到短訊或電郵。',
+        '通知應寫明日期、大約時間和目的。提前 24 小時推定為合理的通知。較短的通知並不一定就不適當，但您可以要求 24 小時。',
+        '除非屬於緊急情況或您已經搬走，否則在正常營業時間以外進入，需要您當時同意。',
+      ],
       actionSteps: [
         {
           title: '記錄每一次進入',
@@ -551,14 +700,24 @@ export const translations: IssueTranslations = {
             '寫下日期、時間、進入的人是誰、對方給出的理由，以及您收到的任何通知（如有）。',
         },
         {
-          title: '以書面要求適當通知',
+          title: '如果您沒有收到適當通知：以書面要求',
           description:
-            '傳送簡短訊息給房東，要求在進入前給予合理的書面通知，載明日期、大約時間及法定理由。除非有相反證據，24 小時推定為合理，但有例外情況。請保留您的訊息副本。',
+            '要求房東在進入前給予合理的書面通知，載明日期、大約時間及法定理由。除非有相反證據，24 小時推定為合理，但有例外情況。您可以使用計劃中的信。請保留副本。',
+        },
+        {
+          title: '如果對方在營業時間以外進入：要求停止',
+          description:
+            '以書面要求房東只在正常營業時間內進入，除非您當時另外同意。計劃中的信有這項要求。緊急情況屬於例外。',
         },
         {
           title: '拒絕進入前先諮詢租客輔導員',
           description:
             '拒絕對方進入前請先尋求意見。拒絕法律容許的進入可能成為迫遷理由，即使您認為自己的拒絕合理。',
+        },
+        {
+          title: '如果您覺得這些進入像是騷擾：尋求協助',
+          description:
+            '房東不得濫用進入權，也不得以此騷擾您。請繼續記錄，並諮詢租客輔導員。如果您受到威脅或被鎖在門外，請今天就尋求協助：請看指南「我的房東把我鎖在門外、切斷水電或威脅我」。',
         },
       ],
       evidenceChecklist: [
@@ -567,6 +726,27 @@ export const translations: IssueTranslations = {
         '您與房東之間關於進入單位的短訊、電郵或信件',
         '進入情況的照片或影片（如有）',
       ],
+      letterTemplate: [
+        '{{today}}',
+        '',
+        '收件人：{{landlordName}}',
+        '主旨：進入 {{unitAddress}} 前的通知',
+        '',
+        '敬啟者 {{landlordName}}：',
+        '',
+        '我是您在 {{unitAddress}} 的租客。我寫這封信是關於進入我住所一事：',
+        '',
+        '{{entryDetails}}',
+        '',
+        '據我理解，加州民法第 1954 條（California Civil Code section 1954）一般要求房東在進入前給予合理的書面通知，寫明日期、大約時間和目的，但該條列出的例外情況除外；該條亦說明，提前 24 小時通知，或提前六天寄出通知，推定為合理。',
+        '',
+        '今後，在您或任何為您工作的人進入之前，請按第 1954 條所述給我書面通知，並只在正常營業時間內進入，除非我當時另外同意。我會繼續容許符合第 1954 條的進入，也樂意安排維修或看屋的時間。',
+        '',
+        '希望您能以書面回覆。',
+        '',
+        '此致',
+        '{{tenantName}}',
+      ].join('\n'),
     },
     fil: {
       reviewedBy: 'ai-only',
@@ -597,6 +777,68 @@ export const translations: IssueTranslations = {
         'Kung ipinadala ng landlord ang abiso sa koreo, itinuturing na makatwiran ang pagpapadala nito nang hindi bababa sa 6 na araw bago ang pagbisita maliban kung may ebidensiyang nagpapakita ng iba; hindi ito ganap na patakaran para sa lahat ng abisong ipinadala sa koreo.',
         'Upang makapasok sa labas ng normal na oras ng negosyo, kailangan ng landlord ninyo ang inyong pahintulot sa oras ng pagpasok, maliban sa isang emergency o matapos ninyong iwanan o isuko ang unit.',
       ],
+      questions: {
+        tenantName: {
+          label: 'Ang inyong buong pangalan',
+        },
+        landlordName: {
+          label: 'Pangalan ng landlord o property manager',
+        },
+        unitAddress: {
+          label: 'Address ng inyong tirahan',
+        },
+        inCalifornia: {
+          label: 'Nasa California ba ang inuupahang bahay?',
+        },
+        emergency: {
+          label:
+            'Isipin ang pinakahuling pagpasok na gusto ninyong isulat. Para ba iyon sa isang emergency, gaya ng sunog, baha o tagas ng gas?',
+        },
+        consented: {
+          label:
+            'Sa pagpasok na iyon, nasa bahay ba kayo, at pumayag ba kayong papasukin sila sa oras na iyon?',
+        },
+        noticeGiven: {
+          label:
+            'Para sa pagpasok na iyon, anong abiso ang natanggap ninyo bago ito?',
+          helpText:
+            'Nakasaad sa tamang abiso ang petsa, ang tinatayang oras at ang dahilan.',
+          options: {
+            none: 'Wala akong alam na abiso',
+            informal: 'Text, email, tawag o pag-uusap lamang',
+            'sale-call':
+              'Tawag o pagbisita para ayusin ang pagpapakita ng bahay sa mga mamimili, matapos ang nakasulat na abiso na ibinebenta ang bahay',
+            'written-short':
+              'Nakasulat na abiso na huli na, o walang petsa, oras o dahilan',
+            'written-ok':
+              'Nakasulat na abiso na may petsa, oras at dahilan, na ibinigay nang hindi bababa sa 24 oras bago o ipinadala sa koreo nang hindi bababa sa 6 na araw bago',
+            agreed:
+              'Nagkasundo kami sa petsa at oras, para sa pagkukumpuni o serbisyo, sa loob ng isang linggo',
+          },
+        },
+        outsideHours: {
+          label:
+            'Sa labas ba ng normal na oras ng negosyo ang pagpasok na iyon, nang hindi kayo pumayag sa oras na iyon?',
+        },
+        entryDetails: {
+          label:
+            'Ilarawan ang pagpasok na iyon at ang mga nauna: ang petsa, bandang anong oras, sino ang pumasok, at anong abiso ang natanggap ninyo.',
+          helpText:
+            'Paghiwalayin ang mga ito gamit ang tuldok-kuwit (;); maaari ninyong ayusin ang listahan sa sulat. Ipapadala ang sulat sa Ingles, kaya isulat ito sa Ingles kung kaya ninyo.',
+        },
+      },
+      ruleExplanations: [
+        'Saklaw lamang ng gabay na ito ang mga inuupahang bahay sa California.',
+        'Hindi kailangan ng abiso para tumugon sa isang emergency. Kung paulit-ulit ang mga “emergency” na hindi naman mukhang emergency, magtala at kausapin ang isang tenant counselor.',
+        'Hindi kailangan ng abiso kapag nasa bahay kayo at pumayag kayo sa pagpasok sa oras na iyon.',
+        'Itinuturing na makatwiran ang nakasulat na abiso nang 24 oras bago (o ipinadala sa koreo nang 6 na araw bago). Dapat pa ring para sa dahilang pinahihintulutan ng batas ang pagpasok at sa normal na oras ng negosyo, maliban kung pumayag kayo sa iba sa oras na iyon.',
+        'Maaari kayong magkasundo nang pasalita ng inyong landlord para sa pagpasok upang magsagawa ng napagkasunduang pagkukumpuni o serbisyo, kung magkasundo kayo sa petsa at tinatayang oras at ito ay sa loob ng isang linggo. Hindi na kailangan ng nakasulat na abiso sa ganoong kaso.',
+        'Upang ipakita ang bahay sa mga mamimili, pinapayagan ang abiso sa telepono o nang personal kung sinabi sa inyo ng landlord nang nakasulat, sa loob ng 120 araw bago nito, na ibinebenta ang bahay at maaari kayong kontakin sa ganitong paraan. Itinuturing na makatwiran ang 24 oras. Kailangan nilang mag-iwan ng nakasulat na patunay ng pagpasok sa loob ng inyong bahay.',
+        'Maliban sa mga eksepsiyon, kailangan kayong bigyan ng landlord ng makatwirang nakasulat na abiso bago pumasok, na may petsa, tinatayang oras at layunin.',
+        'Maliban sa mga eksepsiyon, hinihingi ng batas na nakasulat ang abiso. Nakalista rito ang pag-abot nito sa inyo, pag-iwan nito sa isang angkop na tao sa inyong bahay, pag-iwan nito sa inyong pinto, o pagpapadala nito sa koreo. Hindi nito binabanggit ang text o email.',
+        'Dapat nakasaad sa abiso ang petsa, tinatayang oras at layunin. Itinuturing na makatwirang abiso ang 24 oras. Hindi awtomatikong mali ang mas maikling abiso, ngunit maaari kayong humiling ng 24 oras.',
+        'Maliban kung emergency ito o nakaalis na kayo, kailangan ang inyong pagpayag sa oras na iyon para sa pagpasok sa labas ng normal na oras ng negosyo.',
+      ],
       actionSteps: [
         {
           title: 'Magtala ng bawat pagpasok',
@@ -604,15 +846,28 @@ export const translations: IssueTranslations = {
             'Isulat ang petsa, oras, kung sino ang pumasok, ang dahilang ibinigay nila, at kung anong abiso (kung mayroon) ang natanggap ninyo.',
         },
         {
-          title: 'Humingi nang nakasulat ng tamang abiso',
+          title:
+            'Kung wala kayong natanggap na tamang abiso: hilingin ito nang nakasulat',
           description:
-            'Magpadala sa landlord ninyo ng maikling mensahe na humihingi ng makatwirang nakasulat na abiso na may petsa, tinatayang oras, at legal na dahilan bago pumasok. Itinuturing na makatwiran ang 24 oras maliban kung may ebidensiyang nagpapakita ng iba, bagama’t may mga eksepsiyon. Magtago ng kopya ng inyong mensahe.',
+            'Humiling sa landlord ninyo ng makatwirang nakasulat na abiso na may petsa, tinatayang oras, at legal na dahilan bago pumasok. Itinuturing na makatwiran ang 24 oras maliban kung may ebidensiyang nagpapakita ng iba, bagama’t may mga eksepsiyon. Maaari ninyong gamitin ang sulat sa inyong plano. Magtago ng kopya.',
+        },
+        {
+          title:
+            'Kung pumapasok sila sa labas ng oras ng negosyo: hilinging itigil ito',
+          description:
+            'Hilingin nang nakasulat sa landlord na pumasok lamang sa normal na oras ng negosyo maliban kung pumayag kayo sa iba sa oras na iyon. Hinihiling ito ng sulat sa inyong plano. Eksepsiyon ang mga emergency.',
         },
         {
           title:
             'Kausapin ang isang tenant counselor bago tumangging magpapasok',
           description:
             'Humingi muna ng payo bago kayo tumangging magpapasok. Ang pagtanggi sa pagpasok na pinahihintulutan ng batas ay maaaring maging dahilan ng eviction, kahit sa tingin ninyo ay makatwiran ang inyong pagtanggi.',
+        },
+        {
+          title:
+            'Kung parang panliligalig na ang mga pagpasok: humingi ng tulong',
+          description:
+            'Hindi maaaring abusuhin ng landlord ninyo ang karapatang pumasok o gamitin ito upang ligaligin kayo. Ituloy ang inyong talaan at kausapin ang isang tenant counselor. Kung pinagbabantaan kayo o ikinandado sa labas, humingi ng tulong ngayon: tingnan ang gabay na “Ikinandado ako ng landlord ko sa labas, pinutol ang utilities ko, o pinagbabantaan ako.”',
         },
       ],
       evidenceChecklist: [
@@ -621,6 +876,27 @@ export const translations: IssueTranslations = {
         'Mga text, email, o sulat ninyo at ng landlord ninyo tungkol sa pagpasok sa inyong unit',
         'Mga litrato o video ng pagpasok, kung mayroon kayo',
       ],
+      letterTemplate: [
+        '{{today}}',
+        '',
+        'Para kay: {{landlordName}}',
+        'Paksa: Abiso bago pumasok sa {{unitAddress}}',
+        '',
+        'Mahal na {{landlordName}},',
+        '',
+        'Ako po ang inyong tenant sa {{unitAddress}}. Sumusulat po ako tungkol sa pagpasok sa aking bahay:',
+        '',
+        '{{entryDetails}}',
+        '',
+        'Sa pagkakaunawa ko po, sa pangkalahatan ay hinihingi ng California Civil Code section 1954 ang makatwirang nakasulat na abiso bago pumasok ang landlord, na may petsa, tinatayang oras at layunin, maliban sa mga eksepsiyong nakalista roon, at sinasabi nitong itinuturing na makatwiran ang 24 oras na abiso, o ang pagpapadala ng abiso sa koreo nang anim na araw bago.',
+        '',
+        'Mula ngayon, pakibigyan po ninyo ako ng nakasulat na abiso, gaya ng inilalarawan ng section 1954, bago kayo o sinumang nagtatrabaho para sa inyo ay pumasok, at pumasok lamang po sa normal na oras ng negosyo maliban kung pumayag ako sa iba sa oras na iyon. Patuloy ko pong pahihintulutan ang pagpasok na sumusunod sa section 1954, at malugod po akong makikipag-ayos ng oras para sa mga pagkukumpuni o pagpapakita ng unit.',
+        '',
+        'Ipagpapasalamat ko po ang nakasulat na sagot.',
+        '',
+        'Lubos na gumagalang,',
+        '{{tenantName}}',
+      ].join('\n'),
     },
     vi: {
       reviewedBy: 'ai-only',
@@ -650,6 +926,67 @@ export const translations: IssueTranslations = {
         'Nếu chủ nhà gửi thông báo qua đường bưu điện, việc gửi trước ngày vào nhà ít nhất 6 ngày được suy đoán là hợp lý trừ khi có bằng chứng ngược lại; đây không phải là quy tắc tuyệt đối cho mọi thông báo gửi qua bưu điện.',
         'Để vào nhà ngoài giờ làm việc bình thường, chủ nhà cần có sự đồng ý của quý vị ngay tại thời điểm vào nhà, trừ trường hợp khẩn cấp hoặc sau khi quý vị đã bỏ nhà hay bàn giao căn hộ.',
       ],
+      questions: {
+        tenantName: {
+          label: 'Họ và tên đầy đủ của quý vị',
+        },
+        landlordName: {
+          label: 'Tên chủ nhà hoặc người quản lý bất động sản',
+        },
+        unitAddress: {
+          label: 'Địa chỉ nhà của quý vị',
+        },
+        inCalifornia: {
+          label: 'Chỗ ở thuê đó có nằm ở California không?',
+        },
+        emergency: {
+          label:
+            'Hãy nghĩ đến lần vào nhà gần nhất mà quý vị muốn viết về. Lần đó có phải để xử lý tình huống khẩn cấp, như cháy, ngập nước hoặc rò rỉ khí gas không?',
+        },
+        consented: {
+          label:
+            'Lần đó, quý vị có ở nhà và có đồng ý cho họ vào ngay lúc đó không?',
+        },
+        noticeGiven: {
+          label: 'Trước lần vào nhà đó, quý vị đã nhận được thông báo gì?',
+          helpText:
+            'Thông báo đúng quy định ghi rõ ngày, giờ dự kiến và lý do.',
+          options: {
+            none: 'Theo tôi biết thì không có',
+            informal: 'Chỉ có tin nhắn, email, cuộc gọi hoặc lời nói',
+            'sale-call':
+              'Cuộc gọi hoặc gặp trực tiếp để hẹn cho người mua xem nhà, sau khi có thông báo bằng văn bản rằng nhà đang được rao bán',
+            'written-short':
+              'Thông báo bằng văn bản nhưng đến trễ, hoặc thiếu ngày, giờ hay lý do',
+            'written-ok':
+              'Thông báo bằng văn bản có ngày, giờ và lý do, được đưa trước ít nhất 24 giờ hoặc gửi bưu điện trước ít nhất 6 ngày',
+            agreed:
+              'Chúng tôi đã thống nhất ngày giờ, để sửa chữa hoặc cung cấp dịch vụ, trong vòng một tuần',
+          },
+        },
+        outsideHours: {
+          label:
+            'Lần vào nhà đó có phải ngoài giờ làm việc bình thường và quý vị không đồng ý vào lúc đó không?',
+        },
+        entryDetails: {
+          label:
+            'Hãy mô tả lần vào nhà đó và những lần trước: ngày, khoảng mấy giờ, ai đã vào, và quý vị nhận được thông báo gì.',
+          helpText:
+            'Dùng dấu chấm phẩy để tách các lần; quý vị có thể sắp xếp lại trong thư. Lá thư được gửi bằng tiếng Anh, nên hãy viết phần này bằng tiếng Anh nếu có thể.',
+        },
+      },
+      ruleExplanations: [
+        'Hướng dẫn này chỉ áp dụng cho nhà thuê tại California.',
+        'Không cần báo trước để xử lý tình huống khẩn cấp. Nếu cứ liên tục xảy ra những “tình huống khẩn cấp” trông không giống khẩn cấp, hãy ghi nhật ký và nói chuyện với chuyên viên tư vấn cho người thuê nhà.',
+        'Không cần báo trước khi quý vị có mặt ở nhà và đồng ý cho vào ngay lúc đó.',
+        'Thông báo bằng văn bản trước 24 giờ (hoặc gửi bưu điện trước 6 ngày) được suy đoán là hợp lý. Việc vào nhà vẫn phải vì lý do luật cho phép và trong giờ làm việc bình thường, trừ khi quý vị đồng ý khác đi vào lúc đó.',
+        'Quý vị và chủ nhà có thể thỏa thuận bằng lời nói về việc vào nhà để sửa chữa hoặc cung cấp dịch vụ đã đồng ý, nếu hai bên thống nhất ngày, giờ dự kiến và việc đó diễn ra trong vòng một tuần. Khi đó không cần thông báo bằng văn bản.',
+        'Để cho người mua xem nhà, chủ nhà được báo qua điện thoại hoặc trực tiếp nếu trong vòng 120 ngày trước đó, họ đã báo cho quý vị bằng văn bản rằng nhà đang được rao bán và họ có thể liên hệ với quý vị theo cách này. Báo trước 24 giờ được suy đoán là hợp lý. Họ phải để lại giấy xác nhận bằng văn bản về việc vào nhà bên trong nhà quý vị.',
+        'Ngoài các trường hợp ngoại lệ, chủ nhà phải gửi cho quý vị thông báo hợp lý bằng văn bản trước khi vào nhà, ghi rõ ngày, giờ dự kiến và mục đích.',
+        'Ngoài các trường hợp ngoại lệ, luật yêu cầu thông báo bằng văn bản. Luật nêu các cách: đưa tận tay quý vị, để lại cho một người phù hợp tại nhà, để ở cửa nhà, hoặc gửi bưu điện. Luật không nhắc đến tin nhắn hay email.',
+        'Thông báo cần ghi ngày, giờ dự kiến và mục đích. Báo trước 24 giờ được suy đoán là hợp lý. Thông báo ngắn hơn không đương nhiên là sai, nhưng quý vị có thể yêu cầu 24 giờ.',
+        'Trừ khi là tình huống khẩn cấp hoặc quý vị đã dọn đi, việc vào nhà ngoài giờ làm việc bình thường cần có sự đồng ý của quý vị vào lúc đó.',
+      ],
       actionSteps: [
         {
           title: 'Ghi nhật ký mỗi lần vào nhà',
@@ -657,15 +994,26 @@ export const translations: IssueTranslations = {
             'Ghi lại ngày, giờ, ai đã vào, lý do họ đưa ra và thông báo (nếu có) mà quý vị nhận được.',
         },
         {
-          title: 'Gửi yêu cầu bằng văn bản đề nghị báo trước đúng quy định',
+          title:
+            'Nếu không nhận được thông báo đúng quy định: hãy yêu cầu bằng văn bản',
           description:
-            'Gửi cho chủ nhà một tin nhắn ngắn yêu cầu thông báo hợp lý bằng văn bản ghi rõ ngày, giờ dự kiến và lý do hợp pháp trước khi vào nhà. Thông báo trước 24 giờ được suy đoán là hợp lý trừ khi có bằng chứng ngược lại, dù có các trường hợp ngoại lệ. Hãy lưu lại bản sao tin nhắn của quý vị.',
+            'Yêu cầu chủ nhà gửi thông báo hợp lý bằng văn bản ghi rõ ngày, giờ dự kiến và lý do hợp pháp trước khi vào nhà. Thông báo trước 24 giờ được suy đoán là hợp lý trừ khi có bằng chứng ngược lại, dù có các trường hợp ngoại lệ. Quý vị có thể dùng lá thư trong kế hoạch. Hãy lưu lại một bản sao.',
+        },
+        {
+          title: 'Nếu họ vào nhà ngoài giờ làm việc: hãy yêu cầu chấm dứt',
+          description:
+            'Yêu cầu chủ nhà bằng văn bản chỉ vào nhà trong giờ làm việc bình thường, trừ khi quý vị đồng ý khác đi vào lúc đó. Lá thư trong kế hoạch có yêu cầu này. Tình huống khẩn cấp là ngoại lệ.',
         },
         {
           title:
             'Hỏi chuyên viên tư vấn cho người thuê nhà trước khi từ chối cho vào',
           description:
             'Hãy xin lời khuyên trước khi từ chối cho vào nhà. Từ chối việc vào nhà mà luật cho phép có thể trở thành lý do trục xuất, ngay cả khi quý vị thấy việc từ chối của mình là hợp lý.',
+        },
+        {
+          title: 'Nếu việc vào nhà giống như quấy rối: hãy tìm trợ giúp',
+          description:
+            'Chủ nhà không được lạm dụng quyền vào nhà hoặc dùng quyền này để quấy rối quý vị. Hãy tiếp tục ghi nhật ký và nói chuyện với chuyên viên tư vấn cho người thuê nhà. Nếu quý vị bị đe dọa hoặc bị khóa ở ngoài, hãy tìm trợ giúp ngay hôm nay: xem hướng dẫn “Chủ nhà khóa cửa không cho tôi vào, cắt điện nước hoặc đe dọa tôi”.',
         },
       ],
       evidenceChecklist: [
@@ -674,6 +1022,27 @@ export const translations: IssueTranslations = {
         'Tin nhắn, email hoặc thư từ giữa quý vị và chủ nhà về việc vào căn hộ',
         'Ảnh hoặc video ghi lại việc vào nhà, nếu quý vị có',
       ],
+      letterTemplate: [
+        '{{today}}',
+        '',
+        'Kính gửi: {{landlordName}}',
+        'Về việc: Thông báo trước khi vào {{unitAddress}}',
+        '',
+        'Kính gửi {{landlordName}},',
+        '',
+        'Tôi là người thuê nhà của quý vị tại {{unitAddress}}. Tôi viết thư này về việc vào nhà tôi:',
+        '',
+        '{{entryDetails}}',
+        '',
+        'Theo tôi hiểu, điều 1954 Bộ luật Dân sự California (California Civil Code section 1954) nói chung yêu cầu chủ nhà thông báo hợp lý bằng văn bản trước khi vào nhà, ghi rõ ngày, giờ dự kiến và mục đích, trừ các ngoại lệ nêu trong điều đó, và quy định rằng báo trước 24 giờ, hoặc gửi thông báo qua bưu điện trước sáu ngày, được suy đoán là hợp lý.',
+        '',
+        'Từ nay, xin quý vị thông báo cho tôi bằng văn bản, như điều 1954 mô tả, trước khi quý vị hoặc bất kỳ ai làm việc cho quý vị vào nhà, và chỉ vào trong giờ làm việc bình thường trừ khi tôi đồng ý khác đi vào lúc đó. Tôi sẽ tiếp tục cho vào nhà khi việc đó tuân theo điều 1954, và sẵn lòng sắp xếp thời gian cho việc sửa chữa hoặc xem nhà.',
+        '',
+        'Tôi mong nhận được trả lời bằng văn bản.',
+        '',
+        'Trân trọng,',
+        '{{tenantName}}',
+      ].join('\n'),
     },
   },
 

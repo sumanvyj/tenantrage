@@ -248,6 +248,28 @@ export const en = {
     ifLeft: (n: number) =>
       `If this deadline applies, your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
   },
+  log: {
+    title: 'Keep a log',
+    intro: 'Each time something happens, write down:',
+    /** In the same order in every language. */
+    fields: [
+      'Date',
+      'Time',
+      'What happened, in your own words',
+      'Who was there',
+      'Proof you kept (photos, messages, letters)',
+      'What you did next',
+    ],
+    keep: 'Keep it somewhere only you can open, and keep a second copy.',
+    sheetTitle: 'My log',
+    copy: 'Copy blank log',
+    copied: 'Copied. Paste it into your notes or an email to yourself.',
+    copyFailed:
+      "We couldn't copy it automatically. The log is selected: press Ctrl+C (Cmd+C on Mac).",
+    see: 'See the blank log',
+    textLabel: 'Blank log to copy',
+  },
+
   prompts: {
     title: 'Take it further with an AI chat',
     warningTitle: 'Before you use an AI chat',

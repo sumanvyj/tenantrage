@@ -256,6 +256,28 @@ export const fil: Messages = {
     ifLeft: (n: number) =>
       `Kung naaangkop ang deadline na ito, may ${n} araw pa ang landlord ninyo.`,
   },
+  log: {
+    title: 'Magtago ng talaan',
+    intro: 'Tuwing may mangyayari, isulat ang:',
+    fields: [
+      'Petsa',
+      'Oras',
+      'Ano ang nangyari, sa sarili ninyong salita',
+      'Sino ang naroon',
+      'Katibayang itinago ninyo (mga litrato, mensahe, sulat)',
+      'Ano ang sumunod ninyong ginawa',
+    ],
+    keep: 'Itago ito kung saan kayo lang ang makakabukas, at magtago ng pangalawang kopya.',
+    sheetTitle: 'Aking talaan',
+    copy: 'Kopyahin ang blangkong talaan',
+    copied:
+      'Nakopya na. I-paste ito sa inyong notes o sa email para sa sarili ninyo.',
+    copyFailed:
+      'Hindi namin ito nakopya nang awtomatiko. Naka-select na ang talaan: pindutin ang Ctrl+C (Cmd+C sa Mac).',
+    see: 'Tingnan ang blangkong talaan',
+    textLabel: 'Blangkong talaan na kokopyahin',
+  },
+
   prompts: {
     title: 'Ituloy ito gamit ang AI chat',
     warningTitle: 'Bago kayo gumamit ng AI chat',

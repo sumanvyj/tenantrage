@@ -122,6 +122,46 @@ describe('a plan from the questions', () => {
   });
 });
 
+describe('an entry plan', () => {
+  it('asks for written notice', async () => {
+    await makePlan('entry-without-notice', {
+      ...who,
+      inCalifornia: true,
+      emergency: false,
+      consented: false,
+      noticeGiven: 'informal',
+      outsideHours: 'unsure',
+      entryDetails: 'Dec 1, 9 pm, the manager, a text an hour before',
+    });
+    expect(letter()).toContain('Dec 1, 9 pm, the manager');
+    expect(letter()).toContain('allow entry that follows section 1954');
+    expect(screen.getByRole('heading', { name: 'Keep a log' })).toBeVisible();
+    expect(screen.getByText(MESSAGES.en.prompts.title)).toBeVisible();
+    expect(await copiedPlan()).toContain(letter());
+  });
+
+  it('drafts nothing when notice was proper', async () => {
+    await makePlan('entry-without-notice', {
+      ...who,
+      inCalifornia: true,
+      emergency: false,
+      consented: false,
+      noticeGiven: 'written-ok',
+      outsideHours: false,
+      entryDetails: 'Dec 1 at noon',
+    });
+    expect(letter()).toBeUndefined();
+    expect(screen.getByRole('heading', { name: 'Keep a log' })).toBeVisible();
+  });
+
+  it('adds San Francisco’s rule on refusing entry', async () => {
+    render(<App />);
+    await go('/california/san-francisco/entry-without-notice/');
+    for (const { title } of byId('entry-without-notice').cities!.SF!.steps)
+      expect(screen.getByText(title)).toBeVisible();
+  });
+});
+
 describe('guides that list every step and have a plan too', () => {
   it.each(STEPS_ON_GUIDE)('%s', async (id) => {
     const issue = byId(id);
