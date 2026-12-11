@@ -51,6 +51,19 @@
   gap: var(--space-2);
 }
 
+.reader .reader-candidates {
+  padding: 0;
+  list-style: none;
+}
+
+.reader-candidates li + li {
+  margin-top: var(--space-4);
+}
+
+.reader blockquote {
+  overflow-wrap: anywhere;
+}
+
 .reader ul {
   padding-left: var(--space-3);
 }
@@ -93,7 +106,8 @@
   margin-top: var(--space-4);
 }
 
-.complaint textarea {
+.complaint textarea,
+.reader textarea {
   width: 100%;
   margin-bottom: var(--space-3);
   padding: var(--space-3);
@@ -104,7 +118,8 @@
   box-shadow: var(--shadow);
 }
 
-.complaint blockquote {
+.complaint blockquote,
+.reader blockquote {
   margin: 0 0 var(--space-3);
   padding-left: var(--space-3);
   border-left: var(--border-width) solid var(--color-accent);

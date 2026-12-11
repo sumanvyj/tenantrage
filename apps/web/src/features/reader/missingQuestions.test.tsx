@@ -24,6 +24,7 @@ it('asks the missing question on the plan before writing the letter', async () =
   fireEvent.change(screen.getByLabelText(/Address of the unit/), {
     target: { value: '1 Main St' },
   });
+  fireEvent.click(screen.getByRole('button', { name: 'Use this' }));
   fireEvent.click(screen.getByRole('button', { name: 'Get my action plan' }));
   const nothing = await screen.findByRole('button', { name: /^Nothing/ });
   expect(document.getElementById('letter')).toBeNull();

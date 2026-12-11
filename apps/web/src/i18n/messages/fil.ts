@@ -203,14 +203,27 @@ export const fil: Messages = {
     orSearch: 'O hanapin sa lahat ng isyu',
     photoTitle: 'May natanggap ba kayong sulat mula sa landlord ninyo?',
     photoText:
-      'Magdagdag ng litrato at pupunan namin ang mga sagot mula rito. Mananatili ang litrato sa inyong device at hindi kailanman ina-upload.',
+      'Magdagdag ng litrato at hahanapin namin dito ang mga sagot para masuri ninyo. Mananatili ang litrato sa inyong device at hindi kailanman ina-upload.',
     addPhoto: 'Magdagdag ng litrato',
     noAnswersFound:
-      'Wala kaming nakitang sagot sa litratong iyon. Puwede ninyong punan ang mga ito sa ibaba.',
+      'Wala kaming nakitang bagong sagot doon. Puwede ninyong punan ang mga ito sa ibaba.',
     fromLetterTitle: 'Nakita namin ito sa sulat ninyo. Tama ba ito?',
     missing: 'kulang',
     changeAnswer: 'Baguhin ang isang sagot',
     questionsLeft: (n: number) => `${n} tanong na lang ang natitira`,
+    checkTitle: 'Suriin ang bawat sagot na nakita namin',
+    checkText:
+      'Galing ang mga ito sa sulat o sa sarili ninyong salita. Ang mga tinanggap lang ninyo ang gagamitin namin.',
+    useThis: 'Gamitin ito',
+    notRight: 'Hindi tama',
+    yearAssumed: (year: number) =>
+      `walang nakasulat na taon; ipinalagay naming ${year}`,
+    foundAnswers: 'May nakita kami. Pakisuri ito sa itaas.',
+    pasteTitle: 'O i-paste ang teksto ng sulat',
+    pasteLabel: 'Teksto ng sulat',
+    findAnswers: 'Hanapin ang mga sagot',
+    copyTip:
+      'Maraming telepono ang kayang kumopya ng teksto mula sa litrato: buksan ang litrato, pindutin nang matagal ang mga salita, piliin ang Copy, at i-paste ito rito.',
   },
   timeline: {
     late: (n: number) =>

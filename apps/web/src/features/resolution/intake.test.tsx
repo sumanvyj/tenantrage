@@ -76,7 +76,7 @@ describe('showing answers from a letter', () => {
     expect(formatDate('2024-02-29')).toBe('Feb 29, 2024');
   });
 
-  it('only marks answers it actually filled in', async () => {
+  it('only offers answers the tenant has not given', async () => {
     renderIntake();
     fireEvent.change(screen.getByLabelText(/Security deposit amount/), {
       target: { value: '999' },
@@ -87,11 +87,87 @@ describe('showing answers from a letter', () => {
       },
     });
     const found = await screen.findByRole('list');
+    expect(screen.getByLabelText(/Date you moved out/)).toHaveValue('');
     expect(found).toHaveTextContent(question('moveOutDate').label);
     expect(found).not.toHaveTextContent(question('depositAmount').label);
     expect(
       screen.getByLabelText<HTMLInputElement>(/Security deposit amount/).value,
     ).toBe('999');
+  });
+});
+
+describe('answers found in a letter', () => {
+  const FOUND = [
+    { questionId: 'moveOutDate', value: '2026-10-15', excerpt: 'Out 10/15.' },
+    { questionId: 'depositAmount', value: 2400, excerpt: 'Kept $2,400.' },
+  ];
+  const paste = (text: string) => {
+    fireEvent.change(screen.getByLabelText('Text of the letter'), {
+      target: { value: text },
+    });
+    fireEvent.click(screen.getByText('Find answers'));
+  };
+
+  it('are used only once accepted', () => {
+    const onChange = vi.fn();
+    renderIntake({ initialCandidates: FOUND, onChange });
+    expect(screen.getByText('“Out 10/15.”')).toBeVisible();
+    expect(onChange).toHaveBeenLastCalledWith({}, []);
+
+    fireEvent.click(screen.getAllByText('Use this')[0]!);
+    expect(onChange).toHaveBeenLastCalledWith({ moveOutDate: '2026-10-15' }, [
+      'moveOutDate',
+    ]);
+    expect(screen.getAllByText('Use this')).toHaveLength(1);
+    // The next one to check, but not its button.
+    expect(document.activeElement).toHaveTextContent('Kept $2,400.');
+    expect(document.activeElement?.tagName).toBe('LI');
+
+    fireEvent.click(screen.getByText('Use this'));
+    expect(document.activeElement).toHaveTextContent('Does it look right?');
+  });
+
+  it('leave the field empty when not right', () => {
+    const onChange = vi.fn();
+    renderIntake({ initialCandidates: FOUND, onChange });
+    fireEvent.click(screen.getAllByText('Not right')[0]!);
+    const field = screen.getByLabelText(/Date you moved out/);
+    expect(field).toHaveFocus();
+    expect(field).toHaveValue('');
+    expect(screen.queryByText('“Out 10/15.”')).toBeNull();
+    expect(onChange).toHaveBeenLastCalledWith({}, []);
+  });
+
+  it('are dropped when the tenant answers the question', () => {
+    renderIntake({ initialCandidates: FOUND });
+    fireEvent.change(screen.getByLabelText(/Security deposit amount/), {
+      target: { value: '999' },
+    });
+    expect(screen.queryByText('“Kept $2,400.”')).toBeNull();
+    expect(screen.getByText('“Out 10/15.”')).toBeVisible();
+  });
+
+  it('are added to by another letter, never replaced', () => {
+    const onChange = vi.fn();
+    renderIntake({
+      initialAnswers: { moveOutDate: '2026-10-01' },
+      initialFromLetter: ['moveOutDate'],
+      initialCandidates: FOUND,
+      onChange,
+    });
+    // Already answered, so not offered.
+    expect(screen.getAllByText('Use this')).toHaveLength(1);
+    paste(
+      'Dear Alex Rivera,\n\nYou moved out on October 15, 2026. Your deposit was $2,400.',
+    );
+    expect(screen.getAllByText('Use this')).toHaveLength(2);
+    fireEvent.click(screen.getAllByText('Use this')[1]!);
+    expect(onChange).toHaveBeenLastCalledWith(
+      { moveOutDate: '2026-10-01', tenantName: 'Alex Rivera' },
+      ['moveOutDate', 'tenantName'],
+    );
+    paste('Nothing here');
+    expect(screen.getByText(/find any new answers/)).toBeInTheDocument();
   });
 });
 

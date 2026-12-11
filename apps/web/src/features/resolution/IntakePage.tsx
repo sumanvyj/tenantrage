@@ -7,7 +7,7 @@ import {
   type Question,
   type TenantIssue,
 } from '@tenantrage/shared';
-import { findAnswers } from '../reader/findAnswers.ts';
+import { findAnswers, type Found } from '../reader/findAnswers.ts';
 import { formatAnswer } from '../reader/format.ts';
 import { PhotoReader } from '../reader/PhotoReader.tsx';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
@@ -23,6 +23,8 @@ export interface IntakePageProps {
   initialAnswers: Answers;
   /** Question ids already answered by the tenant's letter. */
   initialFromLetter?: string[];
+  /** Answers found in the tenant's words, to confirm before they're used. */
+  initialCandidates?: Found[];
   /** Letters are in English, so they are matched to the English labels. */
   englishQuestions?: Question[];
   onBack: () => void;
@@ -37,6 +39,7 @@ export function IntakePage({
   issue,
   initialAnswers,
   initialFromLetter = [],
+  initialCandidates = [],
   englishQuestions = issue.questions,
   onBack,
   onChange,
@@ -47,14 +50,17 @@ export function IntakePage({
   const lang = contentLang(contentStatus);
   const [answers, setAnswers] = useState<Answers>(initialAnswers);
   const [fromLetter, setFromLetter] = useState(initialFromLetter);
+  const [candidates, setCandidates] = useState(() =>
+    initialCandidates.filter((c) => initialAnswers[c.questionId] === undefined),
+  );
   const [showErrors, setShowErrors] = useState(false);
   // Bumped on each failed submit; focus waits for the render that shows errors.
   const [focusRequest, setFocusRequest] = useState(0);
-  // The photo reader answers asynchronously, so it reads answers from here.
-  const answersRef = useRef(answers);
+  // The photo reader answers asynchronously, so it reads these from here.
+  const latest = useRef({ answers, candidates });
   useEffect(() => {
-    answersRef.current = answers;
-  }, [answers]);
+    latest.current = { answers, candidates };
+  }, [answers, candidates]);
   const today = todayLocal();
 
   useEffect(() => {
@@ -62,13 +68,53 @@ export function IntakePage({
     // Only the tenant's own changes matter, not a new callback.
   }, [answers, fromLetter]);
 
-  const setAnswer = (id: string, value: Answer | undefined) =>
+  const setAnswer = (id: string, value: Answer | undefined) => {
+    // The tenant's own answer settles it.
+    setCandidates((prev) => prev.filter((c) => c.questionId !== id));
     setAnswers((prev) => {
       const next = { ...prev };
       if (value === undefined) delete next[id];
       else next[id] = value;
       return next;
     });
+  };
+
+  /** Offers what a letter says, for the tenant to confirm. */
+  const offerAnswers = (text: string): string => {
+    const now = latest.current;
+    const found = findAnswers(text, englishQuestions).filter(
+      (f) =>
+        now.answers[f.questionId] === undefined &&
+        !now.candidates.some(
+          (c) => c.questionId === f.questionId && c.value === f.value,
+        ),
+    );
+    if (found.length === 0) return t.reader.noAnswersFound;
+    setCandidates((prev) => [...prev, ...found]);
+    return t.reader.foundAnswers;
+  };
+
+  const checkRef = useRef<HTMLDivElement>(null);
+  const [accepted, setAccepted] = useState(0);
+  // The tapped button is gone, so move on to the next thing to check. Not to
+  // its button: a second press must not accept something unread.
+  useEffect(() => {
+    if (accepted === 0) return;
+    const next =
+      checkRef.current?.querySelector<HTMLElement>('.reader-candidates li') ??
+      checkRef.current?.querySelector('h2');
+    next?.focus();
+  }, [accepted]);
+
+  const acceptCandidate = ({ questionId, value }: Found) => {
+    setAnswer(questionId, value);
+    setFromLetter((prev) => [...new Set([...prev, questionId])]);
+    setAccepted((n) => n + 1);
+  };
+  const rejectCandidate = (candidate: Found, question: Question) => {
+    setCandidates((prev) => prev.filter((c) => c !== candidate));
+    focusField(question);
+  };
 
   const errors = new Map<string, FieldError>();
   for (const q of issue.questions) {
@@ -82,11 +128,7 @@ export function IntakePage({
 
   useEffect(() => {
     if (focusRequest === 0 || !firstInvalid) return;
-    const field = document.getElementById(fieldId(firstInvalid));
-    // A field from the letter may sit inside a closed "Change an answer".
-    const details = field?.closest('details');
-    if (details) details.open = true;
-    field?.focus();
+    focusField(firstInvalid);
     // Only after a submit, not as the tenant fixes answers.
   }, [focusRequest]);
 
@@ -133,50 +175,80 @@ export function IntakePage({
       <ContentNotice status={contentStatus} />
       <CheckedNotice issue={issue} />
 
-      {letterQuestions.length === 0 ? (
-        <PhotoReader
-          title={t.reader.photoTitle}
-          onText={(text) => {
-            const found = findAnswers(text, englishQuestions);
-            if (found.length === 0) return t.reader.noAnswersFound;
-            // Never overwrite, or label as "from your letter", an answer the
-            // tenant already gave.
-            const current = answersRef.current;
-            const filled = found.filter(
-              (f) => current[f.questionId] === undefined,
-            );
-            setAnswers((prev) => ({
-              ...Object.fromEntries(filled.map((f) => [f.questionId, f.value])),
-              ...prev,
-            }));
-            setFromLetter(filled.map((f) => f.questionId));
-            return undefined;
-          }}
-        />
-      ) : (
-        <section className="reader">
-          <h2>{t.reader.fromLetterTitle}</h2>
-          <ul>
-            {letterQuestions.map((q) => {
-              const value = answers[q.id];
-              return (
-                <li key={q.id}>
-                  {q.label}:{' '}
-                  <mark>
-                    {value === undefined
-                      ? t.reader.missing
-                      : formatAnswer(q, value, locale, t.intake)}
-                  </mark>
-                </li>
-              );
-            })}
-          </ul>
-          <details open={showErrors || undefined}>
-            <summary>{t.reader.changeAnswer}</summary>
-            {letterQuestions.map(renderField)}
-          </details>
-        </section>
-      )}
+      <div ref={checkRef}>
+        {candidates.length > 0 && (
+          <section className="reader">
+            <h2>{t.reader.checkTitle}</h2>
+            <p>{t.reader.checkText}</p>
+            <ul className="reader-candidates">
+              {candidates.map((c, i) => {
+                const q = issue.questions.find((q) => q.id === c.questionId);
+                if (!q) return null;
+                const id = `found-${i}`;
+                return (
+                  <li key={`${q.id}-${String(c.value)}`} tabIndex={-1}>
+                    <p id={id}>
+                      <span lang={lang}>{q.label}</span>:{' '}
+                      <mark>{formatAnswer(q, c.value, locale, t.intake)}</mark>
+                      {c.assumedYear !== undefined &&
+                        ` (${t.reader.yearAssumed(c.assumedYear)})`}
+                    </p>
+                    <blockquote>“{c.excerpt}”</blockquote>
+                    <div className="reader-choices">
+                      <button
+                        type="button"
+                        className="button"
+                        aria-describedby={id}
+                        onClick={(e) => {
+                          // The next one moves up under a double click.
+                          if (e.detail < 2) acceptCandidate(c);
+                        }}
+                      >
+                        {t.reader.useThis}
+                      </button>
+                      <button
+                        type="button"
+                        className="button"
+                        aria-describedby={id}
+                        onClick={() => rejectCandidate(c, q)}
+                      >
+                        {t.reader.notRight}
+                      </button>
+                    </div>
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+        )}
+
+        {letterQuestions.length > 0 && (
+          <section className="reader">
+            <h2 tabIndex={-1}>{t.reader.fromLetterTitle}</h2>
+            <ul>
+              {letterQuestions.map((q) => {
+                const value = answers[q.id];
+                return (
+                  <li key={q.id}>
+                    {q.label}:{' '}
+                    <mark>
+                      {value === undefined
+                        ? t.reader.missing
+                        : formatAnswer(q, value, locale, t.intake)}
+                    </mark>
+                  </li>
+                );
+              })}
+            </ul>
+            <details open={showErrors || undefined}>
+              <summary>{t.reader.changeAnswer}</summary>
+              {letterQuestions.map(renderField)}
+            </details>
+          </section>
+        )}
+      </div>
+
+      <PhotoReader title={t.reader.photoTitle} onText={offerAnswers} />
 
       {letterQuestions.length > 0 && otherQuestions.length > 0 && (
         <h2 className="section-title">
@@ -201,6 +273,14 @@ export function IntakePage({
 }
 
 const fieldId = (q: Question) => `q-${q.id}`;
+
+function focusField(q: Question) {
+  const field = document.getElementById(fieldId(q));
+  // A field from the letter may sit inside a closed "Change an answer".
+  const details = field?.closest('details');
+  if (details) details.open = true;
+  field?.focus();
+}
 
 type FieldError = 'required' | 'negativeAmount' | 'invalidDate' | 'futureDate';
 

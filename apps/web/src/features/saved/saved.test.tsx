@@ -125,6 +125,9 @@ it('keeps several cases, even of one problem, and deletes only one', async () =>
     fireEvent.change(box(), { target: { value } });
     fireEvent.click(screen.getByText(/kept my deposit.*→/));
     await go(window.location.hash);
+    // Absent when these words already have a case.
+    const use = screen.queryAllByText('Use this')[0];
+    if (use) fireEvent.click(use);
     fireEvent.click(screen.getByText('+ Add another case'));
     await go('#/');
     expect(box().value).toBe('');
@@ -162,4 +165,21 @@ it('answers a question on the plan for that case only', async () => {
   const { answers } = JSON.parse(localStorage.getItem(KEY)!);
   expect(answers[id]).toEqual(first);
   expect(Object.keys(answers[`${id}~2`])).toHaveLength(2);
+});
+
+it('still shows a case saved before found answers had to be confirmed', async () => {
+  const id = fixtureGuidedIssue.id;
+  localStorage.setItem(
+    KEY,
+    JSON.stringify({
+      complaint: 'my deposit',
+      answers: { [id]: { moveOutDate: '2026-10-15' } },
+      fromLetter: { [id]: ['moveOutDate'] },
+    }),
+  );
+  render(<App issues={fixtureIssues} />);
+  await go(`#/issues/${id}/intake`);
+  expect(screen.getByText('Oct 15, 2026')).toBeVisible();
+  expect(screen.getByText('Change an answer')).toBeVisible();
+  expect(screen.queryByText('Use this')).toBeNull();
 });

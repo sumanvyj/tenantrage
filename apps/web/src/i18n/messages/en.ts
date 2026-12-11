@@ -197,15 +197,27 @@ export const en = {
     orSearch: 'Or search all issues',
     photoTitle: 'Got a letter from your landlord?',
     photoText:
-      "Add a photo and we'll fill in answers from it. The photo stays on your device and is never uploaded.",
+      "Add a photo and we'll look for answers in it for you to check. The photo stays on your device and is never uploaded.",
     addPhoto: 'Add a photo',
     noAnswersFound:
-      "We didn't find any answers in that photo. You can fill them in below.",
+      "We didn't find any new answers there. You can fill them in below.",
     fromLetterTitle: 'We found this in your letter. Does it look right?',
     missing: 'missing',
     changeAnswer: 'Change an answer',
     questionsLeft: (n: number) =>
       n === 1 ? 'Just 1 question left' : `Just ${n} questions left`,
+    checkTitle: 'Check each answer we found',
+    checkText:
+      'These come from your letter or your own words. We only use the ones you accept.',
+    useThis: 'Use this',
+    notRight: 'Not right',
+    yearAssumed: (year: number) => `no year was given; we assumed ${year}`,
+    foundAnswers: 'We found something. Please check it above.',
+    pasteTitle: "Or paste the letter's text",
+    pasteLabel: 'Text of the letter',
+    findAnswers: 'Find answers',
+    copyTip:
+      'Many phones can copy text from a photo: open the photo, press and hold on the words, choose Copy, then paste it here.',
   },
   timeline: {
     late: (n: number) =>

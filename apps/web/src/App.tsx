@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useRef } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import {
   buildTimeline,
   generateActionPlan,
@@ -14,6 +14,7 @@ import { Feedback } from './features/feedback/Feedback.tsx';
 import { ContentNotice, Layout } from './features/discovery/Layout.tsx';
 import { CaseTimeline } from './features/reader/CaseTimeline.tsx';
 import { ComplaintBox } from './features/reader/ComplaintBox.tsx';
+import type { Found } from './features/reader/findAnswers.ts';
 import {
   MissingQuestions,
   oneTapQuestions,
@@ -47,6 +48,13 @@ import {
 
 const ISSUES: TenantIssue[] = tenantIssues;
 
+/** A case being started from the complaint box. Not a case yet: see onChoose. */
+interface Draft {
+  caseId: string;
+  found: Found[];
+  complaint: string;
+}
+
 export interface AppProps {
   issues?: TenantIssue[];
   /** The page to render when there is no browser (build-time pages). */
@@ -75,6 +83,7 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
     store.setPart('answers', change);
   const setFromLetter = (change: Change<Saved['fromLetter']>) =>
     store.setPart('fromLetter', change);
+  const [draft, setDraft] = useState<Draft>();
   const { t, locale } = useI18n();
   const localized = useMemo(
     () => new Map(issues.map((i) => [i.id, localizeIssue(i, locale)])),
@@ -112,6 +121,10 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
   // Screen readers get no signal from a hash change, so once each new page
   // (after any redirect) has rendered, move focus to its heading.
   const routeKey = 'id' in route ? `${route.name}/${route.id}` : route.name;
+  // Once the tenant leaves the questions, its case id may go to another case.
+  useEffect(() => {
+    if (draft && routeKey !== `intake/${draft.caseId}`) setDraft(undefined);
+  }, [draft, routeKey]);
   // undefined before the first page; null while a redirect replaces the page.
   const shownRoute = useRef<string | null | undefined>(undefined);
   useEffect(() => {
@@ -177,18 +190,10 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
                   return navigate({ name: 'issue', id });
                 const existing = sameCase(id, store.saved);
                 if (existing) return navigate({ name: 'plan', id: existing });
-                // Found answers are only guesses: the tenant confirms them on
-                // the questions page before any plan or deadline is shown.
+                // Found answers are only guesses, so they aren't saved: the
+                // tenant confirms each one on the questions page first.
                 const next = newCaseId(id, store.saved);
-                setAnswersByIssue((prev) => ({ ...prev, [next]: found }));
-                setFromLetter((prev) => ({
-                  ...prev,
-                  [next]: Object.keys(found),
-                }));
-                store.setPart('started', (prev) => ({
-                  ...prev,
-                  [next]: complaint,
-                }));
+                setDraft({ caseId: next, found, complaint });
                 navigate({ name: 'intake', id: next });
               }}
             />
@@ -214,6 +219,15 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
       />
     );
   } else if (route.name === 'intake') {
+    const started = draft?.caseId === caseId ? draft : undefined;
+    const saveAnswers = (next: Answers) => {
+      setAnswersByIssue((prev) => ({ ...prev, [caseId]: next }));
+      if (!answers && started)
+        store.setPart('started', (prev) => ({
+          ...prev,
+          [caseId]: started.complaint,
+        }));
+    };
     page = (
       <IntakePage
         key={caseId}
@@ -221,16 +235,17 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
         contentStatus={view.status}
         initialAnswers={answers ?? {}}
         initialFromLetter={fromLetter[caseId]}
+        initialCandidates={started?.found}
         englishQuestions={issue.questions}
         onBack={() => navigate({ name: 'issue', id: issue.id })}
         onChange={(next, letter) => {
           // Until something is answered there is no case to keep.
           if (!answers && Object.keys(next).length === 0) return;
-          setAnswersByIssue((prev) => ({ ...prev, [caseId]: next }));
+          saveAnswers(next);
           setFromLetter((prev) => ({ ...prev, [caseId]: letter }));
         }}
         onSubmit={(next) => {
-          setAnswersByIssue((prev) => ({ ...prev, [caseId]: next }));
+          saveAnswers(next);
           navigate({ name: 'plan', id: caseId });
         }}
       />
