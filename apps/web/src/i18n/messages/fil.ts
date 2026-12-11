@@ -237,6 +237,40 @@ export const fil: Messages = {
     ifLeft: (n: number) =>
       `Kung naaangkop ang deadline na ito, may ${n} araw pa ang landlord ninyo.`,
   },
+  prompts: {
+    title: 'Ituloy ito gamit ang AI chat',
+    warningTitle: 'Bago kayo gumamit ng AI chat',
+    urgent:
+      'Nakatanggap ba kayo ng abiso ng eviction o mga papeles ng korte, o na-lockout ba kayo? Huwag magsimula rito.',
+    urgentLink: 'Humingi ng tulong ngayong araw.',
+    warnings: [
+      'Hindi abogado ang AI chat. Puwede itong magkamali kahit mukhang siguradong-sigurado. Ikumpara sa gabay na ito ang sinasabi nito, o magtanong sa isang tenant counselor.',
+      'Kapag nag-paste kayo, ipinapadala ninyo ang inyong mga salita sa AI company na pinili ninyo, at puwede nitong itago ang mga iyon. Huwag umasang pribado ang chat, o na protektado ito tulad ng pakikipag-usap sa abogado.',
+      'Huwag isama ang mga pangalan, address, numero ng telepono, account number, at anumang sinabi sa inyo ng abogado. Ilarawan ang mga sulat sa sarili ninyong salita sa halip na i-paste o i-upload ang mga ito.',
+      'Puwedeng magkamali ang pagsasalin ng AI, lalo na sa mga salitang legal.',
+    ],
+    courts: 'Ganito rin ang payo ng mga korte ng California (nasa Ingles):',
+    timelineTitle: 'Ayusin ang inyong ebidensiya',
+    timelineText:
+      'Kopyahin ang prompt na ito sa AI chat na ginagamit na ninyo. Tatanungin kayo nito kung ano ang nangyari, saka ililista ang mga iyon ayon sa petsa kasama ang ebidensiyang mayroon kayo, para maipakita sa isang tenant counselor.',
+    tellsTitle: 'Ang sinasabi ng prompt na ito sa AI:',
+    tells: [
+      'Ayusin lang ang inyong kuwento ayon sa petsa. Huwag sumagot ng mga legal na tanong.',
+      'Huwag kailanman magmungkahing huwag bayaran ang upa o balewalain ang isang abiso.',
+      'Huwag hingin ang inyong pangalan o address.',
+      'Kung mabanggit ninyo ang eviction, lockout o mga papeles ng korte, huminto at ituro kayo sa legal na tulong.',
+    ],
+    noInfo:
+      'Walang impormasyon ninyo ang prompt na ito. Pareho ito para sa lahat ng gumagamit ng gabay na ito.',
+    englishNote:
+      'Nasa Ingles ang prompt. Hinihiling nito sa AI na sumagot sa Filipino.',
+    copy: 'Kopyahin ang prompt',
+    copied: 'Nakopya na. I-paste ito sa inyong AI chat.',
+    copyFailed:
+      'Hindi namin ito nakopya nang awtomatiko. Naka-select na ang prompt: pindutin ang Ctrl+C (Cmd+C sa Mac).',
+    see: 'Tingnan ang prompt',
+    textLabel: 'Prompt na kokopyahin',
+  },
   notFound: {
     title: 'Hindi nakita ang page',
     text: 'Hindi namin mahanap ang page o gabay na iyon.',

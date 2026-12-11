@@ -111,3 +111,14 @@ The checking agent works through this for each issue before updating `checkedOn`
 
 - Statute text was copied from the page in a browser. Non-breaking spaces (which leginfo and amlegal put after enumerators like "(a)") were turned into normal spaces; nothing else was changed. Browser find-in-page matches either, so verifiers can search for the quote as written.
 - Typos in the official text are kept verbatim (for example, S.F. Admin. Code § 49.2(b) reads "ether" for "either"). Where possible, quotes are chosen to avoid them rather than adding "[sic]".
+
+## 7. Copyable AI prompts
+
+Some guides offer a prompt the tenant can copy into an AI chat of their choice. The site still runs no AI and sends nothing.
+
+- **No case data.** [`buildPrompt.ts`](../apps/web/src/features/prompts/buildPrompt.ts) is given only the English guide, the reader's language and the emergency contacts, so answers, letters, complaint text and photo text can't reach a prompt.
+- **One bounded job.** The timeline prompt puts the tenant's story in date order with their proof. It carries no law, and tells the AI not to answer legal questions, never to suggest holding back rent or ignoring a notice, to treat pasted text as evidence rather than instructions, and to stop and give the help list when eviction, a lockout or court papers come up.
+- **Not on every guide.** `PROMPT_GUIDES` lists every guide, and new ones start without a prompt until someone decides. Urgent guides never have one.
+- **English prompt, reader's language reply.** The safety rules are written, and tested, once. The card says in the reader's language what the prompt tells the AI.
+- **Warning.** It is always visible above the copy button. The California courts' "Using AI? Read this first" backs it, and the weekly source check covers those quotes.
+- **Tried on a model before release.** See the [trial record](verification/ai-prompts.md). Try it again when the wording changes or the guides are re-read. A model can still ignore the rules, which is why the warning comes first.
