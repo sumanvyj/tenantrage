@@ -203,7 +203,7 @@ export const zhHant: Messages = {
       '加入照片，我們會從中尋找答案，讓您核對。照片只會留在您的裝置上，絕不會上傳。',
     addPhoto: '加入照片',
     noAnswersFound: '我們沒有找到新的答案。您可以在下方自行填寫。',
-    fromLetterTitle: '我們從您的信件中找到這些資料。是否正確？',
+    fromLetterTitle: '我們從您提供的內容中找到這些資料。是否正確？',
     missing: '缺少',
     changeAnswer: '修改答案',
     questionsLeft: (n: number) => `只剩 ${n} 個問題`,

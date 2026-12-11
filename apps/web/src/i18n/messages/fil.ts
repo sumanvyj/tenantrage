@@ -231,7 +231,7 @@ export const fil: Messages = {
     addPhoto: 'Magdagdag ng litrato',
     noAnswersFound:
       'Wala kaming nakitang bagong sagot doon. Puwede ninyong punan ang mga ito sa ibaba.',
-    fromLetterTitle: 'Nakita namin ito sa sulat ninyo. Tama ba ito?',
+    fromLetterTitle: 'Nakita namin ito sa ibinigay ninyo. Tama ba ito?',
     missing: 'kulang',
     changeAnswer: 'Baguhin ang isang sagot',
     questionsLeft: (n: number) => `${n} tanong na lang ang natitira`,

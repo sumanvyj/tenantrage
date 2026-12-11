@@ -222,7 +222,7 @@ export const en = {
     addPhoto: 'Add a photo',
     noAnswersFound:
       "We didn't find any new answers there. You can fill them in below.",
-    fromLetterTitle: 'We found this in your letter. Does it look right?',
+    fromLetterTitle: 'We found this in what you gave us. Does it look right?',
     missing: 'missing',
     changeAnswer: 'Change an answer',
     questionsLeft: (n: number) =>

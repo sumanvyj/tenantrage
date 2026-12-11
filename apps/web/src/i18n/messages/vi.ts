@@ -228,7 +228,7 @@ export const vi: Messages = {
     noAnswersFound:
       'Chúng tôi không tìm thấy câu trả lời mới nào ở đó. Quý vị có thể tự điền ở bên dưới.',
     fromLetterTitle:
-      'Chúng tôi tìm thấy thông tin này trong thư của quý vị. Thông tin có đúng không?',
+      'Chúng tôi tìm thấy thông tin này trong nội dung quý vị đã cung cấp. Thông tin có đúng không?',
     missing: 'còn thiếu',
     changeAnswer: 'Thay đổi câu trả lời',
     questionsLeft: (n: number) => `Chỉ còn ${n} câu hỏi`,
