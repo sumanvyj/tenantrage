@@ -190,6 +190,9 @@ export const en = {
     complaintPlaceholder:
       'Tell us what happened. For example: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
     englishOnly: 'For now, we can only read text and letters in English.',
+    /** The two links that are always under the complaint box. */
+    gotPapers: 'Got an eviction notice or court papers?',
+    lockedOut: 'Locked out, threatened, or utilities shut off?',
     addLetterPhoto: 'Add a photo of a letter',
     unreadablePhoto:
       "We couldn't read that photo. Try taking it closer and in brighter light.",

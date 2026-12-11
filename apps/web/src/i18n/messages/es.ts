@@ -198,6 +198,9 @@ export const es: Messages = {
     complaintPlaceholder:
       'Cuéntenos qué pasó en inglés. Por ejemplo: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
     englishOnly: 'Por ahora solo podemos leer textos y cartas en inglés.',
+    gotPapers: '¿Recibió un aviso de desalojo o documentos de la corte?',
+    lockedOut:
+      '¿Le impidieron entrar, lo amenazaron o le cortaron la luz, el agua o el gas?',
     addLetterPhoto: 'Agregar una foto de una carta',
     unreadablePhoto:
       'No pudimos leer esa foto. Intente tomarla más cerca y con más luz.',

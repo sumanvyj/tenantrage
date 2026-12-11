@@ -199,6 +199,10 @@ export const fil: Messages = {
       'Ikuwento sa amin ang nangyari sa Ingles. Halimbawa: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
     englishOnly:
       'Sa ngayon, teksto at mga sulat na nasa Ingles lang ang kaya naming basahin.',
+    gotPapers:
+      'Nakatanggap ba kayo ng abiso ng eviction o mga papeles ng korte?',
+    lockedOut:
+      'Na-lockout ba kayo, pinagbantaan, o pinutulan ng kuryente, tubig o gas?',
     addLetterPhoto: 'Magdagdag ng litrato ng sulat',
     unreadablePhoto:
       'Hindi namin mabasa ang litratong iyon. Subukang kunan ito nang mas malapit at sa mas maliwanag na lugar.',

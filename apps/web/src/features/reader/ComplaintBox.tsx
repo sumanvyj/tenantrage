@@ -1,6 +1,11 @@
 import { useEffect, useState } from 'react';
-import type { Jurisdiction, TenantIssue } from '@tenantrage/shared';
-import { useI18n } from '../../i18n/I18nProvider.tsx';
+import {
+  placeFor,
+  type Jurisdiction,
+  type TenantIssue,
+} from '@tenantrage/shared';
+import { useHref, useI18n } from '../../i18n/I18nProvider.tsx';
+import { guideRoute } from '../../lib/routing.ts';
 import { findAnswers, type Found } from './findAnswers.ts';
 import { PhotoButton } from './PhotoReader.tsx';
 import { sortComplaint } from './sortComplaint.ts';
@@ -17,6 +22,12 @@ export interface ComplaintBoxProps {
   titleOf?: (issue: TenantIssue) => string;
 }
 
+/** The help that can't wait, linked whether or not anything matched. */
+const URGENT = [
+  { id: 'eviction-notice', label: 'gotPapers' },
+  { id: 'lockout-or-threats', label: 'lockedOut' },
+] as const;
+
 /** Say it all in one go; it's sorted by problem as you type. */
 export function ComplaintBox({
   issues,
@@ -27,6 +38,7 @@ export function ComplaintBox({
   titleOf = (issue) => issue.title,
 }: ComplaintBoxProps) {
   const { t, locale } = useI18n();
+  const href = useHref();
   const sorted = sortComplaint(text, issues);
   const unsorted = text.trim().length > 20 && sorted.length === 0;
 
@@ -64,6 +76,21 @@ export function ComplaintBox({
           return undefined;
         }}
       />
+      {/* Always here, whatever was typed or read: finding this help must never
+          depend on our matching. */}
+      <ul className="complaint-urgent">
+        {URGENT.flatMap(({ id, label }) => {
+          const issue = issues.find((i) => i.id === id);
+          if (!issue) return [];
+          return (
+            <li key={id}>
+              <a href={href(guideRoute(issue, placeFor(issue, place ?? 'CA')))}>
+                {t.reader[label]}
+              </a>
+            </li>
+          );
+        })}
+      </ul>
       <p className="help">{t.reader.privacy}</p>
       {locale !== 'en' && <p className="help">{t.reader.englishOnly}</p>}
       <p role="status" className="visually-hidden">
