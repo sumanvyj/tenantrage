@@ -19,6 +19,8 @@ import {
   MissingQuestions,
   oneTapQuestions,
 } from './features/reader/MissingQuestions.tsx';
+import { AiPrompts } from './features/prompts/AiPrompts.tsx';
+import { hasPrompt } from './features/prompts/buildPrompt.ts';
 import { ActionPlanPage } from './features/resolution/ActionPlanPage.tsx';
 import { IntakePage } from './features/resolution/IntakePage.tsx';
 import { SavedBar } from './features/saved/SavedBar.tsx';
@@ -162,6 +164,16 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
     };
   }, [route.name, issue, view, answers, t]);
 
+  // Built from the English guide only: no answers go in.
+  const emergency = issues.find((i) => i.id === 'eviction-notice');
+  const aiPrompts = issue && emergency && hasPrompt(issue) && (
+    <AiPrompts
+      key={`${issue.id} ${locale}`}
+      issue={issue}
+      emergencyHelp={emergency.escalationResources}
+    />
+  );
+
   let page;
   if (redirect) {
     page = null;
@@ -213,6 +225,7 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
           const related = localized.get(id)?.issue;
           return related ? [related] : [];
         })}
+        aiPrompts={aiPrompts}
         onStart={() =>
           navigate({ name: 'intake', id: newCaseId(issue.id, store.saved) })
         }
@@ -278,6 +291,7 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
             />
           </>
         }
+        aiPrompts={aiPrompts}
         issue={view.issue}
         plan={ready ? plan.plan : { ...plan.plan, letter: undefined }}
         letterTranslation={plan.translatedLetter}

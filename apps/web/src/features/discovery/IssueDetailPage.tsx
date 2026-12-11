@@ -1,3 +1,4 @@
+import type { ReactNode } from 'react';
 import type { LegalSource, Resource, TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
 import type { ContentStatus } from '../../i18n/localizeIssue.ts';
@@ -12,6 +13,8 @@ export interface IssueDetailPageProps {
   contentStatus?: ContentStatus;
   /** Other published issues this one links to, already localized. */
   related?: TenantIssue[];
+  /** Shown after the help list, which guided guides don't have here. */
+  aiPrompts?: ReactNode;
 }
 
 /** lang attribute for catalog text shown in English inside another language. */
@@ -23,6 +26,7 @@ export function IssueDetailPage({
   onStart,
   contentStatus = 'source',
   related = [],
+  aiPrompts,
 }: IssueDetailPageProps) {
   const { t } = useI18n();
   const urgent = issue.workflow === 'urgent';
@@ -124,6 +128,7 @@ export function IssueDetailPage({
               <ResourceList resources={issue.escalationResources} />
             </section>
           )}
+          {aiPrompts}
         </>
       )}
 

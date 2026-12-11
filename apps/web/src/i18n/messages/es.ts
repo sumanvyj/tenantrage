@@ -237,6 +237,40 @@ export const es: Messages = {
     ifLeft: (n: number) =>
       `Si este plazo se aplica, a su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
   },
+  prompts: {
+    title: 'Siga adelante con un chat de IA',
+    warningTitle: 'Antes de usar un chat de IA',
+    urgent:
+      '¿Recibió un aviso de desalojo o documentos de la corte, o le impidieron entrar a su vivienda? No empiece aquí.',
+    urgentLink: 'Obtenga ayuda hoy mismo.',
+    warnings: [
+      'Un chat de IA no es un abogado. Puede equivocarse aunque suene muy seguro. Compare lo que le diga con esta guía o pregunte a un consejero de inquilinos.',
+      'Al pegar texto, usted envía sus palabras a la empresa de IA que elija, y esta puede guardarlas. No cuente con que el chat sea privado ni con que esté protegido como una conversación con un abogado.',
+      'No incluya nombres, direcciones, números de teléfono, números de cuenta ni nada que le haya dicho un abogado. Describa las cartas con sus propias palabras en lugar de pegarlas o subirlas.',
+      'Las traducciones hechas con IA pueden tener errores, sobre todo en los términos legales.',
+    ],
+    courts: 'Los tribunales de California dan consejos parecidos (en inglés):',
+    timelineTitle: 'Ponga sus pruebas en orden',
+    timelineText:
+      'Copie este mensaje en un chat de IA que ya use. Le preguntará qué pasó y hará una lista por fecha con las pruebas que tiene, lista para mostrarla a un consejero de inquilinos.',
+    tellsTitle: 'Lo que este mensaje le indica a la IA:',
+    tells: [
+      'Que solo ponga en orden lo que le pasó y no responda preguntas legales.',
+      'Que nunca le sugiera retener la renta ni ignorar un aviso.',
+      'Que no le pida su nombre ni su dirección.',
+      'Que, si usted menciona un desalojo, que le impidieron entrar a su vivienda o documentos de la corte, se detenga y le indique dónde obtener ayuda legal.',
+    ],
+    noInfo:
+      'Este mensaje no contiene ninguna información suya. Es igual para todas las personas que usan esta guía.',
+    englishNote:
+      'El mensaje está en inglés. Le pide a la IA que responda en español.',
+    copy: 'Copiar mensaje',
+    copied: 'Copiado. Péguelo en su chat de IA.',
+    copyFailed:
+      'No pudimos copiarlo automáticamente. El mensaje está seleccionado: presione Ctrl+C (Cmd+C en Mac).',
+    see: 'Ver el mensaje',
+    textLabel: 'Mensaje para copiar',
+  },
   notFound: {
     title: 'Página no encontrada',
     text: 'No pudimos encontrar esa página ni esa guía.',

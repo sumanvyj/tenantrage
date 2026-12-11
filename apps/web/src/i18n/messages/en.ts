@@ -232,6 +232,44 @@ export const en = {
     ifLeft: (n: number) =>
       `If this deadline applies, your landlord has ${n === 1 ? '1 day' : `${n} days`} left.`,
   },
+  prompts: {
+    title: 'Take it further with an AI chat',
+    warningTitle: 'Before you use an AI chat',
+    /** Followed by a link to the eviction guide. */
+    urgent:
+      "Got an eviction notice, court papers or a lockout? Don't start here.",
+    urgentLink: 'Get help today.',
+    warnings: [
+      'An AI chat is not a lawyer. It can be wrong even when it sounds sure. Check what it tells you against this guide, or ask a tenant counselor.',
+      "Pasting sends your words to the AI company you choose, and it may keep them. Don't count on the chat being private, or protected the way a talk with a lawyer is.",
+      'Leave out names, addresses, phone numbers, account numbers, and anything a lawyer told you. Describe letters in your own words instead of pasting or uploading them.',
+      'AI translation can have mistakes, especially with legal words.',
+    ],
+    /** Followed by a link to the courts' page, which is in English. */
+    courts: "California's courts give similar advice:",
+    timelineTitle: 'Put your evidence in order',
+    timelineText:
+      'Copy this prompt into an AI chat you already use. It asks you what happened, then lists it by date with the proof you have, ready to show a tenant counselor.',
+    /** Must match what buildTimelinePrompt says. */
+    tellsTitle: 'What this prompt tells the AI:',
+    tells: [
+      "Only put your story in order. Don't answer legal questions.",
+      'Never suggest holding back rent or ignoring a notice.',
+      "Don't ask for your name or address.",
+      'If you mention an eviction, a lockout or court papers, stop and send you to legal help.',
+    ],
+    noInfo:
+      'This prompt has none of your information. It is the same for everyone who uses this guide.',
+    /** Not shown in English. */
+    englishNote:
+      'The prompt is in English. It asks the AI to answer in your language.',
+    copy: 'Copy prompt',
+    copied: 'Copied. Paste it into your AI chat.',
+    copyFailed:
+      "We couldn't copy it automatically. The prompt is selected: press Ctrl+C (Cmd+C on Mac).",
+    see: 'See the prompt',
+    textLabel: 'Prompt to copy',
+  },
   notFound: {
     title: 'Page not found',
     text: "We couldn't find that page or guide.",

@@ -235,6 +235,41 @@ export const vi: Messages = {
     ifLeft: (n: number) =>
       `Nếu thời hạn này áp dụng, chủ nhà của quý vị còn ${n} ngày.`,
   },
+  prompts: {
+    title: 'Tiếp tục với công cụ trò chuyện AI',
+    warningTitle: 'Trước khi dùng công cụ trò chuyện AI',
+    urgent:
+      'Quý vị nhận được thông báo trục xuất, giấy tờ của tòa án, hoặc bị khóa cửa không cho vào nhà? Đừng bắt đầu ở đây.',
+    urgentLink: 'Hãy tìm trợ giúp ngay hôm nay.',
+    warnings: [
+      'Công cụ trò chuyện AI không phải là luật sư. Nó có thể sai ngay cả khi nghe rất chắc chắn. Hãy đối chiếu những gì nó nói với hướng dẫn này, hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
+      'Khi dán nội dung vào, quý vị gửi lời của mình đến công ty AI mà quý vị chọn, và công ty đó có thể lưu lại. Đừng cho rằng cuộc trò chuyện là riêng tư, hoặc được bảo vệ như khi nói chuyện với luật sư.',
+      'Đừng đưa vào tên, địa chỉ, số điện thoại, số tài khoản và bất cứ điều gì luật sư đã nói với quý vị. Hãy mô tả các lá thư bằng lời của mình thay vì dán hoặc tải chúng lên.',
+      'Bản dịch của AI có thể có lỗi, nhất là với các từ pháp lý.',
+    ],
+    courts:
+      'Tòa án California cũng đưa ra lời khuyên tương tự (bằng tiếng Anh):',
+    timelineTitle: 'Sắp xếp bằng chứng của quý vị',
+    timelineText:
+      'Hãy sao chép câu lệnh này vào công cụ trò chuyện AI mà quý vị đang dùng. Nó sẽ hỏi quý vị chuyện gì đã xảy ra, rồi liệt kê theo ngày kèm bằng chứng quý vị có, để quý vị đưa cho chuyên viên tư vấn cho người thuê nhà xem.',
+    tellsTitle: 'Câu lệnh này yêu cầu AI:',
+    tells: [
+      'Chỉ sắp xếp câu chuyện của quý vị theo thứ tự. Không trả lời câu hỏi pháp lý.',
+      'Không bao giờ gợi ý giữ lại tiền thuê nhà hoặc bỏ qua một thông báo.',
+      'Không hỏi tên hoặc địa chỉ của quý vị.',
+      'Nếu quý vị nhắc đến việc bị trục xuất, bị khóa cửa không cho vào nhà hoặc giấy tờ của tòa án, hãy dừng lại và chỉ quý vị đến nơi trợ giúp pháp lý.',
+    ],
+    noInfo:
+      'Câu lệnh này không có thông tin nào của quý vị. Mọi người dùng hướng dẫn này đều nhận được câu lệnh giống nhau.',
+    englishNote:
+      'Câu lệnh viết bằng tiếng Anh. Nó yêu cầu AI trả lời bằng tiếng Việt.',
+    copy: 'Sao chép câu lệnh',
+    copied: 'Đã sao chép. Hãy dán vào công cụ trò chuyện AI của quý vị.',
+    copyFailed:
+      'Không thể tự động sao chép. Câu lệnh đã được chọn sẵn: hãy nhấn Ctrl+C (Cmd+C trên máy Mac).',
+    see: 'Xem câu lệnh',
+    textLabel: 'Câu lệnh để sao chép',
+  },
   notFound: {
     title: 'Không tìm thấy trang',
     text: 'Chúng tôi không tìm thấy trang hoặc hướng dẫn đó.',
