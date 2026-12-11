@@ -2,14 +2,12 @@
   {
     "text": "Me salí del depa el 15 de noviembre de 2026 y dejé $3,200 de depósito. Hasta ahorita nomás me han regresado 800 dólares.",
     "moveOutDate": "2026-11-15",
-    "depositAmount": 3200,
-    "returnedAmount": 800
+    "depositAmount": 3200
   },
   {
     "text": "Entregué las llaves y desocupé el 30 de septiembre del 2026. El depósito era de dos mil quinientos dólares y no me han devuelto nada.",
     "moveOutDate": "2026-09-30",
-    "depositAmount": 2500,
-    "returnedAmount": 0
+    "depositAmount": 2500
   },
   {
     "text": "Ya me fui de ahí el 2026-10-28, pero la señora sigue sin contestarme. Le había dado US$1,850 de depósito.",
@@ -19,8 +17,7 @@
   {
     "text": "El 7 de diciembre terminé de sacar mis cosas y ya dejé la vivienda. De los $4,000 del depósito me regresaron $2,750.",
     "moveOutDate": "2026-12-07",
-    "depositAmount": 4000,
-    "returnedAmount": 2750
+    "depositAmount": 4000
   },
   {
     "text": "Desocupé el veinte de diciembre y todavía ando peleando mi depósito de mil ochocientos dólares.",
@@ -29,56 +26,46 @@
   },
   {
     "text": "Salí definitivamente el 25/08/2026. Me devolvieron $600, pero ya ni encuentro el recibo del depósito original.",
-    "moveOutDate": "2026-08-25",
-    "returnedAmount": 600
+    "moveOutDate": "2026-08-25"
   },
   {
     "text": "Mi último día viviendo allí fue el 4 de julio de 2025. Había puesto $2,100 de depósito y sí me regresaron los $2,100 completos, pero el cheque rebotó y nunca recibí ese dinero.",
     "moveOutDate": "2025-07-04",
-    "depositAmount": 2100,
-    "returnedAmount": 0
+    "depositAmount": 2100
   },
   {
     "text": "Dejé la casa hace dos semanas; el depósito completo fue de $2,600. Ya me cayeron $1,000 a mi cuenta como devolución del depósito.",
-    "depositAmount": 2600,
-    "returnedAmount": 1000
+    "depositAmount": 2600
   },
   {
     "text": "En mi copia apunté que me fui el 04/05/2026, pero ahora no sé si lo escribí al revés. El depósito sí fue de $3,000 y me han regresado $450.",
-    "depositAmount": 3000,
-    "returnedAmount": 450
+    "depositAmount": 3000
   },
   {
     "text": "Me mudé fuera del apartamento en octubre de 2026, no recuerdo qué día. Fueron 2 mil dólares de depósito y sigo sin recibir ni un centavo.",
-    "depositAmount": 2000,
-    "returnedAmount": 0
+    "depositAmount": 2000
   },
   {
     "text": "El depósito fueron $1,500 al firmar y otros $500 que después me pidieron también como depósito. Ya me devolvieron $900, ¿cómo les pido el resto?",
-    "depositAmount": 2000,
-    "returnedAmount": 900
+    "depositAmount": 2000
   },
   {
     "text": "Dejamos vacío el apartamento el 31 de enero de este año. Mi esposo y yo dimos entre los dos tres mil seiscientos dólares de depósito; apenas nos han regresado la mitad, $1,800.",
     "moveOutDate": "2026-01-31",
-    "depositAmount": 3600,
-    "returnedAmount": 1800
+    "depositAmount": 3600
   },
   {
     "text": "Yo desocupé el 13-11-2026 y el dueño dice que ya mandó el cheque. Todavía no recibo nada del depósito.",
-    "moveOutDate": "2026-11-13",
-    "returnedAmount": 0
+    "moveOutDate": "2026-11-13"
   },
   {
     "text": "Lo único que tengo claro es que el depósito total era USD 2,450.50. Me abonaron USD 1,200.25 de ese dinero y luego dejaron de contestar.",
-    "depositAmount": 2450.5,
-    "returnedAmount": 1200.25
+    "depositAmount": 2450.5
   },
   {
     "text": "Desde el primero de marzo de 2026 ya no vivo en ese cuarto. El depósito fue de novecientos dólares y me dieron $300 de vuelta en efectivo.",
     "moveOutDate": "2026-03-01",
-    "depositAmount": 900,
-    "returnedAmount": 300
+    "depositAmount": 900
   },
   {
     "text": "Salí del lugar el 29 de febrero de 2024, ese día entregué todo. ¿Todavía puedo reclamar mi depósito?",
@@ -87,12 +74,10 @@
   {
     "text": "El 10 de dic ya desocupé y entregué las llaves. Mi depósito era de $2,800; me prometieron devolverlo completo, pero hasta hoy no he recibido nada.",
     "moveOutDate": "2026-12-10",
-    "depositAmount": 2800,
-    "returnedAmount": 0
+    "depositAmount": 2800
   },
   {
-    "text": "A mí ya me regresaron setecientos cincuenta dólares de mi depósito, en dos pagos de $375. No me dieron ningún desglose.",
-    "returnedAmount": 750
+    "text": "A mí ya me regresaron setecientos cincuenta dólares de mi depósito, en dos pagos de $375. No me dieron ningún desglose."
   },
   {
     "text": "Entré a vivir aquí el 12 de agosto de 2023 y todavía sigo en el mismo apartamento. ¿El dueño puede quedarse con el depósito por unas marcas en la pared?"

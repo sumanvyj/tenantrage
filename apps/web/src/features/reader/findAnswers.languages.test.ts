@@ -19,11 +19,12 @@ const moved = (text: string) => found(text).moveOutDate;
 
 describe('findAnswers in other languages', () => {
   it.each(Object.entries({ en, es, fil, vi, zhHant }))(
-    'finds both facts in the example under the %s complaint box',
-    (_, messages) => {
+    'finds the facts in the example under the %s complaint box',
+    (language, messages) => {
       expect(found(messages.reader.complaintPlaceholder)).toEqual({
         moveOutDate: '2026-10-15',
-        depositAmount: 2400,
+        // Not looked for in Filipino.
+        ...(language !== 'fil' && { depositAmount: 2400 }),
       });
     },
   );
@@ -88,7 +89,6 @@ describe('findAnswers in other languages', () => {
     ['押金2400元', 2400],
     ['按金２４００蚊', 2400],
     ['押金是美金$2,400', 2400],
-    ['Ang deposito ko ay 2,400 dolyar.', 2400],
     ['Tiền cọc là 2400 đô.', 2400],
     ['tien coc cua toi la 2400 do', 2400],
     ['Tiền cọc 2,400 đô la', 2400],
@@ -100,39 +100,23 @@ describe('findAnswers in other languages', () => {
     ['El depósito fue de 2 mil 400 dólares.', undefined],
     ['押金還沒退，每月租金$2,400。', undefined],
     ['No me devuelven el depósito. La renta era de $2,400.', undefined],
-    ['Kinaltasan nila ng $800 ang deposito ko.', undefined],
+    // Not looked for in Filipino.
+    ['Ang deposito ko ay $2,400.', undefined],
+    ['Yung security deposit ko $2,400.', undefined],
     ['Họ trừ $800 tiền cọc của tôi.', undefined],
     ['They kept $800 of my deposit.', undefined],
   ])('reads the deposit in %j', (text, amount) => {
     expect(found(text).depositAmount).toBe(amount);
   });
 
-  it.each([
-    ['Solo me devolvieron $500.', 500],
-    ['房東只退了$500給我。', 500],
-    ['$500 lang ang ibinalik sa akin.', 500],
-    ['Chủ nhà chỉ trả lại tôi $500.', 500],
-    ['Nunca me devolvieron los $500.', undefined],
-    ['房東沒有退還$500。', undefined],
-    ['Hindi ibinalik ang $500.', undefined],
-    ['Chủ nhà chưa trả lại $500.', undefined],
-    ['They never returned the $500.', undefined],
-  ])('reads what was returned in %j', (text, amount) => {
-    expect(found(text).returnedAmount).toBe(amount);
-  });
-
-  it('keeps the deposit and what was returned apart', () => {
+  it('leaves out what was returned', () => {
     for (const text of [
       'My deposit was $2,400 and they returned $500.',
       'Mi depósito era de $2,400 y solo me devolvieron $500.',
       '押金2400元，只退了500元。',
-      'Ang deposito ko ay $2,400 pero $500 lang ang ibinalik.',
       'Tiền cọc $2,400 nhưng họ chỉ trả lại $500.',
     ])
-      expect(found(text), text).toEqual({
-        depositAmount: 2400,
-        returnedAmount: 500,
-      });
+      expect(found(text), text).toEqual({ depositAmount: 2400 });
   });
 
   it("fills in nothing when the tenant and the landlord's letter disagree", () => {

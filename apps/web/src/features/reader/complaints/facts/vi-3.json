@@ -7,8 +7,7 @@
   {
     "text": "Em trả nhà hôm 5 tháng 10, cọc $2,400 mà mới nhận lại $600. Nhắn hỏi phần còn lại thì im luôn, mệt quá.",
     "moveOutDate": "2026-10-05",
-    "depositAmount": 2400,
-    "returnedAmount": 600
+    "depositAmount": 2400
   },
   {
     "text": "Toi da don ra ngay 30-9-2026. Coc $2800, chu nha van giu het, goi mai khong bat may.",
@@ -17,8 +16,7 @@
   },
   {
     "text": "Cọc tổng cộng $4.500, họ chuyển lại cho tôi $3.200 rồi thôi. Tôi hỏi bảng kê mà cả tuần chưa thấy trả lời.",
-    "depositAmount": 4500,
-    "returnedAmount": 3200
+    "depositAmount": 4500
   },
   {
     "text": "Ngày 28 tháng 11 năm 2026 tôi đã chuyển hết đồ đi và trả chìa khóa. Tiền cọc vẫn chưa thấy về, đang cần tiền quá.",
@@ -26,8 +24,7 @@
   },
   {
     "text": "Minh roi nha ngay 04/05/2026, coc tong la $3,600. Moi duoc tra $1,000 thoi, gio khong biet doi ai.",
-    "depositAmount": 3600,
-    "returnedAmount": 1000
+    "depositAmount": 3600
   },
   {
     "text": "Dọn đi hôm qua rồi, cọc $2.750 vẫn nằm bên chủ nhà. Tôi còn phải xoay tiền vào chỗ mới nữa.",
@@ -39,8 +36,7 @@
   },
   {
     "text": "Tien coc luc dau $2,000, sau bo sung $500, tong $2,500. Ho moi tra lai $800, toi hoi so con lai ma chua thay gi.",
-    "depositAmount": 2500,
-    "returnedAmount": 800
+    "depositAmount": 2500
   },
   {
     "text": "Rời nhà hẳn ngày 31/10, tôi có chụp ảnh phòng trống. Họ vẫn giữ tiền cọc, chẳng giải thích gì.",
@@ -48,8 +44,7 @@
   },
   {
     "text": "Chuyển ra hồi tháng 9 năm 2026, không nhớ hôm nào nữa. Cọc của tôi $3.100, đã nhận lại $2.000 mà chưa thấy bảng kê.",
-    "depositAmount": 3100,
-    "returnedAmount": 2000
+    "depositAmount": 3100
   },
   {
     "text": "Toi don het do ra ngay 2026-11-02 va giao chia khoa luon. Coc $4,200, den gio chua nhan lai gi.",
@@ -58,8 +53,7 @@
   },
   {
     "text": "Cọc $1.800, họ hoàn $900 hôm 3 tháng 12. Tôi phải nhắn bao nhiêu lần nữa mới lấy được phần còn lại đây.",
-    "depositAmount": 1800,
-    "returnedAmount": 900
+    "depositAmount": 1800
   },
   {
     "text": "Tôi đã dọn khỏi nhà ngày 29.11.2026 rồi nhé, không phải ngày hết hợp đồng 30 tháng 11. Chủ nhà vẫn chưa trả cọc.",
@@ -67,8 +61,7 @@
   },
   {
     "text": "Don ra cach day hai tuan, coc $3,250. Da nhan $1,250 qua Zelle, phan con lai ho noi dang tinh.",
-    "depositAmount": 3250,
-    "returnedAmount": 1250
+    "depositAmount": 3250
   },
   {
     "text": "Tôi chuyển đi hôm 7 tháng 12 năm 2026, tiền cọc cả căn là $5.000. Chưa nhận lại gì, chủ nhà còn không xác nhận đã nhận chìa khóa.",
@@ -76,14 +69,12 @@
     "depositAmount": 5000
   },
   {
-    "text": "Chủ trả lại cho tôi $450 tiền cọc rồi ngừng liên lạc. Không tìm ra biên nhận cọc ban đầu, đầu óc rối hết cả.",
-    "returnedAmount": 450
+    "text": "Chủ trả lại cho tôi $450 tiền cọc rồi ngừng liên lạc. Không tìm ra biên nhận cọc ban đầu, đầu óc rối hết cả."
   },
   {
     "text": "Ngay 18/11 toi da chuyen ra khoi can ho. Coc tong $2.900, ho tra $2.100 roi nhung khong gui bang ke khoan giu lai.",
     "moveOutDate": "2026-11-18",
-    "depositAmount": 2900,
-    "returnedAmount": 2100
+    "depositAmount": 2900
   },
   {
     "text": "Tôi dọn vào căn này ngày 1 tháng 8 năm 2024. Giờ hỏi chuyện cọc thì chủ nhà cứ lảng đi, tôi vẫn đang ở đây."

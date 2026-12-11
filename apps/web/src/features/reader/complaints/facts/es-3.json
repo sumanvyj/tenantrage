@@ -2,8 +2,7 @@
   {
     "text": "Entregué el depa el 30 de noviembre de 2026. Dejé $2,400 de depósito y apenas me regresaron $600.",
     "moveOutDate": "2026-11-30",
-    "depositAmount": 2400,
-    "returnedAmount": 600
+    "depositAmount": 2400
   },
   {
     "text": "Me salí el 15 de octubre y todavía nada del depósito de $1,800. Ya ni me contesta.",
@@ -16,8 +15,7 @@
   },
   {
     "text": "Mi depósito era de $3 mil, tengo comprobante. Me devolvió $1,250 pero según él con eso ya quedamos.",
-    "depositAmount": 3000,
-    "returnedAmount": 1250
+    "depositAmount": 3000
   },
   {
     "text": "Salí el 20 de diciembre, ya casi va el año y sigo esperando. El depósito completo fue de $2,000.",
@@ -27,13 +25,11 @@
   {
     "text": "Desocupé el 18/11/2026 y dejé las llaves con la encargada. Tenían $2,750 de depósito, me mandaron $750 por Zelle.",
     "moveOutDate": "2026-11-18",
-    "depositAmount": 2750,
-    "returnedAmount": 750
+    "depositAmount": 2750
   },
   {
     "text": "Me fui el 11 de diciembre de 2025. No sé dónde quedó el contrato pero sí tengo el cheque de $400 que me devolvieron del depósito.",
-    "moveOutDate": "2025-12-11",
-    "returnedAmount": 400
+    "moveOutDate": "2025-12-11"
   },
   {
     "text": "El depósito lo pagué en 2 partes, $1,000 al firmar y $1,000 después, eso era todo. No me han devuelto nada y ya estoy cansada de llamar.",
@@ -42,13 +38,11 @@
   {
     "text": "Ya entregué la vivienda el primero de noviembre de este año. Fueron $3,200 de depósito y hasta ahorita solo tengo de vuelta $200.",
     "moveOutDate": "2026-11-01",
-    "depositAmount": 3200,
-    "returnedAmount": 200
+    "depositAmount": 3200
   },
   {
     "text": "Me salí el 08/09/2026, así aparece en el papel que firmamos. De los $2,100 de depósito me regresaron $900.",
-    "depositAmount": 2100,
-    "returnedAmount": 900
+    "depositAmount": 2100
   },
   {
     "text": "Dejé ese cuarto hace dos semanas. Mi depósito era $850 y no me han regresado ni un centavo.",
@@ -56,13 +50,11 @@
   },
   {
     "text": "Salí en noviembre de 2026, el día exacto no lo recuerdo. Puse $1,500 de depósito y ya recibí $500 de eso.",
-    "depositAmount": 1500,
-    "returnedAmount": 500
+    "depositAmount": 1500
   },
   {
     "text": "El 31 de agosto del 26 saqué lo último y entregué las llaves. Nomás me han devuelto $1,100 del depósito, no tengo aquí cuánto pagué al principio.",
-    "moveOutDate": "2026-08-31",
-    "returnedAmount": 1100
+    "moveOutDate": "2026-08-31"
   },
   {
     "text": "Mi último día viviendo ahí fue el 7 de diciembre. El depósito eran $2,600; no ha regresado nada todavía.",
@@ -70,8 +62,7 @@
     "depositAmount": 2600
   },
   {
-    "text": "Por fin me regresaron $350 de mi depósito, ya los cobré. No me dieron explicación del resto.",
-    "returnedAmount": 350
+    "text": "Por fin me regresaron $350 de mi depósito, ya los cobré. No me dieron explicación del resto."
   },
   {
     "text": "Ya desocupé, fue el 29 de febrero de 2024. Dejé $2,250 como depósito y sigo sin recibir nada.",
@@ -81,8 +72,7 @@
   {
     "text": "Me fui el 13-10-2026 y el dueño revisó conmigo. De mi depósito de $1,950 solamente volvió $1,000 a mi cuenta.",
     "moveOutDate": "2026-10-13",
-    "depositAmount": 1950,
-    "returnedAmount": 1000
+    "depositAmount": 1950
   },
   {
     "text": "En el recibo dice depósito $2,500. Me salí el 4 o el 5 de noviembre de 2026, andaba entre el hospital y la mudanza y ya se me mezcló todo.",

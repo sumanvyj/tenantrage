@@ -2,36 +2,30 @@
   {
     "text": "I moved out on November 30, 2026. My security deposit was $3,200, and I haven't gotten any of it back.",
     "moveOutDate": "2026-11-30",
-    "depositAmount": 3200,
-    "returnedAmount": 0
+    "depositAmount": 3200
   },
   {
     "text": "Handed over the keys and fully moved out Oct 19. Paid twenty-eight hundred dollars as the deposit; they've sent me six hundred so far.",
     "moveOutDate": "2026-10-19",
-    "depositAmount": 2800,
-    "returnedAmount": 600
+    "depositAmount": 2800
   },
   {
     "text": "My last day living there was 2026-09-25, when I moved everything out. The security deposit totaled $4,500.00 and the refund was $3,875.50.",
     "moveOutDate": "2026-09-25",
-    "depositAmount": 4500,
-    "returnedAmount": 3875.5
+    "depositAmount": 4500
   },
   {
     "text": "Moved out January 8th and still chasing this guy. He has my $2k security deposit and has returned exactly zero.",
     "moveOutDate": "2026-01-08",
-    "depositAmount": 2000,
-    "returnedAmount": 0
+    "depositAmount": 2000
   },
   {
     "text": "I left the apartment for good on 14 August 2025. I don't remember the deposit total, but he refunded $950.",
-    "moveOutDate": "2025-08-14",
-    "returnedAmount": 950
+    "moveOutDate": "2025-08-14"
   },
   {
     "text": "The full security deposit was three thousand six hundred dollars. They've only paid back twelve hundred, and every email gets ignored.",
-    "depositAmount": 3600,
-    "returnedAmount": 1200
+    "depositAmount": 3600
   },
   {
     "text": "I finished moving out Dec. 3. Can someone help me get my deposit back?",
@@ -39,33 +33,27 @@
   },
   {
     "text": "We moved out two weeks ago. Our total security deposit was $5,250 and the landlord has refunded $4,000 so far.",
-    "depositAmount": 5250,
-    "returnedAmount": 4000
+    "depositAmount": 5250
   },
   {
     "text": "I moved out on 04/05/2026 and paid a $2,750 security deposit. All I've received back is $1,100.",
-    "depositAmount": 2750,
-    "returnedAmount": 1100
+    "depositAmount": 2750
   },
   {
     "text": "I moved out sometime in June 2026, can't remember which day. My security deposit was $1,850; nothing has been returned.",
-    "depositAmount": 1850,
-    "returnedAmount": 0
+    "depositAmount": 1850
   },
   {
     "text": "Moved out Christmas Eve 2025. The security deposit was $3,000, and they returned $2,250.",
     "moveOutDate": "2025-12-24",
-    "depositAmount": 3000,
-    "returnedAmount": 2250
+    "depositAmount": 3000
   },
   {
     "text": "I paid a security deposit of $2,400 plus a separate $500 security deposit for my dog. They returned $700 total after I left.",
-    "depositAmount": 2900,
-    "returnedAmount": 700
+    "depositAmount": 2900
   },
   {
-    "text": "Got $1,625.75 of my deposit back, but the statement makes no sense. I need to dig up the lease to see how much I originally paid.",
-    "returnedAmount": 1625.75
+    "text": "Got $1,625.75 of my deposit back, but the statement makes no sense. I need to dig up the lease to see how much I originally paid."
   },
   {
     "text": "As of today, December 11, 2026, I've completely moved out. The security deposit was forty-two hundred bucks.",
@@ -75,13 +63,11 @@
   {
     "text": "I moved out February 28, 2024. They returned my entire $1,500 security deposit, but now they're demanding some of it back.",
     "moveOutDate": "2024-02-28",
-    "depositAmount": 1500,
-    "returnedAmount": 1500
+    "depositAmount": 1500
   },
   {
     "text": "My security deposit was $3.5k. The landlord refunded $1k first and another $750 yesterday, so I'm still trying to get the rest.",
-    "depositAmount": 3500,
-    "returnedAmount": 1750
+    "depositAmount": 3500
   },
   {
     "text": "I moved out on the 7th of November. The monthly rent was $2,900, but I can't find the paperwork showing my security deposit.",
@@ -89,8 +75,7 @@
   },
   {
     "text": "I moved out on July 16, 2026. The landlord says the deposit refund check is coming, but I haven't received any money yet.",
-    "moveOutDate": "2026-07-16",
-    "returnedAmount": 0
+    "moveOutDate": "2026-07-16"
   },
   {
     "text": "I moved IN on March 1, 2023. Now there's a dispute about my security deposit and I can't find my lease."

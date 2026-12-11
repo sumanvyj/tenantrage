@@ -168,26 +168,16 @@ function alone(
         ? text.slice(other.end, match.start)
         : text.slice(match.end, other.start);
     if (SENTENCE_END.test(between)) return true;
-    const others = Object.entries(RULES).filter(([id]) =>
-      question.type === 'date'
-        ? false
-        : id !== question.id && /amount/i.test(id),
-    );
-    const about = others.some(
-      ([id, rule]) =>
-        score(text, matches, j, { ...question, id }, rule).score > RELATED,
-    );
     const elsewhere = RULES[question.id]?.other;
     return (
-      about ||
-      (elsewhere !== undefined &&
-        score(
-          text,
-          matches,
-          j,
-          { ...question, id: '' },
-          { cues: [{ language: 'en', pattern: elsewhere }] },
-        ).score > RELATED)
+      elsewhere !== undefined &&
+      score(
+        text,
+        matches,
+        j,
+        { ...question, id: '' },
+        { cues: [{ language: 'en', pattern: elsewhere }] },
+      ).score > RELATED
     );
   });
 }

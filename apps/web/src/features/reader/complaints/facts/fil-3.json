@@ -2,8 +2,7 @@
   {
     "text": "Umalis na kami sa unit dito sa SF noong Nobyembre 18, 2026. $3,000 ang security deposit, $1,200 lang binalik, pagod na ko kakafollow up.",
     "moveOutDate": "2026-11-18",
-    "depositAmount": 3000,
-    "returnedAmount": 1200
+    "depositAmount": 3000
   },
   {
     "text": "Oct 31 ako nag-move out. Deposit ko $2,500, wala pa silang sinasauli hanggang ngayon.",
@@ -12,13 +11,11 @@
   },
   {
     "text": "Out na lahat ng gamit namin at tumigil na kami tumira doon nung 2026-11-30. Di ko na mahanap resibo ng deposit, basta $800 na ang natanggap kong refund.",
-    "moveOutDate": "2026-11-30",
-    "returnedAmount": 800
+    "moveOutDate": "2026-11-30"
   },
   {
     "text": "Security deposit namin 4,200 dollars total. Two weeks ago kami tuluyang umalis, 1,500 dollars pa lang naibalik.",
-    "depositAmount": 4200,
-    "returnedAmount": 1500
+    "depositAmount": 4200
   },
   {
     "text": "Noong ika-20 ng Setyembre 2026 kami umalis sa apartment. Hanggang ngayon puro seen lang landlord.",
@@ -27,8 +24,7 @@
   {
     "text": "Nag move out ako 15/11/2026, deposit was $2,750.00. May $250.50 nang pumasok sa account ko galing sa deposit refund pero nasan yung iba?",
     "moveOutDate": "2026-11-15",
-    "depositAmount": 2750,
-    "returnedAmount": 250.5
+    "depositAmount": 2750
   },
   {
     "text": "6 Dec kami umalis for good. $3,600 yung security deposit namin, wala pang bumabalik.",
@@ -36,8 +32,7 @@
     "depositAmount": 3600
   },
   {
-    "text": "$900 lang ang naibalik sa deposit ko, natanggap ko na yung check. Di ko hawak lease ngayon kaya di ko maalala magkano original.",
-    "returnedAmount": 900
+    "text": "$900 lang ang naibalik sa deposit ko, natanggap ko na yung check. Di ko hawak lease ngayon kaya di ko maalala magkano original."
   },
   {
     "text": "Security deposit: USD 3,250, yun buong binayad ko. Lumipat na ako nung August 2026 pero di ko maalala anong araw.",
@@ -45,8 +40,7 @@
   },
   {
     "text": "12/10/2026 ako nag move out, yan nakasulat sa notes ko. $2,000 deposit ko tapos $600 lang ang sinoli.",
-    "depositAmount": 2000,
-    "returnedAmount": 600
+    "depositAmount": 2000
   },
   {
     "text": "Dec 15 pa ako umalis sa lumang unit. $2,400 yung deposit ko, hanggang ngayon wala ni piso na refund.",
@@ -56,8 +50,7 @@
   {
     "text": "Sept. 29, 2026 kami naghakot at doon na talaga natapos pagtira namin. Nakuha na namin pabalik yung buong $3,100 security deposit pero sinisingil na naman kami ng damage ngayon.",
     "moveOutDate": "2026-09-29",
-    "depositAmount": 3100,
-    "returnedAmount": 3100
+    "depositAmount": 3100
   },
   {
     "text": "Yung security deposit ko $1,850.75 lahat-lahat. Wala pang sinauli, ubos na oras ko kakatawag.",
@@ -66,18 +59,15 @@
   {
     "text": "Umalis ako nitong ika-1 ng Disyembre. $3,900 ang deposit; $1,000 via Zelle at $500 sa check ang natanggap ko nang refund, yun lang dalawa.",
     "moveOutDate": "2026-12-01",
-    "depositAmount": 3900,
-    "returnedAmount": 1500
+    "depositAmount": 3900
   },
   {
     "text": "Last Friday ako nag move out, di na ko makaisip maayos sa stress. Sa $2,800 security deposit ko, $700 pa lang ang naibalik.",
-    "depositAmount": 2800,
-    "returnedAmount": 700
+    "depositAmount": 2800
   },
   {
     "text": "July 22, 2026 pa ako umalis diyan sa SF apartment. $1,100 na ang na-refund sa akin pero wala pa ring breakdown.",
-    "moveOutDate": "2026-07-22",
-    "returnedAmount": 1100
+    "moveOutDate": "2026-07-22"
   },
   {
     "text": "Nakaalis na kami nung 30-11-2026. Ang deposit namin $5,000, ngayon sabi niya ubos daw sa repairs, wala siyang binalik.",
@@ -86,8 +76,7 @@
   },
   {
     "text": "Noong November 2026 ako nag move out, di ko sure yung exact day. Total security deposit $2,600; dalawang refund na $400 each lang natanggap ko so far.",
-    "depositAmount": 2600,
-    "returnedAmount": 800
+    "depositAmount": 2600
   },
   {
     "text": "March 3, 2024 kami nag move IN dito sa SF. $2,950 ang monthly rent, bakit parang ayaw na pag-usapan ng landlord yung deposit?"

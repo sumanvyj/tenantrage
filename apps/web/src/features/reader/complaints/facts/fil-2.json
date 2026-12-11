@@ -2,20 +2,17 @@
   {
     "text": "Umalis na ako sa apartment sa SF noong Nobyembre 30, 2026, pero wala pa rin silang binabalik sa ₱—este, $2,800 kong security deposit. Zero pa talaga ang natatanggap ko.",
     "moveOutDate": "2026-11-30",
-    "depositAmount": 2800,
-    "returnedAmount": 0
+    "depositAmount": 2800
   },
   {
     "text": "Nag-move out ako nitong December 1; three thousand dollars ang deposit ko. $750 pa lang ang na-Zelle nila sa akin.",
     "moveOutDate": "2026-12-01",
-    "depositAmount": 3000,
-    "returnedAmount": 750
+    "depositAmount": 3000
   },
   {
     "text": "September 18, 2026 ko tuluyang iniwan yung unit sa Sunset. Ang kabuuang security deposit ay dalawang libo at limang daang dolyar, at isang libo lang ang naibalik.",
     "moveOutDate": "2026-09-18",
-    "depositAmount": 2500,
-    "returnedAmount": 1000
+    "depositAmount": 2500
   },
   {
     "text": "Na-turn over ko na yung bahay noong 2026-10-31 at hindi na ako doon tumira pagkatapos. Bakit hanggang ngayon pending pa rin ang refund?",
@@ -23,42 +20,35 @@
   },
   {
     "text": "Security deposit ko ay $4,200 total, hiwalay pa sa rent. May refund silang $1,250.50 na pumasok na sa bank ko, pero walang breakdown ng natira.",
-    "depositAmount": 4200,
-    "returnedAmount": 1250.5
+    "depositAmount": 4200
   },
   {
     "text": "Nakaalis na kami noong ika-7 ng Disyembre 2026. Yung deposit na 2.6k USD, wala pang kahit isang sentimong naibabalik.",
     "moveOutDate": "2026-12-07",
-    "depositAmount": 2600,
-    "returnedAmount": 0
+    "depositAmount": 2600
   },
   {
     "text": "Lumipat ako palabas noong Agosto 22 at nag-iwan ng forwarding address.\n\nDear Tenant, your original security deposit was $3,600; we have not issued any refund.",
     "moveOutDate": "2026-08-22",
-    "depositAmount": 3600,
-    "returnedAmount": 0
+    "depositAmount": 3600
   },
   {
     "text": "Hindi ko maalala ang exact na araw ng alis ko, pero $1,875 ang buong security deposit na binayad ko. Nakuha ko na yung $400 na partial refund, tapos hindi na sila sumagot.",
-    "depositAmount": 1875,
-    "returnedAmount": 400
+    "depositAmount": 1875
   },
   {
     "text": "Noong 15 Enero 2026 ako nag-move out sa studio. Apat na libong dolyar ang security deposit ko at $3,200 ang naibalik na sa akin.",
     "moveOutDate": "2026-01-15",
-    "depositAmount": 4000,
-    "returnedAmount": 3200
+    "depositAmount": 4000
   },
   {
     "text": "Last day ko talagang nakatira doon ay December 20, 2025; nakaalis na ako nang gabing iyon. $2,000 yung security deposit, pero hanggang ngayon walang refund na dumarating.",
     "moveOutDate": "2025-12-20",
-    "depositAmount": 2000,
-    "returnedAmount": 0
+    "depositAmount": 2000
   },
   {
     "text": "Nag-move out ako two weeks ago, tapos seen lang yung messages ko. Security deposit was $3,250, at wala pa silang naibalik.",
-    "depositAmount": 3250,
-    "returnedAmount": 0
+    "depositAmount": 3250
   },
   {
     "text": "Nakalagay sa sarili kong notes na 04/05/2026 ako umalis, kaso hindi ko na alam kung April o May iyon. Sigurado akong $2,400 ang security deposit ko.",
@@ -67,18 +57,15 @@
   {
     "text": "Umalis kami noong November 9, 2026, at malinaw sa resibo na US$5,000 ang total security deposit.\n\nDear Residents, the $2,000 partial deposit refund was deposited into your account today.",
     "moveOutDate": "2026-11-09",
-    "depositAmount": 5000,
-    "returnedAmount": 2000
+    "depositAmount": 5000
   },
   {
     "text": "March 3, 2026 pa ako nag-move out; bakit kailangan ko pang mangulit para sa sariling pera ko? May $650 na silang naibalik sa akin mula sa deposit.",
-    "moveOutDate": "2026-03-03",
-    "returnedAmount": 650
+    "moveOutDate": "2026-03-03"
   },
   {
     "text": "Anim na libong dolyar ang kabuuang security deposit namin, at $4,500 na ang natanggap naming refund. Yung kulang ang ayaw nilang ipaliwanag.",
-    "depositAmount": 6000,
-    "returnedAmount": 4500
+    "depositAmount": 6000
   },
   {
     "text": "Disyembre 10 ako umalis sa unit, as in nailabas na lahat ng gamit at hindi na ako bumalik para tumira. Hawak nila ang security deposit kong $2,950.75.",
@@ -88,12 +75,10 @@
   {
     "text": "Naka-move out na ako noong June 28, 2026, pero parang ako pa ang may kasalanan sa usapang deposit.\n\nDear Tenant, we confirm that your full security deposit was $3,100 and that no portion has been returned to you.",
     "moveOutDate": "2026-06-28",
-    "depositAmount": 3100,
-    "returnedAmount": 0
+    "depositAmount": 3100
   },
   {
-    "text": "Oktubre 2026 ako nakaalis, hindi ko na matandaan kung anong araw. Sa security deposit ko, $925 na ang talagang natanggap kong refund.",
-    "returnedAmount": 925
+    "text": "Oktubre 2026 ako nakaalis, hindi ko na matandaan kung anong araw. Sa security deposit ko, $925 na ang talagang natanggap kong refund."
   },
   {
     "text": "Nag-move in ako noong July 12, 2024, at $2,700 kada buwan ang upa ko noon. Ngayong may issue sa security deposit, ayaw akong kausapin ng landlord."

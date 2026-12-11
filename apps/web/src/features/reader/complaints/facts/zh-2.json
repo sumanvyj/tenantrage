@@ -2,31 +2,26 @@
   {
     "text": "我在2026年11月30日搬離舊金山那間公寓，當初押金是三千六百美元。到現在房東只退了一千二百元。",
     "moveOutDate": "2026-11-30",
-    "depositAmount": 3600,
-    "returnedAmount": 1200
+    "depositAmount": 3600
   },
   {
     "text": "十月十五日我已經搬空並交還鑰匙，收據上的保證金總額是 US$2,850。房東到今天一毛錢都沒退。",
     "moveOutDate": "2026-10-15",
-    "depositAmount": 2850,
-    "returnedAmount": 0
+    "depositAmount": 2850
   },
   {
     "text": "我是去年十二月二十日正式搬走的；security deposit 一共四千美元，收到的退款只有 $975.50，這樣能追討嗎？",
     "moveOutDate": "2025-12-20",
-    "depositAmount": 4000,
-    "returnedAmount": 975.5
+    "depositAmount": 4000
   },
   {
     "text": "我退租搬走那天是二〇二六年九月七日，押金問題至今沒有處理好。\n\nYour security deposit totaled $3,200; we have already refunded $2,100.",
     "moveOutDate": "2026-09-07",
-    "depositAmount": 3200,
-    "returnedAmount": 2100
+    "depositAmount": 3200
   },
   {
     "text": "兩週前我搬出了列治文區的租屋，押金共美金兩千四百五十元。房東已匯回六百元，剩下的卻不肯說明。",
-    "depositAmount": 2450,
-    "returnedAmount": 600
+    "depositAmount": 2450
   },
   {
     "text": "我的搬離日期在交屋單上只寫了 04/05/2026，現在連我也不確定當時用哪種日期格式。押金總共 $3,000，房東說還在核算。",
@@ -47,31 +42,26 @@
   {
     "text": "我于2026年10月31日搬离旧金山的出租房，押金一共是3500美元。只到账了2000美元，房东没给明细。",
     "moveOutDate": "2026-10-31",
-    "depositAmount": 3500,
-    "returnedAmount": 2000
+    "depositAmount": 3500
   },
   {
     "text": "11月8号已经彻底搬走，钥匙也交了，押金总额两千七百刀。对方至今一分钱没退，微信也不回。",
     "moveOutDate": "2026-11-08",
-    "depositAmount": 2700,
-    "returnedAmount": 0
+    "depositAmount": 2700
   },
   {
     "text": "我在2025年12月29日搬出了那套房，security deposit 总共是 USD 4,125.75。房东退给我的 $1,025.75 已经兑现，余款一直拖着。",
     "moveOutDate": "2025-12-29",
-    "depositAmount": 4125.75,
-    "returnedAmount": 1025.75
+    "depositAmount": 4125.75
   },
   {
     "text": "我是二〇二六年六月三十日搬走的，到现在还在为押金扯皮。\n\nYour total security deposit was $2,600; a partial refund of $900 has been paid to you.",
     "moveOutDate": "2026-06-30",
-    "depositAmount": 2600,
-    "returnedAmount": 900
+    "depositAmount": 2600
   },
   {
     "text": "搬走是在上个月，具体哪天记不清了，但押金总额确定是三千八百美元。房东已经退了我一千五百美元，其余说要等账单。",
-    "depositAmount": 3800,
-    "returnedAmount": 1500
+    "depositAmount": 3800
   },
   {
     "text": "退房记录把实际搬出日写成 06/07/2026，我不知道是六月七日还是七月六日。押金总额为美金2200元，退款还在争议中。",
@@ -92,31 +82,26 @@
   {
     "text": "我喺2026年11月21號搬走，嗰間三藩市屋收咗我三千蚊美金按金。依家只退咗八百蚊，問佢條數點計又唔覆。",
     "moveOutDate": "2026-11-21",
-    "depositAmount": 3000,
-    "returnedAmount": 800
+    "depositAmount": 3000
   },
   {
     "text": "十月廿六號我已經搬清晒兼交匙，成筆按金係二千九百五十蚊美金。到今日都未退過一仙，真係唔知等到幾時。",
     "moveOutDate": "2026-10-26",
-    "depositAmount": 2950,
-    "returnedAmount": 0
+    "depositAmount": 2950
   },
   {
     "text": "我搬走嗰日係2025年12月18號，當初 total security deposit 係四千二百蚊美金。佢轉返 $1,700 畀我就冇下文，點追好？",
     "moveOutDate": "2025-12-18",
-    "depositAmount": 4200,
-    "returnedAmount": 1700
+    "depositAmount": 4200
   },
   {
     "text": "我九月三十號已經搬走，業主而家先覆我呢封信。\n\nYour security deposit was $3,450; we have returned $2,250 to you.",
     "moveOutDate": "2026-09-30",
-    "depositAmount": 3450,
-    "returnedAmount": 2250
+    "depositAmount": 3450
   },
   {
     "text": "我三個星期前搬咗出去，按金總共二千六百蚊美金，收據仲喺度。業主退咗 $650.25 畀我，其餘就話要慢慢計。",
-    "depositAmount": 2600,
-    "returnedAmount": 650.25
+    "depositAmount": 2600
   },
   {
     "text": "張搬出紀錄寫住 08/09/2026，唔知係八月九號定九月八號，我自己都記唔實。可以肯定嘅係按金一共三千一百蚊美金，依家同業主仲拗緊。",

@@ -154,17 +154,15 @@ describe('findAnswers with the real deposit guide', () => {
     expect(found('They still have my $2,400 deposit.')).toEqual({
       depositAmount: 2400,
     });
-    expect(found('We refunded your deposit of $500.')).toEqual({
-      returnedAmount: 500,
-    });
+    expect(found('We refunded your deposit of $500.')).toEqual({});
   });
 
-  it('keeps both amounts when the letter gives both', () => {
+  it('leaves out money that came back', () => {
     expect(
       found(
         'Your security deposit was $2,400. We have enclosed a check for $850.',
       ),
-    ).toEqual({ depositAmount: 2400, returnedAmount: 850 });
+    ).toEqual({ depositAmount: 2400 });
   });
 
   it('does not treat an instruction or a notice as the move-out date', () => {
@@ -177,7 +175,7 @@ describe('findAnswers with the real deposit guide', () => {
       found(
         'The landlord returned only $500 of my deposit on November 20. I moved out in October.',
       ),
-    ).toEqual({ returnedAmount: 500 });
+    ).toEqual({});
   });
 
   it('still finds a move-out date written as an event', () => {

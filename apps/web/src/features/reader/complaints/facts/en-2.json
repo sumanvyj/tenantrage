@@ -2,14 +2,12 @@
   {
     "text": "I moved out of my San Francisco apartment on November 30, 2026. My security deposit was $3,000, and so far I've gotten $1,200 back.",
     "moveOutDate": "2026-11-30",
-    "depositAmount": 3000,
-    "returnedAmount": 1200
+    "depositAmount": 3000
   },
   {
     "text": "Entregué las llaves y me fui definitivamente el October 15, 2026. I paid twenty-five hundred dollars as the security deposit; they've returned just seven hundred.",
     "moveOutDate": "2026-10-15",
-    "depositAmount": 2500,
-    "returnedAmount": 700
+    "depositAmount": 2500
   },
   {
     "text": "My last day living there was 2026-09-28, and the security deposit I paid was $2,850. The manager keeps saying a refund is coming.",
@@ -18,18 +16,15 @@
   },
   {
     "text": "I moved out two weeks ago after paying an $1,800 security deposit. Not one cent has been returned to me.",
-    "depositAmount": 1800,
-    "returnedAmount": 0
+    "depositAmount": 1800
   },
   {
     "text": "I vacated on December 20 and received a $600 partial deposit refund afterward. I can't find the paperwork showing the original deposit.",
-    "moveOutDate": "2025-12-20",
-    "returnedAmount": 600
+    "moveOutDate": "2025-12-20"
   },
   {
     "text": "My move-out receipt says 04/05/2026, which is all I have for the date. The security deposit was $2,400 and the refund that actually reached my bank was $500.",
-    "depositAmount": 2400,
-    "returnedAmount": 500
+    "depositAmount": 2400
   },
   {
     "text": "I finished moving out on the seventh of August, twenty twenty-six. Can the owner keep ignoring my questions about the deposit?",
@@ -37,19 +32,16 @@
   },
   {
     "text": "The security deposit was $3,000 plus a separate $500 refundable pet deposit, so $3,500 altogether. 我还没收到退款—not a penny back.",
-    "depositAmount": 3500,
-    "returnedAmount": 0
+    "depositAmount": 3500
   },
   {
     "text": "I left the home permanently on 18 June 2026. Of my $2,175.50 security deposit, they've refunded only $1,025.25.",
     "moveOutDate": "2026-06-18",
-    "depositAmount": 2175.5,
-    "returnedAmount": 1025.25
+    "depositAmount": 2175.5
   },
   {
     "text": "I moved out May 31, 2026, and the partial refund mentioned below has already cleared my bank.\n\nDear Tenant: We have issued an $800 refund of your security deposit.",
-    "moveOutDate": "2026-05-31",
-    "returnedAmount": 800
+    "moveOutDate": "2026-05-31"
   },
   {
     "text": "Je suis parti en juillet 2026, but I don't remember the day. My security deposit was US$1,950 and I'm still trying to get an accounting.",
@@ -58,8 +50,7 @@
   {
     "text": "I moved out on February 28, 2026. They returned my entire $2,600 security deposit, but now they're asking me to send some of it back.",
     "moveOutDate": "2026-02-28",
-    "depositAmount": 2600,
-    "returnedAmount": 2600
+    "depositAmount": 2600
   },
   {
     "text": "January fifth was when I actually moved out, and I had paid four thousand dollars as the security deposit. बस इंतज़ार कर रहा हूँ for their explanation.",
@@ -68,13 +59,11 @@
   },
   {
     "text": "I don't have my move-out date handy, but my security deposit was $2,750. Ya me devolvieron $1,000; the rest is what I'm asking about.",
-    "depositAmount": 2750,
-    "returnedAmount": 1000
+    "depositAmount": 2750
   },
   {
     "text": "I moved out on Leap Day, February 29, 2024. I've received absolutely nothing from my security deposit despite following up repeatedly.",
-    "moveOutDate": "2024-02-29",
-    "returnedAmount": 0
+    "moveOutDate": "2024-02-29"
   },
   {
     "text": "I moved out September 1, 2026, and the letter correctly states what I originally paid.\n\nDear Tenant: Your security deposit of $3,200 remains under review.",
@@ -84,12 +73,10 @@
   {
     "text": "I had planned to leave October 1, but I actually moved out October 12, 2026. My security deposit was $2k and I've received $350 back.",
     "moveOutDate": "2026-10-12",
-    "depositAmount": 2000,
-    "returnedAmount": 350
+    "depositAmount": 2000
   },
   {
-    "text": "My notes put the move-out at 06/07/26, and I can't tell which date format I used. A deposit refund of four hundred fifty dollars has already landed in my account.",
-    "returnedAmount": 450
+    "text": "My notes put the move-out at 06/07/26, and I can't tell which date format I used. A deposit refund of four hundred fifty dollars has already landed in my account."
   },
   {
     "text": "I moved into this San Francisco place on March 14, 2022, and I'm still living here. The landlord won't explain where my security deposit is being held."

@@ -2,8 +2,7 @@
   {
     "text": "Umalis na ako sa apartment sa SF noong October 18, 2026. $3,000 ang security deposit ko, pero $1,800 lang ang naibalik sa akin.",
     "moveOutDate": "2026-10-18",
-    "depositAmount": 3000,
-    "returnedAmount": 1800
+    "depositAmount": 3000
   },
   {
     "text": "June 30, 2026 ako nag-move out. Hanggang ngayon wala pa silang binabalik sa $2,500 kong deposito.",
@@ -12,8 +11,7 @@
   },
   {
     "text": "Ang deposit ko ay USD 4,200. May pumasok nang refund na USD 3,750 sa bank account ko, pero walang breakdown yung kulang.",
-    "depositAmount": 4200,
-    "returnedAmount": 3750
+    "depositAmount": 4200
   },
   {
     "text": "Noong ika-15 ng Nobyembre 2026 ko tuluyang nilisan yung inuupahan. Hindi na siya sumasagot sa mga text ko tungkol sa deposito.",
@@ -22,19 +20,16 @@
   {
     "text": "Nakaalis na kami nung Agosto 31. Bale $2,800 lahat ang security deposit at $2,000 na ang natanggap naming balik.",
     "moveOutDate": "2026-08-31",
-    "depositAmount": 2800,
-    "returnedAmount": 2000
+    "depositAmount": 2800
   },
   {
     "text": "Nag-move out ako December 1, 2026 at binalik din ang susi that day. Tatlong libong dolyar yung deposit; $2,650 ang actual na na-refund.",
     "moveOutDate": "2026-12-01",
-    "depositAmount": 3000,
-    "returnedAmount": 2650
+    "depositAmount": 3000
   },
   {
     "text": "Security deposit: $1,950. Refund na natanggap: $950. Puro gasgas daw sa sahig yung dahilan nila.",
-    "depositAmount": 1950,
-    "returnedAmount": 950
+    "depositAmount": 1950
   },
   {
     "text": "Feb. 28, 2025 pa ako umalis doon. $3,600 ang deposit ko at ni isang dolyar wala pang bumabalik.",
@@ -43,8 +38,7 @@
   },
   {
     "text": "May hawak akong resibo para sa $2,400 na security deposit. Nakakuha ako ng tsek na $1,725.50 at na-clear na sa bangko.",
-    "depositAmount": 2400,
-    "returnedAmount": 1725.5
+    "depositAmount": 2400
   },
   {
     "text": "Huling araw ko talaga sa unit ay September 22, 2026. Ang hirap kausap ng landlord pag tungkol na sa deposit.",
@@ -58,44 +52,37 @@
   {
     "text": "May 19, 2026 ako naghakot ng huling gamit at tuluyang nag-move out. $2.5k ang deposito ko, tapos $1.2k lang ang ibinalik nila.",
     "moveOutDate": "2026-05-19",
-    "depositAmount": 2500,
-    "returnedAmount": 1200
+    "depositAmount": 2500
   },
   {
     "text": "Buong security deposit kong $3,250 naibalik na, received ko na talaga yung pera. Kaso July 31, 2026 pa ako umalis at ngayon lang nila sinend.",
     "moveOutDate": "2026-07-31",
-    "depositAmount": 3250,
-    "returnedAmount": 3250
+    "depositAmount": 3250
   },
   {
     "text": "Nung Enero 10 ako nag-move out sa studio. $1,875.25 ang deposit na binayad ko, at $1,100 ang refund na natanggap ko.",
     "moveOutDate": "2026-01-10",
-    "depositAmount": 1875.25,
-    "returnedAmount": 1100
+    "depositAmount": 1875.25
   },
   {
     "text": "Lumipat palabas ako noong 2026-10-27. Apat na libong dolyar ang security deposit ko; dalawang libong dolyar na ang naibalik sa akin.",
     "moveOutDate": "2026-10-27",
-    "depositAmount": 4000,
-    "returnedAmount": 2000
+    "depositAmount": 4000
   },
   {
     "text": "Move-out ko sa receipt ay 04/05/2026. $2,700 yung deposit at nakatanggap na ako ng $700, pero hindi ko maintindihan bakit ang laki ng kinaltas.",
-    "depositAmount": 2700,
-    "returnedAmount": 700
+    "depositAmount": 2700
   },
   {
     "text": "Nag-move out ako 11-09-2026, yan mismo ang sinulat ko sa form. Deposit was $3,100, wala pang refund.",
     "depositAmount": 3100
   },
   {
-    "text": "Sa notes ko 06/07 ang alis ko sa apartment. $1,450 na yung aktuwal na naibalik nila sa akin.",
-    "returnedAmount": 1450
+    "text": "Sa notes ko 06/07 ang alis ko sa apartment. $1,450 na yung aktuwal na naibalik nila sa akin."
   },
   {
     "text": "Sept 30, 2026 ako umalis. Yung security deposit binayad ko as $1,500 muna tapos another $1,000 bago makuha ang susi; $800 lang ang refund na natanggap ko.",
-    "moveOutDate": "2026-09-30",
-    "returnedAmount": 800
+    "moveOutDate": "2026-09-30"
   },
   {
     "text": "$3,000 ang total security deposit ko. Umalis ako October 31, 2026, tapos nag-refund siya ng $500 sa Zelle at $650 sa tsek, pareho ko nang natanggap.",
@@ -105,8 +92,7 @@
   {
     "text": "Hulugan yung deposit ko noon pero $4,000 ang kabuuang binayad ko. Dalawang refund na rin ang dumating, $900 at $600, at $1,500 ang total na naibalik so far. November 20 ako tuluyang nag-move out.",
     "moveOutDate": "2026-11-20",
-    "depositAmount": 4000,
-    "returnedAmount": 1500
+    "depositAmount": 4000
   },
   {
     "text": "Sa December 20, 2026 pa ako balak mag-move out, nag-iimpake pa lang ngayon. $2,600 ang deposit ko at sabi niya ibabalik niya ang buong $2,600 pagkatapos ng inspection.",
@@ -122,8 +108,7 @@
   },
   {
     "text": "October 14, 2026 ang tanda kong move-out ko, pero October 16 daw ayon sa landlord at hindi kami magkasundo. Sigurado akong $2,850 ang security deposit at $1,000 na ang natanggap kong refund.",
-    "depositAmount": 2850,
-    "returnedAmount": 1000
+    "depositAmount": 2850
   },
   {
     "text": "August 25, 2026 ako umalis. Ang alam ko $3,200 ang deposit pero $2,700 lang daw sabi ng may-ari; hinahanap ko pa ang resibo. $1,100 lang ang nakikita kong refund sa account, pero sabi niyang $1,600 na raw ang naibalik at hindi ko ma-verify kung may isa pang pumasok.",
@@ -138,8 +123,7 @@
     "depositAmount": 1800
   },
   {
-    "text": "Nagbigay ako ng notice noong October 1, 2026, pero two weeks ago lang talaga ako nag-move out. May $450 cleaning fee at $200 painting charge sa listahan niya. $1,250 na ang refund na natanggap ko.",
-    "returnedAmount": 1250
+    "text": "Nagbigay ako ng notice noong October 1, 2026, pero two weeks ago lang talaga ako nag-move out. May $450 cleaning fee at $200 painting charge sa listahan niya. $1,250 na ang refund na natanggap ko."
   },
   {
     "text": "Sa dati kong bahay sa Oakland, July 31, 2025 ako umalis at $2,200 ang deposit doon. Itong reklamo ko sa SF unit iba: November 18, 2026 ako nag-move out dito, at $600 cleaning deduction lang ang nakalagay sa email. Wala pa silang naibabalik sa akin para sa SF unit.",

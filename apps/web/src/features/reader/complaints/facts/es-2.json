@@ -2,14 +2,12 @@
   {
     "text": "Desocupé el depa el 23 de noviembre de 2026 y entregué las llaves ese mismo día. Dejé $2,800 de depósito y sólo me han regresado $900.",
     "moveOutDate": "2026-11-23",
-    "depositAmount": 2800,
-    "returnedAmount": 900
+    "depositAmount": 2800
   },
   {
     "text": "Me salí el 3 de diciembre; mi depósito era de dos mil quinientos dólares. Hasta hoy no me han devuelto ni un centavo.",
     "moveOutDate": "2026-12-03",
-    "depositAmount": 2500,
-    "returnedAmount": 0
+    "depositAmount": 2500
   },
   {
     "text": "El 2026-10-31 terminé de sacar mis cosas y dejé la vivienda. El security deposit fue de $3,600, pero el dueño dice que todavía está haciendo cuentas.",
@@ -18,25 +16,21 @@
   },
   {
     "text": "Ya me fui de ese cuarto el 18/11/2026. Me devolvieron cuatrocientos cincuenta dólares, pero no encuentro el recibo del depósito original.",
-    "moveOutDate": "2026-11-18",
-    "returnedAmount": 450
+    "moveOutDate": "2026-11-18"
   },
   {
     "text": "Hace dos semanas entregué el apartamento; había pagado US$ 2,150 de depósito. Me cayó un reembolso de US$ 1,075 y no entiendo por qué falta la mitad.",
-    "depositAmount": 2150,
-    "returnedAmount": 1075
+    "depositAmount": 2150
   },
   {
     "text": "Mi salida definitiva fue el veinte de septiembre de dos mil veintiséis. De los tres mil dólares de depósito me regresaron mil ochocientos.",
     "moveOutDate": "2026-09-20",
-    "depositAmount": 3000,
-    "returnedAmount": 1800
+    "depositAmount": 3000
   },
   {
     "text": "Me mudé fuera el 12 de enero y sigo esperando mis $1,950 de depósito. No he recibido nada de vuelta.",
     "moveOutDate": "2026-01-12",
-    "depositAmount": 1950,
-    "returnedAmount": 0
+    "depositAmount": 1950
   },
   {
     "text": "Salí del apartamento el 20 de diciembre, la Navidad pasada. No sé cuánto pusimos de depósito porque lo pagó mi expareja.",
@@ -44,13 +38,11 @@
   },
   {
     "text": "En mi recibo dice que el depósito de seguridad total fue de $4,000.00. Ya me dieron dos cheques, uno de $600 y otro de $250, y los dos se cobraron.",
-    "depositAmount": 4000,
-    "returnedAmount": 850
+    "depositAmount": 4000
   },
   {
     "text": "Dejé la casa el 8 de agosto de 2026; nomás me regresaron $75 por Zelle. ¿Cómo les pido el desglose?",
-    "moveOutDate": "2026-08-08",
-    "returnedAmount": 75
+    "moveOutDate": "2026-08-08"
   },
   {
     "text": "Me fui el 04/05/2026 y el depósito completo era de $2,700. El landlord nomás me da largas.",
@@ -58,8 +50,7 @@
   },
   {
     "text": "Desocupamos en noviembre de 2026, pero no recuerdo qué día. El depósito fue de mil seiscientos dólares y ya nos devolvieron seiscientos.",
-    "depositAmount": 1600,
-    "returnedAmount": 600
+    "depositAmount": 1600
   },
   {
     "text": "Entregué vacío el estudio el 30 de junio de 2026 y había dejado $2,250 de depósito.\n\nYour security deposit refund is still pending.",
@@ -68,14 +59,12 @@
   },
   {
     "text": "Ya recibí y cobré el cheque de devolución que menciona esta carta, pero sigo sin entender las cuentas.\n\nWe have refunded $1,320 of your original $2,200 security deposit.",
-    "depositAmount": 2200,
-    "returnedAmount": 1320
+    "depositAmount": 2200
   },
   {
     "text": "I moved out el 15 de octubre de 2026, ya con todas mis cosas. El depósito era $3,250 y hasta ahorita no he recibido ningún refund.",
     "moveOutDate": "2026-10-15",
-    "depositAmount": 3250,
-    "returnedAmount": 0
+    "depositAmount": 3250
   },
   {
     "text": "Puse $1,000 de depósito al entrar y después otros $500 para completar el mismo depósito. Ya me salí, pero no me han dicho cuándo me pagan.",
@@ -84,14 +73,12 @@
   {
     "text": "El primero de diciembre de 2026 ya dejé de vivir ahí y entregué las llaves. Me habían cobrado 2 mil dólares de depósito y hoy recibí $1,999.50 de vuelta.",
     "moveOutDate": "2026-12-01",
-    "depositAmount": 2000,
-    "returnedAmount": 1999.5
+    "depositAmount": 2000
   },
   {
     "text": "Salí definitivamente el 27 de febrero de 2024. El depósito de seguridad fue de $1,200 y me lo devolvieron completo, pero nunca pagaron lo de los intereses.",
     "moveOutDate": "2024-02-27",
-    "depositAmount": 1200,
-    "returnedAmount": 1200
+    "depositAmount": 1200
   },
   {
     "text": "Entré a vivir aquí el 14 de marzo de 2023 y desde entonces pago $2,400 al mes de renta. Ahora el dueño se hace el loco cuando le pregunto dónde guarda mi depósito."

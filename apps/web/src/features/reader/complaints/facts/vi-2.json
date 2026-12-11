@@ -2,8 +2,7 @@
   {
     "text": "Tôi đã dọn khỏi căn hộ ở San Francisco ngày 28/11/2026 và giao lại chìa khóa ngay hôm đó. Tiền cọc tổng cộng là 3.200 USD, đến giờ chủ nhà mới trả 1.000 USD.",
     "moveOutDate": "2026-11-28",
-    "depositAmount": 3200,
-    "returnedAmount": 1000
+    "depositAmount": 3200
   },
   {
     "text": "Ngày 5 tháng 12 tôi chuyển hết đồ ra khỏi nhà, tiền đặt cọc lúc thuê là hai nghìn rưỡi đô. Chủ nhà cứ nói đang chờ hóa đơn sửa chữa.",
@@ -13,14 +12,12 @@
   {
     "text": "Minh da don di ngay 30-10-2026, tong tien coc la $2,800. Ho chuyen lai cho minh $650 roi nhung khong giai thich phan con lai.",
     "moveOutDate": "2026-10-30",
-    "depositAmount": 2800,
-    "returnedAmount": 650
+    "depositAmount": 2800
   },
   {
     "text": "Em moved out ngày 19 tháng 9 năm 2026, mà security deposit $4,000 vẫn chưa được trả đồng nào. Em nên nhắn cho ai ở SF để hỏi chuyện này?",
     "moveOutDate": "2026-09-19",
-    "depositAmount": 4000,
-    "returnedAmount": 0
+    "depositAmount": 4000
   },
   {
     "text": "Tôi đã rời căn hộ ngày 31 tháng 12, sau đó gửi địa chỉ mới cho chủ nhà. Họ giữ tiền cọc nhưng tôi không nhớ chính xác số tiền.",
@@ -28,13 +25,11 @@
   },
   {
     "text": "Tien dat coc cua toi tong cong la 1,750 do My; toi da nhan lai 1,200 do qua Zelle. Chu nha bao phan con lai dung de son tuong ma khong gui chung tu.",
-    "depositAmount": 1750,
-    "returnedAmount": 1200
+    "depositAmount": 1750
   },
   {
     "text": "Nhà tôi đã chuyển đi hai tuần trước, tiền cọc là 3.600 đô la. Hôm nay chủ nhà hoàn lại $900 và bảo vậy là xong.",
-    "depositAmount": 3600,
-    "returnedAmount": 900
+    "depositAmount": 3600
   },
   {
     "text": "Trong sổ tôi ghi ngày dọn đi là 04/05/2026, còn tổng tiền cọc là $2,200. Tôi chưa tìm được biên bản bàn giao để kiểm tra lại ngày.",
@@ -46,20 +41,17 @@
   },
   {
     "text": "Tiền cọc cho căn studio của tôi ở SF là $1,950, đóng một lần khi ký hợp đồng. Tôi đã nhận lại đủ $1,950 nhưng chủ nhà giờ lại đòi tôi chuyển trả một phần.",
-    "depositAmount": 1950,
-    "returnedAmount": 1950
+    "depositAmount": 1950
   },
   {
     "text": "Tôi chính thức dọn ra ngày 2026-11-02; tổng tiền bảo đảm là 3 nghìn đô và chưa có khoản nào được hoàn.\n\nDear tenant, we are still calculating repair costs.",
     "moveOutDate": "2026-11-02",
-    "depositAmount": 3000,
-    "returnedAmount": 0
+    "depositAmount": 3000
   },
   {
     "text": "Ngay 14/7 toi da tra nha va chia khoa, chu nha cung xac nhan da nhan. Tien coc tong la 2.400 USD ma toi moi duoc tra 400 USD.",
     "moveOutDate": "2026-07-14",
-    "depositAmount": 2400,
-    "returnedAmount": 400
+    "depositAmount": 2400
   },
   {
     "text": "Tôi đã chuyển khỏi căn hộ hôm 9 tháng 12 năm 2026. Tiền cọc là $2,000, ngoài ra còn $200 phí đăng ký không hoàn lại.",
@@ -68,29 +60,24 @@
   },
   {
     "text": "Deposit của mình tổng cộng 3,450 dollars, landlord đã refund 2,100 dollars. Họ giữ phần còn lại vì nói cái thảm quá cũ.",
-    "depositAmount": 3450,
-    "returnedAmount": 2100
+    "depositAmount": 3450
   },
   {
     "text": "Toi roi nha trong thang 10 nam 2026 nhung khong nho ngay nao, tong coc la $2,600. So tien thuc te da hoan cho toi la $1,300.",
-    "depositAmount": 2600,
-    "returnedAmount": 1300
+    "depositAmount": 2600
   },
   {
     "text": "Tôi đã dọn đi vào ngày hai mươi tháng mười một năm hai nghìn không trăm hai mươi sáu. Chủ nhà giữ toàn bộ tiền cọc và tôi chưa nhận lại một xu.",
-    "moveOutDate": "2026-11-20",
-    "returnedAmount": 0
+    "moveOutDate": "2026-11-20"
   },
   {
     "text": "Tổng tiền cọc của tôi là 2.750 đô la Mỹ, nhưng khoản hoàn thực nhận chỉ có 27 đô 50 xu. Tôi thấy số này rất vô lý.\n\nDear tenant, the balance reflects the deductions on your statement.",
-    "depositAmount": 2750,
-    "returnedAmount": 27.5
+    "depositAmount": 2750
   },
   {
     "text": "Toi da don ra ngay 16.06.2026; tien coc ban dau $1,500, sau do nop them $500 tien coc nen tong la $2,000. Chu nha moi tra lai $750.",
     "moveOutDate": "2026-06-16",
-    "depositAmount": 2000,
-    "returnedAmount": 750
+    "depositAmount": 2000
   },
   {
     "text": "Tôi dọn vào căn hộ này ngày 15/03/2024, tiền thuê hiện là $2,700 mỗi tháng. Chủ nhà đang né các câu hỏi của tôi về tiền cọc."

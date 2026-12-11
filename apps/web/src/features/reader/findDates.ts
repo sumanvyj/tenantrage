@@ -148,14 +148,14 @@ function lastYear(text: string, start: number, end: number) {
 }
 
 const CURRENCY =
-  "dollars?|bucks|usd|dolares?|dolyares|dolyar|do la|do(?![a-z'])|美元|美金|元|块|蚊";
+  "dollars?|bucks|usd|dolares?|do la|do(?![a-z'])|美元|美金|元|块|蚊";
 const MONEY = new RegExp(
-  `(?:(?:usd? ?)?\\$|(?<![a-z])usd|美金)\\s?(?<a>\\d[\\d.,]*)(?:\\s?(?:${CURRENCY})(?![a-z]))?|(?<![\\d.,$/-]|千|万|百|k|\\bmil |libo'?t? |ngan |nghin |thousand )(?<b>\\d[\\d.,]*)\\s?(?:${CURRENCY})(?![a-z])`,
+  `(?:(?:usd? ?)?\\$|(?<![a-z])usd|美金)\\s?(?<a>\\d[\\d.,]*)(?:\\s?(?:${CURRENCY})(?![a-z]))?|(?<![\\d.,$/-]|千|万|百|k|\\bmil |ngan |nghin |thousand )(?<b>\\d[\\d.,]*)\\s?(?:${CURRENCY})(?![a-z])`,
   'g',
 );
 /** "$2.150.00" or "$3,250 75": a misread amount. "$2k" isn't exact. */
 const BROKEN_MONEY =
-  /^(?:\d|[^\S\n]\d{2,3}(?![\d/])|\s?(?:k|mil|thousand|grand|libo|ngan|nghin|trieu)\b|\s?[千万百]|\s?[-–~]\s?\$?\d)/;
+  /^(?:\d|[^\S\n]\d{2,3}(?![\d/])|\s?(?:k|mil|thousand|grand|ngan|nghin|trieu)\b|\s?[千万百]|\s?[-–~]\s?\$?\d)/;
 const WHOLE_MONEY = /^(?:\d+|\d{1,3}(?:,\d{3})+)(?:\.\d{2})?$/;
 /** "2.400,00", as many people write it outside the US. */
 const DOT_THOUSANDS = /^\d{1,3}(?:\.\d{3})+(?:,\d{2})?$/;

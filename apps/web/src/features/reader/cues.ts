@@ -9,7 +9,8 @@ type ByLanguage = Partial<Record<Language, string>>;
 
 /** A whole word, or any run of Chinese characters. */
 const compile = (source: string) => new RegExp(`(?<![a-z])(?:${source})`, 'g');
-const anyOf = (lists: ByLanguage) => compile(Object.values(lists).join('|'));
+const anyOf = (lists: Record<string, string>) =>
+  compile(Object.values(lists).join('|'));
 const each = (lists: ByLanguage): Cue[] =>
   Object.entries(lists).map(([language, source]) => ({
     language: language as Language,
@@ -59,13 +60,12 @@ const RETURNED: ByLanguage = {
   en: 'return(?:ed|ing)?\\b(?! (?:the|my|your|our) key)|refund(?:ed|ing|s)?\\b|enclos(?:ed|ing)\\b|sen[dt] (?:me |us )?back|reimburs\\w*|(?:gave|paid|got|get|giv\\w+) (?:me |us |it |only )*back|(?:gave|sent|mailed|paid) (?:me|us)\\b|(?:only|just) (?:got|received)\\b|received (?:back|a check|a cheque)|(?:got|received) \\$',
   es: 'devolvi(?:o|eron)\\b|devuelto|devuelta|regres(?:o|aron|ado)\\b|reembols\\w*|(?:me|nos) (?:dio|dieron|mando|mandaron|envio|enviaron|deposito|depositaron|llego)\\b|recibi\\b|devolucion|abon(?:o|aron)\\b',
   zh: '退(?!租|房)|返还|归还|还(?:了|咗|左|给|返|我)|只(?:给|收到|还)|俾返|畀返|寄(?:了|来|咗)|收到|拿回|攞返|汇回|转回',
-  fil: '(?:i?binalik|i?sinauli|i?sinoli|naibalik|nasauli|naisauli|ni-?refund|nag-?refund|na-?refund)(?![^,.]{0,14} susi)|i?binigay|nagpadala|pinadala|ipinadala|natanggap|nakuha',
   vi: 'tra lai(?! (?:chia|nha|phong|can))|hoan (?:lai|tra)|hoan tien|gui lai|chuyen lai|hoan\\b|lay lai|tra duoc|(?:chi|moi|vua) (?:tra|dua|nhan)|da tra|tra (?:cho )?(?:toi|minh|em|chung toi)\\b|nhan (?:lai|duoc)',
 };
 
 /** Words that turn those around: "never returned", "quiero que me devuelvan". */
 const NOT_RETURNED = new RegExp(
-  `(?<![a-z\\d])(?:never|not|[a-z]+n't|(?:did|do|wo|has|have|is)nt|cannot|refus\\w+|without|no|should|must|want\\w*|ask\\w*|request\\w*|demand\\w*|waiting|need\\w*|until|if|will|would|to(?= (?:return|refund|get))|nunca|sin|niega\\w*|quiero|exijo|falta|debe[ns]?|hindi|di|wala\\w*|ayaw|gusto|dapat|kailan|khong|ko|k|hong|chua|chang|muon|doi|phai|bao gio|不|没|没有|未|冇|唔|拒绝|想|要求|应该|要)(?![a-z])[^.,;，。$\\d]{0,24}?(?:${Object.values(RETURNED).join('|')}|devuelv\\w*|devolver\\w*|regres\\w*|ibalik|isauli|ibigay)+`,
+  `(?<![a-z\\d])(?:never|not|[a-z]+n't|(?:did|do|wo|has|have|is)nt|cannot|refus\\w+|without|no|should|must|want\\w*|ask\\w*|request\\w*|demand\\w*|waiting|need\\w*|until|if|will|would|to(?= (?:return|refund|get))|nunca|sin|niega\\w*|quiero|exijo|falta|debe[ns]?|khong|ko|k|hong|chua|chang|muon|doi|phai|bao gio|不|没|没有|未|冇|唔|拒绝|想|要求|应该|要)(?![a-z])[^.,;，。$\\d]{0,24}?(?:${Object.values(RETURNED).join('|')}|devuelv\\w*|devolver\\w*|regres\\w*)+`,
   'g',
 );
 
@@ -78,20 +78,16 @@ const OTHER_MONEY: ByLanguage = {
   en: 'rent\\b|a month|per month|monthly|/ ?mo|clean|paint|repair|carpet|damage|fee\\b|fees\\b|charg|deduct|bill|owe|cost|kept|keep|withh|took|taking|worth|utilit|fine\\b|invoice|estimate|statement',
   es: 'renta\\b|alquiler|al mes|mensual|limpi|pint|repar|alfombra|dano|cobr|descont|descuent|dedu|cargo|factura|presupuesto|se qued|quit(?:o|aron)|multa|retuv|debe|debo',
   zh: '租金|房租|月租|每月|一个月|清洁|打扫|扣|油漆|维修|修理|地毯|收费|费|罚|账单|赔|加租|租(?!约)',
-  fil: 'upa\\b|renta\\b|buwan|linis|paglilinis|pintura|kaltas|kinaltas|ikinaltas|kinaltasan|bawas|ibabawas|binawas|ibinawas|binawasan|singil|siningil|sinisingil|ayos|pagpapaayos|sira|bayad sa',
   vi: 'tien (?:thue )?nha|tien thue|thue nha|moi thang|mot thang|hang thang|/ ?thang|don dep|ve sinh|lau don|son\\b|sua\\b|tham\\b|tru\\b|khau tru|phat\\b|phi\\b|tinh\\b|giu\\b|hoa don',
 };
-const OTHER_MONEY_ANY = anyOf(OTHER_MONEY);
-
 const whole = (sources: string[]) =>
   new RegExp(`(?<![a-z])(?:${sources.join('|')})`);
 
-/** Paid, or paid back, in several amounts, which nothing here adds up. */
+/** A deposit paid in several amounts, which nothing here adds up. */
 const IN_PARTS = whole([
   '(?:separate|pet deposit|key deposit|installments?|each|twice|(?:two|three|2|3|several) (?:parts|payments|checks|cheques|transfers)|another \\$|plus (?:a |an |another )?\\$|then (?:they )?(?:another )?\\$|and later|partial payments?)(?![a-z])|\\+ ?\\$',
   '(?:(?:dos|tres|2|3) (?:partes|pagos|cheques|abonos|veces)|abonos|otros \\$?\\d|otro deposito|cada uno|(?:luego|despues|mas) (?:otros|\\$|me (?:dio|dieron|mando)))(?![a-z])',
   '分[两二三几开]|两次|两笔|三次|各|另外|先(?:退|付|给|交|还|过|畀|俾)|再(?:退|付|给|交|补|转|过|畀|俾)|又(?:退|付|给|补|转)|补',
-  '(?:dalawang|tatlong|2|3) (?:beses|bayad|refund|hulog|tseke|check)|hulog|hati|tig-?\\$|tapos (?:ulit )?\\$|muna(?![a-z])',
   '(?:hai|ba|2|3|mot) lan(?![a-z])|lan (?:dau|1|2|hai|thu)|bo sung|nop them|dong them|coc them|sau do|dot (?:dau|1|2)',
 ]);
 
@@ -122,29 +118,23 @@ const NOT_THAT_DAY = whole([
   'khong phai|chua (?:don|chuyen)|ke hoach|den ngay|het han|sang nam',
 ]);
 
-/** Money that's only promised, offered or asked for, or that didn't clear. */
-const NOT_PAID = whole([
-  "will(?![a-z])|would|[a-z]+'ll|going to|should|must|supposed to|promis|said|says|agreed|offer|wants?(?![a-z])|ask|request|demand|if(?![a-z])|until|settle|claim|told|bounce|cancel",
-  'dij(?:o|eron)|dice|prometi|va a|van a|ofrec|quiere|ped[ii]|pidi|deberia|debe|rebot|supuest',
-  '答应|承诺|会|将|要求|提出|愿意|想|应该|说|话(?!费)|跳票|退票|未到账',
-  'sabi|pangako|nangako|ibabalik|babalik|ibibigay|magbabalik|gusto|alok|dapat|nag-?bounce|daw(?![a-z])|raw(?![a-z])',
-  'hua|noi|se(?![a-z])|muon|doi(?![a-z])|de nghi|hen(?![a-z])|phai|bao(?![a-z])',
-]);
-
-/** A check that didn't clear. */
-const BOUNCED = /bounce|rebot|跳票|退票|空头/;
-
 /** A deposit that's only advertised or asked for. */
 const NOT_HELD = whole([
   'advertis|listing|listed|offer|settle|waive|asking for|asks? for|wants? (?:a|me)|would be|requires?|first month|last month|total move-?in|includ',
   'anunci|ofrec|quiere[ns]? (?:un|cobrar)|me pide[n]?|incluy|primer mes',
   '广告|首月|第一个月|包括|连同|一共包',
-  'alok|hinihingi|kasama ang|unang buwan',
   'quang cao|doi coc|bao gom|thang dau',
 ]);
 
 const either = (...patterns: RegExp[]) =>
   new RegExp(patterns.map((p) => `(?:${p.source})`).join('|'));
+
+/**
+ * A deposit isn't looked for in Filipino, often written with English words
+ * like "deposit": it was wrong too often.
+ */
+const FILIPINO =
+  /(?<![a-z'])(?:ako|ang|yung|namin|nila|niya|kami|kong|aking|aming|mga|hindi|wala|noong|nung|lang|umalis|lumipat|nag-?move|deposit(?:o|ong)? (?:ko|ng|na))(?![a-z'])/;
 
 /** Wording that's clearly English, so 4/5/2026 is April 5. */
 const ENGLISH =
@@ -164,7 +154,6 @@ const DEPOSIT: ByLanguage = {
   en: '(?:security )?deposit',
   es: '(?:de |del )?(?:deposito|fianza|garantia)',
   zh: '押金|按金|保证金',
-  fil: 'deposito|idineposito|nagdeposito',
   vi: '(?:tien )?(?:dat )?coc\\b|the chan|ky quy',
 };
 
@@ -202,23 +191,15 @@ export const RULES: Record<string, Rule> = {
     unlessAnywhere: UNSURE,
     pastOnly: true,
   },
+  // Money that came back is another matter, and isn't looked for itself.
   depositAmount: {
     cues: each(DEPOSIT),
-    other: OTHER_MONEY_ANY,
+    other: anyOf({ returned: anyOf(RETURNED).source, ...OTHER_MONEY }),
     unless: either(UNSURE, NOT_THIS, NOT_HELD),
-    unlessAnywhere: IN_PARTS,
-    unlessBefore: anyOf({
-      ...RETURNED,
-      fil: `${RETURNED.fil}|i?kinaltas|i?binawas|ibabawas`,
-      vi: `${RETURNED.vi}|tru\\b`,
-    }),
+    unlessAnywhere: either(IN_PARTS, FILIPINO),
+    unlessBefore: anyOf({ ...RETURNED, vi: `${RETURNED.vi}|tru\\b` }),
   },
-  returnedAmount: {
-    cues: each(RETURNED),
-    other: OTHER_MONEY_ANY,
-    unless: either(UNSURE, NOT_THIS, NOT_PAID),
-    unlessAnywhere: either(IN_PARTS, BOUNCED),
-  },
+  returnedAmount: { cues: [] },
   // The date printed on a list of charges isn't the day it arrived.
   statementDate: { cues: [] },
   depositDate: {
