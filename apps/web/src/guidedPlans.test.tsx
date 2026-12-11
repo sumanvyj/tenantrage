@@ -123,6 +123,8 @@ describe('a plan from the questions', () => {
     expect(
       screen.getByText(/^A 3-day notice or court papers are urgent/),
     ).toBeVisible();
+    // Someone this urgent should be calling for help, not using a chat.
+    expect(screen.queryByText(MESSAGES.en.prompts.title)).toBeNull();
     expect(
       screen.getByRole('link', {
         name: 'I got an eviction notice or court papers',

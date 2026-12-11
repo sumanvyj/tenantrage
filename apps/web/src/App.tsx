@@ -377,7 +377,8 @@ function AppRoutes({ issues = ISSUES, url }: AppProps) {
             />
           </>
         }
-        aiPrompts={aiPrompts}
+        // Court papers or a 3-day notice: they should be calling for help.
+        aiPrompts={answers.endReason !== 'three-day' && aiPrompts}
         related={relatedTo(issue, place)}
         issue={view.issue}
         plan={ready ? plan.plan : { ...plan.plan, letter: undefined }}

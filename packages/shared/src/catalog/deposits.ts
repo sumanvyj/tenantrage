@@ -1197,6 +1197,7 @@ const deductionsWearAndTear: TenantIssue = {
     civNonrefundable,
     civDeadline,
     civStatement,
+    civMailReturn,
     courtsSmallClaims,
   ],
   questions: [
@@ -1336,8 +1337,12 @@ const deductionsWearAndTear: TenantIssue = {
     {
       title: 'If the list came more than 21 days after you moved out: say so',
       description:
-        'Your landlord had to send the list within 21 calendar days after you moved out. If it came later, keep proof of the day you moved out and the day it came (such as the envelope), and add both dates to your letter. Ask a tenant counselor what a late list means for you.',
-      sourceIds: ['civ-1950.5-h1', 'civ-1950.5-h1-statement'],
+        'Your landlord had to send the list within 21 calendar days after you moved out. A list mailed on time can arrive after day 21. If yours came later, keep proof of the day you moved out and the day it came (such as the envelope), and add both dates to your letter. Ask a tenant counselor what a late list means for you.',
+      sourceIds: [
+        'civ-1950.5-h1',
+        'civ-1950.5-h1-statement',
+        'civ-1950.5-h1-mail',
+      ],
       when: gotList,
     },
     {
@@ -1694,10 +1699,8 @@ const preMoveOutInspection: TenantIssue = {
       description:
         'Mailings about your deposit go to the address you give your landlord. If you give none, they go to the home you left.',
       sourceIds: ['civ-1950.5-h6', 'civ-1950.5-h6-none'],
-      when: [
-        { questionId: 'inCalifornia', operator: 'eq', value: true },
-        notThreeDay,
-      ],
+      // Once moved out, the guides they're sent to cover the new address.
+      when: [...stillThere, notThreeDay],
     },
   ],
   evidenceChecklist: [
