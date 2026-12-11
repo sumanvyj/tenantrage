@@ -58,3 +58,14 @@ export function splitSentences(text: string): string[] {
   }
   return sentences.map((s) => s.replace(/\s+/g, ' ').trim()).filter(Boolean);
 }
+
+/**
+ * For finding dates and amounts: lowercase, no accents, full-width digits as
+ * plain ones. Every position is the same position in the text.
+ */
+export const foldForCues = (text: string) =>
+  foldLetters(text).replace(/./gsu, (char) => {
+    if (char === '’' || char === '‘') return "'";
+    const small = char.normalize('NFKC').toLowerCase();
+    return small.length === char.length ? small : char;
+  });

@@ -147,7 +147,7 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
    - The letter says only what is true in every case that drafts it, from answers the plan requires.
    - Every deciding question is `required`. It offers "Not sure" only where a tenant may not know, and that drafts no letter.
    - A step that fits only some answers has `when` conditions. If the guide's page lists all its steps (`STEPS_ON_GUIDE`), the step says when it applies, and says "the letter in your plan", not "below".
-   - A new date or amount question needs a rule in [`findAnswers.ts`](../apps/web/src/features/reader/findAnswers.ts), or a test that a photo of the landlord's letter doesn't fill it in wrongly.
+   - A new date or amount question needs a rule in [`cues.ts`](../apps/web/src/features/reader/cues.ts), or a test that a photo of the landlord's letter doesn't fill it in wrongly.
 4. **Have a separate agent check the law**: every new quote against its page; each rule, step and letter sentence against the source it rests on; and situations where the plan drafts a letter and shouldn't, or the reverse. Remove or soften a claim the two disagree on. Record it in [docs/verification/guided-plans.md](verification/guided-plans.md).
 5. **Translate after that**, then have another agent translate the letter, the options and the rule explanations back into English without seeing the original, and fix what changed meaning.
 
@@ -160,4 +160,5 @@ The complaint box suggests guides by looking for phrases in what a tenant types.
 - **A miss is worse than an extra suggestion**, above all for an eviction or a lockout. Those two guides are linked under the box whatever is typed.
 - **Negation is ignored.** "I haven't been evicted yet" still shows the eviction guide.
 - **Testing.** [`complaints/`](../apps/web/src/features/reader/complaints) has examples written along with the phrases, which must all match, and held-out complaints that another model wrote without seeing the phrases. Score a new held-out set before reading it: that first score is the honest one. Then use its misses, and it becomes a regression test.
+- **Dates and amounts.** The move-out date is looked for in all five languages, and the deposit in all but Filipino, by the words around them ([`cues.ts`](../apps/web/src/features/reader/cues.ts)). Nothing found is used until the tenant accepts it. The amount returned, and the deposit in Filipino, were wrong too often, so they're left out. A blank is better than a wrong value: an amount in words, a relative date, two values that disagree, money paid in parts, or a date like 3/4/2026 is left to the tenant. Only in plain English is that read as March 4. [`facts/`](../apps/web/src/features/reader/complaints/facts) has messages to test it on.
 - **What this can't show:** whether real tenants write the way two AI models imagine. Nobody who speaks the languages has checked the phrases.

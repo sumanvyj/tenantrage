@@ -1,5 +1,6 @@
 import { describe, expect, it, test } from 'vitest';
-import { tenantIssues } from '@tenantrage/shared';
+import { LOCALES, tenantIssues } from '@tenantrage/shared';
+import { MESSAGES } from '../../i18n/I18nProvider.tsx';
 import { sortComplaint } from './sortComplaint.ts';
 
 const guides = (text: string) =>
@@ -19,6 +20,24 @@ describe('sortComplaint with the real catalog', () => {
     expect(guides('They gave me a notice to pay rent or quit.')).toEqual([
       ['harassment', ['eviction-notice']],
     ]);
+  });
+
+  it.each(LOCALES)('sorts the example under the box (%s)', (locale) => {
+    const found = guides(MESSAGES[locale].reader.complaintPlaceholder);
+    expect(found.map(([category]) => category)).toEqual([
+      'repairs',
+      'deposits',
+    ]);
+    expect(found[1]?.[1]?.[0]).toBe('deposit-not-returned');
+  });
+
+  it('tells a Chinese date from a number of days to leave', () => {
+    const categories = (text: string) => guides(text).map(([c]) => c);
+    expect(categories('我10月15日搬走，房東沒退押金。')).toEqual(['deposits']);
+    expect(categories('十月十五日搬走，房東沒退押金。')).toEqual(['deposits']);
+    expect(categories('房東叫我15日內搬走。')).toContain('harassment');
+    expect(categories('房東要我10月15日搬走。')).toContain('harassment');
+    expect(categories('給我三天離開。')).toContain('harassment');
   });
 
   it('finds the pests guide for bed bugs', () => {

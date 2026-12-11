@@ -1,4 +1,8 @@
-import { fixtureGuidedIssue, fixtureIssues } from '@tenantrage/shared';
+import {
+  fixtureGuidedIssue,
+  fixtureIssues,
+  tenantIssues,
+} from '@tenantrage/shared';
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { afterEach, beforeEach, expect, it, vi } from 'vitest';
 import { App } from '../../App.tsx';
@@ -105,4 +109,36 @@ it('remembers the complaint even if nothing was found in it', () => {
     target: { value: 'Alex' },
   });
   expect(saved().started[ID]).toBe(words);
+});
+
+it.each([
+  ['Me mudé el 15 de octubre y no me devuelven mi depósito de $2,400.', 2],
+  ['我10月15日搬走，房東還沒退還我的$2,400押金。', 2],
+  [
+    'Lumipat ako noong Oktubre 15 at hindi pa ibinabalik ang deposito kong $2,400.',
+    1,
+  ],
+  [
+    'Tôi dọn đi ngày 15 tháng 10 mà chủ nhà vẫn giữ $2,400 tiền cọc của tôi.',
+    2,
+  ],
+])('waits for the tenant to accept what it found in %j', (complaint, n) => {
+  const tell = () => {
+    fireEvent.change(screen.getByLabelText("What's your landlord doing?"), {
+      target: { value: complaint },
+    });
+    fireEvent.click(screen.getByText(/kept my security deposit.*→/));
+    expect(screen.getAllByText('Use this')).toHaveLength(n);
+  };
+  const { unmount } = render(<App issues={tenantIssues} />);
+  tell();
+  goHome();
+  expectNothingUsed();
+
+  // Nor after coming back later, and starting over.
+  unmount();
+  render(<App issues={tenantIssues} />);
+  expectNothingUsed();
+  tell();
+  expect(saved().answers ?? {}).toEqual({});
 });
