@@ -256,6 +256,99 @@ export const es: Messages = {
     ifLeft: (n: number) =>
       `Si este plazo se aplica, a su propietario le ${n === 1 ? 'queda 1 día' : `quedan ${n} días`}.`,
   },
+  rentCheck: {
+    title: 'Haga las cuentas de su aumento de renta',
+    intro:
+      'Escriba los números de su aviso. Nada de lo que escriba aquí se guarda ni se envía, así que se borra si sale de esta página o la vuelve a cargar.',
+    rentNow: 'Renta mensual actual, antes del aumento',
+    rentNowHelp:
+      'En dólares. Use la renta completa, antes de cualquier descuento temporal. No incluya cargos que se cobran por separado, como los servicios públicos.',
+    rentAfter: 'Renta mensual después del aumento',
+    rentAfterHelp: 'Cuéntela de la misma manera.',
+    wasLower:
+      '¿Su renta fue más baja en algún momento de los 12 meses antes de que empiece la nueva renta?',
+    wasLowerHelp: 'No cuente un descuento temporal.',
+    lowestRent: 'Renta mensual más baja en esos 12 meses',
+    startDate: 'Fecha en que empieza la nueva renta',
+    noticeDate: 'Fecha en que le entregaron el aviso o lo enviaron por correo',
+    noticeDateHelp:
+      'Déjelo en blanco si no la sabe. Si llegó por correo, use la fecha del matasellos y guarde el sobre.',
+    mailed: '¿El aviso llegó por correo?',
+    submit: 'Hacer las cuentas',
+    amountError: 'Escriba una cantidad mayor que $0.',
+    higherError: 'Tiene que ser más que su renta actual.',
+    lowestError: 'Tiene que ser menos que su renta actual.',
+    startError:
+      'Esta herramienta sirve para rentas que empiezan el 1 de abril de 2024 o después.',
+    resultsTitle: 'Sus números',
+    change: (from: string, to: string, by: string, percent: string) =>
+      `Su renta pasa de ${from} a ${to} al mes. Son ${by} más, un aumento del ${percent}.`,
+    change12: (lowest: string, percent: string) =>
+      `Contado desde su renta más baja en los 12 meses anteriores (${lowest}), el aumento es del ${percent}. La regla del aviso y el límite de renta de California se cuentan así.`,
+    unknown12:
+      'La regla del aviso y el límite de renta de California se cuentan desde su renta más baja en los 12 meses antes de que empiece la nueva renta. Busque recibos de renta anteriores o pregúntele a un consejero de inquilinos.',
+    noticeTitle: 'Aviso',
+    noticeRule:
+      'Para los alquileres mes a mes y otros alquileres periódicos, Civil Code § 827 exige un aviso por escrito, entregado en persona o por correo. No basta con una llamada, un mensaje de texto o un correo electrónico. Fija un mínimo de 30 días de aviso cuando el aumento es del 10% o menos, y de 90 días cuando es más del 10%, contando todos los aumentos de los 12 meses antes de que empiece la nueva renta.',
+    minimum: {
+      30: 'Contado así, su aumento es del 10% o menos, así que ese mínimo es de 30 días. Si tuvo un descuento en la renta en esos 12 meses, podrían ser 90. Pregúntele a un consejero de inquilinos.',
+      90: 'Contado así, su aumento es más del 10%, así que ese mínimo es de 90 días. Si la renta cambió por una revisión obligatoria de sus ingresos o de su hogar (recertificación), son 30 días.',
+    },
+    minimumUnknown:
+      'El mínimo es de al menos 30 días. Sin su historial de renta, no podemos saber si son 90.',
+    noticeMailed:
+      'Si el aviso se envió por correo, necesita más días: 5 más desde dentro de California, o 10 más desde otro estado. El correo urgente de un día para otro agrega menos.',
+    mailedMinimum: (days: number) => `Con 5 más, son ${days} días.`,
+    noticeDays: (days: number) =>
+      `Según las fechas que escribió, el aviso llegó ${days === 1 ? '1 día' : `${days} días`} antes de que empiece la nueva renta.`,
+    fewer: (days: number, minimum: number) =>
+      `${days} es menos que ${minimum}. Lleve el aviso a un consejero de inquilinos antes de decidir qué hacer.`,
+    noticeLate:
+      'Según las fechas que escribió, el aviso llegó después de que empieza la nueva renta. Revise las fechas. Si están bien, hable con un consejero de inquilinos.',
+    noticeOther:
+      'Estos días no sirven para un contrato con fecha de término: pregúntele a un consejero de inquilinos sobre esos. Otra ley o un acuerdo pueden exigir más aviso.',
+    capTitle: 'El límite de renta de California',
+    capRule:
+      'El límite de renta de California (Civil Code § 1947.12) cubre muchas viviendas y exime a muchas otras. En las viviendas que cubre, la renta puede subir como máximo un 5% más el cambio en el costo de vida, y nunca más del 10%, en cualquier período de 12 meses, en no más de dos aumentos. Se cuenta desde la renta más baja en los 12 meses antes del aumento.',
+    capYours: (percent: string) => `Contado así, su aumento es del ${percent}.`,
+    capOverTen:
+      'Su aumento es más del 10%. Pregúntele a un consejero de inquilinos si el límite cubre su vivienda.',
+    capLink:
+      'Un aumento de menos del 10% también puede pasar del límite. El Fiscal General publica el límite de cada condado. Use las fechas que incluyen el día en que empieza su nueva renta:',
+    capLocal:
+      'Algunas ciudades y condados tienen sus propios límites, más bajos. Pregunte en los suyos o a un consejero de inquilinos.',
+    capEnds:
+      'El límite de renta de California (Civil Code § 1947.12) está programado para terminar el 1 de enero de 2030, antes de que empiece su nueva renta. Pregúntele a un consejero de inquilinos qué límites se aplican.',
+    foot: 'Esto es solo aritmética con los números que escribió. No decide si su aumento o su aviso cumplen la ley. Antes de pagar menos de lo que pide el aviso, hable con un consejero de inquilinos o un abogado.',
+    copy: 'Copiar estos números',
+    city: {
+      SF: {
+        rentNowHelp:
+          'En dólares. Use su renta base, antes de cualquier descuento temporal. Cuente lo que alquila junto con su vivienda, como estacionamiento o almacenamiento. No incluya costos traspasados («passthroughs») ni cargos que cambian de un mes a otro.',
+        ask: '¿Su vivienda está bajo los límites anuales de renta de San Francisco?',
+        askHelp:
+          'Lo están muchas viviendas en edificios construidos el 13 de junio de 1979 o antes. La mayoría de las casas unifamiliares y los condominios no lo están si el inquilino se mudó allí el 1 de enero de 1996 o después. Un consejero de la Junta de Rentas (Rent Board) puede decírselo: 415-252-4600.',
+        yes: 'Sí',
+        no: 'No, o no está en San Francisco',
+        title: 'El límite anual de renta de San Francisco',
+        ifCovered:
+          'Esta parte es solo para viviendas bajo los límites anuales de renta de San Francisco. Un consejero de la Junta de Rentas (Rent Board) puede decirle si la suya lo está: 415-252-4600.',
+        rate: (date: string, percent: string, rent: string, amount: string) =>
+          `Para una renta que empieza el ${date}, el aumento anual es del ${percent}. Sobre una renta de ${rent}, son ${amount} al mes.`,
+        over: (by: string, more: string) =>
+          `Su aumento es de ${by} al mes, ${more} más que eso.`,
+        above:
+          'A veces un propietario puede agregar más que el aumento anual, como aumentos guardados de años anteriores (acumulados o «banked») o ciertos costos traspasados («passthroughs»). No los calculamos. Su propietario debe decirle por escrito cuánto es el aumento anual y cuánto es acumulado. Un consejero de la Junta de Rentas puede revisarlo, y pedirle a la Junta de Rentas que revise un aumento es gratis.',
+        once: 'Un propietario debe esperar al menos 12 meses después de su último aumento para usar uno anual o acumulado, y antes debe obtener una licencia de aumento de renta.',
+        passthrough:
+          'Si el aviso también agrega un costo traspasado («passthrough»), los porcentajes y los días de aviso que ve aquí pueden ser demasiado bajos. Pregúntele a un consejero de inquilinos.',
+        recent:
+          'Si su renta ya subió en esos 12 meses, pregúntele a un consejero de la Junta de Rentas antes de confiar en esta cifra.',
+        noRate:
+          'No tenemos la cifra anual de San Francisco para esa fecha. La Junta de Rentas las publica:',
+      },
+    },
+  },
   prompts: {
     title: 'Siga adelante con un chat de IA',
     warningTitle: 'Antes de usar un chat de IA',

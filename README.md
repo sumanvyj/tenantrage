@@ -15,7 +15,7 @@ A tenant rights portal for California, with more for San Francisco. It turns sta
 ## How it works
 
 1. **Describe it.** Say what's happening in your own words, or add a photo of a letter from your landlord. The site suggests matching guides and shows you the dates and amounts it found, and uses only the ones you confirm. You can also search or browse by category, or start from "Rights you might not know you have".
-2. **Understand.** Each of the 23 guides explains your rights in plain language, with eligibility, exceptions, official citations, related guides and the date its sources were checked. Urgent ones (an eviction notice, a lockout or threats, no heat, serious repairs, pests, mold) put free help first.
+2. **Understand.** Each of the 23 guides explains your rights in plain language, with eligibility, exceptions, official citations, related guides and the date its sources were checked. Urgent ones (an eviction notice, a lockout or threats, no heat, serious repairs, pests, mold) put free help first. The rent guides have a calculator for a rent increase, which saves nothing.
 3. **Make your plan.** For guided issues (unreturned deposit, unfair deposit charges, move-out inspection, unpaid deposit interest, lost housing services, repairs, no heat, pests, mold), answer a short questionnaire.
 4. **Act.** Get an action plan: whether the protection may apply, a timeline of deadlines, next steps, an evidence checklist, an editable letter to your landlord and where to get help.
 
@@ -110,6 +110,7 @@ apps/web/                      Vite + React app (@tenantrage/web)
   src/features/reader/         Complaint box, photo reader, timeline
   src/features/resolution/     Questionnaire and action plan
   src/features/prompts/        Prompts to copy into an AI chat
+  src/features/rent/           Rent increase calculator
   src/i18n/                    UI translations and catalog localization
   src/lib/                     Routing, page metadata, disclaimer, source-check status
   src/prerender.tsx            The build-time pages and sitemap

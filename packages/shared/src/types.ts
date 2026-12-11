@@ -168,6 +168,9 @@ export interface TenantIssue {
   /** On statewide guides only: what each city adds. */
   cities?: Partial<Record<City, CitySection>>;
 
+  /** Something to use on the guide's page, above what it says. */
+  tool?: 'rent-check';
+
   /** Set by `inPlace`, never in the catalog: the city's own notes and steps. */
   local?: { city: City; notes: string[]; steps: ActionStep[] };
 
