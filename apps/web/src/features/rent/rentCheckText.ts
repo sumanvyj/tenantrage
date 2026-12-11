@@ -58,9 +58,10 @@ export function rentCheckText(
   else if (noticeDays !== undefined) notice.push(m.noticeDays(noticeDays));
   notice.push(
     m.noticeRule,
-    minimumDays ? m.minimum[minimumDays] : m.minimumUnknown,
+    check.overTen === undefined ? m.minimumUnknown : m.minimum[minimumDays],
   );
-  if (input.mailed)
+  if (city) notice.push(m.city[city.id].passthrough);
+  if (input.mailed !== false)
     notice.push(
       mailedMinimumDays
         ? `${m.noticeMailed} ${m.mailedMinimum(mailedMinimumDays)}`
@@ -92,6 +93,8 @@ export function rentCheckText(
           money(limit.amount),
         ),
       );
+      if (input.lowestRent === undefined || input.lowestRent < input.rentNow)
+        lines.push(c.recent);
       if (limit.over > 0)
         lines.push(c.over(money(check.increase), money(limit.over)));
     }

@@ -14,6 +14,7 @@ export interface RentCheckInput {
   startDate: string;
   /** When the notice was handed over or mailed. */
   noticeDate?: string;
+  /** Undefined if the tenant doesn't know. */
   mailed?: boolean;
 }
 
@@ -25,8 +26,8 @@ export interface RentCheck {
   percent12?: number;
   /** Over 10%, counted from the lowest rent; undefined if we can't tell. */
   overTen?: boolean;
-  /** Days of notice Civ. Code § 827 starts from; undefined with `overTen`. */
-  minimumDays?: 30 | 90;
+  /** Days of notice Civ. Code § 827 starts from; at least 30 if we can't tell. */
+  minimumDays: 30 | 90;
   /** `minimumDays` and the 5 that in-state mail adds, if it was mailed. */
   mailedMinimumDays?: number;
   /** Negative if the notice came after the new rent starts. */
@@ -59,15 +60,14 @@ export function checkRentIncrease(input: RentCheckInput): RentCheck {
   const overTen =
     moreThanTen(now, after) ||
     (lowest === undefined ? undefined : moreThanTen(lowest, after));
-  const minimumDays = overTen === undefined ? undefined : overTen ? 90 : 30;
+  const minimumDays = overTen ? 90 : 30;
   return {
     increase: (after - now) / 100,
     percent: percentUp(now, after),
     percent12: lowest === undefined ? undefined : percentUp(lowest, after),
     overTen,
     minimumDays,
-    mailedMinimumDays:
-      minimumDays && input.mailed ? minimumDays + MAIL_DAYS : undefined,
+    mailedMinimumDays: input.mailed ? minimumDays + MAIL_DAYS : undefined,
     noticeDays:
       input.noticeDate === undefined
         ? undefined

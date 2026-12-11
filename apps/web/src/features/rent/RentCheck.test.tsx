@@ -1,10 +1,16 @@
 import { act, fireEvent, render, screen } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
-import { LOCALES, YEARLY_LIMITS, type Locale } from '@tenantrage/shared';
+import {
+  LOCALES,
+  YEARLY_LIMITS,
+  type Locale,
+  type RentCheckInput,
+} from '@tenantrage/shared';
 import { App } from '../../App.tsx';
 import { I18nProvider, MESSAGES } from '../../i18n/I18nProvider.tsx';
 import { inLocale } from '../../lib/routing.ts';
 import { go } from '../../testing.ts';
+import { asPlainText, rentCheckText } from './rentCheckText.ts';
 
 const CITY = '/california/san-francisco/rent-increase/';
 const CITY_PAGES = [
@@ -169,7 +175,41 @@ describe('the notice', () => {
     const text = check(PATH, { wasLower: 'unsure', noticeDate: '2027-03-10' });
     expect(text).toContain(en.unknown12);
     expect(text).toContain(en.minimumUnknown);
-    expect(text).not.toContain('is fewer');
+    // At least 30 days either way.
+    expect(text).toContain('5 is fewer than 30.');
+    expect(
+      check(PATH, {
+        wasLower: 'unsure',
+        noticeDate: '2027-02-11',
+        mailed: true,
+      }),
+    ).toContain('32 is fewer than 35.');
+  });
+
+  it('asks for a written notice, and about discounts and mail', () => {
+    const text = check(PATH, {});
+    expect(text).toContain('A call, text or email is not enough.');
+    expect(text).toContain('If you had a rent discount');
+    expect(text).toContain('10 more from another state');
+    expect(text).not.toContain('passthrough');
+  });
+
+  it('warns on San Francisco’s version about passthroughs', () => {
+    for (const covered of ['yes', 'no', 'unsure'] as const)
+      expect(check(CITY, { covered })).toContain(en.city.SF.passthrough);
+  });
+
+  it('warns that an earlier increase can change San Francisco’s figure', () => {
+    const { recent } = en.city.SF;
+    expect(check(CITY, { covered: 'yes' })).not.toContain(recent);
+    expect(check(CITY, { covered: 'yes', wasLower: 'unsure' })).toContain(
+      recent,
+    );
+    open(CITY);
+    fill({ covered: 'yes', wasLower: 'yes' });
+    fireEvent.change(field('lowestRent'), { target: { value: '1900' } });
+    submit();
+    expect(results()).toContain(recent);
   });
 
   it('asks about dates the wrong way round', () => {
@@ -186,18 +226,24 @@ describe('the notice', () => {
 });
 
 it.each(LOCALES)('gives no verdict (%s)', (locale) => {
-  const scenarios: Typed[] = [
-    { noticeDate: '2027-01-01', mailed: true },
-    { rentAfter: '2500', noticeDate: '2027-03-01' },
-    { rentAfter: '2040', noticeDate: '2026-12-01', wasLower: 'unsure' },
+  const base = { rentNow: 2000, rentAfter: 2100, startDate: '2027-03-15' };
+  const scenarios: RentCheckInput[] = [
+    { ...base, lowestRent: 2000, noticeDate: '2027-01-01', mailed: true },
+    { ...base, lowestRent: 1900, rentAfter: 2500, noticeDate: '2027-03-01' },
+    { ...base, rentAfter: 2040, noticeDate: '2026-12-01' },
+    { ...base, startDate: '2030-01-01', noticeDate: '2030-02-01' },
   ];
-  for (const typed of scenarios)
+  for (const input of scenarios)
     for (const covered of ['yes', 'no', 'unsure'] as const) {
-      const text = check(CITY, { ...typed, covered }, locale);
+      const t = MESSAGES[locale];
+      const text = asPlainText(
+        t.rentCheck.resultsTitle,
+        rentCheckText(t, locale, input, { id: 'SF', covered }),
+      );
       expect(text).toContain(MESSAGES[locale].rentCheck.foot);
       expect(text).not.toMatch(/undefined|NaN/);
       expect(text).not.toMatch(
-        /legal\b|unlawful|invalid|not valid|long enough|within the limit|do(n't| not) have to pay|válido|suficiente|permitido|違法|合法(?!律)|無效|足夠|labag|may bisa|sapat|pinapayagan|bất hợp pháp|hợp lệ|vô hiệu|được phép/i,
+        /legal\b|unlawful|invalid|not valid|long enough|within the limit|do(n't| not) have to pay|válido|suficiente|permitido|違法|合法(?!律)|無效|(?<!不)足夠|labag|may bisa|(?<!hindi )sapat|pinapayagan|bất hợp pháp|hợp lệ|vô hiệu|được phép/i,
       );
     }
 });

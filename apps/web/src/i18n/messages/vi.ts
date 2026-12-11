@@ -285,15 +285,15 @@ export const vi: Messages = {
       'Quy định về thông báo và mức trần tiền thuê nhà của California được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tiền thuê mới bắt đầu. Hãy tìm lại biên nhận tiền thuê nhà cũ hoặc hỏi chuyên viên tư vấn cho người thuê nhà.',
     noticeTitle: 'Thông báo',
     noticeRule:
-      'Đối với hợp đồng thuê theo tháng và các hợp đồng định kỳ khác, Civil Code § 827 quy định phải thông báo bằng văn bản ít nhất 30 ngày khi mức tăng từ 10% trở xuống, và ít nhất 90 ngày khi mức tăng trên 10%. Mọi lần tăng trong 12 tháng trước khi tiền thuê mới bắt đầu đều được tính.',
+      'Đối với hợp đồng thuê theo tháng và các hợp đồng định kỳ khác, Civil Code § 827 đòi hỏi thông báo bằng văn bản, được trao tận tay hoặc gửi qua bưu điện. Gọi điện, nhắn tin hoặc gửi email là không đủ. Phải thông báo ít nhất 30 ngày khi mức tăng từ 10% trở xuống, và ít nhất 90 ngày khi mức tăng trên 10%, tính cả mọi lần tăng trong 12 tháng trước khi tiền thuê mới bắt đầu.',
     minimum: {
-      30: 'Tính theo cách đó, mức tăng của quý vị từ 10% trở xuống, nên mức tối thiểu đó là 30 ngày.',
+      30: 'Tính theo cách đó, mức tăng của quý vị từ 10% trở xuống, nên mức tối thiểu đó là 30 ngày. Nếu quý vị được giảm giá tiền thuê nhà trong 12 tháng đó, có thể là 90 ngày. Hãy hỏi chuyên viên tư vấn cho người thuê nhà.',
       90: 'Tính theo cách đó, mức tăng của quý vị trên 10%, nên mức tối thiểu đó là 90 ngày. Nếu tiền thuê nhà thay đổi do việc xét lại thu nhập hoặc thành phần gia đình theo luật định (recertification), thì là 30 ngày.',
     },
     minimumUnknown:
-      'Nếu không có lịch sử tiền thuê nhà, chúng tôi không thể biết mức tối thiểu nào được áp dụng.',
+      'Mức tối thiểu là ít nhất 30 ngày. Nếu không có lịch sử tiền thuê nhà, chúng tôi không thể biết có phải là 90 ngày hay không.',
     noticeMailed:
-      'Thông báo gửi qua bưu điện cần thêm ngày: thêm 5 ngày nếu gửi bằng thư thường trong California. Thư chuyển phát qua đêm và thư ngoài tiểu bang được tính khác.',
+      'Nếu thông báo được gửi qua bưu điện thì cần thêm ngày: thêm 5 ngày nếu gửi từ trong California, hoặc thêm 10 ngày nếu gửi từ tiểu bang khác. Thư chuyển phát qua đêm thêm ít ngày hơn.',
     mailedMinimum: (days: number) => `Thêm 5 ngày thì thành ${days} ngày.`,
     noticeDays: (days: number) =>
       `Theo các ngày quý vị nhập, thông báo đến trước khi tiền thuê mới bắt đầu ${days} ngày.`,
@@ -302,15 +302,16 @@ export const vi: Messages = {
     noticeLate:
       'Theo các ngày quý vị nhập, thông báo đến sau khi tiền thuê mới bắt đầu. Hãy kiểm tra lại các ngày. Nếu đúng, hãy nói chuyện với chuyên viên tư vấn cho người thuê nhà.',
     noticeOther:
-      'Hợp đồng thuê nhà có ngày kết thúc, luật khác hoặc một thỏa thuận có thể làm thay đổi các con số này.',
+      'Số ngày này không dùng cho hợp đồng thuê nhà có ngày kết thúc cố định: hãy hỏi chuyên viên tư vấn cho người thuê nhà về loại hợp đồng đó. Luật khác hoặc một thỏa thuận có thể đòi hỏi thông báo sớm hơn.',
     capTitle: 'Mức trần tiền thuê nhà của California',
     capRule:
-      'Mức trần tiền thuê nhà của California (Civil Code § 1947.12) áp dụng cho nhiều chỗ ở và miễn trừ nhiều chỗ ở khác. Đối với chỗ ở thuộc diện áp dụng, trong bất kỳ 12 tháng nào, tiền thuê nhà chỉ có thể tăng tối đa 5% cộng với thay đổi chi phí sinh hoạt, và không bao giờ quá 10%. Mức này được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tăng.',
+      'Mức trần tiền thuê nhà của California (Civil Code § 1947.12) áp dụng cho nhiều chỗ ở và miễn trừ nhiều chỗ ở khác. Đối với chỗ ở thuộc diện áp dụng, trong bất kỳ 12 tháng nào, tiền thuê nhà chỉ có thể tăng tối đa 5% cộng với thay đổi chi phí sinh hoạt, không bao giờ quá 10%, và không quá hai lần tăng. Mức này được tính từ tiền thuê nhà thấp nhất trong 12 tháng trước khi tăng.',
     capYours: (percent: string) =>
       `Tính theo cách đó, mức tăng của quý vị là ${percent}.`,
     capOverTen:
       'Mức tăng của quý vị trên 10%. Hãy hỏi chuyên viên tư vấn cho người thuê nhà xem mức trần có áp dụng cho chỗ ở của quý vị không.',
-    capLink: 'Bộ trưởng Tư pháp tiểu bang liệt kê mức trần cho từng quận:',
+    capLink:
+      'Mức tăng dưới 10% vẫn có thể vượt mức trần. Bộ trưởng Tư pháp tiểu bang liệt kê mức trần cho từng quận. Hãy dùng khoảng ngày có ngày tiền thuê mới của quý vị bắt đầu:',
     capLocal:
       'Một số thành phố và quận có giới hạn riêng thấp hơn. Hãy hỏi thành phố hoặc quận của quý vị, hoặc chuyên viên tư vấn cho người thuê nhà.',
     capEnds:
@@ -335,7 +336,11 @@ export const vi: Messages = {
           `Mức tăng của quý vị là ${by} mỗi tháng, nhiều hơn mức đó ${more}.`,
         above:
           'Đôi khi chủ nhà có thể tăng nhiều hơn mức hằng năm, chẳng hạn như cộng các mức tăng để dành từ những năm trước (mức tăng tích lũy, hay banked) hoặc một số chi phí được chuyển giao (passthroughs). Chúng tôi không tính các khoản đó. Chủ nhà phải cho quý vị biết bằng văn bản bao nhiêu là mức tăng hằng năm và bao nhiêu là mức tăng tích lũy. Chuyên viên tư vấn của Ủy ban Thuê nhà có thể kiểm tra giúp, và việc yêu cầu Ủy ban Thuê nhà xem xét mức tăng là miễn phí.',
-        once: 'Ủy ban Thuê nhà cho biết chủ nhà chỉ được dùng mức tăng hằng năm một lần trong mỗi 12 tháng, và trước tiên phải có giấy phép tăng tiền thuê nhà.',
+        once: 'Chủ nhà phải đợi ít nhất 12 tháng sau lần tăng gần nhất của quý vị mới được dùng mức tăng hằng năm hoặc mức tăng tích lũy, và trước tiên phải có giấy phép tăng tiền thuê nhà.',
+        passthrough:
+          'Nếu thông báo còn cộng thêm khoản chuyển giao chi phí (passthrough), tỷ lệ phần trăm và số ngày thông báo ở đây có thể quá thấp. Hãy hỏi chuyên viên tư vấn cho người thuê nhà.',
+        recent:
+          'Nếu tiền thuê nhà của quý vị đã tăng trong 12 tháng đó, hãy hỏi chuyên viên tư vấn của Ủy ban Thuê nhà trước khi dựa vào con số này.',
         noRate:
           'Chúng tôi không có mức tăng hằng năm của San Francisco cho ngày đó. Ủy ban Thuê nhà có liệt kê:',
       },

@@ -312,8 +312,41 @@ export const rentCheckSources: Record<'CA' | City, LegalSource[]> = {
       ),
       '2026-12-11',
     ),
+    rechecked(
+      pageSource(
+        'civ-827-written',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=827.',
+        'Cal. Civ. Code § 827',
+        'Cal. Civ. Code § 827(b)(1)',
+        'the landlord may increase the rent provided in the lease or rental agreement, upon giving written notice to the tenant, as follows, by either of the following procedures:',
+      ),
+      '2026-12-11',
+    ),
+    rechecked(
+      pageSource(
+        'civ-cap-two',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1947.12.',
+        'Cal. Civ. Code § 1947.12',
+        'Cal. Civ. Code § 1947.12(a)(2)',
+        'shall not be increased in more than two increments over that 12-month period',
+      ),
+      '2026-12-11',
+    ),
   ],
   SF: [
+    rechecked(
+      pageSource(
+        'sf-banked-wait',
+        'SF',
+        'https://www.sf.gov/information--banked-rent-increases',
+        'San Francisco Rent Board: Banked rent increases',
+        'Rent Board guidance on banked increases',
+        'A landlord may impose it on a future anniversary date, or at another time when they are allowed to raise the rent (as long as at least 12 months have passed since the last increase).',
+      ),
+      '2026-12-11',
+    ),
     {
       id: 'sf-allowed-increase',
       title: 'San Francisco Rent Board: Learn about rent increases',

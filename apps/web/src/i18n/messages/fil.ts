@@ -288,15 +288,15 @@ export const fil: Messages = {
       'Ang patakaran sa abiso at ang limitasyon sa upa ng California ay nagbibilang mula sa pinakamababa ninyong upa sa loob ng 12 buwan bago magsimula ang bagong upa. Hanapin ang mga lumang resibo ng upa o magtanong sa isang tenant counselor.',
     noticeTitle: 'Abiso',
     noticeRule:
-      'Para sa mga month-to-month at iba pang periodic na pangungupahan, itinatakda ng Civil Code § 827 ang hindi bababa sa 30 araw na nakasulat na abiso kapag 10% o mas mababa ang pagtaas, at 90 araw kapag higit sa 10%. Binibilang nito ang lahat ng pagtaas sa loob ng 12 buwan bago magsimula ang bagong upa.',
+      'Para sa mga month-to-month at iba pang periodic na pangungupahan, hinihingi ng Civil Code § 827 ang nakasulat na abiso na iniabot sa inyo o ipinadala sa koreo. Hindi sapat ang tawag, text, o email. Hindi bababa sa 30 araw ang abiso kapag 10% o mas mababa ang pagtaas, at 90 araw kapag higit sa 10%, kasama sa bilang ang lahat ng pagtaas sa loob ng 12 buwan bago magsimula ang bagong upa.',
     minimum: {
-      30: 'Sa ganoong bilang, 10% o mas mababa ang pagtaas ng inyong upa, kaya 30 araw ang minimum na iyon.',
+      30: 'Sa ganoong bilang, 10% o mas mababa ang pagtaas ng inyong upa, kaya 30 araw ang minimum na iyon. Kung nagkaroon kayo ng diskuwento sa upa sa loob ng 12 buwang iyon, maaaring 90 ito. Magtanong sa isang tenant counselor.',
       90: 'Sa ganoong bilang, higit sa 10% ang pagtaas ng inyong upa, kaya 90 araw ang minimum na iyon. Kung nagbago ang upa dahil sa kinakailangang pagsusuri ng inyong kita o sambahayan (recertification), 30 araw ito.',
     },
     minimumUnknown:
-      'Kung wala ang kasaysayan ng inyong upa, hindi namin masasabi kung aling minimum ang naaangkop.',
+      'Hindi bababa sa 30 araw ang minimum. Kung wala ang kasaysayan ng inyong upa, hindi namin masasabi kung 90 ito.',
     noticeMailed:
-      'Kailangan ng mas maraming araw ang abisong ipinadala sa koreo: dagdag na 5 araw sa karaniwang koreo sa loob ng California. Iba ang bilang para sa overnight at sa koreong mula o papunta sa labas ng estado.',
+      'Kung ipinadala sa koreo ang abiso, kailangan nito ng mas maraming araw: dagdag na 5 kung mula sa loob ng California, o dagdag na 10 kung mula sa ibang estado. Mas kaunti ang idinadagdag ng overnight mail.',
     mailedMinimum: (days: number) => `Kapag idinagdag ang 5, ${days} araw ito.`,
     noticeDays: (days: number) =>
       `Ayon sa mga petsang inilagay ninyo, dumating ang abiso ${days} araw bago magsimula ang bagong upa.`,
@@ -305,16 +305,16 @@ export const fil: Messages = {
     noticeLate:
       'Ayon sa mga petsang inilagay ninyo, dumating ang abiso pagkatapos magsimula ang bagong upa. Tingnan muli ang mga petsa. Kung tama ang mga ito, makipag-usap sa isang tenant counselor.',
     noticeOther:
-      'Maaaring baguhin ng kontrata ng upa na may petsa ng pagtatapos, ng ibang batas, o ng isang kasunduan ang mga numerong ito.',
+      'Hindi para sa kontrata ng upa na may nakatakdang petsa ng pagtatapos ang mga araw na ito: magtanong sa isang tenant counselor tungkol doon. Maaaring humingi ng mas mahabang abiso ang ibang batas o isang kasunduan.',
     capTitle: 'Ang limitasyon sa upa ng California',
     capRule:
-      'Saklaw ng limitasyon sa upa ng California (Civil Code § 1947.12) ang maraming tirahan, at marami ring hindi saklaw. Para sa mga saklaw na tirahan, hanggang 5% dagdag ang pagbabago sa gastos sa pamumuhay (cost of living) lamang ang maaaring itaas ng upa, at hindi kailanman higit sa 10%, sa loob ng anumang 12 buwan. Binibilang ito mula sa pinakamababang upa sa loob ng 12 buwan bago ang pagtaas.',
+      'Saklaw ng limitasyon sa upa ng California (Civil Code § 1947.12) ang maraming tirahan, at marami ring hindi saklaw. Para sa mga saklaw na tirahan, hanggang 5% dagdag ang pagbabago sa gastos sa pamumuhay (cost of living) lamang ang maaaring itaas ng upa, at hindi kailanman higit sa 10%, sa loob ng anumang 12 buwan, sa hindi hihigit sa dalawang pagtaas. Binibilang ito mula sa pinakamababang upa sa loob ng 12 buwan bago ang pagtaas.',
     capYours: (percent: string) =>
       `Sa ganoong bilang, ${percent} ang pagtaas ng inyong upa.`,
     capOverTen:
       'Higit sa 10% ang pagtaas ng inyong upa. Itanong sa isang tenant counselor kung saklaw ng limitasyon ang inyong tirahan.',
     capLink:
-      'Nakalista sa Attorney General ang limitasyon para sa bawat county:',
+      'Maaaring lampas pa rin sa limitasyon ang pagtaas na mas mababa sa 10%. Inililista ng Attorney General ang limitasyon para sa bawat county. Gamitin ang mga petsang sumasaklaw sa araw ng simula ng inyong bagong upa:',
     capLocal:
       'May ilang lungsod at county na may sarili at mas mababang limitasyon. Magtanong sa inyong lungsod o county, o sa isang tenant counselor.',
     capEnds:
@@ -339,7 +339,11 @@ export const fil: Messages = {
           `Ang pagtaas ng inyong upa ay ${by} bawat buwan, mas mataas doon nang ${more}.`,
         above:
           'Kung minsan, maaaring magdagdag ang landlord nang higit sa taunang pagtaas, tulad ng mga pagtaas na naipon mula sa mga nakaraang taon (banked) o ilang gastos (passthrough). Hindi namin kinukuwenta ang mga iyon. Kailangang sabihin sa inyo ng landlord nang nakasulat kung magkano ang taunang pagtaas at magkano ang banked. Masusuri ito ng counselor ng Rent Board, at libre ang humiling sa Rent Board na suriin ang pagtaas ng upa.',
-        once: 'Ayon sa Rent Board, isang beses lamang sa bawat 12 buwan magagamit ng landlord ang taunang pagtaas, at kailangan muna niyang kumuha ng rent increase license.',
+        once: 'Kailangang maghintay ang landlord nang hindi bababa sa 12 buwan mula sa huling pagtaas ng inyong upa bago gumamit ng taunan o banked na pagtaas, at kailangan muna niyang kumuha ng rent increase license.',
+        passthrough:
+          'Kung may idinadagdag ding passthrough ang abiso, maaaring masyadong mababa ang mga porsyento at bilang ng araw ng abiso rito. Magtanong sa isang tenant counselor.',
+        recent:
+          'Kung tumaas na ang inyong upa sa loob ng 12 buwang iyon, magtanong muna sa counselor ng Rent Board bago umasa sa numerong ito.',
         noRate:
           'Wala sa amin ang taunang porsyento ng San Francisco para sa petsang iyon. Nakalista ang mga ito sa Rent Board:',
       },

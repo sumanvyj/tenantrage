@@ -55,7 +55,7 @@ describe('checkRentIncrease', () => {
   it('without rent history, says only what is certain', () => {
     const unknown = check({ lowestRent: undefined });
     expect(unknown.percent12).toBeUndefined();
-    expect(unknown.minimumDays).toBeUndefined();
+    expect(unknown.minimumDays).toBe(30);
     expect(unknown.overTen).toBeUndefined();
     // Over 10% of the rent now is over 10% of anything lower.
     expect(check({ lowestRent: undefined, rentAfter: 2300 })).toMatchObject({
@@ -78,7 +78,7 @@ describe('checkRentIncrease', () => {
     expect(check({ mailed: true, rentAfter: 2300 }).mailedMinimumDays).toBe(95);
     expect(
       check({ mailed: true, lowestRent: undefined }).mailedMinimumDays,
-    ).toBeUndefined();
+    ).toBe(35);
   });
 
   it('knows when the state cap ends', () => {

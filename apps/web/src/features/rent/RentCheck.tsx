@@ -269,6 +269,6 @@ function toInput(answers: Answers): RentCheckInput {
         : Number(wasLower === true ? lowestRent : rentNow),
     startDate: String(startDate),
     noticeDate: noticeDate === undefined ? undefined : String(noticeDate),
-    mailed: answers.mailed === true,
+    mailed: typeof answers.mailed === 'boolean' ? answers.mailed : undefined,
   };
 }

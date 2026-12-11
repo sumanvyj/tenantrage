@@ -287,15 +287,15 @@ export const es: Messages = {
       'La regla del aviso y el límite de renta de California se cuentan desde su renta más baja en los 12 meses antes de que empiece la nueva renta. Busque recibos de renta anteriores o pregúntele a un consejero de inquilinos.',
     noticeTitle: 'Aviso',
     noticeRule:
-      'Para los alquileres mes a mes y otros alquileres periódicos, Civil Code § 827 fija un mínimo de 30 días de aviso por escrito cuando el aumento es del 10% o menos, y de 90 días cuando es más del 10%. Cuenta todos los aumentos de los 12 meses antes de que empiece la nueva renta.',
+      'Para los alquileres mes a mes y otros alquileres periódicos, Civil Code § 827 exige un aviso por escrito, entregado en persona o por correo. No basta con una llamada, un mensaje de texto o un correo electrónico. Fija un mínimo de 30 días de aviso cuando el aumento es del 10% o menos, y de 90 días cuando es más del 10%, contando todos los aumentos de los 12 meses antes de que empiece la nueva renta.',
     minimum: {
-      30: 'Contado así, su aumento es del 10% o menos, así que ese mínimo es de 30 días.',
+      30: 'Contado así, su aumento es del 10% o menos, así que ese mínimo es de 30 días. Si tuvo un descuento en la renta en esos 12 meses, podrían ser 90. Pregúntele a un consejero de inquilinos.',
       90: 'Contado así, su aumento es más del 10%, así que ese mínimo es de 90 días. Si la renta cambió por una revisión obligatoria de sus ingresos o de su hogar (recertificación), son 30 días.',
     },
     minimumUnknown:
-      'Sin su historial de renta, no podemos saber qué mínimo se aplica.',
+      'El mínimo es de al menos 30 días. Sin su historial de renta, no podemos saber si son 90.',
     noticeMailed:
-      'Un aviso enviado por correo necesita más días: 5 más por correo normal dentro de California. El correo urgente de un día para otro y el de fuera del estado se cuentan de otra manera.',
+      'Si el aviso se envió por correo, necesita más días: 5 más desde dentro de California, o 10 más desde otro estado. El correo urgente de un día para otro agrega menos.',
     mailedMinimum: (days: number) => `Con 5 más, son ${days} días.`,
     noticeDays: (days: number) =>
       `Según las fechas que escribió, el aviso llegó ${days === 1 ? '1 día' : `${days} días`} antes de que empiece la nueva renta.`,
@@ -304,14 +304,15 @@ export const es: Messages = {
     noticeLate:
       'Según las fechas que escribió, el aviso llegó después de que empieza la nueva renta. Revise las fechas. Si están bien, hable con un consejero de inquilinos.',
     noticeOther:
-      'Un contrato con fecha de término, otra ley o un acuerdo pueden cambiar estos números.',
+      'Estos días no sirven para un contrato con fecha de término: pregúntele a un consejero de inquilinos sobre esos. Otra ley o un acuerdo pueden exigir más aviso.',
     capTitle: 'El límite de renta de California',
     capRule:
-      'El límite de renta de California (Civil Code § 1947.12) cubre muchas viviendas y exime a muchas otras. En las viviendas que cubre, la renta puede subir como máximo un 5% más el cambio en el costo de vida, y nunca más del 10%, en cualquier período de 12 meses. Se cuenta desde la renta más baja en los 12 meses antes del aumento.',
+      'El límite de renta de California (Civil Code § 1947.12) cubre muchas viviendas y exime a muchas otras. En las viviendas que cubre, la renta puede subir como máximo un 5% más el cambio en el costo de vida, y nunca más del 10%, en cualquier período de 12 meses, en no más de dos aumentos. Se cuenta desde la renta más baja en los 12 meses antes del aumento.',
     capYours: (percent: string) => `Contado así, su aumento es del ${percent}.`,
     capOverTen:
       'Su aumento es más del 10%. Pregúntele a un consejero de inquilinos si el límite cubre su vivienda.',
-    capLink: 'El Fiscal General publica el límite de cada condado:',
+    capLink:
+      'Un aumento de menos del 10% también puede pasar del límite. El Fiscal General publica el límite de cada condado. Use las fechas que incluyen el día en que empieza su nueva renta:',
     capLocal:
       'Algunas ciudades y condados tienen sus propios límites, más bajos. Pregunte en los suyos o a un consejero de inquilinos.',
     capEnds:
@@ -336,7 +337,11 @@ export const es: Messages = {
           `Su aumento es de ${by} al mes, ${more} más que eso.`,
         above:
           'A veces un propietario puede agregar más que el aumento anual, como aumentos guardados de años anteriores (acumulados o «banked») o ciertos costos traspasados («passthroughs»). No los calculamos. Su propietario debe decirle por escrito cuánto es el aumento anual y cuánto es acumulado. Un consejero de la Junta de Rentas puede revisarlo, y pedirle a la Junta de Rentas que revise un aumento es gratis.',
-        once: 'La Junta de Rentas dice que un propietario puede usar el aumento anual solo una vez cada 12 meses, y que antes debe obtener una licencia de aumento de renta.',
+        once: 'Un propietario debe esperar al menos 12 meses después de su último aumento para usar uno anual o acumulado, y antes debe obtener una licencia de aumento de renta.',
+        passthrough:
+          'Si el aviso también agrega un costo traspasado («passthrough»), los porcentajes y los días de aviso que ve aquí pueden ser demasiado bajos. Pregúntele a un consejero de inquilinos.',
+        recent:
+          'Si su renta ya subió en esos 12 meses, pregúntele a un consejero de la Junta de Rentas antes de confiar en esta cifra.',
         noRate:
           'No tenemos la cifra anual de San Francisco para esa fecha. La Junta de Rentas las publica:',
       },
