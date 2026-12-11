@@ -201,15 +201,29 @@ export const vi: Messages = {
     orSearch: 'Hoặc tìm trong tất cả vấn đề',
     photoTitle: 'Quý vị có nhận được thư từ chủ nhà không?',
     photoText:
-      'Thêm một tấm ảnh và chúng tôi sẽ tự điền câu trả lời từ lá thư. Ảnh chỉ ở trên thiết bị của quý vị và không bao giờ được tải lên.',
+      'Thêm một tấm ảnh và chúng tôi sẽ tìm câu trả lời trong đó để quý vị kiểm tra. Ảnh chỉ ở trên thiết bị của quý vị và không bao giờ được tải lên.',
     addPhoto: 'Thêm ảnh',
     noAnswersFound:
-      'Chúng tôi không tìm thấy câu trả lời nào trong ảnh đó. Quý vị có thể tự điền ở bên dưới.',
+      'Chúng tôi không tìm thấy câu trả lời mới nào ở đó. Quý vị có thể tự điền ở bên dưới.',
     fromLetterTitle:
       'Chúng tôi tìm thấy thông tin này trong thư của quý vị. Thông tin có đúng không?',
     missing: 'còn thiếu',
     changeAnswer: 'Thay đổi câu trả lời',
     questionsLeft: (n: number) => `Chỉ còn ${n} câu hỏi`,
+    checkTitle: 'Hãy kiểm tra từng câu trả lời chúng tôi tìm thấy',
+    checkText:
+      'Những thông tin này lấy từ lá thư hoặc lời kể của quý vị. Chúng tôi chỉ dùng những câu quý vị chấp nhận.',
+    useThis: 'Dùng câu này',
+    notRight: 'Không đúng',
+    yearAssumed: (year: number) =>
+      `không ghi năm; chúng tôi tạm hiểu là năm ${year}`,
+    foundAnswers:
+      'Chúng tôi đã tìm thấy thông tin. Quý vị hãy kiểm tra ở bên trên.',
+    pasteTitle: 'Hoặc dán nội dung lá thư',
+    pasteLabel: 'Nội dung lá thư',
+    findAnswers: 'Tìm câu trả lời',
+    copyTip:
+      'Nhiều điện thoại có thể sao chép chữ từ ảnh: mở ảnh, nhấn giữ vào phần chữ, chọn Sao chép, rồi dán vào đây.',
   },
   timeline: {
     late: (n: number) => `Hạn chót của chủ nhà đã qua ${n} ngày.`,

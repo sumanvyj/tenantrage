@@ -245,6 +245,8 @@ function supported(): boolean {
 export async function readPhoto(
   photo: Blob,
   onProgress: (percent: number) => void,
+  /** Skips reading if it hasn't begun; the caller ignores any result. */
+  signal?: AbortSignal,
 ): Promise<string> {
   if (!supported()) throw new PhotoError('device');
   const [tesseract, canvas] = await Promise.all([
@@ -273,6 +275,8 @@ export async function readPhoto(
     throw deviceError(cause);
   }
   try {
+    // Once it has begun, the worker can't be stopped cleanly; let it finish.
+    if (signal?.aborted) throw new Error('Reading was stopped.');
     return (await worker.recognize(canvas)).data.text;
   } finally {
     await worker.terminate();

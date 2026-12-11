@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
-import type { Answers, TenantIssue } from '@tenantrage/shared';
+import type { TenantIssue } from '@tenantrage/shared';
 import { useI18n } from '../../i18n/I18nProvider.tsx';
-import { findAnswers } from './findAnswers.ts';
+import { findAnswers, type Found } from './findAnswers.ts';
 import { PhotoButton } from './PhotoReader.tsx';
 import { sortComplaint } from './sortComplaint.ts';
 
@@ -10,7 +10,7 @@ export interface ComplaintBoxProps {
   /** Kept by the app, so it survives opening a guide. */
   text: string;
   setText: (change: (prev: string) => string) => void;
-  onChoose: (issue: TenantIssue, answers: Answers) => void;
+  onChoose: (issue: TenantIssue, found: Found[]) => void;
   /** Title to show for an issue in the reader's language. */
   titleOf?: (issue: TenantIssue) => string;
 }
@@ -40,14 +40,6 @@ export function ComplaintBox({
     return () => clearTimeout(timer);
   }, [summary]);
 
-  const choose = (issue: TenantIssue) =>
-    onChoose(
-      issue,
-      Object.fromEntries(
-        findAnswers(text, issue.questions).map((f) => [f.questionId, f.value]),
-      ),
-    );
-
   return (
     <section className="complaint">
       <label className="search-label" htmlFor="complaint">
@@ -64,7 +56,7 @@ export function ComplaintBox({
         label={t.reader.addLetterPhoto}
         onText={(letter) => {
           if (!/[a-z]{3,} [a-z]{2,} [a-z]{2,}/i.test(letter))
-            return t.reader.unreadablePhoto;
+            return `${t.reader.unreadablePhoto} ${t.reader.copyTip}`;
           setText((prev) => [prev.trim(), letter.trim()].join('\n\n').trim());
           return undefined;
         }}
@@ -88,7 +80,9 @@ export function ComplaintBox({
                   key={issue.id}
                   type="button"
                   className="button button-primary"
-                  onClick={() => choose(issue)}
+                  onClick={() =>
+                    onChoose(issue, findAnswers(text, issue.questions))
+                  }
                 >
                   {titleOf(issue)} →
                 </button>

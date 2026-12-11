@@ -201,15 +201,27 @@ export const es: Messages = {
     orSearch: 'O busque entre todos los problemas',
     photoTitle: '¿Recibió una carta de su propietario?',
     photoText:
-      'Agregue una foto y completaremos las respuestas según lo que dice. La foto se queda en su dispositivo y nunca se sube a internet.',
+      'Agregue una foto y buscaremos en ella respuestas para que usted las revise. La foto se queda en su dispositivo y nunca se sube a internet.',
     addPhoto: 'Agregar una foto',
     noAnswersFound:
-      'No encontramos respuestas en esa foto. Puede completarlas abajo.',
+      'No encontramos respuestas nuevas ahí. Puede completarlas abajo.',
     fromLetterTitle: 'Encontramos esto en su carta. ¿Está correcto?',
     missing: 'falta',
     changeAnswer: 'Cambiar una respuesta',
     questionsLeft: (n: number) =>
       n === 1 ? 'Solo queda 1 pregunta' : `Solo quedan ${n} preguntas`,
+    checkTitle: 'Revise cada respuesta que encontramos',
+    checkText:
+      'Vienen de su carta o de lo que usted escribió. Solo usamos las que usted acepte.',
+    useThis: 'Usar esto',
+    notRight: 'No es correcto',
+    yearAssumed: (year: number) => `no se indicó el año; supusimos ${year}`,
+    foundAnswers: 'Encontramos algo. Revíselo arriba.',
+    pasteTitle: 'O pegue el texto de la carta',
+    pasteLabel: 'Texto de la carta',
+    findAnswers: 'Buscar respuestas',
+    copyTip:
+      'Muchos teléfonos pueden copiar el texto de una foto: abra la foto, mantenga presionadas las palabras, elija Copiar y luego pegue el texto aquí.',
   },
   timeline: {
     late: (n: number) =>

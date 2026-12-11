@@ -14,6 +14,11 @@ const COMPLAINT =
 
 const complaintBox = () => screen.getByLabelText("What's your landlord doing?");
 
+/** Confirms every answer found. */
+const useAll = () => {
+  for (let b; (b = screen.queryAllByText('Use this')[0]);) fireEvent.click(b);
+};
+
 beforeEach(() => {
   sessionStorage.clear();
   window.location.hash = '#/';
@@ -39,10 +44,12 @@ it('sorts a dumped complaint and asks the tenant to confirm what it found', asyn
   fireEvent.click(screen.getByText(/kept my deposit.*→/));
 
   // The found answers are shown for checking, not turned into a plan.
-  await screen.findByText('We found this in your letter. Does it look right?');
+  await screen.findByText('Check each answer we found');
   expect(screen.getByText('Oct 15, 2026')).toBeInTheDocument();
+  expect(screen.getByText(/we assumed 2026/)).toBeInTheDocument();
   expect(screen.getByText('$2,400.00')).toBeInTheDocument();
   expect(screen.queryByText(/The deadline passed/)).not.toBeInTheDocument();
+  useAll();
 
   fireEvent.change(screen.getByLabelText(/^Your name/), {
     target: { value: 'Alex Rivera' },
@@ -60,7 +67,8 @@ it('reads a letter photo into the same box', async () => {
     target: { files: [new File(['x'], 'letter.jpg', { type: 'image/jpeg' })] },
   });
   fireEvent.click(await screen.findByText(/kept my deposit.*→/));
-  await screen.findByText('We found this in your letter. Does it look right?');
+  await screen.findByText('Check each answer we found');
+  useAll();
   fireEvent.click(screen.getByText('Get my action plan'));
   await screen.findByText('The deadline passed 5 days ago.');
   expect(screen.getByText('Nov 5, 2026')).toBeInTheDocument();
@@ -70,7 +78,7 @@ it('keeps the complaint after opening a guide and coming back', async () => {
   render(<App issues={fixtureIssues} />);
   fireEvent.change(complaintBox(), { target: { value: COMPLAINT } });
   fireEvent.click(screen.getByText(/kept my deposit.*→/));
-  await screen.findByText('We found this in your letter. Does it look right?');
+  await screen.findByText('Check each answer we found');
   act(() => navigate({ name: 'home' }));
   await screen.findByText(/kept my deposit.*→/);
   expect(complaintBox()).toHaveValue(COMPLAINT);
