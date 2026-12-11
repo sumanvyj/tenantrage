@@ -270,17 +270,31 @@ export const es: Messages = {
     timelineTitle: 'Ponga sus pruebas en orden',
     timelineText:
       'Copie este mensaje en un chat de IA que ya use. Le preguntará qué pasó y hará una lista por fecha con las pruebas que tiene, lista para mostrarla a un consejero de inquilinos.',
+    timelineTells: [
+      'Que solo ponga en orden lo que le pasó y no responda preguntas legales.',
+    ],
+    prepareTitle: {
+      counselor: 'Prepárese para hablar con un consejero',
+      'small-claims':
+        'Prepárese para el Tribunal de Reclamos Menores (Small Claims Court)',
+      'rent-board': 'Prepárese para hablar con la Junta de Rentas (Rent Board)',
+    },
+    prepareText:
+      'Copie este mensaje en un chat de IA que ya use. Le hará preguntas sobre su situación y luego le dará un resumen corto, las pruebas que debe llevar y las preguntas que puede hacer.',
+    prepareTells: [
+      'Que reúna los datos de su caso y convierta los temas legales en preguntas, sin decirle si ganaría.',
+      'Que, sobre la ley, use solo esta guía y nunca calcule una fecha límite.',
+    ],
     tellsTitle: 'Lo que este mensaje le indica a la IA:',
     tells: [
-      'Que solo ponga en orden lo que le pasó y no responda preguntas legales.',
       'Que nunca le sugiera retener la renta ni ignorar un aviso.',
       'Que no le pida su nombre ni su dirección.',
       'Que, si usted menciona un desalojo, que le impidieron entrar a su vivienda o documentos de la corte, se detenga y le indique dónde obtener ayuda legal.',
     ],
     noInfo:
-      'Este mensaje no contiene ninguna información suya. Es igual para todas las personas que usan esta guía.',
+      'Estos mensajes no contienen ninguna información suya. Son iguales para todas las personas que usan esta guía.',
     englishNote:
-      'El mensaje está en inglés. Le pide a la IA que responda en español.',
+      'Los mensajes están en inglés. Le piden a la IA que responda en español.',
     copy: 'Copiar mensaje',
     copied: 'Copiado. Péguelo en su chat de IA.',
     copyFailed:

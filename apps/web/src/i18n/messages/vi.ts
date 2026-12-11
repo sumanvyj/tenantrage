@@ -269,17 +269,30 @@ export const vi: Messages = {
     timelineTitle: 'Sắp xếp bằng chứng của quý vị',
     timelineText:
       'Hãy sao chép câu lệnh này vào công cụ trò chuyện AI mà quý vị đang dùng. Nó sẽ hỏi quý vị chuyện gì đã xảy ra, rồi liệt kê theo ngày kèm bằng chứng quý vị có, để quý vị đưa cho chuyên viên tư vấn cho người thuê nhà xem.',
+    timelineTells: [
+      'Chỉ sắp xếp câu chuyện của quý vị theo thứ tự. Không trả lời câu hỏi pháp lý.',
+    ],
+    prepareTitle: {
+      counselor: 'Chuẩn bị nói chuyện với chuyên viên tư vấn',
+      'small-claims': 'Chuẩn bị cho Tòa án Khiếu nại Nhỏ (Small Claims Court)',
+      'rent-board': 'Chuẩn bị nói chuyện với Ủy ban Thuê nhà (Rent Board)',
+    },
+    prepareText:
+      'Hãy sao chép câu lệnh này vào công cụ trò chuyện AI mà quý vị đang dùng. Nó sẽ hỏi về hoàn cảnh của quý vị, rồi đưa ra bản tóm tắt ngắn, những bằng chứng cần mang theo và các câu hỏi để quý vị hỏi.',
+    prepareTells: [
+      'Thu thập sự việc của quý vị và chuyển các vấn đề pháp lý thành câu hỏi. Không nói quý vị có thắng hay không.',
+      'Về luật, chỉ dùng hướng dẫn này và không bao giờ tự tính thời hạn.',
+    ],
     tellsTitle: 'Câu lệnh này yêu cầu AI:',
     tells: [
-      'Chỉ sắp xếp câu chuyện của quý vị theo thứ tự. Không trả lời câu hỏi pháp lý.',
       'Không bao giờ gợi ý giữ lại tiền thuê nhà hoặc bỏ qua một thông báo.',
       'Không hỏi tên hoặc địa chỉ của quý vị.',
       'Nếu quý vị nhắc đến việc bị trục xuất, bị khóa cửa không cho vào nhà hoặc giấy tờ của tòa án, hãy dừng lại và chỉ quý vị đến nơi trợ giúp pháp lý.',
     ],
     noInfo:
-      'Câu lệnh này không có thông tin nào của quý vị. Mọi người dùng hướng dẫn này đều nhận được câu lệnh giống nhau.',
+      'Các câu lệnh này không có thông tin nào của quý vị. Mọi người dùng hướng dẫn này đều nhận được câu lệnh giống nhau.',
     englishNote:
-      'Câu lệnh viết bằng tiếng Anh. Nó yêu cầu AI trả lời bằng tiếng Việt.',
+      'Các câu lệnh viết bằng tiếng Anh. Chúng yêu cầu AI trả lời bằng tiếng Việt.',
     copy: 'Sao chép câu lệnh',
     copied: 'Đã sao chép. Hãy dán vào công cụ trò chuyện AI của quý vị.',
     copyFailed:
