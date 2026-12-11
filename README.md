@@ -89,7 +89,7 @@ Run from the repo root. Each runs across all packages via [Turborepo](https://tu
 | `pnpm format`       | Format everything with Prettier     |
 | `pnpm format:check` | Check formatting without writing    |
 
-After `pnpm build`, `pnpm test:reader` reads made-up letters in Chromium and WebKit, and checks that nothing is sent (`pnpm exec playwright install chromium webkit` first).
+After `pnpm build`, `pnpm test:reader` reads made-up letters in Chromium and WebKit, and checks that nothing is sent (`pnpm exec playwright install chromium webkit` first). `pnpm bench:ocr` measures how well the reader does on made-up letters of varying quality; run it before and after changing the reader.
 
 Two more, for the legal catalog:
 

@@ -80,6 +80,12 @@ async function letters(browser: Browser) {
   const scan = image(await picture(MOVE_OUT + HOLDING));
   return {
     'a photo': [await photo('letter.jpg', MOVE_OUT + HOLDING)],
+    'an upside-down photo': [
+      await photo(
+        'letter.jpg',
+        `<div style="transform:rotate(180deg)">${MOVE_OUT + HOLDING + MORE}</div>`,
+      ),
+    ],
     'a typed PDF': [await pdf(HEADER + MOVE_OUT + HOLDING)],
     'a scanned PDF': [await pdf(scan)],
     'a typed header over a scan': [await pdf(HEADER + scan)],
@@ -150,7 +156,7 @@ async function check(
     // Nothing found is an answer until the tenant says so.
     assert.ok(!(await saved(page)).includes('2026-10-15'), name);
     const status = await page.getByRole('status').first().textContent();
-    assert.doesNotMatch(status!, /couldn't|Not read/, name);
+    assert.doesNotMatch(status!, /couldn't|Not read|Hard to read/, name);
     await page.close();
     console.log(`  ${name}`);
   }

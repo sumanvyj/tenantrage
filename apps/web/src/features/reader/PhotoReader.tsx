@@ -32,20 +32,22 @@ function problems(
       .join('; ');
   };
   const { reader } = t;
-  const unread = named('unreadable');
+  const copyTip = ['unreadable', 'hard', 'device'] as const;
   const lines: [string, string][] = [
-    [unread, `${reader.readFailed(unread)} ${reader.copyTip}`],
+    [named('unreadable'), reader.readFailed(named('unreadable'))],
+    [named('hard'), reader.hardToRead(named('hard'))],
     [named('partial'), reader.partlyRead(named('partial'))],
     [named('locked'), reader.pdfLocked(named('locked'))],
     [named('tooLarge'), reader.tooLarge(named('tooLarge'))],
     [named('pdfDevice'), reader.pdfCantOpen],
-    [named('device'), `${reader.deviceCantRead} ${reader.copyTip}`],
+    [named('device'), reader.deviceCantRead],
     [
       named('skipped'),
       (stopped ? reader.notRead : reader.tooMany)(named('skipped')),
     ],
+    [copyTip.map(named).join(''), reader.copyTip],
   ];
-  return lines.filter(([names]) => names).map(([, line]) => line);
+  return lines.filter(([pages]) => pages).map(([, line]) => line);
 }
 
 /** 1, 2, 3, 5 as "1–3, 5". */

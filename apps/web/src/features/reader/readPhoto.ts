@@ -5,12 +5,18 @@
 import { deviceError, PhotoError } from './photoError.ts';
 import { PAGE_SIZE, straighten } from './straighten.ts';
 
+interface Word {
+  text: string;
+  /** From 0 to 100. */
+  confidence: number;
+}
+
 interface Worker {
   recognize(
     image: HTMLCanvasElement,
     options: Record<string, never>,
     output: Record<string, boolean>,
-  ): Promise<{ data: { text: string } }>;
+  ): Promise<{ data: { text: string; words: Word[] } }>;
   terminate(): Promise<unknown>;
 }
 
@@ -243,13 +249,20 @@ function supported(): boolean {
   );
 }
 
+export interface PageText {
+  text: string;
+  /** How sure the reader is of its words, on average, from 0 to 100. */
+  sureness: number;
+  words: number;
+}
+
 export interface Reader {
   /** Reads a page's text. Fails if the signal aborts. */
   read(
     page: HTMLCanvasElement,
     onProgress: (percent: number) => void,
     signal: AbortSignal,
-  ): Promise<string>;
+  ): Promise<PageText>;
   stop(): Promise<void>;
 }
 
@@ -288,9 +301,17 @@ export async function startReader(): Promise<Reader> {
           once: true,
         });
       });
-      const output = { text: true, blocks: false, hocr: false, tsv: false };
+      const output = { text: true, blocks: true, hocr: false, tsv: false };
       const reading = worker.recognize(page, {}, output);
-      return (await Promise.race([reading, stopped])).data.text;
+      const { text, words } = (await Promise.race([reading, stopped])).data;
+      // Specks get read as short words.
+      const real = words.filter((w) => w.text.length > 2);
+      const total = real.reduce((sum, w) => sum + w.confidence, 0);
+      return {
+        text,
+        sureness: total / (real.length || 1),
+        words: real.length,
+      };
     },
     async stop() {
       await worker.terminate();

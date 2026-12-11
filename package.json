@@ -8,6 +8,7 @@
     "build": "turbo run build && node scripts/check-bundle.ts",
     "test": "node --test scripts/*.test.ts && turbo run test",
     "test:reader": "node scripts/reader-smoke.ts",
+    "bench:ocr": "node scripts/ocr-bench/run.ts",
     "typecheck": "tsc -p scripts/tsconfig.json && turbo run typecheck",
     "format": "prettier --write .",
     "format:check": "prettier --check .",

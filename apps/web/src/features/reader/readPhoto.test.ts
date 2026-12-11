@@ -271,7 +271,18 @@ describe('coreFile', () => {
 
 describe('startReader', () => {
   const worker = {
-    recognize: vi.fn(() => Promise.resolve({ data: { text: 'Dear tenant' } })),
+    recognize: vi.fn(() =>
+      Promise.resolve({
+        data: {
+          text: 'Dear tenant',
+          words: [
+            { text: 'Dear', confidence: 90 },
+            { text: 'tenant', confidence: 80 },
+            { text: '~', confidence: 5 },
+          ],
+        },
+      }),
+    ),
     terminate: vi.fn(() => Promise.resolve()),
   };
 
@@ -293,7 +304,11 @@ describe('startReader', () => {
     const createWorker = vi.fn(() => Promise.resolve(worker));
     tesseract(createWorker);
     const reader = await startReader();
-    await expect(read(reader)).resolves.toBe('Dear tenant');
+    await expect(read(reader)).resolves.toEqual({
+      text: 'Dear tenant',
+      sureness: 85,
+      words: 2,
+    });
     const options = (
       createWorker.mock.calls[0] as unknown as [
         string,
