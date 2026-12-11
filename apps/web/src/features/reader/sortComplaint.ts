@@ -19,17 +19,34 @@ const ORDER: Category[] = [
   'rent',
 ];
 
-const escape = (s: string) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-
 /**
- * How many of the issue's keywords appear, each starting a word. One that's
- * also in the guide's title counts a little more, to break ties.
+ * Each issue's search keywords, in every language, and what they score if
+ * they appear. One that's also in the guide's title counts a little more, to
+ * break ties.
  */
+const KEYWORDS = new WeakMap<TenantIssue, Map<string, number>>();
+
+function keywordsOf(issue: TenantIssue): Map<string, number> {
+  const known = KEYWORDS.get(issue);
+  if (known) return known;
+  const versions = [issue, ...Object.values(issue.translations ?? {})];
+  const title = versions.map((v) => fold(v.title ?? '')).join(' | ');
+  const keywords = new Map<string, number>();
+  for (const keyword of versions.flatMap((v) => v.keywords ?? [])) {
+    const k = fold(keyword);
+    // In languages with spaces, a keyword must start a word.
+    const find = /^[a-z0-9]/.test(k) ? ` ${k}` : k;
+    if (k) keywords.set(find, title.includes(k) ? 1.1 : 1);
+  }
+  KEYWORDS.set(issue, keywords);
+  return keywords;
+}
+
 function keywordScore(text: string, issue: TenantIssue): number {
-  const title = fold(issue.title);
-  return [...new Set(issue.keywords.map(fold))]
-    .filter((k) => new RegExp(`(?<![a-z0-9])${escape(k)}`).test(text))
-    .reduce((n, k) => n + (title.includes(k) ? 1.1 : 1), 0);
+  let score = 0;
+  for (const [keyword, worth] of keywordsOf(issue))
+    if (` ${text}`.includes(keyword)) score += worth;
+  return score;
 }
 
 /**

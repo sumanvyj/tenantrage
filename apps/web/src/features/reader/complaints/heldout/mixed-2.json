@@ -1,0 +1,122 @@
+[
+  {
+    "text": "Me dieron tres days.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Llegué del jale y había un papel pegado diciendo que entregue el apartamento el viernes. Trabajo por día en construcción y no puedo faltar así nomás para buscar dónde ir.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Mi key ya no abre.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Ya pasó mes y medio desde que entregué las llaves y nada del deposit, ni una carta explicando. Ese dinero lo necesito para mis tres niños.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Debajo del sink sale agua cada vez que lavamos y el piso ya se está hundiendo. Mi papá manda mensajes pero el dueño nomás responde que luego viene alguien.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Vivo en el mismo apartamento viejito de SF desde hace doce años y ahora quieren subir de $1,400 a $1,750. Con mi disability check no me alcanza y dicen que todo está más caro.",
+    "guides": ["rent-increase"]
+  },
+  {
+    "text": "Pinapaalis kami by Monday.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Nasa labas lahat ng gamit namin pag-uwi ko galing construction site, pati work boots ko. Sabi ng may-ari wala na raw kaming karapatang pumasok kahit bayad kami this month.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Sabi niya tatawag sa immigration.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "May ipis sa loob ng rice cooker at sa drawer ng mga kutsara kahit nililinis ko gabi-gabi. Tatlo anak ko at ayaw na nilang kumain dito, pero sabi ng landlord bumili lang daw ako ng spray.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Bagong dating lang ako para sa office job ko. Nag-message ang landlord kagabi na dagdag $250 na ang rent sa unang araw ng next month; monthly lang ang agreement namin at wala akong natanggap na papel.",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Naka-wheelchair ako at mag-isa lang dito sa SF. Sinara nila permanently ang elevator kaya kailangan ko pang magpatulong para makalabas, pero pareho pa rin ang rent.",
+    "guides": ["decreased-housing-services"]
+  },
+  {
+    "text": "我才来这边上班两个星期，今天有人送来一叠 court papers，上面有 Summons，还有房东的名字。我英文看得慢，不知道是不是已经决定让我搬走了。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房东说不给搬走就断 power，今天我下班回来真的全黑，隔壁却有电。冰箱里的饭菜都是给三个孩子准备的。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "我帮爸妈问一下，卧室墙角一直湿湿的，擦掉的黑点过几天又长回来。Landlord 说开窗就行，可是下雨的时候那面墙摸起来有水。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "我一个老人住在旧金山，腿脚不好，晚上穿着外套睡还是冷。楼里的 heat 只有早上一小会儿，管理员叫我自己买个小电暖器。",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "搬走后收到 deposit 的账单，扣了八百块换 carpet。那地毯我们搬进去就有旧印子，我爸还有当时拍的照片。",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "房东趁我在 office 的时候自己开门进来，说看看我有没有收拾干净。没有提前通知，已经第三次了，我现在出门都不安心。",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "Sheriff tới đuổi ba mẹ.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tôi đi làm công trình về thì nhà không còn nước, chủ nói chừng nào chịu dọn mới mở lại. Hàng xóm vẫn có water bình thường.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tôi mới chuyển tới làm văn phòng, rent $2,300 mà họ đòi thêm $6,900 tiền deposit, chưa tính tháng đầu. Công ty quản lý nói căn nào trong mấy tòa nhà của họ cũng thu vậy.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Tôi ở SF một mình đã tám năm, tiền cọc vẫn nằm bên chủ nhà mà chưa bao giờ thấy interest hay được trừ vào rent. Tôi hỏi thì họ nói chỉ người có tài khoản ngân hàng mới được tiền lãi.",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "Chủ nói nhà này không có rent control nên muốn tăng bao nhiêu cũng được, lần này tăng 18%. Tôi mới nhận việc văn phòng ở California, không biết ngoài luật của thành phố còn giới hạn nào không.",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "Tôi có ba đứa con, chủ nói muốn renew thì phải gửi hai đứa về ở với người thân vì không thích nhà có nhiều trẻ. Gia đình bên cạnh cũng đông người mà toàn người lớn thì họ không nói gì.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "Mi mamá me pidió que traduzca esto, tengo 16 y no sé qué significa que el dueño va a recuperar la casa. Nos llegó esta carta:\n“Your tenancy will terminate in 60 days.\nThe owner intends to recover possession of the premises.”",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Mag-isa akong matanda rito, may kapansanan, at kailangan ko ang gamot na nasa loob ng bahay. Ito ang iniwan niyang sulat habang nasa clinic ako:\n“The gas service has been disconnected.\nIt will remain off until you vacate the unit.”",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "我一个残疾老人住在旧金山，房租一直按时付，现在他们把支票退回来，还每天打电话要我的社安号，弄得我睡不着。信上写着：\n“Your rent check is enclosed and has not been accepted.\nProvide your Social Security number before submitting further payment.”",
+    "guides": ["sf-landlord-harassment"]
+  },
+  {
+    "text": "Tôi nuôi ba con ở SF, chủ đưa tiền để cả nhà đi nơi khác nhưng bắt ký ngay ngày mai, tôi chưa tìm được chỗ ở. Thư ghi:\n“We offer $8,000 in exchange for your agreement to vacate.\nSign and return this agreement by tomorrow to receive payment.”",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Le pedí que arreglara la tubería y después llamé a la ciudad porque no venía nadie. Ahora me manda esto justo cuando bajaron mis días de trabajo en construcción:\n“Because you involved the city inspector, your parking access is revoked effective immediately.\nYour rent will remain unchanged.”",
+    "guides": ["retaliation", "decreased-housing-services", "repairs-not-made"]
+  },
+  {
+    "text": "Kakalipat ko sa SF para sa office job nitong February 2027, pero may dagdag na buwanang bayad na wala sa ad o sa first page ng lease. Ito ang sagot nila nang magtanong ako:\n“A mandatory resident services fee of $175 is due each month in addition to rent.\nThis fee appears in the addendum on page nine of your lease.”",
+    "guides": ["sf-rental-fee-disclosures"]
+  }
+]

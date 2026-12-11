@@ -123,3 +123,12 @@ Some guides offer a prompt the tenant can copy into an AI chat of their choice. 
 - **English prompt, reader's language reply.** The safety rules are written, and tested, once. The card says in the reader's language what the prompt tells the AI.
 - **Warning.** It is always visible above the copy button. The California courts' "Using AI? Read this first" backs it, and the weekly source check covers those quotes.
 - **Tried on a model before release.** See the [trial record](verification/ai-prompts.md). Try it again when the wording changes or the guides are re-read. A model can still ignore the rules, which is why the warning comes first.
+
+## 8. Complaint matching
+
+The complaint box suggests guides by looking for phrases in what a tenant types. Each guide has a list per language in [`phrases/`](../apps/web/src/features/reader/phrases), and every list is tried on every sentence, so languages can be mixed. A new guide needs an entry in `TOPICS` there (a test fails without one) and phrases in each list.
+
+- **A miss is worse than an extra suggestion**, above all for an eviction or a lockout. Those two guides are linked under the box whatever is typed.
+- **Negation is ignored.** "I haven't been evicted yet" still shows the eviction guide.
+- **Testing.** [`complaints/`](../apps/web/src/features/reader/complaints) has examples written along with the phrases, which must all match, and held-out complaints that another model wrote without seeing the phrases. Score a new held-out set before reading it: that first score is the honest one. Then use its misses, and it becomes a regression test.
+- **What this can't show:** whether real tenants write the way two AI models imagine. Nobody who speaks the languages has checked the phrases.

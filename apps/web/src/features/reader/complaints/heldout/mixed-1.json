@@ -1,0 +1,126 @@
+[
+  {
+    "text": "Aviso dice leave en tres días.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Dice que me vaya by Friday.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Salí del restaurante, locks cambiados.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Me cortó power para sacarme.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Ya pasó un mes desde que entregué las llaves y nada del depósito, ni una carta. Trabajo en cocina y ese money lo necesito para el próximo cuarto.",
+    "guides": ["deposit-not-returned"]
+  },
+  {
+    "text": "Desde que nació mi niña, el manager dice que este edificio es para adultos y que busquemos otro lugar. Antes del baby nunca ponía problemas.",
+    "guides": ["discrimination"]
+  },
+  {
+    "text": "May summons ako, eviction daw.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Tubig pinutol para umalis kami.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Pag-uwi ko galing sa home-care shift, may tumutulong tubig sa ceiling ulit. Three times na akong nag-message, puro next week ang sagot.",
+    "guides": ["repairs-not-made"]
+  },
+  {
+    "text": "Nag-aaral kami ng roommates ko sa kitchen tapos may daga sa tabi ng rice cooker. Sabi ng landlord bumili lang daw kami ng traps kahit sa hallway din may nakikita.",
+    "guides": ["pests"]
+  },
+  {
+    "text": "Lola na ako, pension lang ang income ko, tapos yung SF apartment kong $1,200 magiging $1,500 next month. Dito na ako since 1998, bakit ang laki ngayon?",
+    "guides": ["rent-increase", "rent-increase-notice", "ca-rent-cap"]
+  },
+  {
+    "text": "Pagkatapos kong tumawag sa inspector tungkol sa sirang hagdan, biglang tinanggal yung parking ko. Sabi niya baka next time matuto akong huwag magreklamo.",
+    "guides": [
+      "retaliation",
+      "decreased-housing-services",
+      "sf-landlord-harassment"
+    ]
+  },
+  {
+    "text": "房东说 tomorrow 收回房子。",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "房东把我行李 thrown outside 逼我搬。",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "孩子床后面的墙一直湿湿的，现在长了黑色的东西，整个房间有 musty smell。房东只叫我开窗，可是下雨时墙里面还在渗水。",
+    "guides": ["mold", "repairs-not-made"]
+  },
+  {
+    "text": "我退休了，白天都在旧金山这间屋里，穿着外套手还是冰的。整栋楼的 central heating 只有晚上开一小时，我自己没法调。",
+    "guides": ["sf-no-heat", "repairs-not-made"]
+  },
+  {
+    "text": "我和同学还在睡，房东就用自己的 key 进来量窗户，说他有钥匙就不用先问。之前完全没有 message 或纸条。",
+    "guides": ["entry-without-notice"]
+  },
+  {
+    "text": "我在餐馆上晚班，房东昨晚发 text 说下星期开始每月多交两百。没有信，也没有别的通知，我连下个月的预算都排好了。",
+    "guides": ["rent-increase-notice"]
+  },
+  {
+    "text": "Sheriff bảo mai phải ra.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Dọa gọi ICE ép dọn.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "Tôi làm home care, mới nhận phòng mà họ đòi deposit bằng ba tháng tiền nhà, chưa tính tháng đầu. Công ty này quản lý cả mấy tòa nhà, tôi không biết kiếm đâu ra đủ tiền.",
+    "guides": ["deposit-too-high"]
+  },
+  {
+    "text": "Tôi ở căn này tại San Francisco sáu năm rồi, tiền cọc vẫn nằm bên chủ nhà. Chưa bao giờ thấy interest hay credit trên tiền thuê, có phải tôi phải tự hỏi mới được không?",
+    "guides": ["deposit-interest-unpaid"]
+  },
+  {
+    "text": "Tôi với bạn cùng lớp dọn sạch phòng rồi mà statement trừ $900 cho thảm cũ và mấy vết trầy đã có từ lúc vào. Tôi còn giữ move-in photos chụp đúng những chỗ đó.",
+    "guides": ["deposit-unfair-deductions"]
+  },
+  {
+    "text": "Từ lúc tôi nghỉ hưu, chủ nhà ở SF cứ mang giấy tới bảo ký nhận tiền rồi dọn đi, hôm nay còn nói offer chỉ có giá trị tới tối. Tôi chưa được đem giấy cho con gái đọc mà ông ấy cứ giục ký.",
+    "guides": ["sf-buyout-offer"]
+  },
+  {
+    "text": "Trabajo cerrando el restaurante y encontré esta carta bajo la puerta; no entiendo si ya tengo que salir o todavía puedo contestar.\nNOTICE TO TERMINATE TENANCY\nYou must vacate the premises within 30 days.",
+    "guides": ["eviction-notice"]
+  },
+  {
+    "text": "Nasa bahay pa ang gamit ng baby at sabi niya puputulin ang gas bukas kapag hindi kami umalis, ito yung sulat niya.\nYour gas service will be disconnected tomorrow.\nService will remain off until you surrender possession.",
+    "guides": ["lockout-or-threats"]
+  },
+  {
+    "text": "我做住家护理攒了很久才凑齐搬家钱，这笔清洁费他说不管房间多干净都不会还，合同写的是下面这样。\nA $600 cleaning fee is due before occupancy.\nThis fee is nonrefundable under all circumstances.",
+    "guides": ["deposit-nonrefundable", "move-in-fees"]
+  },
+  {
+    "text": "Tôi sắp chuyển về ở với con gái và muốn chủ nhà xem phòng trước để tôi còn sửa chỗ nào cần, nhưng bà ấy gửi thư này.\nWe do not conduct inspections before residents leave.\nAll cleaning and damage assessments occur after keys are returned.",
+    "guides": ["deposit-pre-move-out-inspection"]
+  },
+  {
+    "text": "Nag-rent kami ng classmates ko sa building na sabi nila masyadong bago para sa SF rent control, pero ang bigat nitong dagdag at wala kaming ibang place agad.\nYour monthly rent will increase from $3,000 to $3,600.\nThis property is not subject to San Francisco rent control.",
+    "guides": ["ca-rent-cap"]
+  },
+  {
+    "text": "以前下餐馆晚班回来还能用楼里的洗衣机，现在房东把洗衣房收走了，房租却一分没少，信里这样写。\nThe laundry room is being converted to owner storage.\nYour monthly rent will remain unchanged.",
+    "guides": ["decreased-housing-services"]
+  }
+]

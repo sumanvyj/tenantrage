@@ -1,12 +1,18 @@
+import { simplified } from './simplified.ts';
+
 /**
- * Letters without their accents: "depósito" → "deposito", "tiền" → "tien". A
- * character that would become more or fewer letters is left alone, so every
- * position in the result is the same position in the text.
+ * Letters without their accents ("depósito" → "deposito", "tiền" → "tien"),
+ * and Traditional Chinese as Simplified ("鎖" → "锁"). A
+ * character that would become
+ * more or fewer letters is left alone, so every position in the result is the
+ * same position in the text.
  */
 export const foldLetters = (text: string) =>
   text.normalize('NFC').replace(/[^\x20-\x7f]/gu, (char) => {
     if (char === 'đ') return 'd';
     if (char === 'Đ') return 'D';
+    const han = simplified(char);
+    if (han !== char) return han;
     const bare = char.normalize('NFD').replace(/\p{M}/gu, '');
     return bare.length === char.length ? bare : char;
   });
@@ -17,11 +23,18 @@ export const plain = (text: string) =>
     .normalize('NFKC')
     .toLowerCase()
     .replace(/['’‘ʼ`]/g, '')
+    .replace(/(?<=\d)[,.](?=\d{3}(?!\d))/g, '') // "$1,400" is one number
     .replace(/[^\p{L}\p{M}\p{N}]+/gu, ' ')
     .trim();
 
 /** What the phrases are matched against: lowercase words without accents. */
 export const fold = (text: string) => foldLetters(plain(text));
+
+/** Whether someone typed Vietnamese with its accents. */
+export const hasVietnameseAccents = (text: string) =>
+  /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i.test(
+    text.normalize('NFC'),
+  );
 
 const ABBREVIATION =
   /\b(?:jan|feb|mar|apr|jun|jul|aug|sept?|oct|nov|dec|mr|mrs|ms|mx|dr|apt|st|ave|blvd|no)\.$/i;

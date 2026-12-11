@@ -193,9 +193,9 @@ export const vi: Messages = {
   },
   reader: {
     complaintPlaceholder:
-      'Hãy kể cho chúng tôi chuyện gì đã xảy ra bằng tiếng Anh. Ví dụ: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
-    englishOnly:
-      'Hiện tại chúng tôi chỉ đọc được nội dung và thư viết bằng tiếng Anh.',
+      'Hãy kể cho chúng tôi chuyện gì đã xảy ra. Ví dụ: Tôi dọn đi ngày 15 tháng 10 mà chủ nhà vẫn giữ $2,400 tiền cọc của tôi. Nhà còn bị mốc nữa.',
+    ownLanguage: 'Quý vị có thể viết bằng ngôn ngữ của mình.',
+    englishOnly: 'Chúng tôi chỉ đọc được ảnh chụp thư viết bằng tiếng Anh.',
     gotPapers: 'Quý vị nhận được thông báo trục xuất hoặc giấy tờ của tòa án?',
     lockedOut:
       'Quý vị bị khóa cửa không cho vào nhà, bị đe dọa, hoặc bị cắt điện, nước, gas?',

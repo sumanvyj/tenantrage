@@ -92,7 +92,11 @@ export function ComplaintBox({
         })}
       </ul>
       <p className="help">{t.reader.privacy}</p>
-      {locale !== 'en' && <p className="help">{t.reader.englishOnly}</p>}
+      {locale !== 'en' && (
+        <p className="help">
+          {t.reader.ownLanguage} {t.reader.englishOnly}
+        </p>
+      )}
       <p role="status" className="visually-hidden">
         {status}
       </p>

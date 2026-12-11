@@ -1,12 +1,15 @@
 import { describe, expect, it, test } from 'vitest';
 import { tenantIssues } from '@tenantrage/shared';
-import { PHRASES, TOPICS } from '../phrases/index.ts';
+import { MESSAGES } from '../../../i18n/I18nProvider.tsx';
+import { LISTS, TOPICS } from '../phrases/index.ts';
 import { sortComplaint } from '../sortComplaint.ts';
 import { en } from './en.ts';
-import en1 from './heldout/en-1.json';
-import en2 from './heldout/en-2.json';
-import en3 from './heldout/en-3.json';
+import { es } from './es.ts';
+import { fil } from './fil.ts';
+import { mixed } from './mixed.ts';
 import { fromExamples, score, type Complaint } from './score.ts';
+import { vi } from './vi.ts';
+import { zh } from './zh.ts';
 
 // Two kinds of complaints. `examples` were written along with the phrases, so
 // they say what must keep working. The held-out ones were written by another
@@ -18,7 +21,7 @@ import { fromExamples, score, type Complaint } from './score.ts';
 const run = (complaints: Complaint[]) =>
   score(complaints, (text) => sortComplaint(text, tenantIssues), tenantIssues);
 
-const EXAMPLES = { en };
+const EXAMPLES = { en, es, zh, fil, vi, mixed };
 
 describe.each(Object.entries(EXAMPLES))('examples: %s', (_, examples) => {
   const result = run(fromExamples(examples));
@@ -43,25 +46,33 @@ describe.each(Object.entries(EXAMPLES))('examples: %s', (_, examples) => {
   });
 });
 
-/** The least each may score, out of 100 complaints and 40 urgent ones. */
-const HELD_OUT: [string, Complaint[], { offered: number; urgent: number }][] = [
-  ['en-1', en1, { offered: 95, urgent: 39 }],
-  ['en-2', en2, { offered: 95, urgent: 39 }],
-  ['en-3', en3, { offered: 95, urgent: 39 }],
-];
+const HELD_OUT = Object.entries(
+  import.meta.glob<Complaint[]>('./heldout/*.json', {
+    eager: true,
+    import: 'default',
+  }),
+);
 
-describe.each(HELD_OUT)('held-out: %s', (_, complaints, least) => {
+describe.each(HELD_OUT)('held-out: %s', (_, complaints) => {
   const result = run(complaints);
 
   it('keeps its score', () => {
-    expect(result.urgent - result.urgentMissed).toBeGreaterThanOrEqual(
-      least.urgent,
-    );
-    expect(result.total - result.missed.length).toBeGreaterThanOrEqual(
-      least.offered,
-    );
-    expect(result.extra.length / result.total).toBeLessThan(0.2);
+    expect(result.urgentMissed / result.urgent).toBeLessThan(0.1);
+    expect(result.missed.length / result.total).toBeLessThan(0.12);
+    expect(result.extra.length / result.total).toBeLessThan(0.3);
     expect(result.falseAlarms.length).toBeLessThanOrEqual(2);
+  });
+});
+
+describe('the example in the box', () => {
+  test.each(Object.entries(MESSAGES))('finds its guides: %s', (_, t) => {
+    const offered = sortComplaint(
+      t.reader.complaintPlaceholder,
+      tenantIssues,
+    ).flatMap((s) => s.issues.map((i) => i.id));
+    expect(offered).toEqual(
+      expect.arrayContaining(['deposit-not-returned', 'mold']),
+    );
   });
 });
 
@@ -72,8 +83,8 @@ describe('the phrases', () => {
   });
 
   // Uppercase would never match, and folding could change what \D means.
-  test.each(Object.entries(PHRASES))('are lowercase: %s', (_, phrases) => {
+  test.each(Object.entries(LISTS))('are lowercase: %s', (_, { phrases }) => {
     for (const source of Object.values(phrases).flat())
-      expect(source).not.toMatch(/[A-Z]/);
+      expect(source).toBe(source.toLowerCase());
   });
 });

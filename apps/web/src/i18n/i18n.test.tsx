@@ -194,7 +194,7 @@ describe('an issue with only its homepage text translated', () => {
 });
 
 describe('reader and timeline in Spanish', () => {
-  it('translates the complaint box and says it reads English', () => {
+  it('translates the complaint box and says which languages it reads', () => {
     window.history.replaceState(null, '', '/es/');
     render(
       <I18nProvider>
@@ -205,7 +205,9 @@ describe('reader and timeline in Spanish', () => {
     expect(
       screen.getByPlaceholderText(t.reader.complaintPlaceholder),
     ).toBeInTheDocument();
-    expect(screen.getByText(t.reader.englishOnly)).toBeInTheDocument();
+    expect(
+      screen.getByText(`${t.reader.ownLanguage} ${t.reader.englishOnly}`),
+    ).toBeInTheDocument();
     expect(screen.getByText(t.reader.addLetterPhoto)).toBeInTheDocument();
 
     fireEvent.change(

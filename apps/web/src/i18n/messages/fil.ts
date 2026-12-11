@@ -196,9 +196,10 @@ export const fil: Messages = {
   },
   reader: {
     complaintPlaceholder:
-      'Ikuwento sa amin ang nangyari sa Ingles. Halimbawa: I moved out October 15 and they still have my $2,400 deposit. There was mold too.',
+      'Ikuwento sa amin ang nangyari. Halimbawa: Lumipat ako noong Oktubre 15 at hindi pa ibinabalik ang deposito kong $2,400. May amag din.',
+    ownLanguage: 'Maaari kayong sumulat sa sarili ninyong wika.',
     englishOnly:
-      'Sa ngayon, teksto at mga sulat na nasa Ingles lang ang kaya naming basahin.',
+      'Mga litrato lang ng sulat na nasa Ingles ang kaya naming basahin.',
     gotPapers:
       'Nakatanggap ba kayo ng abiso ng eviction o mga papeles ng korte?',
     lockedOut:
