@@ -9,6 +9,9 @@ import { at, go } from './testing.ts';
 
 const byId = (id: string) => tenantIssues.find((i) => i.id === id)!;
 
+// Each test fills in a whole questionnaire, or visits five languages.
+vi.setConfig({ testTimeout: 15_000 });
+
 beforeEach(() => {
   localStorage.clear();
   sessionStorage.clear();
