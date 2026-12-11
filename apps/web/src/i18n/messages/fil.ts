@@ -213,6 +213,8 @@ export const fil: Messages = {
     pdfPages: (file: string, pages: string) => `${file} (p. ${pages})`,
     readFailed: (pages: string) =>
       `Hindi namin ito mabasa: ${pages}. Subukan ulit gamit ang mas malinaw na litrato sa maliwanag na lugar.`,
+    hardToRead: (pages: string) =>
+      `Mahirap basahin: ${pages}. Suriing mabuti ang nakita namin doon, o subukan ang mas malapit na litrato sa maliwanag na lugar.`,
     partlyRead: (pages: string) =>
       `May bahagi nito na hindi namin mabasa: ${pages}. Magdagdag ng litrato nito para walang makaligtaan.`,
     pdfLocked: (files: string) =>

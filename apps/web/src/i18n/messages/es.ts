@@ -211,6 +211,8 @@ export const es: Messages = {
     pdfPages: (file: string, pages: string) => `${file} (pág. ${pages})`,
     readFailed: (pages: string) =>
       `No pudimos leer esto: ${pages}. Inténtelo de nuevo con una foto más clara y con buena luz.`,
+    hardToRead: (pages: string) =>
+      `Difícil de leer: ${pages}. Revise con cuidado lo que encontramos ahí, o pruebe con una foto más cercana y con buena luz.`,
     partlyRead: (pages: string) =>
       `No pudimos leer una parte de esto: ${pages}. Agregue una foto para que no falte nada.`,
     pdfLocked: (files: string) =>

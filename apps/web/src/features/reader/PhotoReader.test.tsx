@@ -50,7 +50,12 @@ it.each<[string, PageResult[], string]>([
       page('unreadable', 3),
       page('unreadable', 5),
     ],
-    `${en.reader.readFailed('a.jpg; notice.pdf (p. 2–3, 5)')} ${en.reader.copyTip}`,
+    en.reader.readFailed('a.jpg; notice.pdf (p. 2–3, 5)') + en.reader.copyTip,
+  ],
+  [
+    'a page that was hard to read',
+    [page('read', 1), page('hard', 2)],
+    en.reader.hardToRead('notice.pdf (p. 2)') + en.reader.copyTip,
   ],
   ['part of a page', [page('partial')], en.reader.partlyRead('notice.pdf')],
   ['a locked PDF', [page('locked')], en.reader.pdfLocked('notice.pdf')],

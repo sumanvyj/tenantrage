@@ -190,6 +190,8 @@ export const zhHant: Messages = {
     pdfPages: (file: string, pages: string) => `${file}（第 ${pages} 頁）`,
     readFailed: (pages: string) =>
       `我們無法讀取：${pages}。請在光線充足的地方重拍一張較清晰的照片再試。`,
+    hardToRead: (pages: string) =>
+      `不易讀取：${pages}。請仔細核對我們從中找到的資料，或在光線充足的地方靠近一點重拍。`,
     partlyRead: (pages: string) =>
       `有部分內容無法讀取：${pages}。請加入該頁的照片，以免遺漏。`,
     pdfLocked: (files: string) =>

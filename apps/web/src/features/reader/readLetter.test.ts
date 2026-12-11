@@ -17,13 +17,15 @@ vi.mock('./readPhoto.ts', () => ({ openPhoto: vi.fn(), startReader: vi.fn() }));
 vi.mock('./straighten.ts', () => ({ straighten: (c: unknown) => c }));
 
 const SCANNED = 'You moved out of the unit.';
+/** What the photo reader gives for a page. */
+const said = (text: string, sureness = 95) => ({ text, sureness, words: 30 });
 const reader = { read: vi.fn(), stop: vi.fn() };
 const close = vi.fn();
 const canvas = () => document.createElement('canvas');
 
 beforeEach(() => {
   vi.resetAllMocks();
-  reader.read.mockResolvedValue(SCANNED);
+  reader.read.mockResolvedValue(said(SCANNED));
   vi.mocked(startReader).mockResolvedValue(reader);
   vi.mocked(openPhoto).mockImplementation(async () => canvas());
 });
@@ -51,8 +53,8 @@ const statuses = async (files: File[]) =>
 
 describe('photos', () => {
   it('reads several in order, with one reader', async () => {
-    reader.read.mockResolvedValueOnce('This is page one.');
-    reader.read.mockResolvedValueOnce('This is page two.');
+    reader.read.mockResolvedValueOnce(said('This is page one.'));
+    reader.read.mockResolvedValueOnce(said('This is page two.'));
     const letter = await read([photo('1.jpg'), photo('2.jpg')]);
     expect(letter).toEqual({
       text: 'This is page one.\n\nThis is page two.',
@@ -68,7 +70,7 @@ describe('photos', () => {
   it('carries on after one it cannot read', async () => {
     vi.mocked(openPhoto).mockRejectedValueOnce(new PhotoError('tooLarge'));
     vi.mocked(openPhoto).mockRejectedValueOnce(new Error('odd'));
-    reader.read.mockResolvedValueOnce('~ . |');
+    reader.read.mockResolvedValueOnce(said('~ . |'));
     expect(
       await statuses([photo(), photo('b'), photo('c'), photo('d')]),
     ).toEqual(['tooLarge', 'unreadable', 'unreadable', 'read']);
@@ -87,6 +89,16 @@ describe('photos', () => {
       'image.jpg (2)',
     ]);
   });
+});
+
+it('names pages it was not sure of, but keeps their text', async () => {
+  reader.read.mockResolvedValue(said(SCANNED, 70));
+  const letter = await read([photo()]);
+  expect(letter.pages).toEqual([{ file: 'a.jpg', status: 'hard' }]);
+  expect(letter.text).toBe(SCANNED);
+  // Typed text is sure, whatever else is on the page.
+  pdf(scan('Example Office'));
+  expect(await statuses([PDF])).toEqual(['read']);
 });
 
 describe('PDFs', () => {
@@ -112,13 +124,13 @@ describe('PDFs', () => {
   it('says when part of a page could not be opened', async () => {
     pdf(scan('Example Office', true));
     expect(await statuses([PDF])).toEqual(['partial']);
-    reader.read.mockResolvedValue('');
+    reader.read.mockResolvedValue(said(''));
     pdf(scan('', true));
     expect(await statuses([PDF])).toEqual(['unreadable']);
   });
 
   it('keeps a page that has only a little text', async () => {
-    reader.read.mockResolvedValue('');
+    reader.read.mockResolvedValue(said(''));
     pdf(scan('Jordan Sample'));
     expect(await read([PDF])).toMatchObject({
       text: 'Jordan Sample',
@@ -165,7 +177,7 @@ describe('limits', () => {
 
   it('keeps what was read when stopped', async () => {
     const controller = new AbortController();
-    reader.read.mockResolvedValueOnce(SCANNED);
+    reader.read.mockResolvedValueOnce(said(SCANNED));
     reader.read.mockImplementationOnce(async () => {
       controller.abort();
       throw new Error('aborted');
@@ -186,7 +198,7 @@ it('counts pages as PDFs are opened', async () => {
   pdf(typed('a'), typed('b'));
   reader.read.mockImplementation(async (_canvas, onPercent) => {
     onPercent(50);
-    return SCANNED;
+    return said(SCANNED);
   });
   const progress = vi.fn();
   await readLetter([photo(), PDF], progress, new AbortController().signal);

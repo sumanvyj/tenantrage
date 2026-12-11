@@ -204,6 +204,8 @@ export const en = {
     pdfPages: (file: string, pages: string) => `${file} (p. ${pages})`,
     readFailed: (pages: string) =>
       `We couldn't read this: ${pages}. Try again with a clearer photo in bright light.`,
+    hardToRead: (pages: string) =>
+      `Hard to read: ${pages}. Check what we found there carefully, or try a closer photo in bright light.`,
     partlyRead: (pages: string) =>
       `Part of this couldn't be read: ${pages}. Add a photo of it so nothing is missed.`,
     pdfLocked: (files: string) =>

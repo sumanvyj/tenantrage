@@ -208,6 +208,8 @@ export const vi: Messages = {
     pdfPages: (file: string, pages: string) => `${file} (tr. ${pages})`,
     readFailed: (pages: string) =>
       `Chúng tôi không đọc được: ${pages}. Quý vị hãy thử lại với ảnh rõ hơn ở nơi đủ sáng.`,
+    hardToRead: (pages: string) =>
+      `Khó đọc: ${pages}. Quý vị hãy kiểm tra kỹ những gì chúng tôi tìm thấy ở đó, hoặc thử chụp gần hơn ở nơi đủ sáng.`,
     partlyRead: (pages: string) =>
       `Có phần chúng tôi không đọc được: ${pages}. Quý vị hãy thêm ảnh chụp phần này để không bỏ sót.`,
     pdfLocked: (files: string) =>

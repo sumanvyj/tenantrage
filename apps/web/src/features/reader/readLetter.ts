@@ -3,7 +3,13 @@
 
 import { PhotoError, type PhotoProblem } from './photoError.ts';
 import { isPdf, openPdf, type Pdf } from './readPdf.ts';
-import { openPhoto, startReader, type Reader } from './readPhoto.ts';
+import {
+  openPhoto,
+  startReader,
+  type PageText,
+  type Reader,
+} from './readPhoto.ts';
+import { readUpright } from './readUpright.ts';
 import { straighten } from './straighten.ts';
 
 export interface PageResult {
@@ -12,10 +18,11 @@ export interface PageResult {
   /** Which page of a PDF, from 1, when it has several. */
   page?: number;
   /**
+   * - `hard`: read, but the reader wasn't sure of it.
    * - `partial`: some of the page couldn't be opened.
    * - `skipped`: past a limit, or the tenant stopped.
    */
-  status: 'read' | 'partial' | 'skipped' | PhotoProblem;
+  status: 'read' | 'hard' | 'partial' | 'skipped' | PhotoProblem;
 }
 
 export interface LetterRead {
@@ -35,6 +42,9 @@ export const MAX_PDF_BYTES = 20_000_000;
 /** The most pages to read like photos in one go. Each takes a few seconds. */
 export const MAX_SCANS = 15;
 export const MAX_LETTERS = 60_000;
+
+/** A page the reader is less sure of than this was hard to read. */
+const HARD = 85;
 
 /** Whether a scan gave words, and not the specks of a blank or blurred page. */
 const hasWords = (text: string) => /[a-z]{3,} [a-z]{2,} [a-z]{2,}/i.test(text);
@@ -77,27 +87,30 @@ export async function readLetter(
     letters += text.length;
   };
 
-  /** Reads a page like a photo. Empty if it has no words on it. */
-  const scan = async (canvas: HTMLCanvasElement): Promise<string> => {
+  /** Reads a page like a photo. Its text is empty if it has no words on it. */
+  const scan = async (canvas: HTMLCanvasElement): Promise<PageText> => {
     const page = pages.length + 1;
     reader ??= startReader();
     const { read } = await reader;
-    const text = await read(
-      canvas,
-      (percent) => onProgress({ page, pages: total, percent }),
-      signal,
+    const { text, ...rest } = await readUpright(canvas, (turned) =>
+      read(
+        turned,
+        (percent) => onProgress({ page, pages: total, percent }),
+        signal,
+      ),
     );
     // Safari frees a canvas's memory only when it's emptied.
     canvas.width = 0;
-    return hasWords(text) ? text.trim() : '';
+    return { text: hasWords(text) ? text.trim() : '', ...rest };
   };
 
   const readPhotoPage = async (file: File): Promise<PageResult['status']> => {
     if (scans >= MAX_SCANS) return 'skipped';
     scans++;
-    const text = await scan(await openPhoto(file));
+    const { text, sureness } = await scan(await openPhoto(file));
     keep(text);
-    return text ? 'read' : 'unreadable';
+    if (!text) return 'unreadable';
+    return sureness < HARD ? 'hard' : 'read';
   };
 
   const readPdfPage = async (
@@ -111,9 +124,10 @@ export async function readLetter(
     scans++;
     const { canvas, partial } = await render();
     const scanned = await scan(straighten(canvas));
-    keep(scanned);
-    if (!text && !scanned) return 'unreadable';
-    return partial ? 'partial' : 'read';
+    keep(scanned.text);
+    if (!text && !scanned.text) return 'unreadable';
+    if (partial) return 'partial';
+    return !text && scanned.sureness < HARD ? 'hard' : 'read';
   };
 
   const readPage = async (
