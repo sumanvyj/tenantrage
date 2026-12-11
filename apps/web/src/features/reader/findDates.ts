@@ -13,6 +13,8 @@ export interface Match<T> extends Place {
   /** The value where Spanish or Vietnamese is written around it, if different. */
   inDayFirst?: T | null;
   assumedYear?: number;
+  /** Numbers that could be read month-first or day-first. */
+  ambiguous?: boolean;
 }
 
 /** Month names in English, Spanish and Filipino, for text without accents. */
@@ -106,6 +108,7 @@ export function findDates(text: string, today: string): Match<string>[] {
         match.value = year ? monthFirst : sure;
         // Someone writing Spanish or Vietnamese could mean March 4 or April 3.
         match.inDayFirst = dayFirst ?? sure ?? null;
+        match.ambiguous = first <= 12 && second <= 12;
         if (!year && !match.value && !dayFirst) return undefined;
       } else {
         const month = MONTH_NAMES.findIndex((name) => name.test(g.month!)) + 1;

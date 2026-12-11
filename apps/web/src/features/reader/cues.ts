@@ -26,10 +26,12 @@ export interface Rule {
   cues: Cue[];
   /** Words that say it's about something else. The closest words win. */
   other?: RegExp;
+  /** Any of those in the same clause is enough. */
+  strict?: boolean;
   /** Skip a figure or date whose sentence matches. */
   unless?: RegExp;
-  /** Skip one with these words anywhere around it. */
-  unlessNear?: RegExp;
+  /** Skip all of them if the paragraph matches. */
+  unlessAnywhere?: RegExp;
   /** Skip one whose sentence matches before it, or in its own clause after. */
   unlessBefore?: RegExp;
   /** The answer can't be later than today. */
@@ -40,7 +42,7 @@ export interface Rule {
 const NOT_YET = new RegExp(
   [
     // English
-    "\\b(?:vacate|move out|leave|surrender)\\s+(?:on|by|before)\\b|\\b(?:must|will|shall|should|would|need to|needs to|have to|has to|going to|gonna|plan(?:s|ning)? to|intend to|wants?|told (?:me|us) to|please)\\b|\\bnotice to\\b|\\broommates? (?:moved|left)\\b|\\bno later than\\b|\\b(?:moving|leaving) (?:out )?(?:on|by)\\b|n't (?:yet )?(?:moved|left|vacated)",
+    "\\b(?:vacate|move out|leave|surrender)\\s+(?:on|by|before)\\b|\\b(?:must|will|shall|should|would|need to|needs to|have to|has to|going to|gonna|plan(?:s|ning)? to|intend to|wants?|told (?:me|us) to|please)\\b|\\bnotice to\\b|\\bno later than\\b|\\b(?:moving|leaving) (?:out )?(?:on|by)\\b|n't (?:yet )?(?:moved|left|vacated)",
     // Spanish
     '\\b(?:debe|debo|debemos|deben|tiene que|tengo que|tenemos que|tienen que|hay que|antes del?|a mas tardar|voy a|vamos a|planeo|pienso|quiere[ns]? que|pide[ns]? que|dice[ns]? que|quiero|me sal(?:ga|iera)|saldre|mudare|para el|hasta el|favor de)\\b',
     // Chinese
@@ -81,13 +83,82 @@ const OTHER_MONEY: ByLanguage = {
 };
 const OTHER_MONEY_ANY = anyOf(OTHER_MONEY);
 
-/** Paid back in several amounts, which nothing here adds up. */
-const IN_PARTS =
-  /\b(?:each|twice|pagos de|cada|hai lan|mot lan|dalawang beses|first|two checks|dos cheques)\b|各|分[两三]/;
+const whole = (sources: string[]) =>
+  new RegExp(`(?<![a-z])(?:${sources.join('|')})`);
 
-/** A deposit paid in several amounts, which nothing here adds up. */
-const SEVERAL =
-  /\b(?:separate|plus (?:a|another)|an(?:other|d later)|pet deposit|key deposit|installments?|split|parts?|advertised|offered|otros|despues otros|partes|pagos|bo sung|nop them|hulog|hati)\b|分[两二三]|两次|两笔|另外/;
+/** Paid, or paid back, in several amounts, which nothing here adds up. */
+const IN_PARTS = whole([
+  '(?:separate|pet deposit|key deposit|installments?|each|twice|(?:two|three|2|3|several) (?:parts|payments|checks|cheques|transfers)|another \\$|plus (?:a |an |another )?\\$|then (?:they )?(?:another )?\\$|and later|partial payments?)(?![a-z])|\\+ ?\\$',
+  '(?:(?:dos|tres|2|3) (?:partes|pagos|cheques|abonos|veces)|abonos|otros \\$?\\d|otro deposito|cada uno|(?:luego|despues|mas) (?:otros|\\$|me (?:dio|dieron|mando)))(?![a-z])',
+  '分[两二三几开]|两次|两笔|三次|各|另外|先(?:退|付|给|交|还|过|畀|俾)|再(?:退|付|给|交|补|转|过|畀|俾)|又(?:退|付|给|补|转)|补',
+  '(?:dalawang|tatlong|2|3) (?:beses|bayad|refund|hulog|tseke|check)|hulog|hati|tig-?\\$|tapos (?:ulit )?\\$|muna(?![a-z])',
+  '(?:hai|ba|2|3|mot) lan(?![a-z])|lan (?:dau|1|2|hai|thu)|bo sung|nop them|dong them|coc them|sau do|dot (?:dau|1|2)',
+]);
+
+/** The writer isn't sure. */
+const UNSURE = whole([
+  "not (?:totally |really |100% )?sure|(?:don't|dont|can't|cant|do not|cannot) (?:remember|recall|know)|forg[eo]t|i think|i guess|maybe|probably|approximately|roughly|either|or so(?![a-z])|something like|(?:around|about) \\$?\\d",
+  'no (?:me acuerdo|recuerdo|estoy segur|se (?:que|cuanto|cual|si|bien))|creo que|tal vez|quiza|mas o menos|alrededor|aproximad|como (?:el|\\$|unos)',
+  '不确定|不记得|记不清|记不得|忘了|大概|左右|好像|可能|差不多|唔记得|唔肯定|唔知系|记唔|不知道是',
+  '(?:hindi|di)(?: ko)?(?: na)?(?: ako)? (?:sure|sigurado|alam|maalala|matandaan)|yata|siguro(?![a-z])|mga \\$?\\d|parang',
+  '(?:khong|ko|k|chang) (?:nho|chac|ro|biet)|hinh nhu|co le|khoang|chac la',
+]);
+
+/** Someone else's, or another home's. */
+const NOT_THIS = whole([
+  'room ?-?mates?|housemate|neighbor|my (?:friend|sister|brother|cousin|mom|son|daughter|ex)(?![a-z])|(?:previous|other|another|new|next|current) (?:place|apartment|apt|unit|home|house|landlord)',
+  'compan[ei]r[oa]|vecin[oa]|mi (?:amig|herman|prim|hij)|otro (?:apart|depa|lugar|cuarto)|(?:apartamento|depa|lugar) (?:nuevo|anterior)|nuevo (?:apart|depa|lugar)',
+  '室友|邻居|朋友|同屋|新(?:房|家|公寓|屋|居|租)|另一',
+  'kasama ko|kapitbahay|kaibigan|kapatid|bagong|ibang (?:apartment|bahay|unit)|(?:dati|dating|lumang) (?:apartment|unit|bahay)',
+  'ban cung phong|hang xom|o chung|(?:can|nha|cho) (?:moi|khac)(?![a-z])',
+]);
+
+/** A date that's denied, or only planned. */
+const NOT_THAT_DAY = whole([
+  "not (?:the|when|my|on|until)(?![a-z])|(?:is|was|did)n't|(?:i'm|we're|i am|we are) (?:moving|leaving)|planned|planning|scheduled|supposed to|deadline|until|lease end|expires?",
+  'no (?:es|fue|era) (?:la|el|cuando)|planeaba|pensaba|iba a|ibamos a|plazo|fecha limite|vence|hasta',
+  '不是|唔系|原本|本来|到期|会(?:在|喺)|明年|下个?月',
+  'hindi (?:yung|iyon|iyan|ito|ang|yun|pa (?:ako|kami))|mag-?mo-?move|balak|plano|sana(?![a-z])|deadline',
+  'khong phai|chua (?:don|chuyen)|ke hoach|den ngay|het han|sang nam',
+]);
+
+/** Money that's only promised, offered or asked for, or that didn't clear. */
+const NOT_PAID = whole([
+  "will(?![a-z])|would|[a-z]+'ll|going to|should|must|supposed to|promis|said|says|agreed|offer|wants?(?![a-z])|ask|request|demand|if(?![a-z])|until|settle|claim|told|bounce|cancel",
+  'dij(?:o|eron)|dice|prometi|va a|van a|ofrec|quiere|ped[ii]|pidi|deberia|debe|rebot|supuest',
+  '答应|承诺|会|将|要求|提出|愿意|想|应该|说|话(?!费)|跳票|退票|未到账',
+  'sabi|pangako|nangako|ibabalik|babalik|ibibigay|magbabalik|gusto|alok|dapat|nag-?bounce|daw(?![a-z])|raw(?![a-z])',
+  'hua|noi|se(?![a-z])|muon|doi(?![a-z])|de nghi|hen(?![a-z])|phai|bao(?![a-z])',
+]);
+
+/** A check that didn't clear. */
+const BOUNCED = /bounce|rebot|跳票|退票|空头/;
+
+/** A deposit that's only advertised or asked for. */
+const NOT_HELD = whole([
+  'advertis|listing|listed|offer|settle|waive|asking for|asks? for|wants? (?:a|me)|would be|requires?|first month|last month|total move-?in|includ',
+  'anunci|ofrec|quiere[ns]? (?:un|cobrar)|me pide[n]?|incluy|primer mes',
+  '广告|首月|第一个月|包括|连同|一共包',
+  'alok|hinihingi|kasama ang|unang buwan',
+  'quang cao|doi coc|bao gom|thang dau',
+]);
+
+const either = (...patterns: RegExp[]) =>
+  new RegExp(patterns.map((p) => `(?:${p.source})`).join('|'));
+
+/** Wording that's clearly English, so 4/5/2026 is April 5. */
+const ENGLISH =
+  /(?<![a-z'])(?:the|and|my|i|was|they|is|it|you|your|on)(?![a-z'])/;
+const NOT_ENGLISH =
+  /(?![\u0000-\u007f])\p{L}|(?<![a-z'])(?:mi|mis|que|por|una|pero|fue|los|las|con|ako|ko|ang|ng|yung|namin|kami|mga|hindi|wala|noong|nung|po|toi|khong|nha|tien|cua|ngay|coc|minh|duoc|roi|thang|chu)(?![a-z'])/u;
+
+/** Whether text, through `foldForCues` or not, is plain English. */
+export const isEnglish = (text: string) =>
+  ENGLISH.test(text.toLowerCase()) && !NOT_ENGLISH.test(text.toLowerCase());
+
+/** Wording for something that's already happened, in English. */
+export const PAST =
+  /\b(?:moved|vacated|returned|turned in|handed|dropped|gave|left|surrendered)\b/;
 
 const DEPOSIT: ByLanguage = {
   en: '(?:security )?deposit',
@@ -102,7 +173,7 @@ export const PART_OF_DEPOSIT =
   /^ ?(?:of|from|out of|off|del|de(?= (?:mi|el|nuestro|su) )|sa|mula sa|galing sa|tu|trong) (?:(?:my|the|our|your|mi|el|nuestro|su|tien|aking|aming) )?(?:security )?(?:deposit|deposito|coc)\b|^ ?(?:of|from|out of) (?:it|that)\b/;
 
 const MOVED_OUT: ByLanguage = {
-  en: 'moved[- ]?out|move-?out date|move out date|moveout|move-out was|(?:have )?vacated|surrendered possession|(?:returned|turned in|gave back|handed (?:in|over|back)|dropped off|gave (?:them|him|her|the landlord|my landlord|back)) (?:all )?(?:the |your |my |our )?keys|keys were returned|keys? back|left (?:the|my|our|that) (?:apartment|apt|place|unit|home|house|flat|room)|(?:my|our) last day|moving out|(?:been )?out (?:since|as of)|moved away',
+  en: 'moved[- ]?out|move-?out date|move out date|moveout|move-out was|(?:have )?vacated|surrendered possession|(?:returned|turned in|gave back|handed (?:in|over|back)|dropped off|gave (?:them|him|her|the landlord|my landlord|back)) (?:all )?(?:the |your |my |our )?keys|keys were returned|keys? back|left (?:the|my|our|that) (?:apartment|apt|place|unit|home|house|flat|room)|(?:my|our) last day (?:there|living|in the)|(?:been )?out (?:since|as of)|moved away',
   es: 'me mude\\b(?! (?:a|al|aqui|aca)\\b)|nos mudamos(?! (?:a|al|aqui|aca)\\b)|me sali|nos salimos|sali(?:mos)?\\b|deje (?:el|la|mi)\\b|dejamos (?:el|la)\\b|desocup(?:e|amos)\\b|(?:entreg(?:ue|amos)|devolvi|devolvimos|regrese|regresamos|di) (?:las |mis )?llaves|me fui|nos fuimos|desaloj(?:e|amos)\\b|me mude fuera|fecha de salida|ultimo dia|deje (?:vacio|vacia|la)|dejamos (?:vacio|vacia)|ya no vivo',
   zh: '搬走|搬空|搬[^。，,]{1,2}走|搬出|搬离|搬咗|搬左|搬了(?!进)|迁出|迁离|退租|退房|(?:交|还|退)(?:还|回|返|了|咗|左|出)*(?:钥匙|锁匙)|离开|走咗|钥匙(?:都|也|就)?(?:交|还)',
   fil: 'lumipat|umalis|nag[- ]?move[- ]?out|naka-?move[- ]?out|na-?move[- ]?out|move[- ]?out ko|move[- ]?out namin|(?:i?sinauli|i?binalik|i?sinoli|naisauli|naibalik)[^,.]{0,18} (?:mga )?susi|(?:na)?isoli[^,.]{0,14} (?:susi|keys)|iniwan|last day ko|huling araw|pag-?alis|paglipat',
@@ -126,13 +197,16 @@ export const RULES: Record<string, Rule> = {
   moveOutDate: {
     cues: each(MOVED_OUT),
     other: anyOf(OTHER_DATE),
-    unless: NOT_YET,
+    strict: true,
+    unless: either(NOT_YET, NOT_THAT_DAY, NOT_THIS),
+    unlessAnywhere: UNSURE,
     pastOnly: true,
   },
   depositAmount: {
     cues: each(DEPOSIT),
     other: OTHER_MONEY_ANY,
-    unlessNear: SEVERAL,
+    unless: either(UNSURE, NOT_THIS, NOT_HELD),
+    unlessAnywhere: IN_PARTS,
     unlessBefore: anyOf({
       ...RETURNED,
       fil: `${RETURNED.fil}|i?kinaltas|i?binawas|ibabawas`,
@@ -142,7 +216,8 @@ export const RULES: Record<string, Rule> = {
   returnedAmount: {
     cues: each(RETURNED),
     other: OTHER_MONEY_ANY,
-    unless: IN_PARTS,
+    unless: either(UNSURE, NOT_THIS, NOT_PAID),
+    unlessAnywhere: either(IN_PARTS, BOUNCED),
   },
   // The date printed on a list of charges isn't the day it arrived.
   statementDate: { cues: [] },

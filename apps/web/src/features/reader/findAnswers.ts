@@ -2,6 +2,8 @@ import type { Answer, Question } from '@tenantrage/shared';
 import { todayLocal } from '../../lib/routing.ts';
 import {
   hideNotReturned,
+  isEnglish,
+  PAST,
   PART_OF_DEPOSIT,
   RULES,
   type Language,
@@ -26,16 +28,16 @@ const STOP = new Set(
   ),
 );
 
-/** How close two scores must be for neither to be the clear answer. */
-const CLOSE = 0.8;
-/** How well a value must fit for a different one to make it uncertain. */
-const CONFIDENT = 0.5;
+/** Below this, the words are too far away to mean anything. */
+const RELATED = 0.25;
 
 /** A new sentence is a new topic. */
 const SENTENCE_END = /[.;!?]\s|[。！？；]/;
 /** Where a new clause starts, after a value. */
 const CLAUSE_END =
   / (?:and|but|y|pero|at|va|nhung|ma)(?: |$)|[，,]?\s?(?:但|而|却|可是)/;
+const COMMA = /[,，、]/;
+const CLAUSE_START = new RegExp(`${CLAUSE_END.source}|${COMMA.source}`);
 
 const oneLine = (text: string) => text.replace(/\s+/g, ' ').trim();
 
@@ -95,23 +97,26 @@ function score(
     text
       .slice(match.end, Math.min(match.end + 30, next))
       .split(/[.;!?]\s|[\n$。！？；]|\.$/)[0] ?? '';
-  const clause = after.split(CLAUSE_END)[0] ?? '';
+  const clause =
+    text
+      .slice(match.end, Math.min(match.end + 90, next))
+      .split(SENTENCE_END)[0]!
+      .split(CLAUSE_END)[0] ?? '';
+  const near = after.split(CLAUSE_END)[0] ?? '';
+  // The words have to be in the same clause. A date can open one: "On
+  // October 15, I moved out".
+  const opening = before.split(CLAUSE_START).at(-1) ?? '';
+  const closing =
+    question.type === 'date'
+      ? (/^[,，]?[^,，]*/.exec(near)?.[0] ?? '')
+      : (near.split(COMMA)[0] ?? '');
 
   const closest = (pattern: RegExp) => {
-    const last = [...before.matchAll(pattern)].at(-1);
-    // "$2,400 deposit, $500 back": the deposit is the one before.
-    const taken =
-      last &&
-      i > 0 &&
-      from === matches[i - 1]!.end &&
-      before.length === match.start - from &&
-      last.index <= 6 &&
-      /[,，]/.test(before.slice(last.index));
-    const back =
-      last && !taken
-        ? 1 / (1 + (before.length - last.index - last[0].length) / 30)
-        : 0;
-    const [first] = after.matchAll(pattern);
+    const last = [...opening.matchAll(pattern)].at(-1);
+    const back = last
+      ? 1 / (1 + (opening.length - last.index - last[0].length) / 30)
+      : 0;
+    const [first] = closing.matchAll(pattern);
     if (!first) return back;
     const end = first.index + first[0].length;
     // "rent $3,000 deposit $2,400": a word right before the next one is its.
@@ -124,7 +129,7 @@ function score(
   const best = { score: 0, language: 'en' as Language };
   if (
     rule.unless?.test(`${before} ${clause}`) ||
-    rule.unlessNear?.test(`${before} ${after}`) ||
+    rule.unlessAnywhere?.test(text) ||
     (rule.unlessBefore &&
       `${before}|${clause.split(/[,，]/)[0]}`.search(rule.unlessBefore) >= 0) ||
     (question.id === 'depositAmount' && PART_OF_DEPOSIT.test(after))
@@ -138,8 +143,53 @@ function score(
       best.language = language;
     }
   }
-  if (rule.other && closest(rule.other) >= best.score) best.score = 0;
+  if (rule.other && closest(rule.other) >= (rule.strict ? RELATED : best.score))
+    best.score = 0;
   return best;
+}
+
+/**
+ * Whether nothing else in the sentence could be the answer: "$2,000, then
+ * $500 more" or "the 4th or the 5th". Something plainly about another matter
+ * doesn't count.
+ */
+function alone(
+  text: string,
+  matches: Match<Answer>[],
+  i: number,
+  question: Question,
+): boolean {
+  const match = matches[i]!;
+  return matches.every((other, j) => {
+    if (j === i) return true;
+    if (other.value !== undefined && other.value === match.value) return true;
+    const between =
+      j < i
+        ? text.slice(other.end, match.start)
+        : text.slice(match.end, other.start);
+    if (SENTENCE_END.test(between)) return true;
+    const others = Object.entries(RULES).filter(([id]) =>
+      question.type === 'date'
+        ? false
+        : id !== question.id && /amount/i.test(id),
+    );
+    const about = others.some(
+      ([id, rule]) =>
+        score(text, matches, j, { ...question, id }, rule).score > RELATED,
+    );
+    const elsewhere = RULES[question.id]?.other;
+    return (
+      about ||
+      (elsewhere !== undefined &&
+        score(
+          text,
+          matches,
+          j,
+          { ...question, id: '' },
+          { cues: [{ language: 'en', pattern: elsewhere }] },
+        ).score > RELATED)
+    );
+  });
 }
 
 function textPattern(questionId: string): RegExp | undefined {
@@ -238,14 +288,24 @@ export function findAnswers(
       const matches = question.type === 'date' ? dates : money;
       matches.forEach((match, i) => {
         const fit = score(folded, matches, i, question, rule);
-        if (fit.score <= 0.25) return;
+        if (fit.score <= RELATED) return;
+        const english = fit.language === 'en' && isEnglish(paragraph);
+        // "4/5/2026" is April 5 only in English. And "December 20", written
+        // in early December, might be a plan rather than last year's.
+        const unclear =
+          (match.ambiguous && !english) ||
+          (match.assumedYear &&
+            match.assumedYear < Number(today.slice(0, 4)) &&
+            !(english && PAST.test(folded))) ||
+          !alone(folded, matches, i, question);
         const dayFirst = fit.language === 'es' || fit.language === 'vi';
-        const value =
-          (match.inDayFirst !== undefined &&
-          (dayFirst ||
-            (typeof match.inDayFirst === 'number' && fit.language !== 'en'))
-            ? match.inDayFirst
-            : match.value) ?? undefined;
+        const value = unclear
+          ? undefined
+          : ((match.inDayFirst !== undefined &&
+            (dayFirst ||
+              (typeof match.inDayFirst === 'number' && fit.language !== 'en'))
+              ? match.inDayFirst
+              : match.value) ?? undefined);
         if (rule.pastOnly && value !== undefined && String(value) > today)
           return;
         candidates.push({
@@ -260,9 +320,6 @@ export function findAnswers(
   }
   candidates.sort((a, b) => b.score - a.score);
   // Each figure or date answers at most one question: the one it fits best.
-  const bestFit = new Map<Match<Answer>, string>();
-  for (const c of candidates)
-    if (!bestFit.has(c.match)) bestFit.set(c.match, c.questionId);
   const settled = new Set<string>();
   const usedMatches = new Set<Match<Answer>>();
   for (const c of candidates) {
@@ -271,12 +328,9 @@ export function findAnswers(
     settled.add(questionId);
     usedMatches.add(match);
     const rivals = candidates.filter(
-      (r) =>
-        r.questionId === questionId &&
-        bestFit.get(r.match) === questionId &&
-        r.value !== c.value &&
-        r.score >= Math.min(CONFIDENT, c.score * CLOSE),
+      (r) => r.questionId === questionId && r.value !== c.value,
     );
+    // More than one answer: leave it to the tenant.
     for (const r of rivals) usedMatches.add(r.match);
     if (c.value === undefined || rivals.length > 0) continue;
     found.push({
