@@ -13,15 +13,27 @@ describe('tenantIssues', () => {
   });
 
   it('gives help, never a letter, for an eviction or a lockout', () => {
-    for (const id of ['eviction-notice', 'lockout-or-threats']) {
-      const issue = tenantIssues.find((i) => i.id === id)!;
-      expect(issue).toMatchObject({
-        urgent: true,
-        workflow: 'information',
-        questions: [],
-      });
-      expect(issue.letterTemplate).toBeUndefined();
-    }
+    const eviction = tenantIssues.find((i) => i.id === 'eviction-notice')!;
+    expect(eviction).toMatchObject({ urgent: true, workflow: 'guided' });
+    expect(eviction.letterTemplate).toBeUndefined();
+    // No letter, so nothing asks who it's from or to.
+    for (const id of ['tenantName', 'landlordName', 'unitAddress'])
+      expect(eviction.questions.map((q) => q.id)).not.toContain(id);
+    const plan = generateActionPlan(
+      eviction,
+      { papers: 'court', howServed: 'handed' },
+      '2026-12-10',
+    );
+    expect(plan.applicability).toBe('seek-legal-help');
+    expect(plan.letter).toBeUndefined();
+
+    const lockout = tenantIssues.find((i) => i.id === 'lockout-or-threats')!;
+    expect(lockout).toMatchObject({
+      urgent: true,
+      workflow: 'information',
+      questions: [],
+    });
+    expect(lockout.letterTemplate).toBeUndefined();
   });
 
   it('drafts one repair letter for four guides, with help first', () => {

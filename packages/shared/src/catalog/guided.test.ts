@@ -66,7 +66,102 @@ const entrySteps = {
 };
 const { log, ask, hours, counselor, harassment } = entrySteps;
 
+// Always help first and a lawyer last; never a letter or a date.
+const EV = {
+  help: 'Get qualified help today',
+  respond: 'Respond on time if you got court papers',
+  handed: 'If someone handed you the court papers',
+  left: 'If the court papers were left',
+  late: 'If 10 or more days have passed',
+  pay: 'If you got a 3-day notice to pay',
+  fix: 'If you got a 3-day notice to fix',
+  quit3: 'If you got a 3-day notice to move out',
+  end: 'If you got a 30-, 60- or 90-day notice',
+  verbal: 'If your landlord told you to leave',
+  notice: 'If you got a notice, not court papers',
+  locked: 'If your landlord changed the locks',
+  reason: 'Ask a lawyer if the eviction reason',
+};
+const evicted = (
+  name: string,
+  answers: Answers,
+  steps: (keyof typeof EV)[],
+): Scenario => ({
+  name,
+  answers,
+  plan: 'seek-legal-help',
+  letter: false,
+  steps: ['help', ...steps, 'reason'].map((k) => EV[k as keyof typeof EV]),
+});
+const COURT = { papers: 'court' };
+
 const SCENARIOS: Record<string, Scenario[]> = {
+  'eviction-notice': [
+    evicted('court papers, not saying how', COURT, ['respond']),
+    evicted('court papers, handed over', { ...COURT, howServed: 'handed' }, [
+      'respond',
+      'handed',
+    ]),
+    evicted('court papers, left and mailed', { ...COURT, howServed: 'left' }, [
+      'respond',
+      'left',
+    ]),
+    evicted('court papers, some other way', { ...COURT, howServed: 'other' }, [
+      'respond',
+    ]),
+    evicted(
+      'handed over 9 days ago',
+      { ...COURT, howServed: 'handed', papersDate: daysAgo(9) },
+      ['respond', 'handed'],
+    ),
+    evicted(
+      'handed over 10 days ago: the deadline may be close or passed',
+      { ...COURT, howServed: 'handed', papersDate: daysAgo(10) },
+      ['respond', 'handed', 'late'],
+    ),
+    evicted(
+      'left and mailed 20 days ago',
+      { ...COURT, howServed: 'left', papersDate: daysAgo(20) },
+      ['respond', 'left', 'late'],
+    ),
+    evicted(
+      'not sure when the papers came',
+      { ...COURT, howServed: 'handed', papersDate: UNSURE },
+      ['respond', 'handed'],
+    ),
+    evicted('3-day notice to pay', { papers: 'pay' }, ['pay', 'notice']),
+    evicted('3-day notice to fix', { papers: 'fix' }, ['fix', 'notice']),
+    evicted('3-day notice to move out', { papers: 'quit3' }, [
+      'quit3',
+      'notice',
+    ]),
+    evicted('30-, 60- or 90-day notice', { papers: 'end' }, ['end', 'notice']),
+    evicted('told to leave, nothing in writing', { papers: 'verbal' }, [
+      'verbal',
+    ]),
+    evicted('something else, or not sure', { papers: 'other' }, [
+      'respond',
+      'notice',
+    ]),
+    evicted(
+      'a notice, with court-paper answers left over',
+      { papers: 'pay', howServed: 'handed', papersDate: daysAgo(20) },
+      ['pay', 'notice'],
+    ),
+    evicted(
+      'told to leave and locked out',
+      { papers: 'verbal', lockedOut: true },
+      ['verbal', 'locked'],
+    ),
+    evicted(
+      'court papers and utilities shut off',
+      { ...COURT, howServed: 'handed', lockedOut: true },
+      ['respond', 'handed', 'locked'],
+    ),
+    evicted('not locked out', { papers: 'verbal', lockedOut: false }, [
+      'verbal',
+    ]),
+  ],
   'deposit-unfair-deductions': [
     {
       name: 'got the list today',

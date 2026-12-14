@@ -2,6 +2,25 @@
 
 What each plan's new wording rests on. Sources stay `verifiedBy: 'ai-only'`.
 
+## Eviction notice or court papers, 2026-12-12
+
+The plan has no letter and computes no date: it only picks steps. The courts' self-help pages (selfhelp.courts.ca.gov/eviction-tenant, /notice, /notice-types, /summons-complaint, /respond) were read on 2026-12-12 with their folded sections open, which `pnpm check:sources` now also does. Civ. Code § 1946.1 was read on leginfo the same day.
+
+| Where                       | Claim                                                                                                                 | Rests on                                    |
+| --------------------------- | --------------------------------------------------------------------------------------------------------------------- | ------------------------------------------- |
+| Handed the papers           | 10 court days, including papers left nearby after refusing them; Day 1 is the next day; skip weekends, court holidays | /respond, /summons-complaint; CCP § 1167(a) |
+| Left or posted, then mailed | 10 calendar days plus 10 court days after mailing; Day 1 is the day after; the mailing date is the postmark           | /respond                                    |
+| More than 14 days since     | The deadline may have passed; may still file if no Request to Enter Default; file the Answer as best you can          | /respond                                    |
+| 3-day pay or fix            | Day 1 is the next day, 3 days without weekends or court holidays; past-due rent only; doing what it says              | /notice-types, /notice                      |
+| 3-day fix                   | Under the Tenant Protection Act it comes before a 3-day notice to quit                                                | /notice-types                               |
+| 3-day quit                  | Count every day; a weekend or holiday last day moves to the next business day                                         | /notice-types, /notice                      |
+| 30-, 60- or 90-day          | 30 under a year, 60 a year or more, but 30 can be enough; 90 for Section 8; just cause, relocation money              | /notice-types; Civ. Code § 1946.1(c), (d)   |
+| Nothing in writing          | A written notice comes first, with the courts' three exceptions; only a court case can evict                          | /eviction-tenant, /notice; Attorney General |
+| A notice, not court papers  | Not a court form; a court case can follow; a sheriff can make you leave if you lose                                   | /notice                                     |
+| Locked out                  | Only a court case can evict; the lockout guide. The 911 line is safety advice, not law                                | Attorney General                            |
+
+A separate check found that 10 court days can end 12 to 14 calendar days after papers are handed over, so the "more than 14 days" step can come after the deadline; the step says "may", and the handed step tells the tenant how to count. It also asked for "usually" on the 30/60-day split (now "30 days can be enough in some cases", from § 1946.1(c)–(d)) and not to call 90-day notices Section 8 only (now "the courts describe"). Two older sentences, unchanged here, rest on no quote of their own: "California's law has occupancy rules and exempts some properties" (last step), and the negotiation sentence, which now cites /summons-complaint.
+
 ## Deposit charges and move-out inspection, 2026-12-11
 
 Civ. Code § 1950.5 was read in full on leginfo on 2026-12-11 ("Amended by Stats. 2025, Ch. 340, Sec. 1. (AB 414) Effective January 1, 2026."). Every quote the two guides cite, old and new, was matched to that page. CCP § 1161 was read the same day.

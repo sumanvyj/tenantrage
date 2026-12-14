@@ -586,14 +586,51 @@
     "actionSteps": [
       "Get qualified help today",
       "Respond on time if you got court papers",
+      "If someone handed you the court papers: count 10 court days",
+      "If the court papers were left with someone else or posted, then mailed",
+      "If 10 or more days have passed since you got court papers",
+      "If you got a 3-day notice to pay rent or move out",
+      "If you got a 3-day notice to fix a problem or move out",
+      "If you got a 3-day notice to move out with no option to pay or fix",
+      "If you got a 30-, 60- or 90-day notice",
+      "If your landlord told you to leave but gave you nothing in writing",
+      "If you got a notice, not court papers",
+      "If your landlord changed the locks, removed your things or shut off utilities",
       "Ask a lawyer if the eviction reason is allowed"
     ],
     "stepDescriptions": [
       "Call a legal aid office or a lawyer. To find free or low-cost legal aid near you, go to www.LawHelpCA.org. Tell them the date you got the notice or court papers.",
       "If someone handed you eviction court papers (a Summons and Complaint), you usually have 10 court days to file your response papers. Saturdays, Sundays and court holidays do not count. If you got the papers another way, your deadline may be different. Contact local legal help right away to confirm your deadline. Negotiating with your landlord does not replace filing your response on time.",
+      "If someone handed you the court papers, or left them near you when you refused to take them, you have 10 court days to file your Answer. Day 1 is the day after you got them. Don’t count Saturdays, Sundays or court holidays. Ask local legal help to confirm your exact deadline.",
+      "If the papers were given to someone else at your home or work, or posted at your home, and a copy was mailed to you, you have more time: 10 calendar days plus 10 court days after the server mailed them. Day 1 is the day after the mailing, and the mailing date is the postmark date, so keep the envelope. Ask local legal help to confirm your exact deadline.",
+      "Your deadline may be very close, or may already have passed: 10 court days can end as soon as 12 days after papers are handed to you. If it has passed and your landlord hasn’t yet filed a Request to Enter Default, you may still be able to file an Answer, but you need to do it right away. If you can’t get legal help before your deadline, fill out the Answer as best you can.",
+      "Day 1 is the day after you got the notice. Then count 3 days, not counting Saturdays, Sundays or court holidays. This notice can include only past-due rent, not fees like late fees, bounced-check fees or utilities, and it is not valid if it asks for more than you owe. If you agree you owe the rent and pay the full amount the notice asks for by the deadline, your landlord shouldn’t start an eviction case. If the amount looks wrong, get legal help before the deadline.",
+      "Day 1 is the day after you got the notice. Then count 3 days, not counting Saturdays, Sundays or court holidays. The notice must ask you to fix the problem within 3 days or move out. If you agree with the notice and fix the problem by the deadline, your landlord shouldn’t start an eviction case. If California’s Tenant Protection Act covers your home, your landlord must give you this notice before a 3-day notice to move out that doesn’t let you fix the problem.",
+      "Day 1 is the day after you got the notice. Then count 3 days, including weekends and holidays. If the last day is a weekend or holiday, the deadline is the next business day. The deadline is not a date you must be out by: your landlord still has to win a court case before a sheriff can make you leave. If California’s Tenant Protection Act covers your home, your landlord usually must first give you a notice that lets you fix the problem. Ask legal help whether yours is valid.",
+      "The courts say a landlord uses a 30-day notice to end a month-to-month rental if you have rented for less than a year, and a 60-day notice if you have rented for a year or more. But 30 days can be enough in some cases, such as when another tenant or resident has lived there less than a year. The courts describe a 90-day notice used for Section 8 housing. Many landlords need a just cause to end a rental. If the law applies, the notice must list the just cause, and your landlord may have to give you money to help you move (relocation assistance).",
+      "Your landlord must give you a written notice before they can ask a judge to make you move out. The courts say a notice might not be needed if you had a lease for a set time and it ended, you gave notice to move out but didn’t leave, or you live where you work and your job ended. Even then, the only lawful way to evict a tenant is through a court case. If you get court papers (a Summons and Complaint), you usually have only 10 court days to respond. Get legal help right away.",
+      "A notice is not a court form. But if you don’t do what it says by the deadline, your landlord can start a court case to evict you, and you’ll get a copy of the court papers. If that happens, you usually have only 10 court days to respond, or the judge can decide the case without hearing from you. Get legal help right away. If you lose in court, a sheriff can make you leave your home.",
+      "If you are in danger, call 911. The only lawful way to evict a tenant is through a court case. Read the guide “My landlord locked me out, cut my utilities, or is threatening me”, and tell the legal help you call what happened.",
       "Ask a lawyer whether California Civil Code § 1946.2 or a local just-cause law covers your home, and whether your landlord’s reason and notice follow that law. California’s law has occupancy rules and exempts some properties. The state law and a local just-cause law do not both apply to the same property."
     ],
-    "questions": [],
+    "questions": [
+      "papers: What did you get?",
+      "papers help: If you got court papers, choose that, even if you also got a notice before.",
+      "papers=court: Court papers: a Summons and a Complaint (an eviction court case, also called an unlawful detainer)",
+      "papers=pay: A 3-day notice to pay rent or move out (pay or quit)",
+      "papers=fix: A 3-day notice to fix a problem or move out (perform covenants or quit)",
+      "papers=quit3: A 3-day notice to move out, with no option to pay or fix",
+      "papers=end: A 30-, 60- or 90-day notice to move out",
+      "papers=verbal: Nothing in writing: my landlord told me to leave",
+      "papers=other: Something else, or I’m not sure",
+      "howServed: If you got court papers: how did you get them?",
+      "howServed=handed: Someone handed them to me, or left them near me when I refused them",
+      "howServed=left: They were given to someone else at my home or work, or posted at my home, and a copy was mailed to me",
+      "howServed=other: Another way, or I’m not sure",
+      "papersDate: If you got court papers: the date you got them",
+      "papersDate help: If they were mailed after being left or posted, keep the envelope: the postmark date matters.",
+      "lockedOut: Has your landlord changed the locks, removed your things, or shut off your utilities?"
+    ],
     "letter": [],
     "eligibility": [
       "You rent your home in California.",
@@ -606,7 +643,8 @@
       "Every page of the notice or court papers",
       "The date you got the papers and how they were delivered",
       "Your lease and proof of rent payments",
-      "Messages with your landlord"
+      "Messages with your landlord",
+      "If court papers were mailed to you, the envelope with its postmark"
     ],
     "cities": [
       "SF: Get qualified help today",
