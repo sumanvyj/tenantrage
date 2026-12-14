@@ -51,6 +51,64 @@ export const translations: IssueTranslations = {
         },
         {
           title:
+            'Si alguien le entregó en mano los documentos judiciales: cuente 10 días hábiles judiciales',
+          description:
+            'Si alguien le entregó en mano los documentos judiciales, o los dejó cerca de usted cuando se negó a recibirlos, tiene 10 días hábiles judiciales para presentar su Contestación (Answer). El día 1 es el día después de recibirlos. No cuente los sábados, los domingos ni los días festivos de los tribunales. Pida a un servicio de ayuda legal local que confirme su plazo exacto.',
+        },
+        {
+          title:
+            'Si los documentos judiciales se dejaron con otra persona o se fijaron en su casa, y luego se enviaron por correo',
+          description:
+            'Si los documentos se entregaron a otra persona en su casa o trabajo, o se fijaron en su casa, y le enviaron una copia por correo, tiene más tiempo: 10 días calendario más 10 días hábiles judiciales después de que la persona que hizo la entrega se los envió por correo. El día 1 es el día después del envío, y la fecha del envío es la fecha del matasellos, así que guarde el sobre. Pida a un servicio de ayuda legal local que confirme su plazo exacto.',
+        },
+        {
+          title:
+            'Si han pasado 10 días o más desde que recibió los documentos judiciales',
+          description:
+            'Es posible que su plazo esté muy cerca o que ya haya vencido: 10 días hábiles judiciales pueden terminar apenas 12 días después de que le entreguen los documentos en mano. Si ya venció y su propietario todavía no ha presentado una Solicitud para Registrar la Rebeldía (Request to Enter Default), es posible que aún pueda presentar una Contestación (Answer), pero debe hacerlo de inmediato. Si no puede conseguir ayuda legal antes de su plazo, llene la Contestación lo mejor que pueda.',
+        },
+        {
+          title:
+            'Si recibió un aviso de 3 días para pagar la renta o desocupar',
+          description:
+            'El día 1 es el día después de recibir el aviso. Luego cuente 3 días, sin contar los sábados, los domingos ni los días festivos de los tribunales. Este aviso solo puede incluir renta atrasada, no cargos como recargos por pago tardío, cargos por cheques sin fondos ni servicios públicos, y no es válido si pide más de lo que usted debe. Si está de acuerdo en que debe la renta y paga la cantidad completa que pide el aviso antes del plazo, su propietario no debería iniciar un caso de desalojo. Si la cantidad parece incorrecta, busque ayuda legal antes del plazo.',
+        },
+        {
+          title:
+            'Si recibió un aviso de 3 días para corregir un problema o desocupar',
+          description:
+            'El día 1 es el día después de recibir el aviso. Luego cuente 3 días, sin contar los sábados, los domingos ni los días festivos de los tribunales. El aviso debe pedirle que corrija el problema en 3 días o que desocupe. Si está de acuerdo con el aviso y corrige el problema antes del plazo, su propietario no debería iniciar un caso de desalojo. Si la Ley de Protección al Inquilino de California (Tenant Protection Act) cubre su vivienda, su propietario debe darle este aviso antes de darle un aviso de 3 días para desocupar que no le permita corregir el problema.',
+        },
+        {
+          title:
+            'Si recibió un aviso de 3 días para desocupar, sin la opción de pagar o corregir',
+          description:
+            'El día 1 es el día después de recibir el aviso. Luego cuente 3 días, incluidos los fines de semana y los días festivos. Si el último día cae en fin de semana o día festivo, el plazo es el siguiente día hábil. El plazo no es una fecha en la que deba haberse ido: su propietario todavía tiene que ganar un caso judicial antes de que un alguacil (sheriff) pueda obligarlo a irse. Si la Ley de Protección al Inquilino de California (Tenant Protection Act) cubre su vivienda, por lo general su propietario primero debe darle un aviso que le permita corregir el problema. Pregunte a un servicio de ayuda legal si su aviso es válido.',
+        },
+        {
+          title: 'Si recibió un aviso de 30, 60 o 90 días',
+          description:
+            'Según los tribunales, un propietario usa un aviso de 30 días para terminar un arrendamiento de mes a mes si usted ha rentado por menos de un año, y un aviso de 60 días si ha rentado por un año o más. Pero en algunos casos bastan 30 días, por ejemplo cuando otro inquilino o residente ha vivido allí menos de un año. Los tribunales describen un aviso de 90 días que se usa para viviendas de Section 8. Muchos propietarios necesitan una causa justa para terminar un arrendamiento. Si la ley se aplica, el aviso debe indicar la causa justa, y es posible que su propietario tenga que darle dinero para ayudarle a mudarse (asistencia para la reubicación).',
+        },
+        {
+          title:
+            'Si su propietario le dijo que se fuera pero no le dio nada por escrito',
+          description:
+            'Su propietario debe darle un aviso por escrito antes de poder pedirle a un juez que le ordene desocupar. Los tribunales dicen que es posible que no se necesite un aviso si usted tenía un contrato de arrendamiento por un plazo fijo y terminó, si avisó que se mudaría pero no se fue, o si vive donde trabaja y su empleo terminó. Aun así, la única manera legal de desalojar a un inquilino es mediante un caso judicial. Si recibe documentos judiciales (una Citación y Demanda), por lo general tiene solo 10 días hábiles judiciales para responder. Busque ayuda legal de inmediato.',
+        },
+        {
+          title: 'Si recibió un aviso, no documentos judiciales',
+          description:
+            'Un aviso no es un formulario judicial. Pero si no hace lo que dice antes del plazo, su propietario puede iniciar un caso judicial para desalojarlo, y usted recibirá una copia de los documentos judiciales. Si eso sucede, por lo general tiene solo 10 días hábiles judiciales para responder; de lo contrario, el juez puede decidir el caso sin escucharlo. Busque ayuda legal de inmediato. Si pierde en el tribunal, un alguacil (sheriff) puede obligarlo a dejar su vivienda.',
+        },
+        {
+          title:
+            'Si su propietario cambió las cerraduras, sacó sus pertenencias o cortó los servicios públicos',
+          description:
+            'Si está en peligro, llame al 911. La única manera legal de desalojar a un inquilino es mediante un caso judicial. Lea la guía “Mi propietario me cerró el acceso, me cortó los servicios o me está amenazando” y cuéntele lo que pasó a la ayuda legal a la que llame.',
+        },
+        {
+          title:
             'Pregúntele a un abogado si el motivo del desalojo está permitido',
           description:
             'Pregúntele a un abogado si California Civil Code § 1946.2 o una ley local de causa justa cubre su vivienda, y si el motivo y el aviso de su propietario cumplen con esa ley. La ley de California tiene reglas de ocupación y exime a algunas propiedades. La ley estatal y una ley local de causa justa no se aplican ambas a la misma propiedad.',
@@ -61,7 +119,45 @@ export const translations: IssueTranslations = {
         'La fecha en que recibió los documentos y cómo se los entregaron',
         'Su contrato de arrendamiento y comprobantes de pago de renta',
         'Mensajes con su propietario',
+        'Si le enviaron documentos judiciales por correo, el sobre con su matasellos',
       ],
+      questions: {
+        papers: {
+          label: '¿Qué recibió?',
+          helpText:
+            'Si recibió documentos judiciales, elija esa opción, aunque también haya recibido antes un aviso.',
+          options: {
+            court:
+              'Documentos judiciales: una Citación y Demanda (Summons and Complaint), es decir, un caso judicial de desalojo, también llamado demanda de desalojo (unlawful detainer)',
+            pay: 'Un aviso de 3 días para pagar la renta o desocupar (pay or quit)',
+            fix: 'Un aviso de 3 días para corregir un problema o desocupar (perform covenants or quit)',
+            quit3:
+              'Un aviso de 3 días para desocupar, sin la opción de pagar o corregir',
+            end: 'Un aviso de 30, 60 o 90 días para desocupar',
+            verbal: 'Nada por escrito: mi propietario me dijo que me fuera',
+            other: 'Otra cosa, o no estoy seguro',
+          },
+        },
+        howServed: {
+          label: 'Si recibió documentos judiciales: ¿cómo los recibió?',
+          options: {
+            handed:
+              'Alguien me los entregó en mano, o los dejó cerca de mí cuando me negué a recibirlos',
+            left: 'Se los dieron a otra persona en mi casa o trabajo, o los fijaron en mi casa, y me enviaron una copia por correo',
+            other: 'De otra manera, o no estoy seguro',
+          },
+        },
+        papersDate: {
+          label:
+            'Si recibió documentos judiciales: la fecha en que los recibió',
+          helpText:
+            'Si se los enviaron por correo después de dejarlos o fijarlos en su casa, guarde el sobre: la fecha del matasellos es importante.',
+        },
+        lockedOut: {
+          label:
+            '¿Su propietario cambió las cerraduras, sacó sus pertenencias o cortó sus servicios públicos?',
+        },
+      },
     },
     'zh-Hant': {
       reviewedBy: 'ai-only',
@@ -107,6 +203,56 @@ export const translations: IssueTranslations = {
             '如果有人親手交給您迫遷法院文件（傳票及訴狀），您通常有 10 個法院工作日提交回應文件。星期六、星期日及法院假期不計算在內。如果您是以其他方式收到文件，您的期限可能會不同。請立即聯絡當地法律協助以確認期限。與房東商討或談判並不能替代準時提交回應。',
         },
         {
+          title: '如果有人親手交給您法院文件：計算 10 個法院工作日',
+          description:
+            '如果有人親手交給您法院文件，或在您拒絕接收時把文件放在您附近，您有 10 個法院工作日提交答辯書 (Answer)。第 1 天是您收到文件的翌日。星期六、星期日及法院假期不計算在內。請聯絡當地法律協助，確認您的準確期限。',
+        },
+        {
+          title: '如果法院文件交給了其他人或張貼在您的住所，然後再郵寄給您',
+          description:
+            '如果文件交給了您住所或工作地點的其他人，或張貼在您的住所，並有一份副本郵寄給您，您會有較多時間：在送達人寄出文件後的 10 個日曆日，再加 10 個法院工作日。第 1 天是寄出日期的翌日，而寄出日期就是郵戳日期，所以請保留信封。請聯絡當地法律協助，確認您的準確期限。',
+        },
+        {
+          title: '如果您收到法院文件已有 10 天或以上',
+          description:
+            '您的期限可能已非常接近，甚至可能已經過了：如果文件是親手交給您的，10 個法院工作日最快可在 12 天後屆滿。如果期限已過，而您的房東還未提交缺席登錄申請 (Request to Enter Default)，您可能仍然可以提交答辯書 (Answer)，但必須立即辦理。如果您未能在期限前取得法律協助，請盡力填寫答辯書。',
+        },
+        {
+          title: '如果您收到 3 天交租或搬走通知',
+          description:
+            '第 1 天是您收到通知的翌日。然後計算 3 天，星期六、星期日及法院假期不計算在內。這種通知只可包括過期未付的租金，不可包括其他費用，例如逾期費、退票費或水電煤氣費；如果通知要求的金額多於您所欠的，通知便無效。如果您同意自己欠租，並在期限前付清通知要求的全部金額，您的房東不應展開迫遷案。如果金額看來不對，請在期限前尋求法律協助。',
+        },
+        {
+          title: '如果您收到 3 天改正問題或搬走通知',
+          description:
+            '第 1 天是您收到通知的翌日。然後計算 3 天，星期六、星期日及法院假期不計算在內。通知必須要求您在 3 天內改正問題或搬走。如果您同意通知內容，並在期限前改正問題，您的房東不應展開迫遷案。如果加州《租客保護法》(Tenant Protection Act) 涵蓋您的住所，您的房東必須先給您這份通知，才可以給您不讓您改正問題的 3 天搬走通知。',
+        },
+        {
+          title: '如果您收到 3 天搬走通知，沒有交租或改正問題的選擇',
+          description:
+            '第 1 天是您收到通知的翌日。然後計算 3 天，包括週末及假期。如果最後一天是週末或假期，期限便是下一個工作日。這個期限並不是您必須搬走的日子：您的房東仍須在法院案件中勝訴，治安官 (sheriff) 才可以強制您離開。如果加州的《租客保障法》(Tenant Protection Act) 涵蓋您的住所，您的房東通常必須先給您一份讓您改正問題的通知。請向法律協助查詢您收到的通知是否有效。',
+        },
+        {
+          title: '如果您收到 30 天、60 天或 90 天通知',
+          description:
+            '法院指出，如果您租住少於一年，房東會用 30 天通知終止按月租約；如果您已租住一年或以上，則用 60 天通知。但在某些情況下，30 天通知已經足夠，例如另一位租客或住客在該處居住少於一年。法院也介紹了用於 Section 8 房屋的 90 天通知。很多房東需要正當理由才可終止租約。如果該法律適用，通知必須列明正當理由，而您的房東可能須給您搬遷補助金 (relocation assistance)，幫助您搬家。',
+        },
+        {
+          title: '如果房東叫您搬走，但沒有給您任何書面文件',
+          description:
+            '您的房東必須先給您書面通知，才可以要求法官命令您搬走。法院指出，在以下情況可能不需要通知：您有固定期限的租約而租約已經結束；您已通知會搬走但沒有離開；或您住在工作地點而工作已經結束。即使如此，迫遷租客唯一合法的方法是透過法院案件。如果您收到法院文件（傳票及訴狀），您通常只有 10 個法院工作日作出回應。請立即尋求法律協助。',
+        },
+        {
+          title: '如果您收到的是通知，而不是法院文件',
+          description:
+            '通知不是法院表格。但如果您沒有在期限前照通知去做，您的房東可以展開法院案件迫遷您，而您會收到法院文件的副本。如果發生這種情況，您通常只有 10 個法院工作日作出回應，否則法官可以在沒有聽取您意見的情況下就案件作出決定。請立即尋求法律協助。如果您在法院敗訴，治安官 (sheriff) 可以強制您離開住所。',
+        },
+        {
+          title: '如果您的房東換了鎖、搬走您的物品或切斷水電煤氣',
+          description:
+            '如果您有危險，請致電 911。迫遷租客唯一合法的方法是透過法院案件。請閱讀指南「我的房東把我鎖在門外、切斷水電或威脅我」，並把發生的事告訴您致電的法律協助機構。',
+        },
+        {
           title: '諮詢律師該迫遷理由是否合法',
           description:
             '請諮詢律師，了解 California Civil Code § 1946.2 或當地的正當理由法例是否涵蓋您的住所，以及您房東的理由和通知是否符合該法律。加州法律設有居住條件規定，並豁免部分物業。州法和當地的正當理由法例不會同時適用於同一物業。',
@@ -117,7 +263,41 @@ export const translations: IssueTranslations = {
         '您收到文件的日期及送達方式',
         '您的租約及交租證明',
         '您與房東之間的訊息紀錄',
+        '如果法院文件是郵寄給您的，附有郵戳的信封',
       ],
+      questions: {
+        papers: {
+          label: '您收到了甚麼？',
+          helpText:
+            '如果您收到法院文件，即使您之前也收到過通知，請選擇法院文件。',
+          options: {
+            court:
+              '法院文件：傳票及訴狀 (Summons and Complaint)，即迫遷法院案件，又稱迫遷訴訟（非法佔用訴訟 (unlawful detainer)）',
+            pay: '3 天交租或搬走通知 (pay or quit)',
+            fix: '3 天改正問題或搬走通知 (perform covenants or quit)',
+            quit3: '3 天搬走通知，沒有交租或改正問題的選擇',
+            end: '30 天、60 天或 90 天搬走通知',
+            verbal: '沒有書面文件：房東只是口頭叫我搬走',
+            other: '其他，或我不確定',
+          },
+        },
+        howServed: {
+          label: '如果您收到法院文件：您是怎樣收到的？',
+          options: {
+            handed: '有人親手交給我，或在我拒絕接收時放在我附近',
+            left: '文件交給了我住所或工作地點的其他人，或張貼在我的住所，並有一份副本郵寄給我',
+            other: '其他方式，或我不確定',
+          },
+        },
+        papersDate: {
+          label: '如果您收到法院文件：您收到文件的日期',
+          helpText:
+            '如果文件在留下或張貼後再郵寄給您，請保留信封：郵戳日期很重要。',
+        },
+        lockedOut: {
+          label: '您的房東有沒有換鎖、搬走您的物品，或切斷您的水電煤氣？',
+        },
+      },
     },
     fil: {
       reviewedBy: 'ai-only',
@@ -163,6 +343,64 @@ export const translations: IssueTranslations = {
         },
         {
           title:
+            'Kung may nag-abot sa inyo ng mga papeles ng korte: bilangin ang 10 araw ng korte',
+          description:
+            'Kung may nag-abot sa inyo ng mga papeles ng korte, o iniwan ang mga ito malapit sa inyo nang tumanggi kayong tanggapin, mayroon kayong 10 araw ng korte para maghain ng inyong Answer (ang sagot ninyo sa korte). Ang unang araw ay ang araw pagkatapos ninyong matanggap ang mga ito. Huwag bilangin ang mga Sabado, Linggo at pista opisyal ng korte. Magtanong sa lokal na legal na tulong para kumpirmahin ang inyong eksaktong deadline.',
+        },
+        {
+          title:
+            'Kung iniwan sa ibang tao o idinikit ang mga papeles ng korte, at saka ipinadala sa koreo',
+          description:
+            'Kung ibinigay ang mga papeles sa ibang tao sa inyong bahay o trabaho, o idinikit sa inyong bahay, at may kopyang ipinadala sa inyo sa koreo, mas mahaba ang inyong oras: 10 araw sa kalendaryo at dagdag na 10 araw ng korte matapos itong ipadala sa koreo ng naghatid. Ang unang araw ay ang araw pagkatapos ng pagpapadala, at ang petsa ng pagpapadala ay ang petsa ng postmark, kaya itago ang sobre. Magtanong sa lokal na legal na tulong para kumpirmahin ang inyong eksaktong deadline.',
+        },
+        {
+          title:
+            'Kung 10 araw o higit pa na mula nang matanggap ninyo ang mga papeles ng korte',
+          description:
+            'Maaaring napakalapit na ng inyong deadline, o lumipas na ito: ang 10 araw ng korte ay maaaring matapos 12 araw lang matapos iabot sa inyo ang mga papeles. Kung lumipas na ito at hindi pa naghahain ang inyong landlord ng Request to Enter Default, maaaring makapaghain pa rin kayo ng Answer, pero kailangan ninyo itong gawin kaagad. Kung hindi kayo makakuha ng legal na tulong bago ang inyong deadline, sagutan ang Answer sa abot ng inyong makakaya.',
+        },
+        {
+          title:
+            'Kung nakatanggap kayo ng 3-day notice na magbayad ng upa o umalis',
+          description:
+            'Ang unang araw ay ang araw pagkatapos ninyong matanggap ang abiso. Pagkatapos, bilangin ang 3 araw, nang hindi binibilang ang mga Sabado, Linggo at pista opisyal ng korte. Ang abisong ito ay maaari lamang magsama ng upa na hindi pa nababayaran at lampas na sa takdang petsa, hindi mga singil gaya ng late fee, singil sa tumalbog na tseke o mga utility, at hindi ito balido kung humihingi ito ng higit sa utang ninyo. Kung sang-ayon kayo na may utang kayong upa at binayaran ninyo nang buo ang halagang hinihingi ng abiso bago ang deadline, hindi dapat magsimula ang inyong landlord ng kaso ng eviction. Kung mukhang mali ang halaga, humingi ng legal na tulong bago ang deadline.',
+        },
+        {
+          title:
+            'Kung nakatanggap kayo ng 3-day notice na ayusin ang isang problema o umalis',
+          description:
+            'Ang unang araw ay ang araw pagkatapos ninyong matanggap ang abiso. Pagkatapos, bilangin ang 3 araw, nang hindi binibilang ang mga Sabado, Linggo at pista opisyal ng korte. Dapat hilingin ng abiso na ayusin ninyo ang problema sa loob ng 3 araw o umalis. Kung sang-ayon kayo sa abiso at naayos ninyo ang problema bago ang deadline, hindi dapat magsimula ang inyong landlord ng kaso ng eviction. Kung sakop ng Tenant Protection Act ng California ang inyong tirahan, dapat ibigay muna ng inyong landlord ang abisong ito bago kayo bigyan ng 3-day notice na umalis na hindi nagbibigay ng pagkakataong ayusin ang problema.',
+        },
+        {
+          title:
+            'Kung nakatanggap kayo ng 3-day notice na umalis, nang walang opsiyong magbayad o mag-ayos',
+          description:
+            'Ang unang araw ay ang araw pagkatapos ninyong matanggap ang abiso. Pagkatapos, bilangin ang 3 araw, kasama ang mga weekend at pista opisyal. Kung weekend o pista opisyal ang huling araw, ang deadline ay ang susunod na araw ng trabaho (business day). Hindi ito ang petsa kung kailan kailangan na ninyong nakaalis: kailangan pang manalo ng inyong landlord sa kaso sa korte bago kayo mapaalis ng sheriff. Kung sakop ng Tenant Protection Act ng California ang inyong tirahan, karaniwang kailangan munang magbigay ang inyong landlord ng abiso na nagbibigay sa inyo ng pagkakataong ayusin ang problema. Magtanong sa legal na tulong kung balido ang inyong abiso.',
+        },
+        {
+          title: 'Kung nakatanggap kayo ng 30-, 60- o 90-day notice',
+          description:
+            'Ayon sa mga korte, gumagamit ang landlord ng 30-day notice para tapusin ang buwanang (month-to-month) upahan kung wala pang isang taon kayong nangungupahan, at ng 60-day notice kung isang taon o higit pa na kayong nangungupahan. Pero sa ilang kaso, sapat na ang 30 araw, halimbawa kung may ibang tenant o residente na wala pang isang taong nakatira roon. Inilalarawan ng mga korte ang 90-day notice na ginagamit para sa Section 8 na pabahay. Maraming landlord ang nangangailangan ng makatwirang dahilan (just cause) para tapusin ang upahan. Kung naaangkop ang batas, dapat nakasaad sa abiso ang makatwirang dahilan, at maaaring kailanganin ng inyong landlord na bigyan kayo ng pera para makatulong sa paglipat (relocation assistance).',
+        },
+        {
+          title:
+            'Kung sinabihan kayo ng inyong landlord na umalis pero walang ibinigay na nakasulat',
+          description:
+            'Dapat kayong bigyan ng inyong landlord ng nakasulat na abiso bago sila makahiling sa hukom na paalisin kayo. Ayon sa mga korte, maaaring hindi kailangan ng abiso kung may kontrata ng upa (lease) kayo para sa takdang panahon at natapos na ito, kung nagbigay kayo ng abiso na aalis pero hindi kayo umalis, o kung nakatira kayo kung saan kayo nagtatrabaho at natapos ang inyong trabaho. Kahit ganoon, ang tanging legal na paraan para mag-evict ng tenant ay sa pamamagitan ng kaso sa korte. Kung nakatanggap kayo ng mga papeles ng korte (Summons and Complaint), karaniwan ay 10 araw ng korte lang ang mayroon kayo para sumagot. Humingi kaagad ng legal na tulong.',
+        },
+        {
+          title: 'Kung abiso ang natanggap ninyo, hindi mga papeles ng korte',
+          description:
+            'Ang abiso ay hindi isang form ng korte. Pero kung hindi ninyo gagawin ang sinasabi nito bago ang deadline, maaaring magsimula ang inyong landlord ng kaso sa korte para i-evict kayo, at makakatanggap kayo ng kopya ng mga papeles ng korte. Kung mangyari iyon, karaniwan ay 10 araw ng korte lang ang mayroon kayo para sumagot, o maaaring magpasya ang hukom sa kaso nang hindi kayo naririnig. Humingi kaagad ng legal na tulong. Kung matalo kayo sa korte, maaaring paalisin kayo ng sheriff sa inyong tirahan.',
+        },
+        {
+          title:
+            'Kung pinalitan ng inyong landlord ang mga kandado, inalis ang inyong mga gamit o pinutol ang mga utility',
+          description:
+            'Kung nasa panganib kayo, tumawag sa 911. Ang tanging legal na paraan para mag-evict ng tenant ay sa pamamagitan ng kaso sa korte. Basahin ang gabay na “Ikinandado ako ng landlord ko sa labas, pinutol ang utilities ko, o pinagbabantaan ako”, at sabihin sa legal na tulong na tatawagan ninyo kung ano ang nangyari.',
+        },
+        {
+          title:
             'Magtanong sa abogado kung pinapayagan ang dahilan ng eviction',
           description:
             'Magtanong sa abogado kung sakop ng California Civil Code § 1946.2 o ng isang lokal na batas sa makatwirang dahilan (just cause) ang inyong tirahan, at kung sumusunod sa batas na iyon ang dahilan at abiso ng inyong landlord. Ang batas ng California ay may mga patakaran sa paninirahan at may mga ari-ariang hindi sakop nito. Hindi sabay na naaangkop sa iisang ari-arian ang batas ng estado at ang lokal na batas sa makatwirang dahilan.',
@@ -173,7 +411,47 @@ export const translations: IssueTranslations = {
         'Ang petsa kung kailan ninyo natanggap ang mga papeles at kung paano ito inihatid',
         'Ang inyong kontrata ng upa at mga patunay ng pagbabayad ng upa',
         'Mga mensahe sa pagitan ninyo at ng inyong landlord',
+        'Kung ipinadala sa inyo sa koreo ang mga papeles ng korte, ang sobre na may postmark nito',
       ],
+      questions: {
+        papers: {
+          label: 'Ano ang natanggap ninyo?',
+          helpText:
+            'Kung nakatanggap kayo ng mga papeles ng korte, iyon ang piliin, kahit nakatanggap din kayo ng abiso bago nito.',
+          options: {
+            court:
+              'Mga papeles ng korte: isang Summons at isang Complaint (kaso ng eviction sa korte, tinatawag ding unlawful detainer)',
+            pay: '3-day notice na magbayad ng upa o umalis (pay or quit)',
+            fix: '3-day notice na ayusin ang isang problema o umalis (perform covenants or quit)',
+            quit3:
+              '3-day notice na umalis, nang walang opsiyong magbayad o mag-ayos',
+            end: '30-, 60- o 90-day notice na umalis',
+            verbal:
+              'Walang nakasulat: sinabihan lang ako ng landlord ko na umalis',
+            other: 'Iba pa, o hindi ako sigurado',
+          },
+        },
+        howServed: {
+          label:
+            'Kung nakatanggap kayo ng mga papeles ng korte: paano ninyo natanggap ang mga ito?',
+          options: {
+            handed:
+              'May nag-abot nito sa akin, o iniwan ito malapit sa akin nang tumanggi akong tanggapin',
+            left: 'Ibinigay ito sa ibang tao sa bahay o trabaho ko, o idinikit sa bahay ko, at may kopyang ipinadala sa akin sa koreo',
+            other: 'Sa ibang paraan, o hindi ako sigurado',
+          },
+        },
+        papersDate: {
+          label:
+            'Kung nakatanggap kayo ng mga papeles ng korte: ang petsa kung kailan ninyo natanggap ang mga ito',
+          helpText:
+            'Kung ipinadala ang mga ito sa koreo matapos iwan o idikit, itago ang sobre: mahalaga ang petsa ng postmark.',
+        },
+        lockedOut: {
+          label:
+            'Pinalitan ba ng inyong landlord ang mga kandado, inalis ang inyong mga gamit, o pinutol ang inyong mga utility?',
+        },
+      },
     },
     vi: {
       reviewedBy: 'ai-only',
@@ -217,6 +495,64 @@ export const translations: IssueTranslations = {
             'Nếu có người trao tận tay cho quý vị giấy tờ tòa án về việc trục xuất (Giấy Triệu tập và Đơn Kiện), quý vị thường có 10 ngày làm việc của tòa án để nộp giấy tờ phản hồi. Thứ Bảy, Chủ Nhật và các ngày lễ của tòa án không được tính. Nếu quý vị nhận được giấy tờ theo cách khác, hạn chót của quý vị có thể khác. Hãy liên hệ với nơi trợ giúp pháp lý tại địa phương ngay lập tức để xác nhận hạn chót của quý vị. Việc thương lượng với chủ nhà không thay thế cho việc nộp phản hồi đúng hạn.',
         },
         {
+          title:
+            'Nếu có người trao tận tay giấy tờ tòa án cho quý vị: hãy đếm 10 ngày làm việc của tòa án',
+          description:
+            'Nếu có người trao tận tay giấy tờ tòa án cho quý vị, hoặc để lại gần quý vị khi quý vị từ chối nhận, quý vị có 10 ngày làm việc của tòa án để nộp Bản Trả lời (Answer). Ngày thứ 1 là ngày sau khi quý vị nhận được giấy tờ. Không tính Thứ Bảy, Chủ Nhật và các ngày lễ của tòa án. Hãy hỏi nơi trợ giúp pháp lý tại địa phương để xác nhận chính xác hạn chót của quý vị.',
+        },
+        {
+          title:
+            'Nếu giấy tờ tòa án được giao cho người khác hoặc dán tại nhà, rồi gửi qua bưu điện',
+          description:
+            'Nếu giấy tờ được giao cho người khác tại nhà hoặc nơi làm việc của quý vị, hoặc được dán tại nhà quý vị, và một bản sao được gửi qua bưu điện cho quý vị, quý vị có thêm thời gian: 10 ngày theo lịch cộng 10 ngày làm việc của tòa án sau khi người tống đạt gửi giấy tờ qua bưu điện. Ngày thứ 1 là ngày sau ngày gửi, và ngày gửi là ngày đóng dấu bưu điện, vì vậy hãy giữ lại phong bì. Hãy hỏi nơi trợ giúp pháp lý tại địa phương để xác nhận chính xác hạn chót của quý vị.',
+        },
+        {
+          title:
+            'Nếu đã 10 ngày trở lên kể từ khi quý vị nhận được giấy tờ tòa án',
+          description:
+            'Hạn chót của quý vị có thể đã rất gần, hoặc có thể đã qua: 10 ngày làm việc của tòa án có thể kết thúc chỉ 12 ngày sau khi giấy tờ được trao tận tay quý vị. Nếu hạn chót đã qua và chủ nhà chưa nộp Đơn Yêu cầu Ghi nhận Vắng mặt (Request to Enter Default), quý vị có thể vẫn nộp được Bản Trả lời (Answer), nhưng phải làm ngay lập tức. Nếu quý vị không thể có trợ giúp pháp lý trước hạn chót, hãy điền Bản Trả lời tốt nhất trong khả năng của mình.',
+        },
+        {
+          title:
+            'Nếu quý vị nhận được thông báo 3 ngày yêu cầu trả tiền thuê nhà hoặc dọn ra',
+          description:
+            'Ngày thứ 1 là ngày sau khi quý vị nhận được thông báo. Sau đó đếm 3 ngày, không tính Thứ Bảy, Chủ Nhật và các ngày lễ của tòa án. Thông báo này chỉ được bao gồm tiền thuê nhà quá hạn, không được bao gồm các khoản phí như phí trả chậm, phí séc bị trả lại hoặc tiền tiện ích, và thông báo không có hiệu lực nếu đòi nhiều hơn số tiền quý vị nợ. Nếu quý vị đồng ý rằng mình nợ tiền thuê nhà và trả đủ số tiền thông báo yêu cầu trước hạn chót, chủ nhà không nên khởi kiện trục xuất. Nếu số tiền có vẻ không đúng, hãy tìm trợ giúp pháp lý trước hạn chót.',
+        },
+        {
+          title:
+            'Nếu quý vị nhận được thông báo 3 ngày yêu cầu khắc phục một vấn đề hoặc dọn ra',
+          description:
+            'Ngày thứ 1 là ngày sau khi quý vị nhận được thông báo. Sau đó đếm 3 ngày, không tính Thứ Bảy, Chủ Nhật và các ngày lễ của tòa án. Thông báo phải yêu cầu quý vị khắc phục vấn đề trong vòng 3 ngày hoặc dọn ra. Nếu quý vị đồng ý với thông báo và khắc phục vấn đề trước hạn chót, chủ nhà không nên khởi kiện trục xuất. Nếu Đạo luật Bảo vệ Người thuê nhà của California (Tenant Protection Act) áp dụng cho căn nhà của quý vị, chủ nhà phải đưa cho quý vị thông báo này trước khi đưa thông báo 3 ngày yêu cầu dọn ra mà không cho quý vị cơ hội khắc phục vấn đề.',
+        },
+        {
+          title:
+            'Nếu quý vị nhận được thông báo 3 ngày yêu cầu dọn ra, không có lựa chọn trả tiền hay khắc phục',
+          description:
+            'Ngày thứ 1 là ngày sau khi quý vị nhận được thông báo. Sau đó đếm 3 ngày, kể cả cuối tuần và ngày lễ. Nếu ngày cuối cùng rơi vào cuối tuần hoặc ngày lễ, hạn chót là ngày làm việc tiếp theo. Hạn chót này không phải là ngày quý vị phải dọn đi: chủ nhà vẫn phải thắng kiện tại tòa án thì cảnh sát trưởng (sheriff) mới có thể buộc quý vị rời đi. Nếu Đạo luật Bảo vệ Người thuê nhà (Tenant Protection Act) của California áp dụng cho căn nhà của quý vị, chủ nhà thường phải đưa trước cho quý vị một thông báo cho phép quý vị khắc phục vấn đề. Hãy hỏi trợ giúp pháp lý xem thông báo của quý vị có hợp lệ không.',
+        },
+        {
+          title: 'Nếu quý vị nhận được thông báo 30, 60 hoặc 90 ngày',
+          description:
+            'Theo các tòa án, chủ nhà dùng thông báo 30 ngày để chấm dứt hợp đồng thuê nhà theo tháng nếu quý vị đã thuê dưới một năm, và thông báo 60 ngày nếu quý vị đã thuê từ một năm trở lên. Nhưng trong một số trường hợp, 30 ngày là đủ, chẳng hạn khi một người thuê nhà hoặc cư dân khác mới sống ở đó dưới một năm. Các tòa án mô tả thông báo 90 ngày được dùng cho nhà ở Section 8. Nhiều chủ nhà cần có lý do chính đáng để chấm dứt hợp đồng thuê nhà. Nếu luật áp dụng, thông báo phải ghi rõ lý do chính đáng, và chủ nhà có thể phải đưa tiền giúp quý vị dọn đi (hỗ trợ di dời, relocation assistance).',
+        },
+        {
+          title:
+            'Nếu chủ nhà bảo quý vị phải đi nhưng không đưa gì bằng văn bản',
+          description:
+            'Chủ nhà phải đưa cho quý vị thông báo bằng văn bản trước khi có thể yêu cầu thẩm phán buộc quý vị dọn ra. Theo các tòa án, có thể không cần thông báo nếu quý vị có hợp đồng thuê nhà có thời hạn cố định và hợp đồng đã kết thúc, quý vị đã báo sẽ dọn đi nhưng không dọn, hoặc quý vị sống tại nơi làm việc và công việc đã chấm dứt. Ngay cả khi đó, cách hợp pháp duy nhất để trục xuất người thuê nhà là thông qua một vụ kiện tại tòa án. Nếu quý vị nhận được giấy tờ tòa án (Giấy Triệu tập và Đơn Kiện), quý vị thường chỉ có 10 ngày làm việc của tòa án để phản hồi. Hãy tìm trợ giúp pháp lý ngay.',
+        },
+        {
+          title: 'Nếu quý vị nhận được thông báo, không phải giấy tờ tòa án',
+          description:
+            'Thông báo không phải là mẫu đơn của tòa án. Nhưng nếu quý vị không làm theo thông báo trước hạn chót, chủ nhà có thể khởi kiện tại tòa án để trục xuất quý vị, và quý vị sẽ nhận được bản sao giấy tờ tòa án. Nếu điều đó xảy ra, quý vị thường chỉ có 10 ngày làm việc của tòa án để phản hồi, nếu không thẩm phán có thể quyết định vụ việc mà không nghe ý kiến của quý vị. Hãy tìm trợ giúp pháp lý ngay. Nếu quý vị thua kiện tại tòa án, cảnh sát trưởng (sheriff) có thể buộc quý vị rời khỏi nhà.',
+        },
+        {
+          title:
+            'Nếu chủ nhà đã thay ổ khóa, dọn đồ đạc của quý vị đi hoặc cắt tiện ích (điện, nước, gas)',
+          description:
+            'Nếu quý vị gặp nguy hiểm, hãy gọi 911. Cách hợp pháp duy nhất để trục xuất người thuê nhà là thông qua một vụ kiện tại tòa án. Hãy đọc hướng dẫn “Chủ nhà khóa cửa không cho tôi vào, cắt điện nước hoặc đe dọa tôi”, và kể cho nơi trợ giúp pháp lý mà quý vị gọi biết chuyện gì đã xảy ra.',
+        },
+        {
           title: 'Hỏi luật sư xem lý do trục xuất có được phép không',
           description:
             'Hãy hỏi luật sư xem California Civil Code § 1946.2 hoặc luật lý do chính đáng của địa phương có áp dụng cho căn nhà của quý vị không, và liệu lý do cùng thông báo của chủ nhà có tuân theo luật đó hay không. Luật của California có các quy định về cư trú và miễn trừ một số bất động sản. Luật tiểu bang và luật lý do chính đáng của địa phương không cùng lúc áp dụng cho cùng một bất động sản.',
@@ -227,7 +563,47 @@ export const translations: IssueTranslations = {
         'Ngày quý vị nhận được giấy tờ và cách giấy tờ được giao',
         'Hợp đồng thuê nhà và bằng chứng thanh toán tiền thuê nhà',
         'Tin nhắn trao đổi với chủ nhà',
+        'Nếu giấy tờ tòa án được gửi qua bưu điện cho quý vị, phong bì có dấu bưu điện',
       ],
+      questions: {
+        papers: {
+          label: 'Quý vị đã nhận được gì?',
+          helpText:
+            'Nếu quý vị nhận được giấy tờ tòa án, hãy chọn mục đó, ngay cả khi trước đó quý vị cũng đã nhận được thông báo.',
+          options: {
+            court:
+              'Giấy tờ tòa án: Giấy Triệu tập và Đơn Kiện (Summons and Complaint), tức là một vụ kiện trục xuất tại tòa án, còn gọi là vụ kiện unlawful detainer',
+            pay: 'Thông báo 3 ngày yêu cầu trả tiền thuê nhà hoặc dọn ra (pay or quit)',
+            fix: 'Thông báo 3 ngày yêu cầu khắc phục một vấn đề hoặc dọn ra (perform covenants or quit)',
+            quit3:
+              'Thông báo 3 ngày yêu cầu dọn ra, không có lựa chọn trả tiền hay khắc phục',
+            end: 'Thông báo 30, 60 hoặc 90 ngày yêu cầu dọn ra',
+            verbal:
+              'Không có gì bằng văn bản: chủ nhà chỉ nói với tôi là phải đi',
+            other: 'Điều khác, hoặc tôi không chắc',
+          },
+        },
+        howServed: {
+          label:
+            'Nếu quý vị nhận được giấy tờ tòa án: quý vị đã nhận chúng bằng cách nào?',
+          options: {
+            handed:
+              'Có người trao tận tay cho tôi, hoặc để lại gần tôi khi tôi từ chối nhận',
+            left: 'Giấy tờ được giao cho người khác tại nhà hoặc nơi làm việc của tôi, hoặc được dán tại nhà tôi, và một bản sao được gửi qua bưu điện cho tôi',
+            other: 'Cách khác, hoặc tôi không chắc',
+          },
+        },
+        papersDate: {
+          label:
+            'Nếu quý vị nhận được giấy tờ tòa án: ngày quý vị nhận được chúng',
+          helpText:
+            'Nếu giấy tờ được gửi qua bưu điện sau khi được để lại hoặc dán, hãy giữ lại phong bì: ngày đóng dấu bưu điện rất quan trọng.',
+        },
+        lockedOut: {
+          label:
+            'Chủ nhà có thay ổ khóa, dọn đồ đạc của quý vị đi, hoặc cắt tiện ích (điện, nước, gas) của quý vị không?',
+        },
+      },
     },
   },
 

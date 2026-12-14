@@ -25,9 +25,47 @@ const oag = {
 
 const escalationResources = [lawHelpCA, agTenantsResource];
 
+const COURTS = 'https://selfhelp.courts.ca.gov/eviction-tenant';
+const courtsPages = {
+  respond: ['/respond', 'California Courts Self-Help: Fill out an Answer form'],
+  notice: ['/notice', 'California Courts Self-Help: If you get a Notice'],
+  types: ['/notice-types', 'California Courts Self-Help: Types of notices'],
+  summons: [
+    '/summons-complaint',
+    'California Courts: Summons-Unlawful Detainer-Eviction',
+  ],
+  overview: [
+    '',
+    'California Courts Self-Help: The eviction process for tenants',
+  ],
+} as const;
+
+/** A quote from one of the courts' eviction self-help pages. */
+const courtsSource = (
+  id: string,
+  page: keyof typeof courtsPages,
+  quote: string,
+) => {
+  const [path, title] = courtsPages[page];
+  return rechecked(
+    pageSource(
+      id,
+      'CA',
+      `${COURTS}${path}`,
+      title,
+      'California Courts eviction guide',
+      quote,
+    ),
+    '2026-12-12',
+  );
+};
+
+const PAPERS_NOT = ['pay', 'fix', 'quit3', 'end', 'verbal'];
+
 const evictionNotice: TenantIssue = {
   id: 'eviction-notice',
   relatedIssueIds: [
+    'lockout-or-threats',
     'retaliation',
     'sf-buyout-offer',
     'sf-rental-fee-disclosures',
@@ -54,7 +92,7 @@ const evictionNotice: TenantIssue = {
     'summons',
     'unlawful detainer',
   ],
-  workflow: 'information',
+  workflow: 'guided',
   urgent: true,
   eligibility: [
     'You rent your home in California.',
@@ -158,8 +196,237 @@ const evictionNotice: TenantIssue = {
       quote:
         'You must file your response papers within 10 days. If you don’t, the judge can decide the case without hearing from you.',
     },
+    rechecked(
+      pageSource(
+        'oag-lawful-eviction',
+        'CA',
+        'https://oag.ca.gov/tenants',
+        'California Attorney General: Landlord-Tenant Issues',
+        'California Attorney General tenant guidance',
+        'The only lawful way to evict a tenant is to file a case in court and go through the legal process.',
+      ),
+      '2026-12-12',
+    ),
+    courtsSource(
+      'courts-negotiate',
+      'summons',
+      "Even if you choose to negotiate, it's still a good idea to file an Answer with the court to protect your rights.",
+    ),
+    rechecked(
+      pageSource(
+        'civ-30-day-resident',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.1.',
+        'California Civil Code § 1946.1',
+        'Cal. Civ. Code § 1946.1(c)',
+        'shall give notice at least 30 days prior to the proposed date of termination if a tenant or resident has resided in the dwelling or occupied the property for less than one year.',
+      ),
+      '2026-12-12',
+    ),
+    courtsSource(
+      'courts-handed',
+      'respond',
+      'You have 10 court days to file your Answer. This includes if the server handed them to you directly, or left them near you if you refused to take them.',
+    ),
+    courtsSource(
+      'courts-court-days',
+      'respond',
+      'For court days, don’t count Saturdays, Sundays, or court holidays.',
+    ),
+    courtsSource(
+      'courts-handed-day-1',
+      'summons',
+      'Day 1 is the day after the Summons and Complaint were handed to you.',
+    ),
+    courtsSource(
+      'courts-mailed-kinds',
+      'respond',
+      'The forms were given to someone at your home or work instead of you and then a copy was mailed to you (this is called substituted service) A copy was posted at your home and a copy was mailed to you (this is called service by posting)',
+    ),
+    courtsSource(
+      'courts-mailed-days',
+      'respond',
+      'You have 10 calendar days plus 10 court days after the server mailed the Summons and Complaint to you to file an Answer.',
+    ),
+    courtsSource(
+      'courts-mailed-day-1',
+      'respond',
+      'Day 1 is the day after the server mailed the Summons and Complaint to you.',
+    ),
+    courtsSource(
+      'courts-postmark',
+      'respond',
+      'The mailing date is the postmark',
+    ),
+    courtsSource(
+      'courts-missed-deadline',
+      'respond',
+      'If your landlord hasn’t yet filed a Request to Enter Default (form CIV-100) you may still be able to file an Answer. But you need to do it right away.',
+    ),
+    courtsSource(
+      'courts-no-time',
+      'respond',
+      'If you need legal help but don’t have time before your deadline, fill out the Answer the best you can.',
+    ),
+    courtsSource(
+      'courts-three-day-count',
+      'types',
+      "Day 1 is the 1st day after you got the notice. Then count 3 days. Don't include Saturdays, Sundays, or court holidays.",
+    ),
+    courtsSource(
+      'courts-pay-amount',
+      'types',
+      "This type of notice can only include past due rent. It can't include fees, like late fees, fees for bounced checks, or utilities. The notice is not valid if it asks for more than what's owed.",
+    ),
+    courtsSource(
+      'courts-notice-agree',
+      'notice',
+      'Do what it says by the deadline. If you do, your landlord shouldn’t start an eviction case.',
+    ),
+    courtsSource(
+      'courts-notice-legal-help',
+      'notice',
+      "Get legal help if you're not sure if the Notice is legal or don't understand what it says.",
+    ),
+    courtsSource(
+      'courts-fix-ask',
+      'types',
+      'The notice must ask the tenant to fix the problem within 3 days or move out.',
+    ),
+    courtsSource(
+      'courts-fix-first',
+      'types',
+      'If your tenancy falls under the Tenant Protection Act, your landlord must give you this Notice to Perform Covenants or Quit before they give you a 3-day Notice to Quit that does not give you the option to fix the problem.',
+    ),
+    courtsSource(
+      'courts-quit-day-1',
+      'types',
+      'Day 1 is the 1st day after you got the notice. Then count 3 days, including weekends and holidays.',
+    ),
+    courtsSource(
+      'courts-quit-count',
+      'notice',
+      'For move-out only Notices: Count every day. But if the last day is a weekend or holiday, the deadline is the next business day.',
+    ),
+    courtsSource(
+      'courts-end-days',
+      'types',
+      'A landlord uses a 30-day Notice to Quit (move out) to end a month-to-month tenancy if the tenant has been renting for less than 1 year. A landlord uses a 60-day Notice to Quit if their tenant has been renting for 1 year or more.',
+    ),
+    courtsSource(
+      'courts-section-8',
+      'types',
+      'Landlords can only use this type of notice if their rental property is Section 8 subsidized housing. The notice is a demand that the tenant move out within 90 days.',
+    ),
+    courtsSource(
+      'courts-end-cause',
+      'types',
+      'Tenant protection laws require many landlords to provide a just cause to end a rental agreement.',
+    ),
+    courtsSource(
+      'courts-end-relocation',
+      'types',
+      'If the laws apply, your notice must have a just cause listed. Your landlord may be required to give you money to help you move (relocation assistance).',
+    ),
+    courtsSource(
+      'courts-written-notice',
+      'overview',
+      'Your landlord must give you a written Notice before they can ask a judge to make you move out.',
+    ),
+    courtsSource(
+      'courts-no-notice-needed',
+      'notice',
+      'Your landlord might not need to give you a Notice before filing an eviction case if: You had a lease for a set time (like 1 year) and it ended You gave notice to move out but didn’t leave You live where you work, and your job ended',
+    ),
+    courtsSource(
+      'courts-notice-not-court',
+      'notice',
+      'A Notice is not a court form.',
+    ),
+    courtsSource(
+      'courts-notice-court-case',
+      'notice',
+      'If you don’t do what the Notice says by the deadline, your landlord can start a court case to evict you.',
+    ),
+    courtsSource(
+      'courts-notice-papers',
+      'notice',
+      "If they do, you'll get a copy of the court papers (Summons and Complaint forms).",
+    ),
+    courtsSource(
+      'courts-sheriff',
+      'notice',
+      'If you lose in court: A sheriff can make you leave your home.',
+    ),
   ],
-  questions: [],
+  questions: [
+    {
+      id: 'papers',
+      label: 'What did you get?',
+      helpText:
+        'If you got court papers, choose that, even if you also got a notice before.',
+      type: 'select',
+      required: true,
+      options: [
+        {
+          value: 'court',
+          label:
+            'Court papers: a Summons and a Complaint (an eviction court case, also called an unlawful detainer)',
+        },
+        {
+          value: 'pay',
+          label: 'A 3-day notice to pay rent or move out (pay or quit)',
+        },
+        {
+          value: 'fix',
+          label:
+            'A 3-day notice to fix a problem or move out (perform covenants or quit)',
+        },
+        {
+          value: 'quit3',
+          label: 'A 3-day notice to move out, with no option to pay or fix',
+        },
+        { value: 'end', label: 'A 30-, 60- or 90-day notice to move out' },
+        {
+          value: 'verbal',
+          label: 'Nothing in writing: my landlord told me to leave',
+        },
+        { value: 'other', label: 'Something else, or I’m not sure' },
+      ],
+    },
+    {
+      id: 'howServed',
+      label: 'If you got court papers: how did you get them?',
+      type: 'select',
+      options: [
+        {
+          value: 'handed',
+          label:
+            'Someone handed them to me, or left them near me when I refused them',
+        },
+        {
+          value: 'left',
+          label:
+            'They were given to someone else at my home or work, or posted at my home, and a copy was mailed to me',
+        },
+        { value: 'other', label: 'Another way, or I’m not sure' },
+      ],
+    },
+    {
+      id: 'papersDate',
+      label: 'If you got court papers: the date you got them',
+      helpText:
+        'If they were mailed after being left or posted, keep the envelope: the postmark date matters.',
+      type: 'date',
+      allowUnsure: true,
+    },
+    {
+      id: 'lockedOut',
+      label:
+        'Has your landlord changed the locks, removed your things, or shut off your utilities?',
+      type: 'boolean',
+    },
+  ],
   eligibilityRules: [],
   actionSteps: [
     {
@@ -172,7 +439,150 @@ const evictionNotice: TenantIssue = {
       title: 'Respond on time if you got court papers',
       description:
         'If someone handed you eviction court papers (a Summons and Complaint), you usually have 10 court days to file your response papers. Saturdays, Sundays and court holidays do not count. If you got the papers another way, your deadline may be different. Contact local legal help right away to confirm your deadline. Negotiating with your landlord does not replace filing your response on time.',
-      sourceIds: ['courts-answer', 'ccp-answer-days', 'courts-service'],
+      sourceIds: [
+        'courts-answer',
+        'ccp-answer-days',
+        'courts-service',
+        'courts-negotiate',
+      ],
+      when: PAPERS_NOT.map((value) => ({
+        questionId: 'papers',
+        operator: 'neq' as const,
+        value,
+      })),
+    },
+    {
+      title: 'If someone handed you the court papers: count 10 court days',
+      description:
+        'If someone handed you the court papers, or left them near you when you refused to take them, you have 10 court days to file your Answer. Day 1 is the day after you got them. Don’t count Saturdays, Sundays or court holidays. Ask local legal help to confirm your exact deadline.',
+      sourceIds: [
+        'courts-handed',
+        'courts-handed-day-1',
+        'courts-court-days',
+        'ccp-answer-days',
+      ],
+      when: [
+        { questionId: 'papers', operator: 'eq', value: 'court' },
+        { questionId: 'howServed', operator: 'eq', value: 'handed' },
+      ],
+    },
+    {
+      title:
+        'If the court papers were left with someone else or posted, then mailed',
+      description:
+        'If the papers were given to someone else at your home or work, or posted at your home, and a copy was mailed to you, you have more time: 10 calendar days plus 10 court days after the server mailed them. Day 1 is the day after the mailing, and the mailing date is the postmark date, so keep the envelope. Ask local legal help to confirm your exact deadline.',
+      sourceIds: [
+        'courts-mailed-kinds',
+        'courts-mailed-days',
+        'courts-mailed-day-1',
+        'courts-postmark',
+      ],
+      when: [
+        { questionId: 'papers', operator: 'eq', value: 'court' },
+        { questionId: 'howServed', operator: 'eq', value: 'left' },
+      ],
+    },
+    {
+      title: 'If 10 or more days have passed since you got court papers',
+      description:
+        'Your deadline may be very close, or may already have passed: 10 court days can end as soon as 12 days after papers are handed to you. If it has passed and your landlord hasn’t yet filed a Request to Enter Default, you may still be able to file an Answer, but you need to do it right away. If you can’t get legal help before your deadline, fill out the Answer as best you can.',
+      sourceIds: ['courts-missed-deadline', 'courts-no-time'],
+      when: [
+        { questionId: 'papers', operator: 'eq', value: 'court' },
+        { questionId: 'papersDate', operator: 'daysSinceGt', value: 9 },
+      ],
+    },
+    {
+      title: 'If you got a 3-day notice to pay rent or move out',
+      description:
+        'Day 1 is the day after you got the notice. Then count 3 days, not counting Saturdays, Sundays or court holidays. This notice can include only past-due rent, not fees like late fees, bounced-check fees or utilities, and it is not valid if it asks for more than you owe. If you agree you owe the rent and pay the full amount the notice asks for by the deadline, your landlord shouldn’t start an eviction case. If the amount looks wrong, get legal help before the deadline.',
+      sourceIds: [
+        'courts-three-day-count',
+        'courts-pay-amount',
+        'courts-notice-agree',
+        'courts-notice-legal-help',
+      ],
+      when: [{ questionId: 'papers', operator: 'eq', value: 'pay' }],
+    },
+    {
+      title: 'If you got a 3-day notice to fix a problem or move out',
+      description:
+        'Day 1 is the day after you got the notice. Then count 3 days, not counting Saturdays, Sundays or court holidays. The notice must ask you to fix the problem within 3 days or move out. If you agree with the notice and fix the problem by the deadline, your landlord shouldn’t start an eviction case. If California’s Tenant Protection Act covers your home, your landlord must give you this notice before a 3-day notice to move out that doesn’t let you fix the problem.',
+      sourceIds: [
+        'courts-three-day-count',
+        'courts-fix-ask',
+        'courts-notice-agree',
+        'courts-fix-first',
+      ],
+      when: [{ questionId: 'papers', operator: 'eq', value: 'fix' }],
+    },
+    {
+      title:
+        'If you got a 3-day notice to move out with no option to pay or fix',
+      description:
+        'Day 1 is the day after you got the notice. Then count 3 days, including weekends and holidays. If the last day is a weekend or holiday, the deadline is the next business day. The deadline is not a date you must be out by: your landlord still has to win a court case before a sheriff can make you leave. If California’s Tenant Protection Act covers your home, your landlord usually must first give you a notice that lets you fix the problem. Ask legal help whether yours is valid.',
+      sourceIds: [
+        'courts-quit-day-1',
+        'courts-quit-count',
+        'oag-lawful-eviction',
+        'courts-sheriff',
+        'courts-fix-first',
+      ],
+      when: [{ questionId: 'papers', operator: 'eq', value: 'quit3' }],
+    },
+    {
+      title: 'If you got a 30-, 60- or 90-day notice',
+      description:
+        'The courts say a landlord uses a 30-day notice to end a month-to-month rental if you have rented for less than a year, and a 60-day notice if you have rented for a year or more. But 30 days can be enough in some cases, such as when another tenant or resident has lived there less than a year. The courts describe a 90-day notice used for Section 8 housing. Many landlords need a just cause to end a rental. If the law applies, the notice must list the just cause, and your landlord may have to give you money to help you move (relocation assistance).',
+      sourceIds: [
+        'courts-end-days',
+        'civ-30-day-resident',
+        'courts-section-8',
+        'courts-end-cause',
+        'courts-end-relocation',
+      ],
+      when: [{ questionId: 'papers', operator: 'eq', value: 'end' }],
+    },
+    {
+      title:
+        'If your landlord told you to leave but gave you nothing in writing',
+      description:
+        'Your landlord must give you a written notice before they can ask a judge to make you move out. The courts say a notice might not be needed if you had a lease for a set time and it ended, you gave notice to move out but didn’t leave, or you live where you work and your job ended. Even then, the only lawful way to evict a tenant is through a court case. If you get court papers (a Summons and Complaint), you usually have only 10 court days to respond. Get legal help right away.',
+      sourceIds: [
+        'courts-written-notice',
+        'courts-no-notice-needed',
+        'oag-lawful-eviction',
+        'courts-service',
+        'ccp-answer-days',
+        'courts-answer',
+      ],
+      when: [{ questionId: 'papers', operator: 'eq', value: 'verbal' }],
+    },
+    {
+      title: 'If you got a notice, not court papers',
+      description:
+        'A notice is not a court form. But if you don’t do what it says by the deadline, your landlord can start a court case to evict you, and you’ll get a copy of the court papers. If that happens, you usually have only 10 court days to respond, or the judge can decide the case without hearing from you. Get legal help right away. If you lose in court, a sheriff can make you leave your home.',
+      sourceIds: [
+        'courts-notice-not-court',
+        'courts-notice-court-case',
+        'courts-notice-papers',
+        'courts-sheriff',
+        'courts-service',
+        'ccp-answer-days',
+        'courts-answer',
+      ],
+      when: [
+        { questionId: 'papers', operator: 'neq', value: 'court' },
+        { questionId: 'papers', operator: 'neq', value: 'verbal' },
+      ],
+    },
+    {
+      title:
+        'If your landlord changed the locks, removed your things or shut off utilities',
+      description:
+        'If you are in danger, call 911. The only lawful way to evict a tenant is through a court case. Read the guide “My landlord locked me out, cut my utilities, or is threatening me”, and tell the legal help you call what happened.',
+      sourceIds: ['oag-lawful-eviction'],
+      when: [{ questionId: 'lockedOut', operator: 'eq', value: true }],
     },
     {
       title: 'Ask a lawyer if the eviction reason is allowed',
@@ -191,6 +601,7 @@ const evictionNotice: TenantIssue = {
     'The date you got the papers and how they were delivered',
     'Your lease and proof of rent payments',
     'Messages with your landlord',
+    'If court papers were mailed to you, the envelope with its postmark',
   ],
   escalationResources: [...escalationResources, courtsEvictionHelp],
 };

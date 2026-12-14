@@ -202,6 +202,9 @@ export const RULES: Record<string, Rule> = {
   returnedAmount: { cues: [] },
   // The date printed on a list of charges isn't the day it arrived.
   statementDate: { cues: [] },
+  // Court papers carry many dates, and the day they were filed isn't the day
+  // the tenant got them.
+  papersDate: { cues: [] },
   depositDate: {
     cues: each({
       en: 'deposit|moved in|move-in',

@@ -132,6 +132,28 @@ describe('a plan from the questions', () => {
   });
 });
 
+describe('an eviction plan', () => {
+  it('shows the steps for how the papers came, and no letter', async () => {
+    await makePlan('eviction-notice', {
+      papers: 'court',
+      howServed: 'handed',
+      lockedOut: true,
+    });
+    expect(letter()).toBeUndefined();
+    for (const name of [
+      'Get qualified help today',
+      'If someone handed you the court papers: count 10 court days',
+      'If your landlord changed the locks, removed your things or shut off utilities',
+    ])
+      expect(screen.getByText(name)).toBeVisible();
+    expect(
+      screen.queryByText('If you got a notice, not court papers'),
+    ).toBeNull();
+    // Someone this urgent should be calling for help, not using a chat.
+    expect(screen.queryByText(MESSAGES.en.prompts.title)).toBeNull();
+  });
+});
+
 describe('an entry plan', () => {
   it('asks for written notice', async () => {
     await makePlan('entry-without-notice', {
@@ -197,7 +219,13 @@ describe('guides with a plan list every step too', () => {
           document.querySelector(`main a[href="${r.url}"]`),
           r.title,
         ).toBeVisible();
-      expect(screen.getByText(t.detail.buildText)).toBeVisible();
+      expect(
+        screen.getByText(
+          issue.letterTemplate
+            ? t.detail.buildText
+            : t.detail.buildTextNoLetter,
+        ),
+      ).toBeVisible();
       // The prompts are on the plan.
       expect(screen.queryByText(t.prompts.title)).toBeNull();
       unmount();

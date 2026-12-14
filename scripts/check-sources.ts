@@ -84,6 +84,15 @@ async function fetchPage(
             .waitFor({ timeout: 20_000 });
         }
         finalUrl = page.url();
+        // The courts' self-help pages fold sections into accordions. Their
+        // text is on the page, so open them before reading it.
+        await page.evaluate(() => {
+          for (const d of document.querySelectorAll('details')) d.open = true;
+          for (const el of document.querySelectorAll(
+            '.usa-accordion__content[hidden]',
+          ))
+            el.removeAttribute('hidden');
+        });
         text = await page.locator('body').innerText();
         if (
           /^(just a moment|access denied|attention required|verify you are human)/i.test(
