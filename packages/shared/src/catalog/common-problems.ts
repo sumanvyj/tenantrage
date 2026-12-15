@@ -156,6 +156,28 @@ const evictionNotice: TenantIssue = {
     ),
     rechecked(
       pageSource(
+        'state-just-cause-occupancy',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'California Civil Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(a)',
+        'after a tenant has continuously and lawfully occupied a residential real property for 12 months',
+      ),
+      '2026-12-15',
+    ),
+    rechecked(
+      pageSource(
+        'state-just-cause-exemptions',
+        'CA',
+        'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
+        'California Civil Code § 1946.2',
+        'Cal. Civ. Code § 1946.2(e)',
+        'This section shall not apply to the following types of residential real properties or residential circumstances:',
+      ),
+      '2026-12-15',
+    ),
+    rechecked(
+      pageSource(
         'state-local-relationship',
         'CA',
         'https://leginfo.legislature.ca.gov/faces/codes_displaySection.xhtml?lawCode=CIV&sectionNum=1946.2.',
@@ -590,6 +612,8 @@ const evictionNotice: TenantIssue = {
         'Ask a lawyer whether California Civil Code § 1946.2 or a local just-cause law covers your home, and whether your landlord’s reason and notice follow that law. California’s law has occupancy rules and exempts some properties. The state law and a local just-cause law do not both apply to the same property.',
       sourceIds: [
         'state-just-cause',
+        'state-just-cause-occupancy',
+        'state-just-cause-exemptions',
         'state-local-relationship',
         'state-local-older',
         'state-local-protective',
