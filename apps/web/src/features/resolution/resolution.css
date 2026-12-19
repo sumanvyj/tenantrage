@@ -29,6 +29,19 @@
   background: #fff;
 }
 
+/* iOS Safari draws date inputs with their own width, which runs past the card.
+   Without that native style, an empty one would collapse, so keep its line. */
+.field input[type='date'] {
+  -webkit-appearance: none;
+  appearance: none;
+  min-width: 0;
+}
+
+.field input[type='date']::-webkit-date-and-time-value {
+  min-height: 1.5em;
+  text-align: start;
+}
+
 .field.has-error input,
 .field.has-error select {
   border-color: var(--color-accent);
